@@ -17,7 +17,8 @@ namespace OverMyDeadBody
         [SerializeField] private UnityEvent onRespawn = new();
 
         [Header("God Mode")]
-        [SerializeField] private StageFollowCamera levelCamera;
+        [SerializeField, Tooltip("A component that implements ILevelBounds, such as StageFollowCamera.")]
+        private MonoBehaviour levelCamera;
         [SerializeField, Min(1f)] private float flightSpeed = 20f;
         [SerializeField, Min(1f)] private float boostedFlightSpeed = 36f;
 
@@ -35,6 +36,7 @@ namespace OverMyDeadBody
         private string checkpointObjective;
         private bool completed;
         private bool godModeActive;
+        private ILevelBounds levelBounds;
 
         private void Awake()
         {
@@ -42,8 +44,9 @@ namespace OverMyDeadBody
             input = GetComponent<PlatformerInput>();
             body = GetComponent<Rigidbody2D>();
             capsule = GetComponent<CapsuleCollider2D>();
-            if (levelCamera == null && Camera.main != null)
-                levelCamera = Camera.main.GetComponent<StageFollowCamera>();
+            levelBounds = levelCamera as ILevelBounds;
+            if (levelBounds == null && Camera.main != null)
+                levelBounds = Camera.main.GetComponent<ILevelBounds>();
 
             Vector3 scale = transform.lossyScale;
             capsuleSize = Vector2.Scale(capsule.size, new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y)));
@@ -72,7 +75,7 @@ namespace OverMyDeadBody
 
             float speed = input.SprintHeld ? boostedFlightSpeed : flightSpeed;
             Vector2 direction = Vector2.ClampMagnitude(input.Direction, 1f);
-            Vector2 position = levelCamera.ClampToLevel(
+            Vector2 position = levelBounds.ClampToLevel(
                 body.position + direction * (speed * Time.deltaTime), capsuleSize * 0.5f);
             body.position = position;
             transform.position = new Vector3(position.x, position.y, transform.position.z);
@@ -132,7 +135,7 @@ namespace OverMyDeadBody
 
         private void ToggleGodMode()
         {
-            if (completed || levelCamera == null)
+            if (completed || levelBounds == null)
                 return;
 
             if (godModeActive)

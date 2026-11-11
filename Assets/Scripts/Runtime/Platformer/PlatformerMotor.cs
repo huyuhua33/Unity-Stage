@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UniRx;
 using UnityEngine;
@@ -22,7 +23,11 @@ namespace OverMyDeadBody
         public IReadOnlyReactiveProperty<bool> Grounded => grounded;
         public Vector2 Velocity => body.linearVelocity;
         public Vector2 Position => body.position;
+        public IObservable<Unit> Jumped => jumped;
+        public IObservable<Unit> AirJumped => airJumped;
 
+        private readonly Subject<Unit> jumped = new();
+        private readonly Subject<Unit> airJumped = new();
         private readonly List<ContactPoint2D> contacts = new(8);
         private readonly ReactiveProperty<bool> grounded = new();
         private readonly CompositeDisposable subscriptions = new();
@@ -78,6 +83,7 @@ namespace OverMyDeadBody
                 acceleration * Time.fixedDeltaTime) + surfaceVelocity.x;
             if (isGrounded && surfaceVelocity.y != 0f)
                 velocity.y = surfaceVelocity.y;
+            bool jumpedThisStep = false, airJumpedThisStep = false;
             if (now <= jumpRequestedUntil)
             {
                 if (now <= groundJumpUntil)
@@ -86,18 +92,22 @@ namespace OverMyDeadBody
                     groundJumpUntil = double.NegativeInfinity;
                     jumpRequestedUntil = double.NegativeInfinity;
                     isGrounded = false;
+                    jumpedThisStep = true;
                 }
                 else if (airJumpAvailable)
                 {
                     velocity.y = airJumpSpeed;
                     airJumpAvailable = false;
                     jumpRequestedUntil = double.NegativeInfinity;
+                    airJumpedThisStep = true;
                 }
             }
 
             body.linearVelocity = velocity;
             previousSurfaceVelocity = surfaceVelocity;
             grounded.Value = isGrounded;
+            if (jumpedThisStep) jumped.OnNext(Unit.Default);
+            if (airJumpedThisStep) airJumped.OnNext(Unit.Default);
         }
 
         private bool TryGetGroundVelocity(out Vector2 surfaceVelocity)
@@ -112,7 +122,7 @@ namespace OverMyDeadBody
                 Collider2D ground = contact.collider.attachedRigidbody == body
                     ? contact.otherCollider
                     : contact.collider;
-                if (ground.TryGetComponent(out PlatformSurface2D surface))
+                if (ground.TryGetComponent(out IPlatformSurface surface))
                     surfaceVelocity = surface.Velocity;
                 return true;
             }

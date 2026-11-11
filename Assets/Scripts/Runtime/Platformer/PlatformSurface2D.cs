@@ -4,7 +4,7 @@ using UnityEngine;
 namespace OverMyDeadBody
 {
     [DisallowMultipleComponent, DefaultExecutionOrder(-50)]
-    public sealed class PlatformSurface2D : MonoBehaviour
+    public sealed class PlatformSurface2D : MonoBehaviour, IPlatformSurface
     {
         [SerializeField] private float beltSpeed;
         [SerializeField, Tooltip("Travel from the placed position, in world units.")]

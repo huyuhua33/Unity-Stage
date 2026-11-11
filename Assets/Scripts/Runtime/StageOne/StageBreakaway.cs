@@ -20,6 +20,7 @@ namespace OverMyDeadBody
         [SerializeField] private Sprite[] breakFrames = Array.Empty<Sprite>();
         [SerializeField, Min(1f)] private float framesPerSecond = 12f;
         [SerializeField] private UnityEvent onSteppedOn = new();
+        [SerializeField] private UnityEvent onDropped = new();
         [SerializeField] private UnityEvent onReset = new();
 
         private enum State { Intact, Warning, Dropping, Dropped }
@@ -110,6 +111,7 @@ namespace OverMyDeadBody
                 surface.enabled = false;
 
             visual.transform.localPosition = visualHome;
+            onDropped.Invoke();
             sequence = DOTween.Sequence();
             if (breakFrames.Length == 0)
             {

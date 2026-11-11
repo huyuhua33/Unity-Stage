@@ -3,7 +3,7 @@ using UnityEngine;
 namespace OverMyDeadBody
 {
     [RequireComponent(typeof(Camera))]
-    public sealed class StageFollowCamera : MonoBehaviour
+    public sealed class StageFollowCamera : MonoBehaviour, ILevelBounds
     {
         [SerializeField] private Transform target;
         [SerializeField] private Vector2 levelMin;
