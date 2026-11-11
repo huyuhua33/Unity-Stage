@@ -1,3 +1,4 @@
+using UniRx;
 using UnityEngine;
 
 namespace OverMyDeadBody
@@ -10,9 +11,11 @@ namespace OverMyDeadBody
         [SerializeField] private GameObject completionBanner;
         [SerializeField] private float fallLimit = -6.2f;
 
-        private void OnEnable() => input.RestartPressed += Restart;
+        private readonly CompositeDisposable subscriptions = new();
 
-        private void OnDisable() => input.RestartPressed -= Restart;
+        private void OnEnable() => input.RestartPressed.Subscribe(_ => Restart()).AddTo(subscriptions);
+
+        private void OnDisable() => subscriptions.Clear();
 
         private void FixedUpdate()
         {

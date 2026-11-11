@@ -1,4 +1,5 @@
-using System.Collections;
+using DG.Tweening;
+using UniRx;
 using UnityEngine;
 
 namespace OverMyDeadBody
@@ -12,15 +13,18 @@ namespace OverMyDeadBody
         [SerializeField, Min(0.1f)] private float warningSeconds = 0.55f;
         [SerializeField, Min(0.1f)] private float dropDistance = 2.15f;
         [SerializeField, Min(0.1f)] private float dropAcceleration = 25f;
+        [SerializeField, Min(0.01f)] private float shatterFrameSeconds = 0.055f;
 
+        private const float BlinkHz = 8f;
+        private static readonly Color WarningTint = new(1f, 0.55f, 0.3f, 0.55f);
+
+        private readonly SerialDisposable trigger = new();
         private Rigidbody2D body;
         private SpriteRenderer visual;
         private BoxCollider2D hitbox;
         private Sprite intact;
         private Vector2 home;
-        private float speed;
-        private Coroutine sequence;
-        private bool falling;
+        private Sequence sequence;
 
         private void Awake()
         {
@@ -31,62 +35,77 @@ namespace OverMyDeadBody
             home = body.position;
         }
 
-        private void FixedUpdate()
+        private void OnEnable() => Arm();
+
+        private void OnDisable()
         {
-            if (falling)
-            {
-                speed += dropAcceleration * Time.fixedDeltaTime;
-                float floor = home.y - dropDistance;
-                float nextY = Mathf.Max(floor, body.position.y - speed * Time.fixedDeltaTime);
-                body.MovePosition(new Vector2(home.x, nextY));
-                if (body.position.y <= floor + 0.001f)
-                {
-                    falling = false;
-                    hitbox.enabled = false;
-                    sequence = StartCoroutine(Shatter());
-                }
-                return;
-            }
-
-            Vector2 offset = player.Position - home;
-            if (sequence == null && Mathf.Abs(offset.x) < alertRange && offset.y < 0f &&
-                offset.y > -dropDistance - 0.9f)
-                sequence = StartCoroutine(Warn());
-        }
-
-        private IEnumerator Warn()
-        {
-            for (float elapsed = 0f; elapsed < warningSeconds; elapsed += Time.deltaTime)
-            {
-                visual.color = Mathf.Repeat(elapsed * 8f, 1f) < 0.5f
-                    ? Color.white
-                    : new Color(1f, 0.55f, 0.3f, 0.55f);
-                yield return null;
-            }
-
-            visual.color = Color.white;
-            hitbox.enabled = true;
-            falling = true;
-        }
-
-        private IEnumerator Shatter()
-        {
-            foreach (Sprite frame in shatterFrames)
-            {
-                visual.sprite = frame;
-                yield return new WaitForSeconds(0.055f);
-            }
-            visual.enabled = false;
+            Stop();
+            Restore();
         }
 
         public void ResetObstacle()
         {
-            if (sequence != null)
-                StopCoroutine(sequence);
+            Stop();
+            Restore();
+            if (isActiveAndEnabled)
+                Arm();
+        }
 
+        private void Arm()
+        {
+            if (player == null)
+            {
+                Debug.LogWarning("StageFallingLight has no player assigned.", this);
+                return;
+            }
+
+            trigger.Disposable = Observable.EveryFixedUpdate()
+                .Where(_ => IsPlayerBelow())
+                .First()
+                .Subscribe(_ => Play());
+        }
+
+        private bool IsPlayerBelow()
+        {
+            Vector2 offset = player.Position - home;
+            return Mathf.Abs(offset.x) < alertRange && offset.y < 0f && offset.y > -dropDistance - 0.9f;
+        }
+
+        private void Play()
+        {
+            // InQuad from rest is exactly constant acceleration: d = a t² / 2.
+            float dropSeconds = Mathf.Sqrt(2f * dropDistance / dropAcceleration);
+
+            sequence = DOTween.Sequence()
+                .Append(visual.DOColor(WarningTint, warningSeconds).SetEase(SquareWave))
+                .AppendCallback(() =>
+                {
+                    visual.color = Color.white;
+                    hitbox.enabled = true;
+                })
+                .Append(body.DOMoveY(home.y - dropDistance, dropSeconds).SetEase(Ease.InQuad))
+                .AppendCallback(() => hitbox.enabled = false);
+
+            foreach (Sprite frame in shatterFrames)
+                sequence.AppendCallback(() => visual.sprite = frame).AppendInterval(shatterFrameSeconds);
+
+            sequence.AppendCallback(() => visual.enabled = false)
+                .SetUpdate(UpdateType.Fixed)
+                .SetLink(gameObject);
+        }
+
+        private static float SquareWave(float time, float duration, float overshoot, float period) =>
+            Mathf.Repeat(time * BlinkHz, 1f) < 0.5f ? 0f : 1f;
+
+        private void Stop()
+        {
+            trigger.Disposable = null;
+            sequence?.Kill();
             sequence = null;
-            falling = false;
-            speed = 0f;
+        }
+
+        private void Restore()
+        {
             body.position = home;
             body.linearVelocity = Vector2.zero;
             hitbox.enabled = false;

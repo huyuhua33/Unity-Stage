@@ -1,6 +1,7 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
+using UniRx;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -21,13 +22,22 @@ namespace OverMyDeadBody
         [SerializeField] private UnityEvent onSteppedOn = new();
         [SerializeField] private UnityEvent onReset = new();
 
-        private Coroutine breaking;
-        private Sprite intactSprite;
-        private Vector3 visualHome;
-        private Rigidbody2D rider;
+        private enum State { Intact, Warning, Dropping, Dropped }
+
+        private const float ShakeFrequency = 85f;
+        private const float ShakeAmplitude = 0.035f;
+        private const float FallSeconds = 0.35f;
+        private const float FallDistance = 7f * FallSeconds * FallSeconds;
+
+        private readonly SerialDisposable watch = new();
         private readonly List<ContactPoint2D> riderContacts = new(8);
         private readonly List<Collider2D> restoreOverlaps = new(4);
         private ContactFilter2D restoreFilter;
+        private State state;
+        private Sequence sequence;
+        private Sprite intactSprite;
+        private Vector3 visualHome;
+        private Rigidbody2D rider;
 
         private void Awake()
         {
@@ -38,11 +48,13 @@ namespace OverMyDeadBody
 
         private void OnDisable()
         {
-            if (restoreSeconds > 0f && breaking != null)
-            {
-                StopCoroutine(breaking);
+            Stop();
+            // A warning has no persistent result, so always undo it. A drop that waits for a
+            // stage reset stays broken, but finishes cleanly instead of freezing mid-animation.
+            if (state == State.Warning || restoreSeconds > 0f)
                 RestoreState();
-            }
+            else if (state == State.Dropping)
+                SetDropped();
         }
 
         private void OnCollisionEnter2D(Collision2D collision) => CheckForRider(collision);
@@ -50,7 +62,7 @@ namespace OverMyDeadBody
 
         private void CheckForRider(Collision2D collision)
         {
-            if (breaking != null || collision.rigidbody == null ||
+            if (state != State.Intact || collision.rigidbody == null ||
                 !collision.rigidbody.TryGetComponent<PlatformerMotor>(out _))
                 return;
 
@@ -61,57 +73,82 @@ namespace OverMyDeadBody
 
                 rider = collision.rigidbody;
                 onSteppedOn.Invoke();
-                breaking = StartCoroutine(Break());
+                Warn();
                 return;
             }
         }
 
-        private IEnumerator Break()
+        private void Warn()
         {
-            for (float elapsed = 0f; elapsed < warningSeconds; elapsed += Time.deltaTime)
-            {
-                float shake = Mathf.Sin(elapsed * 85f) * 0.035f;
-                visual.transform.localPosition = visualHome + Vector3.right * shake;
-                yield return null;
-                if (requireContinuousContact && !IsRiderSupported())
-                {
-                    RestoreState();
-                    onReset.Invoke();
-                    yield break;
-                }
-            }
+            state = State.Warning;
+            Transform shaken = visual.transform;
+            sequence = DOTween.Sequence()
+                .Append(DOVirtual.Float(0f, warningSeconds, warningSeconds,
+                        t => shaken.localPosition = visualHome + Vector3.right * (Mathf.Sin(t * ShakeFrequency) * ShakeAmplitude))
+                    .SetEase(Ease.Linear))
+                .AppendCallback(Drop)
+                .SetLink(gameObject);
 
+            if (requireContinuousContact)
+                watch.Disposable = Observable.EveryUpdate()
+                    .Where(_ => !IsRiderSupported())
+                    .First()
+                    .Subscribe(_ =>
+                    {
+                        Stop();
+                        RestoreState();
+                        onReset.Invoke();
+                    });
+        }
+
+        private void Drop()
+        {
+            watch.Disposable = null;
+            state = State.Dropping;
             double restoreAt = Time.timeAsDouble + restoreSeconds;
             foreach (Collider2D surface in surfaces)
                 surface.enabled = false;
 
             visual.transform.localPosition = visualHome;
+            sequence = DOTween.Sequence();
             if (breakFrames.Length == 0)
             {
-                for (float elapsed = 0f; elapsed < 0.35f; elapsed += Time.deltaTime)
-                {
-                    visual.transform.localPosition = visualHome + Vector3.down * (elapsed * elapsed * 7f);
-                    yield return null;
-                }
+                sequence.Append(visual.transform.DOLocalMoveY(visualHome.y - FallDistance, FallSeconds).SetEase(Ease.InQuad));
             }
             else
             {
+                float frameSeconds = 1f / framesPerSecond;
                 foreach (Sprite frame in breakFrames)
-                {
-                    visual.sprite = frame;
-                    yield return new WaitForSeconds(1f / framesPerSecond);
-                }
+                    sequence.AppendCallback(() => visual.sprite = frame).AppendInterval(frameSeconds);
             }
 
+            sequence.AppendCallback(() =>
+                {
+                    SetDropped();
+                    if (restoreSeconds > 0f)
+                        WaitToRestore(restoreAt);
+                })
+                .SetLink(gameObject);
+        }
+
+        private void SetDropped()
+        {
+            state = State.Dropped;
             visual.enabled = false;
-            if (restoreSeconds <= 0f)
-                yield break;
+            foreach (Collider2D surface in surfaces)
+                surface.enabled = false;
+        }
 
-            while (Time.timeAsDouble < restoreAt || IsReturnSpaceOccupied())
-                yield return null;
-
-            RestoreState();
-            onReset.Invoke();
+        private void WaitToRestore(double restoreAt)
+        {
+            watch.Disposable = Observable.EveryUpdate()
+                .Where(_ => Time.timeAsDouble >= restoreAt && !IsReturnSpaceOccupied())
+                .First()
+                .Subscribe(_ =>
+                {
+                    RestoreState();
+                    onReset.Invoke();
+                });
         }
 
         private bool IsRiderSupported()
@@ -159,16 +196,21 @@ namespace OverMyDeadBody
 
         public void ResetObstacle()
         {
-            if (breaking != null)
-                StopCoroutine(breaking);
-
+            Stop();
             RestoreState();
             onReset.Invoke();
         }
 
+        private void Stop()
+        {
+            watch.Disposable = null;
+            sequence?.Kill();
+            sequence = null;
+        }
+
         private void RestoreState()
         {
-            breaking = null;
+            state = State.Intact;
             rider = null;
             visual.sprite = intactSprite;
             visual.transform.localPosition = visualHome;

@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 namespace OverMyDeadBody
@@ -14,6 +15,8 @@ namespace OverMyDeadBody
         private Rigidbody2D body;
         private Vector2 origin;
         private float elapsed;
+        private float fraction;
+        private Sequence route;
 
         public Vector2 Velocity { get; private set; }
 
@@ -22,23 +25,38 @@ namespace OverMyDeadBody
             body = GetComponent<Rigidbody2D>();
             origin = transform.position;
             Velocity = new Vector2(beltSpeed, 0f);
+            if (body == null || travel == Vector2.zero)
+                return;
+
+            // The route is authored with DOTween but sampled here, so the platform still moves
+            // (and publishes Velocity) before riders read it in their own FixedUpdate.
+            route = DOTween.Sequence()
+                .AppendInterval(dwellSeconds)
+                .Append(DOTween.To(() => 0f, f => fraction = f, 1f, secondsPerLeg).SetEase(SmoothStep))
+                .AppendInterval(dwellSeconds)
+                .Append(DOTween.To(() => 1f, f => fraction = f, 0f, secondsPerLeg).SetEase(SmoothStep))
+                .SetAutoKill(false)
+                .SetLink(gameObject)
+                .Pause();
         }
 
         private void FixedUpdate()
         {
-            if (body == null || travel == Vector2.zero)
+            if (route == null)
                 return;
 
             float step = Time.fixedDeltaTime;
             elapsed += step;
-            float leg = secondsPerLeg + dwellSeconds;
-            float cycle = Mathf.Repeat(elapsed, leg * 2f);
-            float fraction = cycle < leg
-                ? Mathf.Clamp01((cycle - dwellSeconds) / secondsPerLeg)
-                : 1f - Mathf.Clamp01((cycle - leg - dwellSeconds) / secondsPerLeg);
-            Vector2 next = origin + travel * Mathf.SmoothStep(0f, 1f, fraction);
+            route.Goto(Mathf.Repeat(elapsed, route.Duration()));
+            Vector2 next = origin + travel * fraction;
             Velocity = (next - body.position) / step + new Vector2(beltSpeed, 0f);
             body.MovePosition(next);
+        }
+
+        private static float SmoothStep(float time, float duration, float overshoot, float period)
+        {
+            float t = time / duration;
+            return t * t * (3f - 2f * t);
         }
 
         private void OnDrawGizmosSelected()

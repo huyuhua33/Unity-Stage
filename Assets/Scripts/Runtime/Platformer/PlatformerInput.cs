@@ -1,4 +1,5 @@
 using System;
+using UniRx;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,9 +11,13 @@ namespace OverMyDeadBody
         public Vector2 Direction { get; private set; }
         public float Move => Direction.x;
         public bool SprintHeld { get; private set; }
-        public event Action JumpPressed;
-        public event Action RestartPressed;
-        public event Action GodModePressed;
+        public IObservable<Unit> JumpPressed => jumpPressed;
+        public IObservable<Unit> RestartPressed => restartPressed;
+        public IObservable<Unit> GodModePressed => godModePressed;
+
+        private readonly Subject<Unit> jumpPressed = new();
+        private readonly Subject<Unit> restartPressed = new();
+        private readonly Subject<Unit> godModePressed = new();
 
         private PlayerInput playerInput;
 
@@ -38,13 +43,13 @@ namespace OverMyDeadBody
                     SprintHeld = context.ReadValueAsButton();
                     break;
                 case "Jump" when context.performed:
-                    JumpPressed?.Invoke();
+                    jumpPressed.OnNext(Unit.Default);
                     break;
                 case "Restart" when context.performed:
-                    RestartPressed?.Invoke();
+                    restartPressed.OnNext(Unit.Default);
                     break;
                 case "ToggleGodMode" when context.performed:
-                    GodModePressed?.Invoke();
+                    godModePressed.OnNext(Unit.Default);
                     break;
             }
         }

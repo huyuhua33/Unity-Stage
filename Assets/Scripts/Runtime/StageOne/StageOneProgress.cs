@@ -1,3 +1,4 @@
+using UniRx;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -22,6 +23,7 @@ namespace OverMyDeadBody
 
         private const string FlightHint = "無敵飛行　Shift 加速　G 關閉";
         private readonly Collider2D[] solidOverlap = new Collider2D[1];
+        private readonly CompositeDisposable subscriptions = new();
         private PlatformerMotor player;
         private PlatformerInput input;
         private Rigidbody2D body;
@@ -52,14 +54,13 @@ namespace OverMyDeadBody
 
         private void OnEnable()
         {
-            input.RestartPressed += Restart;
-            input.GodModePressed += ToggleGodMode;
+            input.RestartPressed.Subscribe(_ => Restart()).AddTo(subscriptions);
+            input.GodModePressed.Subscribe(_ => ToggleGodMode()).AddTo(subscriptions);
         }
 
         private void OnDisable()
         {
-            input.RestartPressed -= Restart;
-            input.GodModePressed -= ToggleGodMode;
+            subscriptions.Clear();
             if (godModeActive)
                 EndGodMode(checkpoint.position);
         }

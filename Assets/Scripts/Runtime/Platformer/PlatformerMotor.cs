@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UniRx;
 using UnityEngine;
 
 namespace OverMyDeadBody
@@ -17,11 +18,14 @@ namespace OverMyDeadBody
         [SerializeField, Min(0f)] private float jumpBuffer = 0.12f;
         [SerializeField] private LayerMask groundLayers = 1;
 
-        public bool IsGrounded { get; private set; }
+        public bool IsGrounded => grounded.Value;
+        public IReadOnlyReactiveProperty<bool> Grounded => grounded;
         public Vector2 Velocity => body.linearVelocity;
         public Vector2 Position => body.position;
 
         private readonly List<ContactPoint2D> contacts = new(8);
+        private readonly ReactiveProperty<bool> grounded = new();
+        private readonly CompositeDisposable subscriptions = new();
         private Rigidbody2D body;
         private PlatformerInput input;
         private ContactFilter2D groundFilter;
@@ -38,11 +42,11 @@ namespace OverMyDeadBody
             groundFilter.useTriggers = false;
         }
 
-        private void OnEnable() => input.JumpPressed += QueueJump;
+        private void OnEnable() => input.JumpPressed.Subscribe(_ => QueueJump()).AddTo(subscriptions);
 
         private void OnDisable()
         {
-            input.JumpPressed -= QueueJump;
+            subscriptions.Clear();
             jumpRequestedUntil = double.NegativeInfinity;
             groundJumpUntil = double.NegativeInfinity;
             previousSurfaceVelocity = Vector2.zero;
@@ -59,11 +63,11 @@ namespace OverMyDeadBody
             double now = Time.fixedTimeAsDouble;
             Vector2 velocity = body.linearVelocity;
             bool hasGround = TryGetGroundVelocity(out Vector2 surfaceVelocity);
-            IsGrounded = hasGround && (IsGrounded || velocity.y <= surfaceVelocity.y + 0.1f);
-            if (!IsGrounded)
+            bool isGrounded = hasGround && (grounded.Value || velocity.y <= surfaceVelocity.y + 0.1f);
+            if (!isGrounded)
                 surfaceVelocity = Vector2.zero;
 
-            if (IsGrounded)
+            if (isGrounded)
             {
                 airJumpAvailable = true;
                 groundJumpUntil = now + coyoteTime;
@@ -72,7 +76,7 @@ namespace OverMyDeadBody
             velocity.x = Mathf.MoveTowards(
                 velocity.x - previousSurfaceVelocity.x, input.Move * moveSpeed,
                 acceleration * Time.fixedDeltaTime) + surfaceVelocity.x;
-            if (IsGrounded && surfaceVelocity.y != 0f)
+            if (isGrounded && surfaceVelocity.y != 0f)
                 velocity.y = surfaceVelocity.y;
             if (now <= jumpRequestedUntil)
             {
@@ -81,7 +85,7 @@ namespace OverMyDeadBody
                     velocity.y = groundJumpSpeed;
                     groundJumpUntil = double.NegativeInfinity;
                     jumpRequestedUntil = double.NegativeInfinity;
-                    IsGrounded = false;
+                    isGrounded = false;
                 }
                 else if (airJumpAvailable)
                 {
@@ -93,6 +97,7 @@ namespace OverMyDeadBody
 
             body.linearVelocity = velocity;
             previousSurfaceVelocity = surfaceVelocity;
+            grounded.Value = isGrounded;
         }
 
         private bool TryGetGroundVelocity(out Vector2 surfaceVelocity)
@@ -120,7 +125,7 @@ namespace OverMyDeadBody
             body.position = position;
             body.linearVelocity = Vector2.zero;
             previousSurfaceVelocity = Vector2.zero;
-            IsGrounded = false;
+            grounded.Value = false;
             airJumpAvailable = true;
             groundJumpUntil = double.NegativeInfinity;
             jumpRequestedUntil = double.NegativeInfinity;

@@ -1,3 +1,4 @@
+using UniRx;
 using UnityEngine;
 
 namespace OverMyDeadBody
@@ -7,8 +8,9 @@ namespace OverMyDeadBody
     {
         [SerializeField] private PlatformerMotor motor;
 
-        private static readonly int Speed = Animator.StringToHash("Speed");
-        private static readonly int Grounded = Animator.StringToHash("Grounded");
+        private static readonly int SpeedId = Animator.StringToHash("Speed");
+        private static readonly int GroundedId = Animator.StringToHash("Grounded");
+        private readonly CompositeDisposable subscriptions = new();
         private Animator animator;
         private SpriteRenderer spriteRenderer;
 
@@ -18,11 +20,15 @@ namespace OverMyDeadBody
             spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
+        private void OnEnable() =>
+            motor.Grounded.Subscribe(isGrounded => animator.SetBool(GroundedId, isGrounded)).AddTo(subscriptions);
+
+        private void OnDisable() => subscriptions.Clear();
+
         private void Update()
         {
             float speed = motor.Velocity.x;
-            animator.SetFloat(Speed, Mathf.Abs(speed));
-            animator.SetBool(Grounded, motor.IsGrounded);
+            animator.SetFloat(SpeedId, Mathf.Abs(speed));
 
             if (Mathf.Abs(speed) > 0.1f)
                 spriteRenderer.flipX = speed < 0f;
