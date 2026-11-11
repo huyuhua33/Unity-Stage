@@ -316,7 +316,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58e3c3d39d011534ab4684cbf3dd9d02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.SceneFlowManager
-  gameplayScene: Assets/OverMyDeadBody/Scenes/StageOne.unity
+  gameplayScene: Assets/Scenes/StageOne.unity
 --- !u!4 &1121331959
 Transform:
   m_ObjectHideFlags: 0
