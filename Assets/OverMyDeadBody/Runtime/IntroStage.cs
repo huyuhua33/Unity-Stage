@@ -10,14 +10,17 @@ namespace OverMyDeadBody
     {
         public enum Phase { Intro, Title, Play, Complete }
         public Image background, dialogueFrame, arrow, title, prompt, actor, fade, topBar, bottomBar;
+        public ResponsiveBlinkFrame blinkFrame;
         public Text dialogue, help;
         public Sprite[] shots, runFrames;
         public UnityEvent onTitle = new UnityEvent(), onGameplay = new UnityEvent(), onExit = new UnityEvent();
         public bool autoplay = true, keyboardControl = true;
+        [SerializeField, Tooltip("Use the local runner demo after the title. Disable when On Gameplay loads a separate scene.")]
+        private bool showGameplayPreview = true;
         public float walkSpeed = 350, jumpSpeed = 650, gravity = 1800;
         public float leftBound = -820, rightBound = 820, groundY = -200;
         public Phase CurrentPhase { get; private set; }
-        float clock, phaseClock, typeClock, x, y, velocity, externalMove;
+        float clock, phaseClock, titleClock, typeClock, x, y, velocity, externalMove;
         int lineIndex = -1;
         string fullLine = "";
         bool externalJump, externalAdvance;
@@ -30,6 +33,8 @@ namespace OverMyDeadBody
             clock = phaseClock = typeClock = 0; lineIndex = -1;
             CurrentPhase = Phase.Intro; x = -800; y = groundY; velocity = 0; externalMove = 0; externalJump = externalAdvance = false;
             SetAlpha(fade, 0); SetAlpha(topBar, 0); SetAlpha(bottomBar, 0);
+            if (blinkFrame != null) blinkFrame.SetClosure(0);
+            background.sprite = shots[0];
             title.gameObject.SetActive(false); prompt.gameObject.SetActive(false);
             actor.gameObject.SetActive(false); dialogueFrame.gameObject.SetActive(true);
             dialogue.gameObject.SetActive(true); arrow.gameObject.SetActive(true);
@@ -40,18 +45,28 @@ namespace OverMyDeadBody
         public void Advance() { externalAdvance = true; }
         public void SkipToTitle()
         {
-            CurrentPhase = Phase.Title; phaseClock = 0;
-            background.sprite = shots[3]; ResetShot(); SetAlpha(fade, 0);
+            CurrentPhase = Phase.Title; phaseClock = titleClock = 0;
+            SetTitleLights(false); ResetShot(); SetAlpha(fade, 0);
             SetAlpha(topBar, 0); SetAlpha(bottomBar, 0);
+            if (blinkFrame != null) blinkFrame.SetClosure(0);
             dialogueFrame.gameObject.SetActive(false); dialogue.text = "";
             fullLine = ""; dialogue.gameObject.SetActive(false); arrow.gameObject.SetActive(false);
-            title.gameObject.SetActive(true); prompt.gameObject.SetActive(true);
+            prompt.gameObject.SetActive(true);
             actor.gameObject.SetActive(true); actor.rectTransform.anchoredPosition = new Vector2(0,-350);
             actor.rectTransform.localScale = Vector3.one * .6f;
             help.text = "Press any key or click to begin"; onTitle.Invoke();
         }
         public void BeginGameplay()
         {
+            if (!showGameplayPreview)
+            {
+                CurrentPhase = Phase.Complete;
+                onGameplay.Invoke();
+                return;
+            }
+
+            if (blinkFrame != null) blinkFrame.SetClosure(0);
+            SetAlpha(fade, 0); SetAlpha(topBar, 0); SetAlpha(bottomBar, 0);
             CurrentPhase = Phase.Play; phaseClock = 0; x = -800; y = groundY; velocity = 0;
             background.sprite = shots[0]; ResetShot();
             title.gameObject.SetActive(false); prompt.gameObject.SetActive(false);
@@ -68,6 +83,11 @@ namespace OverMyDeadBody
             if (CurrentPhase != Phase.Play) return;
             CurrentPhase = Phase.Complete; help.text = "Stage complete — connect On Exit to your scene flow. R: replay";
             onExit.Invoke();
+        }
+        void SetTitleLights(bool lit)
+        {
+            background.sprite = shots[lit ? 4 : 3]; // Scene 05 / Scene 04
+            title.gameObject.SetActive(lit);
         }
         void ResetShot() { background.rectTransform.localScale = Vector3.one; background.rectTransform.anchoredPosition = Vector2.zero; }
         void Update()
@@ -94,14 +114,17 @@ namespace OverMyDeadBody
                 background.rectTransform.anchoredPosition = shot == 0 ? Vector2.Lerp(new Vector2(-450,-270),Vector2.zero,t/2.7f) : new Vector2(Mathf.Sin(t*2)*3,0);
                 int index = t < lineTimes[1] ? 0 : t < lineTimes[2] ? 1 : 2;
                 if (lineIndex != index) { lineIndex = index; fullLine = lines[index]; typeClock = 0; }
-                float close = Mathf.Clamp01((t-6.4f)/1.5f);
                 SetAlpha(topBar,1); SetAlpha(bottomBar,1);
-                topBar.rectTransform.sizeDelta = bottomBar.rectTransform.sizeDelta = new Vector2(1920,540*close);
-                SetAlpha(fade, Mathf.Clamp01((t-7.8f)/.7f));
+                if (blinkFrame != null) blinkFrame.SetTime(t);
+                SetAlpha(fade, 0);
                 if (autoplay && t >= 9.3f || t >= 7.2f && advance) { SkipToTitle(); return; }
             }
             else if (CurrentPhase == Phase.Title)
             {
+                titleClock += Time.unscaledDeltaTime;
+                // At 24 fps the reference lights and lettering turn on at frames 8, 16, and 21.
+                float frame = titleClock * 24f;
+                SetTitleLights((frame >= 8 && frame < 11) || (frame >= 16 && frame < 18) || frame >= 21);
                 float scale = Mathf.Lerp(.6f,1.25f,Mathf.Clamp01(phaseClock/3));
                 actor.rectTransform.localScale = Vector3.one * scale;
                 actor.rectTransform.anchoredPosition = new Vector2(540+Mathf.Sin(clock*2)*14,-300+Mathf.Abs(Mathf.Sin(clock*8))*10);

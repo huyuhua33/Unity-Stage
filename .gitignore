@@ -23,6 +23,12 @@
 /[Uu]ser[Ss]ettings/
 *.log
 
+# Operating-system folder metadata
+.DS_Store
+.DS_Store.meta
+desktop.ini
+desktop.ini.meta
+
 # Local Codex/agent configuration
 /.agents/
 /.codex/

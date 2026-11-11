@@ -47,7 +47,6 @@ namespace OverMyDeadBody.Editor
             stage.runFrames=new Sprite[7];for(int i=0;i<7;i++)stage.runFrames[i]=Art("run_"+(i+1)+".png");
             var t=canvasObject.transform;
             stage.background=Picture(t,"Office and Street",stage.shots[0],new Vector2(1920,1080),Vector2.zero);
-            AddStreetLights(stage,t);
             stage.title=Picture(t,"Title",Art("Title.png"),new Vector2(1250,703),new Vector2(0,100));
             stage.prompt=Picture(t,"Press Any Key",Art("Press Any Key.png"),new Vector2(600,90),new Vector2(0,-155));
             stage.actor=Picture(t,"Controllable Runner",stage.runFrames[0],new Vector2(512,512),new Vector2(-800,-285));
@@ -55,13 +54,15 @@ namespace OverMyDeadBody.Editor
             Font font=null;
             foreach(var p in Directory.GetFiles("Assets","NaikaiFont-Regular.ttf",SearchOption.AllDirectories))font=AssetDatabase.LoadAssetAtPath<Font>(p.Replace('\\','/'));
             if(font==null)font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            stage.dialogue=Label(t,"Dialogue",font,38,new Vector2(1640,90),new Vector2(-20,-410));
+            stage.dialogue=Label(t,"Dialogue",font,64,new Vector2(1640,110),new Vector2(-20,-405));
+            stage.dialogue.alignment=TextAnchor.MiddleLeft;
             stage.arrow=Picture(t,"Continue Arrow",Art("Arrow.png"),new Vector2(70,70),new Vector2(850,-425));
             stage.help=Label(t,"Controls",Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"),22,new Vector2(1800,40),new Vector2(0,505));
             stage.help.alignment=TextAnchor.MiddleCenter;
             stage.topBar=Picture(t,"Iris Top",null,new Vector2(1920,0),new Vector2(0,540));stage.topBar.color=Color.black;stage.topBar.rectTransform.pivot=new Vector2(.5f,1);
             stage.bottomBar=Picture(t,"Iris Bottom",null,new Vector2(1920,0),new Vector2(0,-540));stage.bottomBar.color=Color.black;stage.bottomBar.rectTransform.pivot=new Vector2(.5f,0);
             stage.fade=Picture(t,"Blackout",null,new Vector2(1920,1080),Vector2.zero);stage.fade.color=new Color(0,0,0,0);
+            ConfigurePresentation(stage);
             stage.title.gameObject.SetActive(false);stage.prompt.gameObject.SetActive(false);stage.actor.gameObject.SetActive(false);
             Directory.CreateDirectory(Root+"/Prefabs");Directory.CreateDirectory(Root+"/Scenes");
             string prefabPath=Root+"/Prefabs/OMDB_InteractiveIntro.prefab";
@@ -72,33 +73,44 @@ namespace OverMyDeadBody.Editor
             var instance=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath),scene);
             var cameraObject=new GameObject("Demo Camera",typeof(Camera));UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cameraObject,scene);
             var camera=cameraObject.GetComponent<Camera>();camera.orthographic=true;camera.orthographicSize=5.65f;camera.transform.position=new Vector3(0,0,-10);camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.black;
+            instance.GetComponentInChildren<Canvas>().worldCamera=camera;
             EditorSceneManager.SaveScene(scene,Root+"/Scenes/IntroDemo.unity");
             UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
             Selection.activeGameObject=instance;AssetDatabase.SaveAssets();
             return prefabPath;
         }
-        public static void AddStreetLights(IntroStage stage, Transform parent)
+        public static void ConfigurePresentation(IntroStage stage)
         {
-            if(parent.Find("Title Street Lights") != null) return;
-            var go = new GameObject("Title Street Lights",typeof(RectTransform),typeof(CanvasRenderer),typeof(TitleStreetLights));
-            go.transform.SetParent(parent,false);
-            go.transform.SetSiblingIndex(1);
-            go.GetComponent<RectTransform>().sizeDelta = new Vector2(1920,1080);
-            go.GetComponent<TitleStreetLights>().stage = stage;
+            stage.dialogue.fontSize=64;stage.dialogue.resizeTextForBestFit=false;
+            stage.dialogue.alignment=TextAnchor.MiddleLeft;
+            stage.dialogue.rectTransform.sizeDelta=new Vector2(1640,110);
+            stage.dialogue.rectTransform.anchoredPosition=new Vector2(-20,-405);
+            var blink=stage.GetComponent<ResponsiveBlinkFrame>();
+            if(blink==null)blink=stage.gameObject.AddComponent<ResponsiveBlinkFrame>();
+            blink.top=stage.topBar;blink.bottom=stage.bottomBar;blink.blackout=stage.fade;
+            stage.blinkFrame=blink;blink.SetClosure(0);
+            EditorUtility.SetDirty(stage);EditorUtility.SetDirty(stage.dialogue);EditorUtility.SetDirty(blink);
         }
-        [MenuItem("Over My Dead Body/Update Title Street Lights")]
-        public static string UpdateStreetLights()
+        [MenuItem("Over My Dead Body/Update Dialogue and Blink")]
+        public static string UpdatePresentation()
         {
             string path=Root+"/Prefabs/OMDB_InteractiveIntro.prefab";
             var root=PrefabUtility.LoadPrefabContents(path);
-            try
-            {
-                AddStreetLights(root.GetComponent<IntroStage>(),root.transform.Find("Presentation"));
-                PrefabUtility.SaveAsPrefabAsset(root,path);
-            }
+            try { ConfigurePresentation(root.GetComponent<IntroStage>());PrefabUtility.SaveAsPrefabAsset(root,path); }
             finally { PrefabUtility.UnloadPrefabContents(root); }
-            AssetDatabase.SaveAssets();
-            return path;
+            // Bind only the demo camera; the portable prefab keeps no scene reference.
+            var demo=UnityEngine.SceneManagement.SceneManager.GetSceneByPath(Root+"/Scenes/IntroDemo.unity");
+            if(demo.IsValid() && demo.isLoaded)
+            {
+                Camera camera=null;Canvas canvas=null;
+                foreach(var go in demo.GetRootGameObjects())
+                {
+                    if(go.name=="Demo Camera")camera=go.GetComponent<Camera>();
+                    if(go.GetComponent<IntroStage>()!=null)canvas=go.GetComponentInChildren<Canvas>();
+                }
+                if(canvas!=null && camera!=null) {canvas.worldCamera=camera;EditorUtility.SetDirty(canvas);EditorSceneManager.MarkSceneDirty(demo);EditorSceneManager.SaveScene(demo);}
+            }
+            AssetDatabase.SaveAssets();return path;
         }
     }
 }

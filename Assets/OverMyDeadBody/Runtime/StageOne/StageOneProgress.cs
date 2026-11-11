@@ -1,0 +1,169 @@
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+
+namespace OverMyDeadBody
+{
+    [RequireComponent(typeof(PlatformerMotor), typeof(PlatformerInput))]
+    [RequireComponent(typeof(CapsuleCollider2D))]
+    public sealed class StageOneProgress : MonoBehaviour
+    {
+        [SerializeField] private Transform start;
+        [SerializeField] private float fallLimit = -1f;
+        [SerializeField] private Text objective;
+        [SerializeField] private string openingObjective;
+        [SerializeField] private GameObject completionBanner;
+        [SerializeField] private UnityEvent onRespawn = new();
+
+        [Header("God Mode")]
+        [SerializeField] private StageFollowCamera levelCamera;
+        [SerializeField, Min(1f)] private float flightSpeed = 20f;
+        [SerializeField, Min(1f)] private float boostedFlightSpeed = 36f;
+
+        private const string FlightHint = "無敵飛行　Shift 加速　G 關閉";
+        private readonly Collider2D[] solidOverlap = new Collider2D[1];
+        private PlatformerMotor player;
+        private PlatformerInput input;
+        private Rigidbody2D body;
+        private CapsuleCollider2D capsule;
+        private Vector2 capsuleSize;
+        private ContactFilter2D solidFilter;
+        private Transform checkpoint;
+        private int checkpointOrder;
+        private string checkpointObjective;
+        private bool completed;
+        private bool godModeActive;
+
+        private void Awake()
+        {
+            player = GetComponent<PlatformerMotor>();
+            input = GetComponent<PlatformerInput>();
+            body = GetComponent<Rigidbody2D>();
+            capsule = GetComponent<CapsuleCollider2D>();
+            if (levelCamera == null && Camera.main != null)
+                levelCamera = Camera.main.GetComponent<StageFollowCamera>();
+
+            Vector3 scale = transform.lossyScale;
+            capsuleSize = Vector2.Scale(capsule.size, new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y)));
+            solidFilter.useTriggers = false;
+            checkpoint = start;
+            checkpointObjective = openingObjective;
+        }
+
+        private void OnEnable()
+        {
+            input.RestartPressed += Restart;
+            input.GodModePressed += ToggleGodMode;
+        }
+
+        private void OnDisable()
+        {
+            input.RestartPressed -= Restart;
+            input.GodModePressed -= ToggleGodMode;
+            if (godModeActive)
+                EndGodMode(checkpoint.position);
+        }
+
+        private void Update()
+        {
+            if (!godModeActive)
+                return;
+
+            float speed = input.SprintHeld ? boostedFlightSpeed : flightSpeed;
+            Vector2 direction = Vector2.ClampMagnitude(input.Direction, 1f);
+            Vector2 position = levelCamera.ClampToLevel(
+                body.position + direction * (speed * Time.deltaTime), capsuleSize * 0.5f);
+            body.position = position;
+            transform.position = new Vector3(position.x, position.y, transform.position.z);
+        }
+
+        private void FixedUpdate()
+        {
+            if (player.Position.y < fallLimit)
+                Respawn();
+        }
+
+        public void SetCheckpoint(int order, Transform spawn, string nextObjective)
+        {
+            if (completed || godModeActive || order <= checkpointOrder)
+                return;
+
+            checkpointOrder = order;
+            checkpoint = spawn;
+            checkpointObjective = nextObjective;
+            objective.text = checkpointObjective;
+        }
+
+        public void Complete()
+        {
+            if (completed || godModeActive)
+                return;
+
+            completed = true;
+            player.enabled = false;
+            player.Respawn(player.Position);
+            completionBanner.SetActive(true);
+        }
+
+        public void Respawn()
+        {
+            if (completed || godModeActive)
+                return;
+
+            player.Respawn(checkpoint.position);
+            onRespawn.Invoke();
+        }
+
+        private void Restart()
+        {
+            if (godModeActive)
+                EndGodMode(start.position);
+
+            completed = false;
+            player.enabled = true;
+            completionBanner.SetActive(false);
+            checkpoint = start;
+            checkpointOrder = 0;
+            checkpointObjective = openingObjective;
+            objective.text = checkpointObjective;
+            Respawn();
+        }
+
+        private void ToggleGodMode()
+        {
+            if (completed || levelCamera == null)
+                return;
+
+            if (godModeActive)
+            {
+                Vector2 center = body.position + (Vector2)transform.TransformVector(capsule.offset);
+                // Leave a small tolerance so standing on a surface counts as clear.
+                Vector2 testSize = Vector2.Max(capsuleSize - Vector2.one * 0.02f, Vector2.one * 0.01f);
+                if (Physics2D.OverlapCapsule(center, testSize, capsule.direction, body.rotation,
+                    solidFilter, solidOverlap) > 0)
+                {
+                    objective.text = "先飛到空曠處，再按 G";
+                    return;
+                }
+
+                EndGodMode(body.position);
+                return;
+            }
+
+            godModeActive = true;
+            player.Respawn(body.position);
+            player.enabled = false;
+            body.simulated = false;
+            objective.text = FlightHint;
+        }
+
+        private void EndGodMode(Vector2 position)
+        {
+            godModeActive = false;
+            body.simulated = true;
+            player.Respawn(position);
+            player.enabled = true;
+            objective.text = checkpointObjective;
+        }
+    }
+}

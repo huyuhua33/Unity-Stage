@@ -6,6 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/OverMyDeadBody/Scenes/Opening.unity
+    guid: 30929e80a9bd87845be66940a2ef4941
+  - enabled: 1
+    path: Assets/OverMyDeadBody/Scenes/StageOne.unity
+    guid: 434b55f6ebd40b54f854332a11fe1ccf
+  - enabled: 1
+    path: Assets/OverMyDeadBody/Scenes/JumpPractice.unity
+    guid: e5f3eb35a00d5a54eb32f2448f9ee26b
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects:
