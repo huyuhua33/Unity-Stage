@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "firstFrame": 3679,
+  "lastFrame": 4559,
+  "results": [
+    {
+      "map": "Day1",
+      "passed": true,
+      "jumpPeak": 0.0716390460729599,
+      "fartPeak": 0.00012167241220595315,
+      "deathPeak": 4.5830682211089879E-05,
+      "voices": 2,
+      "cues": 15
+    },
+    {
+      "map": "Day2",
+      "passed": true,
+      "jumpPeak": 0.089618831872940063,
+      "fartPeak": 0.00012167241220595315,
+      "deathPeak": 4.5830682211089879E-05,
+      "voices": 2,
+      "cues": 12
+    },
+    {
+      "map": "Day3",
+      "passed": true,
+      "jumpPeak": 0.089638032019138336,
+      "fartPeak": 0.00012167241220595315,
+      "deathPeak": 4.5830682211089879E-05,
+      "voices": 2,
+      "cues": 12
+    },
+    {
+      "map": "JumpPractice",
+      "passed": true,
+      "jumpPeak": 0.00067808484891429543,
+      "fartPeak": 3.2445634133182466E-05,
+      "deathPeak": 4.5830682211089879E-05,
+      "voices": 2,
+      "cues": 11
+    },
+    {
+      "map": "SkillSandbox",
+      "passed": true,
+      "jumpPeak": 0.00064802530687302351,
+      "fartPeak": 3.2445634133182466E-05,
+      "deathPeak": 4.5830682211089879E-05,
+      "voices": 2,
+      "cues": 10
+    },
+    {
+      "map": "Opening",
+      "passed": true,
+      "jumpPeak": 0.000275318103376776
+    },
+    {
+      "map": "IntroDemo",
+      "passed": true,
+      "jumpPeak": 0.00071062735514715314
+    }
+  ]
+}

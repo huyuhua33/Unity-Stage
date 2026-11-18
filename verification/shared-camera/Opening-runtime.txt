@@ -1,0 +1,5 @@
+PASS: Opening
+Initial room/fixed frame cuts to the authored center.
+16:9, 4:3, 21:9 and portrait views retain the whole authored room.
+Shared ILevelBounds clamps debug flight and oversized padding safely.
+No runtime errors or exceptions were logged during camera verification.

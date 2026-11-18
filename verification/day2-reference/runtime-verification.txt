@@ -1,0 +1,14 @@
+PASS
+Beer 01: real physics pickup, grade increase and respawn reset PASS
+Beer 02: real physics pickup, grade increase and respawn reset PASS
+Beer 03: real physics pickup, grade increase and respawn reset PASS
+Beer 04: real physics pickup, grade increase and respawn reset PASS
+Beer 05: real physics pickup, grade increase and respawn reset PASS
+Beer 06: real physics pickup, grade increase and respawn reset PASS
+Beer 07: real physics pickup, grade increase and respawn reset PASS
+Beer 08: real physics pickup, grade increase and respawn reset PASS
+Beer 09: real physics pickup, grade increase and respawn reset PASS
+Beer 10: real physics pickup, grade increase and respawn reset PASS
+Moved Drunk: old spot safe, animated trigger contacts at shop, checkpoint 5 recovery PASS
+Final-room cyclist: native animation, moving patrol within road bounds and original feet height PASS
+No runtime errors during verification.

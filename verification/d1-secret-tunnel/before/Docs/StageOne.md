@@ -1,0 +1,76 @@
+# Stage One map and asset guide
+
+Use **Over My Dead Body > Stages > Stage Launcher > Play D1** in Unity 6000.5.5f1 to test `Assets/Scenes/Day1.unity` directly. Normal Play starts from the intro. Click the Game view to give it keyboard focus. Move with A/D or the arrow keys, jump with Space/W/Up, and release and press jump again for the air jump. E drinks, K lowers drunkenness, and J uses the unlocked drunk-shadow skill. R restarts the whole stage; G toggles debug flight. The elevator exit loads Day2.
+
+The sober/drunk map uses the approved existing `前景通道未開／前景通道開` artwork. Drinking changes the character's skill eligibility immediately and opens the duct's artwork and collision after three seconds. The vent still collapses when stepped on; it no longer directly switches the world. Sobering inside the duct keeps its supporting floor and waits until the character leaves before restoring the closed wall. The Service Checkpoint objective explains the drinking step. See [WorldStates.md](WorldStates.md) for the shared state system.
+
+## Asset layout
+
+| Location | Purpose |
+| --- | --- |
+| `Assets/Import/第一關/` | Incoming source exports. Importing files here does not automatically update the playable scene. |
+| `Assets/Art/StageOne/Background/` | Current layered office artwork, including open and closed duct states and independently controlled light regions. |
+| `Assets/Art/StageOne/Terrain/OfficeSurfaces.png` | Seven restored, named walkable surface sprites. Keep this atlas separate from background replacements. |
+| `Assets/Art/StageOne/Objects/` | Runtime art for cartons, glass, conveyors, stairs, the moving platform, vent and chair. |
+| `Assets/Art/StageOne/Reference/StageOne.png` | Complete visual layout reference; do not add this flattened picture over the interactive scene. |
+| `Assets/Prefabs/StageOne/` | Reusable configured gameplay objects. |
+| `Assets/Scripts/Runtime/StageOne/` | Stage progress, checkpoints, hazards and animation behavior. The camera uses the shared `RoomCameraController`. |
+
+The November 14 foreground exports contain transparent holes where the office floors, pedestal and approach platforms used to be. The scene's sprite references and colliders still existed, leaving those surfaces invisible. `OfficeSurfaces.png` preserves the original artwork for Office Entry, Office Floor 02, Office Floor 03, Raised Pedestal, Office Landing, Between Walkways and Stairwell Approach. It is recovered from the project's pre-update foreground backup. The updated backgrounds and other object art remain in use.
+
+The atlas imports at **64 pixels per unit**, without mipmaps or compression. Its seven named slices use their original 5120 × 720 source coordinates. Do not automatically reslice or replace its `.meta` file; that changes the sprite references.
+
+`StageBreakaway` also ignores upward-moving contacts before checking for a rider. A capsule brushing a stair corner during ascent can otherwise report a top-facing normal and start the collapse before landing. Cartons and the vent still arm on a real landing, and stepping away after that does not cancel the collapse.
+
+## Secret-tunnel card players
+
+The two card players are one animated encounter at **(52.5, 4.375)** inside the secret tunnel. Their reusable Prefab is `Assets/Prefabs/NPCs/Tunnel Card Players.prefab`, nested under `Night Office > Gameplay Objects`. The original source frames remain in `Assets/Import/角色/打牌的人` and `打牌的人跑走`; configured runtime copies live in `Assets/Art/StageOne/Characters/TunnelCardPlayers`.
+
+They repeat the eight card-playing frames at 180 ms per frame. When the player enters the approach area, the eight escape frames play once at 80 ms per frame, ending with the supplied disappearance frame. The default approach area extends two Unity units horizontally from the pair and only covers the tunnel's walking height, so passing above or below does not activate it. The closed duct cover hides the pair and blocks activation. Death, checkpoint respawn and R restart restore the encounter.
+
+Select the encounter to edit `Tunnel Card Players > Proximity Center`, `Proximity Size` and frame timings; the selected-object gizmo outlines the approach area. The prefab binds to its containing `Level World State` player, or an explicit `Player` assignment. Its `Closed Tunnel Cover` reference is configured on the assembly instance. The Runner's existing `Stage One Progress > On Respawn` event calls `ResetEncounter`.
+
+`verification/tunnel-card-players/verification.txt` contains the Play-mode results, with screenshots of the closed tunnel, card-playing, escape and completed state. Rebuild with `BuildTunnelCardPlayers.Build` and verify with `VerifyTunnelCardPlayers.Prepare` / `Run` using the Pipeline `script run` command as in the verification examples below.
+
+## Editing the stage
+
+The `01 - Night Office` hierarchy separates `Backgrounds`, `Terrain Sections (40 px Grid)`, `Gameplay Objects` and `Stage Flow`. Move a terrain GameObject to move its art and collision together. The 40-pixel authoring grid equals 0.625 Unity units. Select a checkpoint under `Stage Flow` to move both its trigger and spawn transform.
+
+The camera now uses the same room system as Day3: four 20 × 11.25 frames, with a 0.35-second pan between neighbouring rooms and a cut on respawn. Its settings are on `Main Camera > Room Camera Controller`. See [CameraSystem.md](CameraSystem.md) for the shared camera configuration used throughout the project.
+
+For an artwork update, copy the relevant image into its existing canonical art path while retaining that destination's `.meta`. Check that each named sprite slice still contains visible pixels: a resolved sprite reference can still render nothing if its source rectangle is transparent. Keep the flattened map as reference, since it includes objects and lighting that the scene animates separately.
+
+## Prefabs
+
+Every object in the saved StageOne scene now belongs to a connected Prefab instance. The five scene roots are the Night Office assembly, the existing Runner, Stage HUD, Main Camera and shared Character State HUD. The assembly keeps its props and terrain as nested Prefab instances, so individual objects can be reused and edited through their own source assets.
+
+| Prefab folder under `Assets/Prefabs/StageOne/` | Contents |
+| --- | --- |
+| `Props/` | `Rolling Swivel Chair` with its 1.6× scale, animation and moving hazard collider; `Breakaway Vent` with its grille and collapse behavior |
+| `Hazards/` | `Broken Glass 120`, `200`, `920` and `1000`, including matching damage triggers; one shared `Falling Tube Light` |
+| `Terrain/` | Fourteen terrain and boundary pieces, each with its authored art and collision. `Duct Housing` includes the closed cover. |
+| `Flow/` | One shared `Checkpoint` and `Elevator Exit` |
+| `Presentation/` | `Office Backgrounds`, `Stage HUD` and `Stage Camera` |
+| `Assemblies/` | `Night Office`, the complete environment with its nested props, terrain and checkpoints |
+| StageOne folder itself | Existing `Carton`, `Conveyor`, `Lower Stair`, `Upper Stair`, `Falling Stair` and `Moving Platform` assets retain their original paths |
+
+The seven glass placements use four source assets according to sprite width. All three lamps share one source; their placed positions, drop distances, player and glow bindings are instance overrides. The three checkpoints likewise share a source while retaining their own order, objective text and spawn references. Prefab asset roots are positioned at their local origin; the scene retains all original placements.
+
+Edit a Prefab asset to update every instance that inherits that property. For a placement-specific setting, edit the scene instance. Keep scene-specific references as instance overrides: a standalone falling tube needs its Player and Backdrop Glow assigned. Duct states bind through the assembly's Level World State; leave the vent's old direct duct step/reset events empty. These connections are already configured in StageOne, including the Runner's obstacle reset events.
+
+The original Prefab conversion preserved all 16,174 authored property values after saving and reloading, comparing object references by scene hierarchy or asset GUID rather than Unity's temporary storage IDs. Its inventory and verification results are in `verification/stage-one-prefabs/`. The later shared-world integration adds the state observer/HUD and changes the duct events and checkpoint objective as described above.
+
+## Verification
+
+The repair and verification scripts live outside Unity's import tree in `verification/stage-one-repair/`. Run these through the installed Unity Pipeline CLI from the project root:
+
+```powershell
+unity command script run --file verification/stage-one-repair/RepairStageMap.cs --entry RepairStageMap.Audit
+unity command editor.playmode start
+unity command script run --file verification/stage-one-repair/PlayStage.cs --entry PlayStage.Route --timeout 90
+unity command editor.playmode stop
+```
+
+The route check controls the player through the existing movement and jump callbacks. It uses the saved starting point and plays through the office, carton route, vent corridor and stair ascent to the elevator, then tests restart. Run it in a fresh StageOne Play session; it temporarily takes over player input. The existing **Over My Dead Body > Stage One > Verify Feedback In Play Mode** command separately tests collapsing objects, belts and lights. Stop Play mode between these checks.
+
+Reports and screenshots are stored in `verification/stage-one-repair/`. The pre-repair scene backup is in its `before/` folder.

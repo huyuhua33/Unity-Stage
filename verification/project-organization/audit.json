@@ -1,0 +1,140 @@
+{
+  "passed": true,
+  "messages": [
+    "Idle: 3 source frames, 0.60 seconds.",
+    "Run: 8 source frames, 1.12 seconds.",
+    "Air: 8 source frames, 1.12 seconds.",
+    "Fall: 8 source frames, 1.12 seconds.",
+    "Drink: 7 source frames, 0.98 seconds.",
+    "Fart: 8 source frames, 1.04 seconds.",
+    "Electrocuted: 8 source frames, 0.88 seconds.",
+    "Glass Death: 8 source frames, 1.49 seconds.",
+    "Day1: one shared Runner, original loadout, valid references, no missing scripts.",
+    "Day2: one shared Runner, original loadout, valid references, no missing scripts.",
+    "Day3: one shared Runner, original loadout, valid references, no missing scripts.",
+    "JumpPractice: one shared Runner, original loadout, valid references, no missing scripts.",
+    "SkillSandbox: one shared Runner, original loadout, valid references, no missing scripts."
+  ],
+  "settings": [
+    {
+      "scene": "Day1",
+      "source": "Assets/Prefabs/Runner.prefab",
+      "loadout": "RunnerLoadout",
+      "position": [
+        2.75,
+        2.21
+      ],
+      "gravity": 2.9,
+      "sorting": 15,
+      "components": [
+        "Transform",
+        "Rigidbody2D",
+        "CapsuleCollider2D",
+        "PlayerInput",
+        "PlatformerInput",
+        "PlatformerMotor",
+        "CharacterAbilityController",
+        "CharacterAbilityFx",
+        "DrunkStatusManager",
+        "CharacterHazardResponse",
+        "LevelProgressController"
+      ]
+    },
+    {
+      "scene": "Day2",
+      "source": "Assets/Prefabs/Runner.prefab",
+      "loadout": "Day2Loadout",
+      "position": [
+        0.92,
+        2.45
+      ],
+      "gravity": 2.9,
+      "sorting": 50,
+      "components": [
+        "Transform",
+        "Rigidbody2D",
+        "CapsuleCollider2D",
+        "PlayerInput",
+        "PlatformerInput",
+        "PlatformerMotor",
+        "CharacterAbilityController",
+        "CharacterAbilityFx",
+        "DrunkStatusManager",
+        "CharacterHazardResponse",
+        "LevelProgressController"
+      ]
+    },
+    {
+      "scene": "Day3",
+      "source": "Assets/Prefabs/Runner.prefab",
+      "loadout": "Day3Loadout",
+      "position": [
+        0.9375,
+        5.77
+      ],
+      "gravity": 3.185525,
+      "sorting": 15,
+      "components": [
+        "Transform",
+        "Rigidbody2D",
+        "CapsuleCollider2D",
+        "PlayerInput",
+        "PlatformerInput",
+        "PlatformerMotor",
+        "CharacterAbilityController",
+        "CharacterAbilityFx",
+        "DrunkStatusManager",
+        "CharacterHazardResponse",
+        "Day3BodyController",
+        "LevelProgressController",
+        "Day3Route"
+      ]
+    },
+    {
+      "scene": "JumpPractice",
+      "source": "Assets/Prefabs/Runner.prefab",
+      "loadout": "RunnerLoadout",
+      "position": [
+        -8.5,
+        -2.81
+      ],
+      "gravity": 2.9,
+      "sorting": 15,
+      "components": [
+        "Transform",
+        "Rigidbody2D",
+        "CapsuleCollider2D",
+        "PlayerInput",
+        "PlatformerInput",
+        "PlatformerMotor",
+        "CharacterAbilityController",
+        "CharacterAbilityFx",
+        "DrunkStatusManager",
+        "CharacterHazardResponse"
+      ]
+    },
+    {
+      "scene": "SkillSandbox",
+      "source": "Assets/Prefabs/Runner.prefab",
+      "loadout": "WebPuzzleLoadout",
+      "position": [
+        -8.0,
+        1.1
+      ],
+      "gravity": 3.185525,
+      "sorting": 15,
+      "components": [
+        "Transform",
+        "Rigidbody2D",
+        "CapsuleCollider2D",
+        "PlayerInput",
+        "PlatformerInput",
+        "PlatformerMotor",
+        "CharacterAbilityController",
+        "CharacterAbilityFx",
+        "DrunkStatusManager",
+        "CharacterHazardResponse"
+      ]
+    }
+  ]
+}

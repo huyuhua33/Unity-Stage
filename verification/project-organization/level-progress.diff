@@ -1,0 +1,187 @@
+--- Assets/Scripts/Runtime/StageOne/StageOneProgress.cs
++++ Assets/Scripts/Runtime/Levels/LevelProgressController.cs
+@@ -1,5 +1,6 @@
+ using UniRx;
+ using UnityEngine;
++using UnityEngine.Scripting.APIUpdating;
+ using UnityEngine.Events;
+ using UnityEngine.UI;
+ 
+@@ -7,7 +8,8 @@
+ {
+     [RequireComponent(typeof(PlatformerMotor), typeof(PlatformerInput))]
+     [RequireComponent(typeof(CapsuleCollider2D))]
+-    public sealed class StageOneProgress : MonoBehaviour
++    [MovedFrom(true, "OverMyDeadBody", "Assembly-CSharp", "StageOneProgress")]
++    public sealed class LevelProgressController : MonoBehaviour
+     {
+         [SerializeField] private Transform start;
+         [SerializeField] private float fallLimit = -1f;
+@@ -25,36 +27,29 @@
+         [SerializeField, Min(1f)] private float boostedFlightSpeed = 36f;
+ 
+         private const string FlightHint = "無敵飛行　Shift 加速　G 關閉";
+-        private readonly Collider2D[] solidOverlap = new Collider2D[1];
+         private readonly CompositeDisposable subscriptions = new();
+         private PlatformerMotor player;
+         private PlatformerInput input;
+-        private Rigidbody2D body;
+-        private CapsuleCollider2D capsule;
+-        private Vector2 capsuleSize;
+-        private ContactFilter2D solidFilter;
+         private Transform checkpoint;
+         private int checkpointOrder;
+         private string checkpointObjective;
+         private bool completed;
+-        private bool godModeActive;
+-        private ILevelBounds levelBounds;
++        private CharacterDebugFlight debugFlight;
+         private CharacterHazardResponse reaction;
++
++        public bool IsDebugFlightActive => debugFlight != null && debugFlight.IsActive;
++        public bool IsCompleted => completed;
+ 
+         private void Awake()
+         {
+             player = GetComponent<PlatformerMotor>();
+             input = GetComponent<PlatformerInput>();
+-            body = GetComponent<Rigidbody2D>();
+-            capsule = GetComponent<CapsuleCollider2D>();
+             reaction = GetComponent<CharacterHazardResponse>();
+-            levelBounds = levelCamera as ILevelBounds;
++            ILevelBounds levelBounds = levelCamera as ILevelBounds;
+             if (levelBounds == null && Camera.main != null)
+                 levelBounds = Camera.main.GetComponent<ILevelBounds>();
+ 
+-            Vector3 scale = transform.lossyScale;
+-            capsuleSize = Vector2.Scale(capsule.size, new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y)));
+-            solidFilter.useTriggers = false;
++            debugFlight = new CharacterDebugFlight(player, input, levelBounds);
+             checkpoint = start;
+             checkpointObjective = openingObjective;
+         }
+@@ -68,22 +63,11 @@
+         private void OnDisable()
+         {
+             subscriptions.Clear();
+-            if (godModeActive)
++            if (IsDebugFlightActive)
+                 EndGodMode(checkpoint.position);
+         }
+ 
+-        private void Update()
+-        {
+-            if (!godModeActive)
+-                return;
+-
+-            float speed = input.SprintHeld ? boostedFlightSpeed : flightSpeed;
+-            Vector2 direction = Vector2.ClampMagnitude(input.Direction, 1f);
+-            Vector2 position = levelBounds.ClampToLevel(
+-                body.position + direction * (speed * Time.deltaTime), capsuleSize * 0.5f);
+-            body.position = position;
+-            transform.position = new Vector3(position.x, position.y, transform.position.z);
+-        }
++        private void Update() => debugFlight.Advance(Time.deltaTime, flightSpeed, boostedFlightSpeed);
+ 
+         private void FixedUpdate()
+         {
+@@ -94,7 +78,7 @@
+ 
+         public void SetCheckpoint(int order, Transform spawn, string nextObjective)
+         {
+-            if (completed || godModeActive || (reaction != null && reaction.IsReacting) || order <= checkpointOrder)
++            if (completed || IsDebugFlightActive || (reaction != null && reaction.IsReacting) || order <= checkpointOrder)
+                 return;
+ 
+             checkpointOrder = order;
+@@ -105,7 +89,7 @@
+ 
+         public void Complete()
+         {
+-            if (completed || godModeActive || (reaction != null && reaction.IsReacting))
++            if (completed || IsDebugFlightActive || (reaction != null && reaction.IsReacting))
+                 return;
+ 
+             completed = true;
+@@ -117,7 +101,7 @@
+ 
+         public void SetRoomCheckpoint(Transform spawn, string nextObjective)
+         {
+-            if (completed || godModeActive || spawn == null) return;
++            if (completed || IsDebugFlightActive || spawn == null) return;
+             checkpoint = spawn;
+             checkpointObjective = nextObjective;
+             objective.text = checkpointObjective;
+@@ -125,7 +109,7 @@
+ 
+         public void Respawn()
+         {
+-            if (completed || godModeActive)
++            if (completed || IsDebugFlightActive)
+                 return;
+ 
+             player.Respawn(checkpoint.position);
+@@ -134,7 +118,7 @@
+ 
+         public void ReceiveHazard(CharacterHazardKind kind)
+         {
+-            if (completed || godModeActive || (reaction != null && reaction.IsReacting)) return;
++            if (completed || IsDebugFlightActive || (reaction != null && reaction.IsReacting)) return;
+             if (reaction != null && reaction.TryReact(kind, Respawn)) return;
+             Respawn();
+         }
+@@ -142,7 +126,7 @@
+         private void Restart()
+         {
+             if (reaction != null) reaction.CancelReaction();
+-            if (godModeActive)
++            if (IsDebugFlightActive)
+                 EndGodMode(start.position);
+ 
+             completed = false;
+@@ -157,38 +141,28 @@
+ 
+         private void ToggleGodMode()
+         {
+-            if (completed || levelBounds == null || (reaction != null && reaction.IsReacting))
++            if (completed || (reaction != null && reaction.IsReacting))
+                 return;
+ 
+-            if (godModeActive)
++            if (IsDebugFlightActive)
+             {
+-                Vector2 center = body.position + (Vector2)transform.TransformVector(capsule.offset);
+-                // Leave a small tolerance so standing on a surface counts as clear.
+-                Vector2 testSize = Vector2.Max(capsuleSize - Vector2.one * 0.02f, Vector2.one * 0.01f);
+-                if (Physics2D.OverlapCapsule(center, testSize, capsule.direction, body.rotation,
+-                    solidFilter, solidOverlap) > 0)
++                if (!debugFlight.TryStop())
+                 {
+                     objective.text = "先飛到空曠處，再按 G";
+                     return;
+                 }
+ 
+-                EndGodMode(body.position);
++                objective.text = checkpointObjective;
+                 return;
+             }
+ 
+-            godModeActive = true;
+-            player.Respawn(body.position);
+-            player.enabled = false;
+-            body.simulated = false;
+-            objective.text = FlightHint;
++            if (debugFlight.TryStart())
++                objective.text = FlightHint;
+         }
+ 
+         private void EndGodMode(Vector2 position)
+         {
+-            godModeActive = false;
+-            body.simulated = true;
+-            player.Respawn(position);
+-            player.enabled = true;
++            debugFlight.Stop(position);
+             objective.text = checkpointObjective;
+         }
+     }

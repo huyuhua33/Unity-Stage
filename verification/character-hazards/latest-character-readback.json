@@ -1,0 +1,11 @@
+[
+  {
+    "scene": "Assets/Scenes/Day3.unity",
+    "actor": "Runner · Day3 Body Ability",
+    "responseEnabled": true,
+    "visual": true,
+    "electricClip": true,
+    "glassClip": true,
+    "normal": true
+  }
+]

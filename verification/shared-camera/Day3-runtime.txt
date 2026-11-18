@@ -1,0 +1,12 @@
+PASS: Day3
+Initial room/fixed frame cuts to the authored center.
+Small target movements inside a room do not move the camera.
+Adjacent room pan completes at the correct center at target 30 fps.
+Adjacent room pan completes at the correct center at target 120 fps.
+Vertical room transitions retain Day 3 framing.
+Non-neighbouring room teleports cut immediately.
+Motor respawn cuts to the destination even in a neighbouring room.
+Disable cancels the pan; re-enable rebinds the target and cuts correctly.
+16:9, 4:3, 21:9 and portrait views retain the whole authored room.
+Shared ILevelBounds clamps debug flight and oversized padding safely.
+No runtime errors or exceptions were logged during camera verification.

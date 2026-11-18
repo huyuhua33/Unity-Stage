@@ -1,0 +1,170 @@
+[
+  {
+    "scene": "StageOne",
+    "actors": 1,
+    "loadouts": [
+      "Assets/Settings/CharacterAbilities/RunnerLoadout.asset"
+    ],
+    "observers": 0,
+    "legacyRooms": 0,
+    "duct": [
+      {
+        "path": "01 - Night Office/Terrain Sections (40 px Grid)/Duct Housing",
+        "active": true,
+        "position": "(50.00, 7.50, 0.00)",
+        "source": "Assets/Prefabs/StageOne/Terrain/Duct Housing.prefab",
+        "components": [
+          "Transform",
+          "SpriteRenderer",
+          "BoxCollider2D",
+          "BoxCollider2D",
+          "BoxCollider2D"
+        ],
+        "fields": [],
+        "colliders": [
+          {
+            "size": "(4.38, 3.75)",
+            "offset": "(-8.44, 1.88)",
+            "isTrigger": false,
+            "enabled": true
+          },
+          {
+            "size": "(16.88, 5.00)",
+            "offset": "(2.19, 1.25)",
+            "isTrigger": false,
+            "enabled": true
+          },
+          {
+            "size": "(16.88, 0.63)",
+            "offset": "(2.19, -3.44)",
+            "isTrigger": false,
+            "enabled": true
+          }
+        ],
+        "sprites": [
+          {
+            "enabled": false,
+            "source": "Assets/Art/StageOne/Background/前景通道開.png",
+            "sprite": "Duct Housing",
+            "sortingOrder": 0
+          }
+        ]
+      },
+      {
+        "path": "01 - Night Office/Terrain Sections (40 px Grid)/Duct Housing/Duct Cover (Closed)",
+        "active": true,
+        "position": "(50.00, 7.50, 0.00)",
+        "source": "Assets/Prefabs/StageOne/Terrain/Duct Housing.prefab",
+        "components": [
+          "Transform",
+          "SpriteRenderer",
+          "BoxCollider2D"
+        ],
+        "fields": [],
+        "colliders": [
+          {
+            "size": "(16.88, 1.88)",
+            "offset": "(2.19, -2.19)",
+            "isTrigger": false,
+            "enabled": true
+          }
+        ],
+        "sprites": [
+          {
+            "enabled": true,
+            "source": "Assets/Art/StageOne/Background/前景通道未開.png",
+            "sprite": "Duct Cover",
+            "sortingOrder": 1
+          }
+        ]
+      },
+      {
+        "path": "01 - Night Office/Gameplay Objects/Breakaway Vent",
+        "active": true,
+        "position": "(43.13, 5.00, 0.00)",
+        "source": "Assets/Prefabs/StageOne/Props/Breakaway Vent.prefab",
+        "components": [
+          "Transform",
+          "PlatformEffector2D",
+          "BoxCollider2D",
+          "StageBreakaway"
+        ],
+        "fields": [
+          {
+            "type": "StageBreakaway",
+            "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.699999988079071,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":false,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[{\"m_Target\":{\"instanceID\":0},\"m_TargetAssemblyTypeName\":\"UnityEngine.Renderer, UnityEngine\",\"m_MethodName\":\"set_enabled\",\"m_Mode\":6,\"m_Arguments\":{\"m_ObjectArgument\":{\"instanceID\":0},\"m_ObjectArgumentAssemblyTypeName\":\"\",\"m_IntArgument\":0,\"m_FloatArgument\":0.0,\"m_StringArgument\":\"\",\"m_BoolArgument\":true},\"m_CallState\":2},{\"m_Target\":{\"instanceID\":0},\"m_TargetAssemblyTypeName\":\"UnityEngine.GameObject, UnityEngine\",\"m_MethodName\":\"SetActive\",\"m_Mode\":6,\"m_Arguments\":{\"m_ObjectArgument\":{\"instanceID\":0},\"m_ObjectArgumentAssemblyTypeName\":\"\",\"m_IntArgument\":0,\"m_FloatArgument\":0.0,\"m_StringArgument\":\"\",\"m_BoolArgument\":false},\"m_CallState\":2}]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[{\"m_Target\":{\"instanceID\":0},\"m_TargetAssemblyTypeName\":\"UnityEngine.Renderer, UnityEngine\",\"m_MethodName\":\"set_enabled\",\"m_Mode\":6,\"m_Arguments\":{\"m_ObjectArgument\":{\"instanceID\":0},\"m_ObjectArgumentAssemblyTypeName\":\"\",\"m_IntArgument\":0,\"m_FloatArgument\":0.0,\"m_StringArgument\":\"\",\"m_BoolArgument\":false},\"m_CallState\":2},{\"m_Target\":{\"instanceID\":0},\"m_TargetAssemblyTypeName\":\"UnityEngine.GameObject, UnityEngine\",\"m_MethodName\":\"SetActive\",\"m_Mode\":6,\"m_Arguments\":{\"m_ObjectArgument\":{\"instanceID\":0},\"m_ObjectArgumentAssemblyTypeName\":\"\",\"m_IntArgument\":0,\"m_FloatArgument\":0.0,\"m_StringArgument\":\"\",\"m_BoolArgument\":true},\"m_CallState\":2}]}}}}"
+          }
+        ],
+        "colliders": [
+          {
+            "size": "(1.25, 0.25)",
+            "offset": "(0.00, -0.13)",
+            "isTrigger": false,
+            "enabled": true
+          }
+        ],
+        "sprites": []
+      },
+      {
+        "path": "01 - Night Office/Gameplay Objects/Breakaway Vent/Vent Grille",
+        "active": true,
+        "position": "(43.13, 4.69, 0.00)",
+        "source": "Assets/Prefabs/StageOne/Props/Breakaway Vent.prefab",
+        "components": [
+          "Transform",
+          "SpriteRenderer"
+        ],
+        "fields": [],
+        "colliders": [],
+        "sprites": [
+          {
+            "enabled": true,
+            "source": "Assets/Art/StageOne/Objects/通風口.png",
+            "sprite": "通風口_0",
+            "sortingOrder": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene": "Day2",
+    "actors": 1,
+    "loadouts": [
+      "Assets/Settings/Day2/Day2Loadout.asset"
+    ],
+    "observers": 8,
+    "legacyRooms": 0,
+    "duct": null
+  },
+  {
+    "scene": "Day3",
+    "actors": 1,
+    "loadouts": [
+      "Assets/Settings/CharacterAbilities/RunnerLoadout.asset"
+    ],
+    "observers": 0,
+    "legacyRooms": 5,
+    "duct": null
+  },
+  {
+    "scene": "JumpPractice",
+    "actors": 1,
+    "loadouts": [
+      "Assets/Settings/CharacterAbilities/RunnerLoadout.asset"
+    ],
+    "observers": 0,
+    "legacyRooms": 0,
+    "duct": null
+  },
+  {
+    "scene": "SkillSandbox",
+    "actors": 1,
+    "loadouts": [
+      "Assets/Settings/CharacterAbilities/WebPuzzleLoadout.asset"
+    ],
+    "observers": 1,
+    "legacyRooms": 0,
+    "duct": null
+  }
+]

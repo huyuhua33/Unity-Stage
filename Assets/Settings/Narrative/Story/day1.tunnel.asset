@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ae9d7e07fe346d40b41e022c556870b, type: 3}
+  m_Name: day1.tunnel
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.NarrativeSequence
+  steps:
+  - kind: 0
+    lineId: story.299
+    speaker: "\u4E3B\u89D2"
+    text: "\u4EE5\u524D\u5C31\u807D\u8AAA\u516C\u53F8\u6709\u5F88\u591A\u5BC6\u9053"
+    seconds: 1
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: story.314
+    speaker: "\u4E3B\u89D2"
+    text: "\u6C92\u60F3\u5230\u7ADF\u7136\u662F\u771F\u7684"
+    seconds: 1
+    cue: 
+    waitForCompletion: 0

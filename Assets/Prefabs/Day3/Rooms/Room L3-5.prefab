@@ -184,6 +184,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageOneZone
   kind: 0
+  hazard: 2
   spawn: {fileID: 0}
   checkpointOrder: 1
   nextObjective: 
@@ -279,6 +280,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageOneZone
   kind: 0
+  hazard: 2
   spawn: {fileID: 0}
   checkpointOrder: 1
   nextObjective: 
@@ -1861,6 +1863,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageOneZone
   kind: 2
+  hazard: 0
   spawn: {fileID: 0}
   checkpointOrder: 1
   nextObjective: 
@@ -2064,6 +2067,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageOneZone
   kind: 1
+  hazard: 0
   spawn: {fileID: 7791226347588662386}
   checkpointOrder: 5
   nextObjective: 3-5
@@ -2098,7 +2102,7 @@ Transform:
   m_Children:
   - {fileID: 2005889709005962793}
   - {fileID: 4269091056936582071}
-  - {fileID: 1369521038304724133}
+  - {fileID: 7286159529172333984}
   - {fileID: 2474891652518377128}
   m_Father: {fileID: 755618544180965015}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2569,7 +2573,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2cd3e359e11198044ae324e94dfe6bca, type: 3}
---- !u!4 &1369521038304724133 stripped
+--- !u!4 &7286159529172333984 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2499723326480747862, guid: 2cd3e359e11198044ae324e94dfe6bca, type: 3}
   m_PrefabInstance: {fileID: 5164905723414477046}

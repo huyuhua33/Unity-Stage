@@ -1,0 +1,79 @@
+{
+  "scenes": [
+    {
+      "scene": "Opening",
+      "sources": []
+    },
+    {
+      "scene": "IntroDemo",
+      "sources": []
+    },
+    {
+      "scene": "Day1",
+      "sources": []
+    },
+    {
+      "scene": "Day2",
+      "sources": [
+        {
+          "name": "Street Music",
+          "clip": "Assets/Audio/Day1/BGM.mp3",
+          "loop": true,
+          "volume": 0.22,
+          "playOnAwake": true,
+          "spatialBlend": 0.0,
+          "enabled": true,
+          "active": true,
+          "prefab": "Assets/Prefabs/Day2/Assemblies/Night Street.prefab"
+        }
+      ]
+    },
+    {
+      "scene": "Day3",
+      "sources": [
+        {
+          "name": "Existing Day3 Sound Effects",
+          "clip": "",
+          "loop": false,
+          "volume": 1.0,
+          "playOnAwake": false,
+          "spatialBlend": 0.0,
+          "enabled": true,
+          "active": true,
+          "prefab": ""
+        }
+      ]
+    },
+    {
+      "scene": "JumpPractice",
+      "sources": []
+    },
+    {
+      "scene": "SkillSandbox",
+      "sources": []
+    }
+  ],
+  "clips": [
+    {
+      "path": "Assets/Audio/Day1/BGM.mp3",
+      "length": 188.088,
+      "channels": 2,
+      "frequency": 48000,
+      "loadType": 0
+    },
+    {
+      "path": "Assets/Audio/Day3/Music/bgm-drunk.mp3",
+      "length": 37.9559174,
+      "channels": 2,
+      "frequency": 44100,
+      "loadType": 2
+    },
+    {
+      "path": "Assets/Audio/Day3/Music/bgm-sober.mp3",
+      "length": 37.877552,
+      "channels": 2,
+      "frequency": 44100,
+      "loadType": 2
+    }
+  ]
+}

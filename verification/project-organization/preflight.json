@@ -1,0 +1,10 @@
+{
+  "scriptGuidChecks": 89,
+  "guidsPreserved": true,
+  "movedScripts": 1,
+  "unmovedScripts": 88,
+  "serializedAssetsUnchanged": 180,
+  "verificationHelpersBackedUp": 40,
+  "errors": [],
+  "explanation": "The failed AssetPathToGUID check read the stale registry during StartAssetEditing. The physical .meta GUID is unchanged."
+}

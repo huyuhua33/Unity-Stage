@@ -1,0 +1,7 @@
+PASS: SkillSandbox
+Shared Runner/status/HUD authority starts sober; 1 terrain observers bind to the same actor; sober shadow is unavailable.
+Drink and Shadow use the shared input bus; character state/skill update immediately, terrain stays sober until three seconds, then authored visibility and physical collision change together.
+Sober input immediately removes drunk skill eligibility and restores the sober terrain through the same delayed authority.
+Grade 2 executes its configured skill tier; respawn cancels the skill and restores sober actor/world state.
+Grade 3 executes its configured skill tier; respawn cancels the skill and restores sober actor/world state.
+No runtime errors.

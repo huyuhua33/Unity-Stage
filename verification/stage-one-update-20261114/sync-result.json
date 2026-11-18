@@ -1,0 +1,332 @@
+[
+  {
+    "id": "1ItsY9348T-kG6WILtRLrHcteUx-dvQHT",
+    "title": "移動平台.png",
+    "group": "root",
+    "modified_time": "2026-11-12T22:03:46.034Z",
+    "destination": "Assets/Art/StageOne/Objects/移動平台.png",
+    "changed": true,
+    "sha256": "930ea39132200d24a9bd88b0fc038c6e0a838a1986f2c1a21d4916b81f757683",
+    "bytes": 10415
+  },
+  {
+    "id": "1NOQIVXVHanKwXLxB4QdMJDmnWzQJI2hx",
+    "title": "通風口.png",
+    "group": "root",
+    "modified_time": "2026-11-12T22:03:46.030Z",
+    "destination": "Assets/Art/StageOne/Objects/通風口.png",
+    "changed": true,
+    "sha256": "1624fab81a7ca0791fab4ea6dd20d0a7d9f2456fae58e3ebd4947a749fcb2889",
+    "bytes": 7856
+  },
+  {
+    "id": "1O1_0ek7bjGGdlAc9Qo3pgVLPDIs6WtUr",
+    "title": "紙箱1.png",
+    "group": "root",
+    "modified_time": "2026-11-12T21:25:31.837Z",
+    "destination": "Assets/Art/StageOne/Objects/紙箱.png",
+    "changed": true,
+    "sha256": "27cbaaf07c6b96b32524f6f7758caed1caaf49dab807afd7748c12f5d1ffb05b",
+    "bytes": 8350
+  },
+  {
+    "id": "1yh-k7vfmUpyP34SdVBOPcOX_Z1ppil_P",
+    "title": "紙箱2.png",
+    "group": "root",
+    "modified_time": "2026-11-12T20:49:33.529Z",
+    "destination": "Assets/Art/StageOne/Objects/紙箱2.png",
+    "changed": true,
+    "sha256": "d058ea595f97564d10dc3ace1b8cb97bc3537f6f9cdab9d90ac8759c37e96f8e",
+    "bytes": 4036
+  },
+  {
+    "id": "1mB0lvSbDU9XCS6OefR4o4PjUnfXwuTiQ",
+    "title": "前景通道開.png",
+    "group": "root",
+    "modified_time": "2026-11-13T06:04:55.937Z",
+    "destination": "Assets/Art/StageOne/Background/前景通道開.png",
+    "changed": true,
+    "sha256": "aebe5f85122ac24e7583c8b07d6708e5f5d1fc59456e2f60f39a2f23720b581b",
+    "bytes": 1585637
+  },
+  {
+    "id": "1HPmX6QUiHdtYRxRhNN_lm4w-ZzEW8WU2",
+    "title": "前景通道未開.png",
+    "group": "root",
+    "modified_time": "2026-11-13T06:04:53.231Z",
+    "destination": "Assets/Art/StageOne/Background/前景通道未開.png",
+    "changed": true,
+    "sha256": "9db76c187ecd831b41a2f0f4a2bf9ce96cb83097b5f5a77932f039f4947d6581",
+    "bytes": 1571603
+  },
+  {
+    "id": "10WRcRtEDaCAUsnPUViRaQMnVuoGNCic6",
+    "title": "中景關燈.png",
+    "group": "root",
+    "modified_time": "2026-11-12T21:58:26.663Z",
+    "destination": "Assets/Art/StageOne/Background/中景關燈.png",
+    "changed": true,
+    "sha256": "0a506fbf232a76674abceda4630c586686e8c01bd2211d07f8e4e0ec654c9d1a",
+    "bytes": 3228768
+  },
+  {
+    "id": "1UluBYN-dH-PK1A94H37SjZKvQy2lRNAB",
+    "title": "中景開燈.png",
+    "group": "root",
+    "modified_time": "2026-11-12T21:58:24.039Z",
+    "destination": "Assets/Art/StageOne/Background/中景開燈.png",
+    "changed": true,
+    "sha256": "6d4f2c8a6abf1e25b7155701f9531be0125f75bc83b56fd93be013274641d29c",
+    "bytes": 3253903
+  },
+  {
+    "id": "1H0-EK7IEghgu6hSSKK6BB-_bOifMzV6p",
+    "title": "背景.png",
+    "group": "root",
+    "modified_time": "2026-11-12T21:30:00.628Z",
+    "destination": "Assets/Art/StageOne/Background/背景.png",
+    "changed": true,
+    "sha256": "938a1c4e789efe5298110e7c9a60a46ba361ec5a7e59c0703019f1cbb6623fb2",
+    "bytes": 2719006
+  },
+  {
+    "id": "1EAJ2dW_qmP_aEKz1nC3PjyhgozWKq2RZ",
+    "title": "preview.gif",
+    "group": "移動步道",
+    "modified_time": "2026-11-12T22:16:10.801Z",
+    "destination": "_Reference/StageOne/Objects/Walkway/preview.gif",
+    "changed": true,
+    "sha256": "1663067e73bc0c6a01e8953c40fa70be77ae0c97c0779e23f5e626700373419a",
+    "bytes": 44357
+  },
+  {
+    "id": "1mQfxnwhGDHOlUCq8t1MkrDO7QWgGl6cn",
+    "title": "walkway_7.png",
+    "group": "移動步道",
+    "modified_time": "2026-11-12T22:15:56.530Z",
+    "destination": "Assets/Art/StageOne/Objects/Walkway/walkway_7.png",
+    "changed": true,
+    "sha256": "97aeaad1def578282b32545f728dc1c12a535ed88699abc37a17071ef3317468",
+    "bytes": 47201
+  },
+  {
+    "id": "1rctR3ZoitlAeewO0h4l7vXk-pXKMp3QE",
+    "title": "walkway_6.png",
+    "group": "移動步道",
+    "modified_time": "2026-11-12T22:15:56.505Z",
+    "destination": "Assets/Art/StageOne/Objects/Walkway/walkway_6.png",
+    "changed": true,
+    "sha256": "3ea0f1b8af6db61e21cc3af54bae5fd5ccfab3c81970be9f339219b2ab8e45d8",
+    "bytes": 47183
+  },
+  {
+    "id": "1jUuWnQmEaCAYk7w1E9n_pUY9YGnqhIds",
+    "title": "walkway_3.png",
+    "group": "移動步道",
+    "modified_time": "2026-11-12T22:15:56.480Z",
+    "destination": "Assets/Art/StageOne/Objects/Walkway/walkway_3.png",
+    "changed": true,
+    "sha256": "a103c037e488c8f2bb16b97355f0fedc281894ed152f1d16e17bbca39ce55b1e",
+    "bytes": 47212
+  },
+  {
+    "id": "10h_IJ1POZyy1uwamY5sd8igrxrPFT4fx",
+    "title": "walkway_8.png",
+    "group": "移動步道",
+    "modified_time": "2026-11-12T22:15:56.479Z",
+    "destination": "Assets/Art/StageOne/Objects/Walkway/walkway_8.png",
+    "changed": true,
+    "sha256": "5f619a5e2c2b05cc385de03ea0590cb596c38e7dbe15d49230be6de8c1c14041",
+    "bytes": 47277
+  },
+  {
+    "id": "1JUtljw0WpCCr3eq_k3sfD0Y5xwYwD5wj",
+    "title": "walkway_4.png",
+    "group": "移動步道",
+    "modified_time": "2026-11-12T22:15:56.464Z",
+    "destination": "Assets/Art/StageOne/Objects/Walkway/walkway_4.png",
+    "changed": true,
+    "sha256": "fc196dbb556320731872e73e770884ed26d365b2faebf551f75c8412c44440d4",
+    "bytes": 47181
+  },
+  {
+    "id": "1ob2aeiRGEoMvxkaEG_OFo2l-swBsvtT6",
+    "title": "walkway_5.png",
+    "group": "移動步道",
+    "modified_time": "2026-11-12T22:15:56.446Z",
+    "destination": "Assets/Art/StageOne/Objects/Walkway/walkway_5.png",
+    "changed": true,
+    "sha256": "0bbd7cfe3365241470b49f6c9f9a741dc64bd852c63579f78914a501f434b064",
+    "bytes": 47219
+  },
+  {
+    "id": "1I6cLbANlyvoLo3cb41Xa52qeKYLXMWPQ",
+    "title": "walkway_1.png",
+    "group": "移動步道",
+    "modified_time": "2026-11-12T22:15:56.439Z",
+    "destination": "Assets/Art/StageOne/Objects/Walkway/walkway_1.png",
+    "changed": true,
+    "sha256": "a5a6efd9e4df0d460a54c1c0f79bf4ec0774e18930ced1bd1cce5263b859220e",
+    "bytes": 47224
+  },
+  {
+    "id": "1mNMvyunpToz7I0uFUA2YUgFajRwXPw_Z",
+    "title": "walkway_2.png",
+    "group": "移動步道",
+    "modified_time": "2026-11-12T22:15:56.429Z",
+    "destination": "Assets/Art/StageOne/Objects/Walkway/walkway_2.png",
+    "changed": true,
+    "sha256": "f05354d468f4a7dba5c0d24cbd4e1a4a212a2a6fa8390f0fbfd2dd29bd1c77a8",
+    "bytes": 47247
+  },
+  {
+    "id": "1lgYyLd6tL3KNnZYsT1DjSWY0tPZXrzBt",
+    "title": "樓梯1.png",
+    "group": "樓梯",
+    "modified_time": "2026-11-12T22:04:04.001Z",
+    "destination": "Assets/Art/StageOne/Objects/Stairs/樓梯1.png",
+    "changed": true,
+    "sha256": "ec193358aed7ac8f0d0380683577cb99d0dfbb373a749a31037b8eab3d5bc6b3",
+    "bytes": 23244
+  },
+  {
+    "id": "1liP7jByhMwY6zEIGXM5k0phwavNbqQX7",
+    "title": "樓梯2.png",
+    "group": "樓梯",
+    "modified_time": "2026-11-12T22:04:03.876Z",
+    "destination": "Assets/Art/StageOne/Objects/Stairs/樓梯2.png",
+    "changed": true,
+    "sha256": "236e149e31976e383456ba4b0ffe2ad1c402054d32cfd659e63474be5c9b6b24",
+    "bytes": 18577
+  },
+  {
+    "id": "1xGZsqH-iMFOLe8ApQoBQ_vzukR6sBDMu",
+    "title": "樓梯3.png",
+    "group": "樓梯",
+    "modified_time": "2026-11-12T21:24:19.700Z",
+    "destination": "Assets/Art/StageOne/Objects/Stairs/樓梯 3.png",
+    "changed": true,
+    "sha256": "be8c49bfee7ce282dfad8759cf5bbc8e019b5b34584a15ef12a794345549568d",
+    "bytes": 22358
+  },
+  {
+    "id": "1Ga69hZjkWMjCfuugs9ASWWek_Ic3qgwg",
+    "title": "animation.gif",
+    "group": "樓梯2斷裂",
+    "modified_time": "2026-11-12T22:25:30.356Z",
+    "destination": "_Reference/StageOne/Objects/Stair2Broken/animation.gif",
+    "changed": true,
+    "sha256": "a3683589caf9e727f3f3ebeee3f7e55a8b2cde4e54c438c7ab4bad1c9b113e2a",
+    "bytes": 44739
+  },
+  {
+    "id": "1go1ZXkLviGqMa5L6_rStzj0BKtILhcGA",
+    "title": "stairs-10.png",
+    "group": "樓梯2斷裂",
+    "modified_time": "2026-11-12T22:25:21.747Z",
+    "destination": "Assets/Art/StageOne/Objects/Stairs/Stair2Broken/stairs-10.png",
+    "changed": false,
+    "sha256": "213bb63a90d227c60681192f881d15ffb948888cb0aadff990b9d67c16b845fc",
+    "bytes": 152
+  },
+  {
+    "id": "1tqGbHuHEdr-T7Hx9jkNkDmfeuYaMxzK1",
+    "title": "stairs-06.png",
+    "group": "樓梯2斷裂",
+    "modified_time": "2026-11-12T22:25:21.721Z",
+    "destination": "Assets/Art/StageOne/Objects/Stairs/Stair2Broken/stairs-06.png",
+    "changed": true,
+    "sha256": "9cc140f2025431ddec209cdad6d064995e20a5cff5a228a5472b9b8c3473e3b8",
+    "bytes": 19230
+  },
+  {
+    "id": "1QE1xjgGZiECs_OJEOXTaYgKq0K0wju8I",
+    "title": "stairs-08.png",
+    "group": "樓梯2斷裂",
+    "modified_time": "2026-11-12T22:25:21.670Z",
+    "destination": "Assets/Art/StageOne/Objects/Stairs/Stair2Broken/stairs-08.png",
+    "changed": true,
+    "sha256": "c79d586958af1b237ee16a989342ccd536a859866da6bb5c395ed9448d62c50f",
+    "bytes": 3063
+  },
+  {
+    "id": "1EvlCYv0MM9Wt2p9S9Alsn53aar3BkRpG",
+    "title": "stairs-02.png",
+    "group": "樓梯2斷裂",
+    "modified_time": "2026-11-12T22:25:21.666Z",
+    "destination": "Assets/Art/StageOne/Objects/Stairs/Stair2Broken/stairs-02.png",
+    "changed": true,
+    "sha256": "db597609e9eea7f4768988495c5dcccf5091e10ddb0af92921540be514ec4040",
+    "bytes": 18997
+  },
+  {
+    "id": "1jZJd1YF52gmofFOiSwNTc1FWUVB2y3Fr",
+    "title": "stairs-07.png",
+    "group": "樓梯2斷裂",
+    "modified_time": "2026-11-12T22:25:21.637Z",
+    "destination": "Assets/Art/StageOne/Objects/Stairs/Stair2Broken/stairs-07.png",
+    "changed": true,
+    "sha256": "2b899b61854cf941fccf89c089b1785137713798f5c2b5beb74b47557d8c6e93",
+    "bytes": 20082
+  },
+  {
+    "id": "1JmQsUMUJwsrEZACWflxC9f8C2ElNmbbi",
+    "title": "stairs-03.png",
+    "group": "樓梯2斷裂",
+    "modified_time": "2026-11-12T22:25:21.615Z",
+    "destination": "Assets/Art/StageOne/Objects/Stairs/Stair2Broken/stairs-03.png",
+    "changed": true,
+    "sha256": "3aaebc0a791c93365e0c098a1d180a359ac7f2e2cf3607285a83f42a496ce44d",
+    "bytes": 18880
+  },
+  {
+    "id": "1jMlJEnU9YbO-add-BgdyfETRjXIjeloO",
+    "title": "stairs-04.png",
+    "group": "樓梯2斷裂",
+    "modified_time": "2026-11-12T22:25:21.614Z",
+    "destination": "Assets/Art/StageOne/Objects/Stairs/Stair2Broken/stairs-04.png",
+    "changed": true,
+    "sha256": "f18bb06c3542fd90fd3a6cbef85db3477fd120b083de0ded84d8234bebff1fd4",
+    "bytes": 18863
+  },
+  {
+    "id": "1LmLRPeI1IyXKrHu3_IePrICn2JZb8vBU",
+    "title": "stairs-05.png",
+    "group": "樓梯2斷裂",
+    "modified_time": "2026-11-12T22:25:21.599Z",
+    "destination": "Assets/Art/StageOne/Objects/Stairs/Stair2Broken/stairs-05.png",
+    "changed": true,
+    "sha256": "3aaebc0a791c93365e0c098a1d180a359ac7f2e2cf3607285a83f42a496ce44d",
+    "bytes": 18880
+  },
+  {
+    "id": "1jxysbvP1sEQ_ToPle6jSJsgb3GlkeDVo",
+    "title": "stairs-09.png",
+    "group": "樓梯2斷裂",
+    "modified_time": "2026-11-12T22:25:21.575Z",
+    "destination": "Assets/Art/StageOne/Objects/Stairs/Stair2Broken/stairs-09.png",
+    "changed": true,
+    "sha256": "3a237df68eb0bb2404ba8cbd5bcb30d5478a3523d1451284596e31a8b2552d03",
+    "bytes": 3207
+  },
+  {
+    "id": "1zuJrQw_2ylcXuFDFurRGAf5KzmMaDVzc",
+    "title": "stairs-01.png",
+    "group": "樓梯2斷裂",
+    "modified_time": "2026-11-12T22:25:21.541Z",
+    "destination": "Assets/Art/StageOne/Objects/Stairs/Stair2Broken/stairs-01.png",
+    "changed": true,
+    "sha256": "3aaebc0a791c93365e0c098a1d180a359ac7f2e2cf3607285a83f42a496ce44d",
+    "bytes": 18880
+  },
+  {
+    "id": "1PR4vC-Ll-PSc3H4mnaOY3o6c6Yp9Kthk",
+    "title": "第一關.png",
+    "group": "reference",
+    "modified_time": "2026-11-13T06:05:00.465Z",
+    "destination": "Assets/Art/StageOne/Reference/StageOne.png",
+    "changed": true,
+    "sha256": "9bb8925d50426593e1566991c454fd5c535f9e624122857a60575487200626ab",
+    "bytes": 5034037
+  }
+]

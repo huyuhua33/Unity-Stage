@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ae9d7e07fe346d40b41e022c556870b, type: 3}
+  m_Name: StreetInspect
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.NarrativeSequence
+  steps:
+  - kind: 0
+    lineId: street.inspect.001
+    speaker: "\u4E3B\u89D2"
+    text: "\u9019\u76DE\u8DEF\u71C8\uFF0C\u597D\u50CF\u6709\u9EDE\u4E0D\u5C0D\u52C1\u3002"
+    seconds: 1
+    cue: 
+    waitForCompletion: 0
+  - kind: 1
+    lineId: 
+    speaker: 
+    text: 
+    seconds: 0.35
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: street.inspect.002
+    speaker: "\u4E3B\u89D2"
+    text: "\u9084\u662F\u5225\u9017\u7559\u592A\u4E45\u4E86\u3002"
+    seconds: 1
+    cue: 
+    waitForCompletion: 0

@@ -1,0 +1,3854 @@
+[
+  {
+    "path": "02 - Night Street",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Assemblies/Night Street.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 01",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 01.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 01/Skyline",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 01.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R01_Sky.png",
+        "sprite": "R01_Sky",
+        "sortingOrder": -100
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 01/Shops",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 01.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R01_Buildings.png",
+        "sprite": "R01_Buildings",
+        "sortingOrder": -80
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 01/Terrain",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 01.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 01/Terrain/Room 01 Ground 1",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_01_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(20.00, 1.25)",
+        "offset": "(10.00, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 01/Terrain/Room 01 Ground 1/Terrain Art",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_01_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R01_1_Sober.png",
+        "sprite": "R01_1_Sober",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 01/Platforms and Props",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 01.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 01/Platforms and Props/Training Left",
+    "active": true,
+    "position": "(5.63, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Training_Left.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.72, 0.14)",
+        "offset": "(1.88, 2.43)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 01/Platforms and Props/Training Left/Platform Art",
+    "active": true,
+    "position": "(5.63, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Training_Left.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/Training_Left.png",
+        "sprite": "Training_Left",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 01/Platforms and Props/Training Wire Stand",
+    "active": true,
+    "position": "(9.38, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Training_Wire_Stand.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(4.97, 0.14)",
+        "offset": "(2.50, 1.81)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 01/Platforms and Props/Training Wire Stand/Platform Art",
+    "active": true,
+    "position": "(9.38, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Training_Wire_Stand.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/Training_Wire_Stand.png",
+        "sprite": "Training_Wire_Stand",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 01/Platforms and Props/Training Right",
+    "active": true,
+    "position": "(14.38, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Training_Right.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.72, 0.14)",
+        "offset": "(1.88, 2.43)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 01/Platforms and Props/Training Right/Platform Art",
+    "active": true,
+    "position": "(14.38, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Training_Right.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/Training_Right.png",
+        "sprite": "Training_Right",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 01/Platforms and Props/Beer 1",
+    "active": true,
+    "position": "(18.50, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Beer Pickup.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3Bottle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.60, 0.90)",
+        "offset": "(0.00, 0.45)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 01/Platforms and Props/Beer 1/Beer Can",
+    "active": true,
+    "position": "(18.50, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Beer Pickup.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Props/Beer.png",
+        "sprite": "Beer",
+        "sortingOrder": 30
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 01/Electric Obstacles",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 01.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 01/Electric Obstacles/Training Wire",
+    "active": true,
+    "position": "(9.38, 3.19, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/Cable320.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone",
+      "Day2ElectricHazard"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(4.90, 0.48)",
+        "offset": "(2.50, 0.28)",
+        "isTrigger": true,
+        "enabled": false
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 01/Electric Obstacles/Training Wire/Electric Animation",
+    "active": true,
+    "position": "(9.38, 3.19, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/Cable320.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Hazards/Off/Training_Wire.png",
+        "sprite": "Training_Wire",
+        "sortingOrder": 8
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 01/Street NPCs",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 01.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 01/Street NPCs/Drunk",
+    "active": true,
+    "position": "(16.50, 1.25, 0.00)",
+    "source": "Assets/Prefabs/NPCs/Drunk.prefab",
+    "components": [
+      "Transform",
+      "Animator"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 01/Street NPCs/Drunk/Visual",
+    "active": true,
+    "position": "(16.50, 1.25, 0.00)",
+    "source": "Assets/Prefabs/NPCs/Drunk.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Rigidbody2D",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.70, 1.72)",
+        "offset": "(0.00, 0.90)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Characters/NPCs/Drunk/Frame01.png",
+        "sprite": "Frame01",
+        "sortingOrder": 25
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 02",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 02.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 02/Skyline",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 02.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R02_Sky.png",
+        "sprite": "R02_Sky",
+        "sortingOrder": -100
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 02/Shops",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 02.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R02_Buildings.png",
+        "sprite": "R02_Buildings",
+        "sortingOrder": -80
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 02/Terrain",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 02.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 02/Terrain/Room 02 Ground 1",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_02_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(2.50, 1.25)",
+        "offset": "(1.25, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(8.75, 0.63)",
+        "offset": "(6.88, 0.31)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(8.75, 1.25)",
+        "offset": "(15.63, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 02/Terrain/Room 02 Ground 1/Terrain Art",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_02_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R02_1_Sober.png",
+        "sprite": "R02_1_Sober",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 02/Platforms and Props",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 02.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 02/Platforms and Props/West Cabinet",
+    "active": true,
+    "position": "(31.25, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/West_Cabinet.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(7.47, 0.14)",
+        "offset": "(3.75, 4.31)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 02/Platforms and Props/West Cabinet/Platform Art",
+    "active": true,
+    "position": "(31.25, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/West_Cabinet.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/West_Cabinet.png",
+        "sprite": "West_Cabinet",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 02/Platforms and Props/West Ferry",
+    "active": true,
+    "position": "(22.00, 1.88, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Moving Cart.prefab",
+    "components": [
+      "Transform",
+      "Rigidbody2D",
+      "PlatformEffector2D",
+      "BoxCollider2D",
+      "Day3Shuttle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.85, 0.14)",
+        "offset": "(0.00, -0.07)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 02/Platforms and Props/West Ferry/Cart Art",
+    "active": true,
+    "position": "(22.00, 1.13, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Moving Cart.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/MovingCart.png",
+        "sprite": "MovingCart",
+        "sortingOrder": 20
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 02/Electric Obstacles",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 02.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 02/Electric Obstacles/West Long Wire",
+    "active": true,
+    "position": "(22.50, 0.69, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/Cable560.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone",
+      "Day2ElectricHazard"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(8.65, 0.48)",
+        "offset": "(4.38, 0.28)",
+        "isTrigger": true,
+        "enabled": false
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 02/Electric Obstacles/West Long Wire/Electric Animation",
+    "active": true,
+    "position": "(22.50, 0.69, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/Cable560.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Hazards/Off/West_Long_Wire.png",
+        "sprite": "West_Long_Wire",
+        "sortingOrder": 8
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 02/Checkpoint 2",
+    "active": true,
+    "position": "(20.50, 2.02, 0.00)",
+    "source": "Assets/Prefabs/Day2/Flow/Checkpoint.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.20, 2.60)",
+        "offset": "(0.00, 0.50)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 03.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Skyline",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 03.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R03_Sky.png",
+        "sprite": "R03_Sky",
+        "sortingOrder": -100
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 03/Shops",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 03.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R03_Buildings.png",
+        "sprite": "R03_Buildings",
+        "sortingOrder": -80
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 03.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Room 03 Ground 1",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_03_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.25, 1.25)",
+        "offset": "(0.63, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Room 03 Ground 1/Terrain Art",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_03_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R03_1_Sober.png",
+        "sprite": "R03_1_Sober",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road",
+    "active": true,
+    "position": "(41.25, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Raised_Wire_Road.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Permanent Lower Road",
+    "active": true,
+    "position": "(41.25, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Raised_Wire_Road.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.88, 1.25)",
+        "offset": "(0.94, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(13.75, 0.63)",
+        "offset": "(8.75, 0.31)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.63, 1.25)",
+        "offset": "(15.94, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Permanent Lower Road/Lower Road Art",
+    "active": true,
+    "position": "(41.25, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Raised_Wire_Road.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R03_2_Sober.png",
+        "sprite": "R03_2_Sober",
+        "sortingOrder": 9
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Sober",
+    "active": true,
+    "position": "(41.25, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Raised_Wire_Road.prefab",
+    "components": [
+      "Transform",
+      "WorldStageObject"
+    ],
+    "fields": [
+      {
+        "type": "WorldStageObject",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Abilities.WorldStageObject\",\"character\":{\"instanceID\":0},\"content\":{\"instanceID\":0},\"minimumGrade\":0,\"maximumGrade\":0}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Sober/Content",
+    "active": true,
+    "position": "(41.25, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Raised_Wire_Road.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Sober/Content/Terrain Art",
+    "active": true,
+    "position": "(41.25, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Raised_Wire_Road.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R03_2_Sober.png",
+        "sprite": "R03_2_Sober",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Sober/Content/Raised Short Wire",
+    "active": true,
+    "position": "(43.13, 0.69, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/Cable200.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone",
+      "Day2ElectricHazard"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.03, 0.48)",
+        "offset": "(1.56, 0.28)",
+        "isTrigger": true,
+        "enabled": false
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Sober/Content/Raised Short Wire/Electric Animation",
+    "active": true,
+    "position": "(43.13, 0.69, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/Cable200.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Hazards/Off/Raised_Short_Wire.png",
+        "sprite": "Raised_Short_Wire",
+        "sortingOrder": 8
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Sober/Content/Raised Long Wire",
+    "active": true,
+    "position": "(47.50, 0.69, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/Cable600.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone",
+      "Day2ElectricHazard"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(9.28, 0.48)",
+        "offset": "(4.69, 0.28)",
+        "isTrigger": true,
+        "enabled": false
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Sober/Content/Raised Long Wire/Electric Animation",
+    "active": true,
+    "position": "(47.50, 0.69, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/Cable600.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Hazards/Off/Raised_Long_Wire.png",
+        "sprite": "Raised_Long_Wire",
+        "sortingOrder": 8
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Drunk",
+    "active": true,
+    "position": "(41.25, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Raised_Wire_Road.prefab",
+    "components": [
+      "Transform",
+      "WorldStageObject"
+    ],
+    "fields": [
+      {
+        "type": "WorldStageObject",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Abilities.WorldStageObject\",\"character\":{\"instanceID\":0},\"content\":{\"instanceID\":0},\"minimumGrade\":1,\"maximumGrade\":3}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Drunk/Content",
+    "active": false,
+    "position": "(41.25, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Raised_Wire_Road.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.13, 0.63)",
+        "offset": "(3.44, 0.94)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(9.38, 0.63)",
+        "offset": "(10.94, 0.94)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Drunk/Content/Terrain Art",
+    "active": true,
+    "position": "(41.25, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Raised_Wire_Road.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R03_2_Drunk.png",
+        "sprite": "R03_2_Drunk",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Room 03 Ground 3",
+    "active": true,
+    "position": "(57.50, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_03_Ground_3.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(2.50, 1.25)",
+        "offset": "(1.25, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Terrain/Room 03 Ground 3/Terrain Art",
+    "active": true,
+    "position": "(57.50, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_03_Ground_3.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R03_3_Sober.png",
+        "sprite": "R03_3_Sober",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 03/Platforms and Props",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 03.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Platforms and Props/Narrow Cabinet",
+    "active": true,
+    "position": "(46.25, 0.63, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Narrow_Cabinet.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.22, 0.14)",
+        "offset": "(0.63, 2.43)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Platforms and Props/Narrow Cabinet/Platform Art",
+    "active": true,
+    "position": "(46.25, 0.63, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Narrow_Cabinet.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/Narrow_Cabinet.png",
+        "sprite": "Narrow_Cabinet",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 03/Platforms and Props/Bridge Approach Stand",
+    "active": true,
+    "position": "(56.88, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Bridge_Approach_Stand.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.72, 0.14)",
+        "offset": "(1.88, 2.43)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Platforms and Props/Bridge Approach Stand/Platform Art",
+    "active": true,
+    "position": "(56.88, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Bridge_Approach_Stand.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/Bridge_Approach_Stand.png",
+        "sprite": "Bridge_Approach_Stand",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 03/Platforms and Props/Beer 3",
+    "active": true,
+    "position": "(41.00, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Beer Pickup.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3Bottle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.60, 0.90)",
+        "offset": "(0.00, 0.45)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Platforms and Props/Beer 3/Beer Can",
+    "active": true,
+    "position": "(41.00, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Beer Pickup.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Props/Beer.png",
+        "sprite": "Beer",
+        "sortingOrder": 30
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 03/Electric Obstacles",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 03.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 03/Checkpoint 3",
+    "active": true,
+    "position": "(40.50, 2.02, 0.00)",
+    "source": "Assets/Prefabs/Day2/Flow/Checkpoint.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.20, 2.60)",
+        "offset": "(0.00, 0.50)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04",
+    "active": true,
+    "position": "(60.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 04.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Skyline",
+    "active": true,
+    "position": "(60.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 04.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R04_Sky.png",
+        "sprite": "R04_Sky",
+        "sortingOrder": -100
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 04/Shops",
+    "active": true,
+    "position": "(60.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 04.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R04_Buildings.png",
+        "sprite": "R04_Buildings",
+        "sortingOrder": -80
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 04/Terrain",
+    "active": true,
+    "position": "(60.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 04.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Terrain/Room 04 Ground 1",
+    "active": true,
+    "position": "(60.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_04_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(2.50, 1.25)",
+        "offset": "(1.25, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(9.38, 0.63)",
+        "offset": "(12.19, 0.31)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(3.13, 1.25)",
+        "offset": "(18.44, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Terrain/Room 04 Ground 1/Terrain Art",
+    "active": true,
+    "position": "(60.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_04_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R04_1_Sober.png",
+        "sprite": "R04_1_Sober",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 04/Terrain/Changing Bridge",
+    "active": true,
+    "position": "(60.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Changing Bridge.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Sober",
+    "active": true,
+    "position": "(60.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Changing Bridge.prefab",
+    "components": [
+      "Transform",
+      "WorldStageObject"
+    ],
+    "fields": [
+      {
+        "type": "WorldStageObject",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Abilities.WorldStageObject\",\"character\":{\"instanceID\":0},\"content\":{\"instanceID\":0},\"minimumGrade\":0,\"maximumGrade\":0}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Sober/Content",
+    "active": true,
+    "position": "(60.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Changing Bridge.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Sober/Content/Bridge",
+    "active": true,
+    "position": "(61.88, 0.50, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Bridge.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(5.78, 0.14)",
+        "offset": "(2.91, 0.68)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Sober/Content/Bridge/Bridge Art",
+    "active": true,
+    "position": "(61.88, 0.50, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Bridge.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/Bridge.png",
+        "sprite": "Bridge",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Drunk",
+    "active": true,
+    "position": "(60.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Changing Bridge.prefab",
+    "components": [
+      "Transform",
+      "WorldStageObject"
+    ],
+    "fields": [
+      {
+        "type": "WorldStageObject",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Abilities.WorldStageObject\",\"character\":{\"instanceID\":0},\"content\":{\"instanceID\":0},\"minimumGrade\":1,\"maximumGrade\":3}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Drunk/Content",
+    "active": false,
+    "position": "(60.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Changing Bridge.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Drunk/Content/Bridge",
+    "active": true,
+    "position": "(70.00, 1.75, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Bridge.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(5.78, 0.14)",
+        "offset": "(2.91, 0.68)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Drunk/Content/Bridge/Bridge Art",
+    "active": true,
+    "position": "(70.00, 1.75, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Bridge.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/Bridge.png",
+        "sprite": "Bridge",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 04/Platforms and Props",
+    "active": true,
+    "position": "(60.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 04.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Platforms and Props/East Cabinet",
+    "active": true,
+    "position": "(76.88, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/East_Cabinet.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.72, 0.14)",
+        "offset": "(1.88, 3.68)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Platforms and Props/East Cabinet/Platform Art",
+    "active": true,
+    "position": "(76.88, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/East_Cabinet.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/East_Cabinet.png",
+        "sprite": "East_Cabinet",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 04/Platforms and Props/Bridge Ferry",
+    "active": true,
+    "position": "(62.00, 2.50, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Moving Cart.prefab",
+    "components": [
+      "Transform",
+      "Rigidbody2D",
+      "PlatformEffector2D",
+      "BoxCollider2D",
+      "Day3Shuttle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.85, 0.14)",
+        "offset": "(0.00, -0.07)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Platforms and Props/Bridge Ferry/Cart Art",
+    "active": true,
+    "position": "(62.00, 1.75, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Moving Cart.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/MovingCart.png",
+        "sprite": "MovingCart",
+        "sortingOrder": 20
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 04/Electric Obstacles",
+    "active": true,
+    "position": "(60.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 04.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Electric Obstacles/Bridge Exit Wire",
+    "active": true,
+    "position": "(67.50, 0.69, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/Cable600.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone",
+      "Day2ElectricHazard"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(9.28, 0.48)",
+        "offset": "(4.69, 0.28)",
+        "isTrigger": true,
+        "enabled": false
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 04/Electric Obstacles/Bridge Exit Wire/Electric Animation",
+    "active": true,
+    "position": "(67.50, 0.69, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/Cable600.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Hazards/Off/Bridge_Exit_Wire.png",
+        "sprite": "Bridge_Exit_Wire",
+        "sortingOrder": 8
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 04/Checkpoint 4",
+    "active": true,
+    "position": "(60.50, 2.02, 0.00)",
+    "source": "Assets/Prefabs/Day2/Flow/Checkpoint.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.20, 2.60)",
+        "offset": "(0.00, 0.50)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05",
+    "active": true,
+    "position": "(80.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 05.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Skyline",
+    "active": true,
+    "position": "(80.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 05.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R05_Sky.png",
+        "sprite": "R05_Sky",
+        "sortingOrder": -100
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 05/Shops",
+    "active": true,
+    "position": "(80.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 05.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R05_Buildings.png",
+        "sprite": "R05_Buildings",
+        "sortingOrder": -80
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 05/Terrain",
+    "active": true,
+    "position": "(80.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 05.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Terrain/Room 05 Ground 1",
+    "active": true,
+    "position": "(80.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_05_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(2.50, 1.25)",
+        "offset": "(1.25, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Terrain/Room 05 Ground 1/Terrain Art",
+    "active": true,
+    "position": "(80.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_05_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R05_1_Sober.png",
+        "sprite": "R05_1_Sober",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road",
+    "active": true,
+    "position": "(82.50, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Shop_Lowered_Road.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Permanent Lower Road",
+    "active": true,
+    "position": "(82.50, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Shop_Lowered_Road.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(15.63, 0.63)",
+        "offset": "(7.81, 0.31)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.63, 1.25)",
+        "offset": "(15.94, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Permanent Lower Road/Lower Road Art",
+    "active": true,
+    "position": "(82.50, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Shop_Lowered_Road.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R05_2_Drunk.png",
+        "sprite": "R05_2_Drunk",
+        "sortingOrder": 9
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Sober",
+    "active": true,
+    "position": "(82.50, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Shop_Lowered_Road.prefab",
+    "components": [
+      "Transform",
+      "WorldStageObject"
+    ],
+    "fields": [
+      {
+        "type": "WorldStageObject",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Abilities.WorldStageObject\",\"character\":{\"instanceID\":0},\"content\":{\"instanceID\":0},\"minimumGrade\":0,\"maximumGrade\":0}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Sober/Content",
+    "active": true,
+    "position": "(82.50, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Shop_Lowered_Road.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(15.63, 0.63)",
+        "offset": "(7.81, 0.94)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Sober/Content/Terrain Art",
+    "active": true,
+    "position": "(82.50, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Shop_Lowered_Road.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R05_2_Sober.png",
+        "sprite": "R05_2_Sober",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Drunk",
+    "active": true,
+    "position": "(82.50, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Shop_Lowered_Road.prefab",
+    "components": [
+      "Transform",
+      "WorldStageObject"
+    ],
+    "fields": [
+      {
+        "type": "WorldStageObject",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Abilities.WorldStageObject\",\"character\":{\"instanceID\":0},\"content\":{\"instanceID\":0},\"minimumGrade\":1,\"maximumGrade\":3}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Drunk/Content",
+    "active": false,
+    "position": "(82.50, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Shop_Lowered_Road.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Drunk/Content/Terrain Art",
+    "active": true,
+    "position": "(82.50, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Shop_Lowered_Road.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R05_2_Drunk.png",
+        "sprite": "R05_2_Drunk",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 05/Terrain/Room 05 Ground 3",
+    "active": true,
+    "position": "(98.75, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_05_Ground_3.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.25, 1.25)",
+        "offset": "(0.63, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Terrain/Room 05 Ground 3/Terrain Art",
+    "active": true,
+    "position": "(98.75, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_05_Ground_3.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R05_3_Sober.png",
+        "sprite": "R05_3_Sober",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 05/Platforms and Props",
+    "active": true,
+    "position": "(80.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 05.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Platforms and Props/Shop Small Stand",
+    "active": true,
+    "position": "(80.63, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Shop_Small_Stand.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.85, 0.14)",
+        "offset": "(0.94, 1.18)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Platforms and Props/Shop Small Stand/Platform Art",
+    "active": true,
+    "position": "(80.63, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Shop_Small_Stand.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/Shop_Small_Stand.png",
+        "sprite": "Shop_Small_Stand",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 05/Platforms and Props/Shop Exit Stand",
+    "active": true,
+    "position": "(98.13, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Shop_Exit_Stand.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(2.47, 0.14)",
+        "offset": "(1.25, 1.18)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Platforms and Props/Shop Exit Stand/Platform Art",
+    "active": true,
+    "position": "(98.13, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Shop_Exit_Stand.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/Shop_Exit_Stand.png",
+        "sprite": "Shop_Exit_Stand",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 05/Platforms and Props/Beer 5",
+    "active": true,
+    "position": "(81.00, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Beer Pickup.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3Bottle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.60, 0.90)",
+        "offset": "(0.00, 0.45)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Platforms and Props/Beer 5/Beer Can",
+    "active": true,
+    "position": "(81.00, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Beer Pickup.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Props/Beer.png",
+        "sprite": "Beer",
+        "sortingOrder": 30
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 05/Electric Obstacles",
+    "active": true,
+    "position": "(80.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 05.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 05/Checkpoint 5",
+    "active": true,
+    "position": "(80.50, 2.02, 0.00)",
+    "source": "Assets/Prefabs/Day2/Flow/Checkpoint.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.20, 2.60)",
+        "offset": "(0.00, 0.50)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 06",
+    "active": true,
+    "position": "(100.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 06.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 06/Skyline",
+    "active": true,
+    "position": "(100.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 06.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R06_Sky.png",
+        "sprite": "R06_Sky",
+        "sortingOrder": -100
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 06/Shops",
+    "active": true,
+    "position": "(100.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 06.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R06_Buildings.png",
+        "sprite": "R06_Buildings",
+        "sortingOrder": -80
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 06/Terrain",
+    "active": true,
+    "position": "(100.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 06.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 06/Terrain/Room 06 Ground 1",
+    "active": true,
+    "position": "(100.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_06_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(8.75, 1.25)",
+        "offset": "(4.38, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(5.00, 0.63)",
+        "offset": "(11.25, 0.31)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(6.25, 1.25)",
+        "offset": "(16.88, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 06/Terrain/Room 06 Ground 1/Terrain Art",
+    "active": true,
+    "position": "(100.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_06_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R06_1_Sober.png",
+        "sprite": "R06_1_Sober",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 06/Platforms and Props",
+    "active": true,
+    "position": "(100.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 06.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 06/Platforms and Props/Wire Alley Stand",
+    "active": true,
+    "position": "(116.88, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Wire_Alley_Stand.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.22, 0.14)",
+        "offset": "(0.63, 2.43)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 06/Platforms and Props/Wire Alley Stand/Platform Art",
+    "active": true,
+    "position": "(116.88, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Wire_Alley_Stand.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/Wire_Alley_Stand.png",
+        "sprite": "Wire_Alley_Stand",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 06/Electric Obstacles",
+    "active": true,
+    "position": "(100.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 06.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 06/Electric Obstacles/East Street Wire",
+    "active": true,
+    "position": "(108.75, 0.69, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/Cable320.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone",
+      "Day2ElectricHazard"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(4.90, 0.48)",
+        "offset": "(2.50, 0.28)",
+        "isTrigger": true,
+        "enabled": false
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 06/Electric Obstacles/East Street Wire/Electric Animation",
+    "active": true,
+    "position": "(108.75, 0.69, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/Cable320.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Hazards/Off/East_Street_Wire.png",
+        "sprite": "East_Street_Wire",
+        "sortingOrder": 8
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 06/Checkpoint 6",
+    "active": true,
+    "position": "(100.50, 2.02, 0.00)",
+    "source": "Assets/Prefabs/Day2/Flow/Checkpoint.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.20, 2.60)",
+        "offset": "(0.00, 0.50)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 06/Street NPCs",
+    "active": true,
+    "position": "(100.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 06.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 06/Street NPCs/Amitabha Sister",
+    "active": true,
+    "position": "(102.00, 1.25, 0.00)",
+    "source": "Assets/Prefabs/NPCs/Amitabha Sister.prefab",
+    "components": [
+      "Transform",
+      "Animator"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 06/Street NPCs/Amitabha Sister/Visual",
+    "active": true,
+    "position": "(102.00, 1.25, 0.00)",
+    "source": "Assets/Prefabs/NPCs/Amitabha Sister.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Characters/NPCs/AmitabhaSister/Frame01.png",
+        "sprite": "Frame01",
+        "sortingOrder": 25
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 06/Street NPCs/Amitabha Sister/Visual/Speech Bubble",
+    "active": true,
+    "position": "(102.00, 3.95, 0.00)",
+    "source": "Assets/Prefabs/NPCs/Amitabha Sister.prefab",
+    "components": [
+      "RectTransform",
+      "Canvas",
+      "CanvasScaler",
+      "CanvasGroup",
+      "Animator"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 06/Street NPCs/Amitabha Sister/Visual/Speech Bubble/Bubble Art",
+    "active": true,
+    "position": "(102.00, 3.95, 0.00)",
+    "source": "Assets/Prefabs/NPCs/Amitabha Sister.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Image"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 06/Street NPCs/Amitabha Sister/Visual/Speech Bubble/Speech Text",
+    "active": true,
+    "position": "(102.00, 4.05, 0.00)",
+    "source": "Assets/Prefabs/NPCs/Amitabha Sister.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 07",
+    "active": true,
+    "position": "(120.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 07.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 07/Skyline",
+    "active": true,
+    "position": "(120.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 07.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R07_Sky.png",
+        "sprite": "R07_Sky",
+        "sortingOrder": -100
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 07/Shops",
+    "active": true,
+    "position": "(120.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 07.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R07_Buildings.png",
+        "sprite": "R07_Buildings",
+        "sortingOrder": -80
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 07/Terrain",
+    "active": true,
+    "position": "(120.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 07.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 07/Terrain/Room 07 Ground 1",
+    "active": true,
+    "position": "(120.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_07_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(2.50, 1.25)",
+        "offset": "(1.25, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(15.00, 0.63)",
+        "offset": "(10.00, 0.31)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(2.50, 1.25)",
+        "offset": "(18.75, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 07/Terrain/Room 07 Ground 1/Terrain Art",
+    "active": true,
+    "position": "(120.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_07_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R07_1_Sober.png",
+        "sprite": "R07_1_Sober",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 07/Platforms and Props",
+    "active": true,
+    "position": "(120.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 07.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 07/Platforms and Props/Sign Exit Post",
+    "active": true,
+    "position": "(137.50, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Sign_Exit_Post.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.60, 0.14)",
+        "offset": "(0.31, 1.81)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 07/Platforms and Props/Sign Exit Post/Platform Art",
+    "active": true,
+    "position": "(137.50, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Sign_Exit_Post.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/Sign_Exit_Post.png",
+        "sprite": "Sign_Exit_Post",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 07/Platforms and Props/Sign Ferry",
+    "active": true,
+    "position": "(122.00, 1.88, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Moving Cart.prefab",
+    "components": [
+      "Transform",
+      "Rigidbody2D",
+      "PlatformEffector2D",
+      "BoxCollider2D",
+      "Day3Shuttle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.85, 0.14)",
+        "offset": "(0.00, -0.07)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 07/Platforms and Props/Sign Ferry/Cart Art",
+    "active": true,
+    "position": "(122.00, 1.13, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Moving Cart.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/MovingCart.png",
+        "sprite": "MovingCart",
+        "sortingOrder": 20
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 07/Platforms and Props/Beer 7",
+    "active": true,
+    "position": "(121.00, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Beer Pickup.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3Bottle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.60, 0.90)",
+        "offset": "(0.00, 0.45)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 07/Platforms and Props/Beer 7/Beer Can",
+    "active": true,
+    "position": "(121.00, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Beer Pickup.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Props/Beer.png",
+        "sprite": "Beer",
+        "sortingOrder": 30
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 07/Electric Obstacles",
+    "active": true,
+    "position": "(120.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 07.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 07/Electric Obstacles/Fallen Street Sign",
+    "active": true,
+    "position": "(122.50, 0.34, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/FallenSign.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone",
+      "Day2ElectricHazard"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(14.90, 0.83)",
+        "offset": "(7.50, 0.45)",
+        "isTrigger": true,
+        "enabled": false
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 07/Electric Obstacles/Fallen Street Sign/Electric Animation",
+    "active": true,
+    "position": "(122.50, 0.34, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/FallenSign.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Hazards/Off/Fallen_Street_Sign.png",
+        "sprite": "Fallen_Street_Sign",
+        "sortingOrder": 8
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 07/Electric Obstacles/Alley Small Wire A",
+    "active": true,
+    "position": "(126.25, 2.50, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/SmallWire.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone",
+      "Day2ElectricHazard"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.53, 0.55)",
+        "offset": "(0.31, 0.31)",
+        "isTrigger": true,
+        "enabled": false
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 07/Electric Obstacles/Alley Small Wire A/Electric Animation",
+    "active": true,
+    "position": "(126.25, 2.50, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/SmallWire.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Hazards/Off/Alley_Small_Wire_A.png",
+        "sprite": "Alley_Small_Wire_A",
+        "sortingOrder": 8
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 07/Electric Obstacles/Alley Small Wire B",
+    "active": true,
+    "position": "(130.63, 2.50, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/SmallWire.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone",
+      "Day2ElectricHazard"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.53, 0.55)",
+        "offset": "(0.31, 0.31)",
+        "isTrigger": true,
+        "enabled": false
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 07/Electric Obstacles/Alley Small Wire B/Electric Animation",
+    "active": true,
+    "position": "(130.63, 2.50, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/SmallWire.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Hazards/Off/Alley_Small_Wire_B.png",
+        "sprite": "Alley_Small_Wire_B",
+        "sortingOrder": 8
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 07/Checkpoint 7",
+    "active": true,
+    "position": "(120.50, 2.02, 0.00)",
+    "source": "Assets/Prefabs/Day2/Flow/Checkpoint.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.20, 2.60)",
+        "offset": "(0.00, 0.50)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08",
+    "active": true,
+    "position": "(140.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 08.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Skyline",
+    "active": true,
+    "position": "(140.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 08.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R08_Sky.png",
+        "sprite": "R08_Sky",
+        "sortingOrder": -100
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 08/Shops",
+    "active": true,
+    "position": "(140.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 08.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Backgrounds/R08_Buildings.png",
+        "sprite": "R08_Buildings",
+        "sortingOrder": -80
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 08/Terrain",
+    "active": true,
+    "position": "(140.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 08.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Terrain/Room 08 Ground 1",
+    "active": true,
+    "position": "(140.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_08_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(2.50, 1.25)",
+        "offset": "(1.25, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(7.50, 0.63)",
+        "offset": "(6.25, 0.31)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.63, 1.25)",
+        "offset": "(10.31, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Terrain/Room 08 Ground 1/Terrain Art",
+    "active": true,
+    "position": "(140.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_08_Ground_1.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R08_1_Sober.png",
+        "sprite": "R08_1_Sober",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road",
+    "active": true,
+    "position": "(150.63, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Last_Lowered_Road.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Permanent Lower Road",
+    "active": true,
+    "position": "(150.63, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Last_Lowered_Road.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(6.88, 0.63)",
+        "offset": "(3.44, 0.31)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Permanent Lower Road/Lower Road Art",
+    "active": true,
+    "position": "(150.63, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Last_Lowered_Road.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R08_2_Drunk.png",
+        "sprite": "R08_2_Drunk",
+        "sortingOrder": 9
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Sober",
+    "active": true,
+    "position": "(150.63, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Last_Lowered_Road.prefab",
+    "components": [
+      "Transform",
+      "WorldStageObject"
+    ],
+    "fields": [
+      {
+        "type": "WorldStageObject",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Abilities.WorldStageObject\",\"character\":{\"instanceID\":0},\"content\":{\"instanceID\":0},\"minimumGrade\":0,\"maximumGrade\":0}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Sober/Content",
+    "active": true,
+    "position": "(150.63, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Last_Lowered_Road.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(6.88, 0.63)",
+        "offset": "(3.44, 0.94)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Sober/Content/Terrain Art",
+    "active": true,
+    "position": "(150.63, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Last_Lowered_Road.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R08_2_Sober.png",
+        "sprite": "R08_2_Sober",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Drunk",
+    "active": true,
+    "position": "(150.63, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Last_Lowered_Road.prefab",
+    "components": [
+      "Transform",
+      "WorldStageObject"
+    ],
+    "fields": [
+      {
+        "type": "WorldStageObject",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Abilities.WorldStageObject\",\"character\":{\"instanceID\":0},\"content\":{\"instanceID\":0},\"minimumGrade\":1,\"maximumGrade\":3}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Drunk/Content",
+    "active": false,
+    "position": "(150.63, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Last_Lowered_Road.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Drunk/Content/Terrain Art",
+    "active": true,
+    "position": "(150.63, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Last_Lowered_Road.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R08_2_Drunk.png",
+        "sprite": "R08_2_Drunk",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 08/Terrain/Room 08 Ground 3",
+    "active": true,
+    "position": "(157.50, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_08_Ground_3.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(2.50, 1.25)",
+        "offset": "(1.25, 0.63)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Terrain/Room 08 Ground 3/Terrain Art",
+    "active": true,
+    "position": "(157.50, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Terrain/Room_08_Ground_3.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Terrain/R08_3_Sober.png",
+        "sprite": "R08_3_Sober",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 08/Platforms and Props",
+    "active": true,
+    "position": "(140.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 08.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Platforms and Props/Canopy Exit Post",
+    "active": true,
+    "position": "(150.00, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Canopy_Exit_Post.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.60, 0.14)",
+        "offset": "(0.31, 1.81)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Platforms and Props/Canopy Exit Post/Platform Art",
+    "active": true,
+    "position": "(150.00, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Canopy_Exit_Post.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/Canopy_Exit_Post.png",
+        "sprite": "Canopy_Exit_Post",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 08/Platforms and Props/Final Cabinet",
+    "active": true,
+    "position": "(157.50, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Final_Cabinet.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(2.47, 0.14)",
+        "offset": "(1.25, 3.68)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Platforms and Props/Final Cabinet/Platform Art",
+    "active": true,
+    "position": "(157.50, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Final_Cabinet.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/Final_Cabinet.png",
+        "sprite": "Final_Cabinet",
+        "sortingOrder": 12
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 08/Platforms and Props/Canopy Ferry",
+    "active": true,
+    "position": "(142.00, 1.88, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Moving Cart.prefab",
+    "components": [
+      "Transform",
+      "Rigidbody2D",
+      "PlatformEffector2D",
+      "BoxCollider2D",
+      "Day3Shuttle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.85, 0.14)",
+        "offset": "(0.00, -0.07)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Platforms and Props/Canopy Ferry/Cart Art",
+    "active": true,
+    "position": "(142.00, 1.13, 0.00)",
+    "source": "Assets/Prefabs/Day2/Props/Moving Cart.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Props/MovingCart.png",
+        "sprite": "MovingCart",
+        "sortingOrder": 20
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 08/Electric Obstacles",
+    "active": true,
+    "position": "(140.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Rooms/Street 08.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Electric Obstacles/Fallen Shop Canopy",
+    "active": true,
+    "position": "(142.50, 0.50, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/FallenCanopy.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone",
+      "Day2ElectricHazard"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(7.40, 0.67)",
+        "offset": "(3.75, 0.38)",
+        "isTrigger": true,
+        "enabled": false
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Electric Obstacles/Fallen Shop Canopy/Electric Animation",
+    "active": true,
+    "position": "(142.50, 0.50, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/FallenCanopy.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Hazards/Off/Fallen_Shop_Canopy.png",
+        "sprite": "Fallen_Shop_Canopy",
+        "sortingOrder": 8
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 08/Electric Obstacles/Last Small Wire",
+    "active": true,
+    "position": "(146.25, 2.50, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/SmallWire.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone",
+      "Day2ElectricHazard"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.53, 0.55)",
+        "offset": "(0.31, 0.31)",
+        "isTrigger": true,
+        "enabled": false
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street 08/Electric Obstacles/Last Small Wire/Electric Animation",
+    "active": true,
+    "position": "(146.25, 2.50, 0.00)",
+    "source": "Assets/Prefabs/Day2/Hazards/SmallWire.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day2/Hazards/Off/Last_Small_Wire.png",
+        "sprite": "Last_Small_Wire",
+        "sortingOrder": 8
+      }
+    ]
+  },
+  {
+    "path": "02 - Night Street/Street 08/Checkpoint 8",
+    "active": true,
+    "position": "(140.50, 2.02, 0.00)",
+    "source": "Assets/Prefabs/Day2/Flow/Checkpoint.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.20, 2.60)",
+        "offset": "(0.00, 0.50)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Stage Flow",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Assemblies/Night Street.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Stage Flow/Start",
+    "active": true,
+    "position": "(1.25, 2.02, 0.00)",
+    "source": "Assets/Prefabs/Day2/Assemblies/Night Street.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Stage Flow/Street Exit",
+    "active": true,
+    "position": "(159.00, 2.20, 0.00)",
+    "source": "Assets/Prefabs/Day2/Assemblies/Night Street.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.20, 3.00)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Stage Flow/West Boundary",
+    "active": true,
+    "position": "(-0.25, 5.63, 0.00)",
+    "source": "Assets/Prefabs/Day2/Assemblies/Night Street.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.50, 11.25)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Stage Flow/East Boundary",
+    "active": true,
+    "position": "(160.25, 5.63, 0.00)",
+    "source": "Assets/Prefabs/Day2/Assemblies/Night Street.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.50, 11.25)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "02 - Night Street/Street Music",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Assemblies/Night Street.prefab",
+    "components": [
+      "Transform",
+      "AudioSource"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Runner",
+    "active": true,
+    "position": "(1.25, 2.02, 0.00)",
+    "source": "Assets/Prefabs/Day2/Characters/Runner Day2.prefab",
+    "components": [
+      "Transform",
+      "Rigidbody2D",
+      "CapsuleCollider2D",
+      "PlayerInput",
+      "PlatformerInput",
+      "PlatformerMotor",
+      "CharacterAbilityController",
+      "CharacterAbilityFx",
+      "DrunkStatusManager",
+      "StageOneProgress"
+    ],
+    "fields": [
+      {
+        "type": "CharacterAbilityController",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Abilities.CharacterAbilityController\",\"initialLoadout\":{\"fileID\":11400000,\"guid\":\"a58a1c7d391c5bc4bad58db70f2d083b\",\"type\":2}}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Runner/Visual",
+    "active": true,
+    "position": "(1.25, 2.09, 0.00)",
+    "source": "Assets/Prefabs/Day2/Characters/Runner Day2.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator",
+      "RunnerAnimator"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Intro/run_2.png",
+        "sprite": "run_2",
+        "sortingOrder": 50
+      }
+    ]
+  },
+  {
+    "path": "Day2 Camera",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day2/Presentation/Room Camera.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day2 Camera/Main Camera",
+    "active": true,
+    "position": "(10.00, 5.63, -10.00)",
+    "source": "Assets/Prefabs/Day2/Presentation/Room Camera.prefab",
+    "components": [
+      "Transform",
+      "Camera",
+      "AudioListener",
+      "RoomCameraController"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD",
+    "active": true,
+    "position": "(400.20, 198.50, 0.00)",
+    "source": "Assets/Prefabs/Day2/Presentation/Street HUD.prefab",
+    "components": [
+      "RectTransform",
+      "Canvas",
+      "CanvasScaler",
+      "Day2WorldStatus"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Objective Card",
+    "active": true,
+    "position": "(12.51, 385.33, 0.00)",
+    "source": "Assets/Prefabs/Day2/Presentation/Street HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Image"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Objective Card/Stage Title",
+    "active": true,
+    "position": "(22.51, 380.33, 0.00)",
+    "source": "Assets/Prefabs/Day2/Presentation/Street HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Objective Card/Objective",
+    "active": true,
+    "position": "(22.51, 360.32, 0.00)",
+    "source": "Assets/Prefabs/Day2/Presentation/Street HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Objective Card/World State",
+    "active": true,
+    "position": "(22.51, 329.05, 0.00)",
+    "source": "Assets/Prefabs/Day2/Presentation/Street HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Controls Card",
+    "active": true,
+    "position": "(12.51, 3.75, 0.00)",
+    "source": "Assets/Prefabs/Day2/Presentation/Street HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Image"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Controls Card/Controls",
+    "active": true,
+    "position": "(22.09, 28.35, 0.00)",
+    "source": "Assets/Prefabs/Day2/Presentation/Street HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Completion Banner",
+    "active": false,
+    "position": "(400.20, 198.50, 0.00)",
+    "source": "Assets/Prefabs/Day2/Presentation/Street HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Image"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Completion Banner/Stage Clear",
+    "active": true,
+    "position": "(235.53, 228.10, 0.00)",
+    "source": "Assets/Prefabs/Day2/Presentation/Street HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Completion Banner/Restart Hint",
+    "active": true,
+    "position": "(235.53, 191.41, 0.00)",
+    "source": "Assets/Prefabs/Day2/Presentation/Street HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/World Hint",
+    "active": true,
+    "position": "(787.06, 386.16, 0.00)",
+    "source": "Assets/Prefabs/Day2/Presentation/Street HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Image"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/World Hint/Hint Text",
+    "active": true,
+    "position": "(712.02, 360.11, 0.00)",
+    "source": "Assets/Prefabs/Day2/Presentation/Street HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  }
+]

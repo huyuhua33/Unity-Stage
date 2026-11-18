@@ -1,0 +1,876 @@
+diff --git "a/D:\\Workspace\\Unity Stage\\verification\\readability-20261114\\before\\CharacterAbilityController.cs" "b/Assets\\Scripts\\Runtime\\Abilities\\CharacterAbilityController.cs"
+index ff10975..bcc7a15 100644
+--- "a/D:\\Workspace\\Unity Stage\\verification\\readability-20261114\\before\\CharacterAbilityController.cs"	
++++ "b/Assets\\Scripts\\Runtime\\Abilities\\CharacterAbilityController.cs"
+@@ -10,8 +10,20 @@ namespace OverMyDeadBody.Abilities
+     public sealed class CharacterAbilityController : MonoBehaviour
+     {
+         [SerializeField] private CharacterLoadout initialLoadout;
+-        private sealed class SkillSlot { public SkillDefinition definition; public bool enabled = true; }
+-        private sealed class MechanicSlot { public MechanicDefinition definition; public CharacterMechanic runtime; public bool enabled = true; }
++
++        private sealed class SkillSlot
++        {
++            public SkillDefinition definition;
++            public bool enabled = true;
++        }
++
++        private sealed class MechanicSlot
++        {
++            public MechanicDefinition definition;
++            public CharacterMechanic runtime;
++            public bool enabled = true;
++        }
++
+         private readonly Dictionary<string, SkillSlot> skills = new(StringComparer.Ordinal);
+         private readonly Dictionary<string, MechanicSlot> mechanics = new(StringComparer.Ordinal);
+         private readonly HashSet<object> worldDeferrals = new();
+@@ -39,6 +51,7 @@ private sealed class MechanicSlot { public MechanicDefinition definition; public
+         public string LastDenial { get; private set; }
+         public IEnumerable<string> SkillIds => skills.Keys;
+         public IEnumerable<string> MechanicIds => mechanics.Keys;
++
+         public event Action Changed;
+         public event Action<int> GradeChanged;
+         public event Action<int> WorldStageChanged;
+@@ -54,7 +67,9 @@ public void RequestFx(string cue, Vector2 position, Vector2 direction) =>
+ 
+         public void Initialize()
+         {
+-            if (initialized) return;
++            if (initialized)
++                return;
++
+             Motor = GetComponent<PlatformerMotor>();
+             input = GetComponent<PlatformerInput>();
+             Body = GetComponent<Rigidbody2D>();
+@@ -70,12 +85,18 @@ private void OnEnable()
+             Motor.Respawned += ResetRuntime;
+             Motor.MotionInterrupted += InterruptSkill;
+             input.ActionPressed.Subscribe(action => HandleAction(action)).AddTo(subscriptions);
+-            if (!loadoutApplied && initialLoadout != null) ApplyLoadout(initialLoadout);
++            if (!loadoutApplied && initialLoadout != null)
++            {
++                ApplyLoadout(initialLoadout);
++            }
+             else
+             {
+                 Motor.AirJumpEnabled = manageAirJump ? false : previousAirJump;
+                 foreach (MechanicSlot slot in mechanicSnapshot)
+-                    if (slot.enabled && slot.runtime == null) Attach(slot);
++                {
++                    if (slot.enabled && slot.runtime == null)
++                        Attach(slot);
++                }
+             }
+         }
+ 
+@@ -90,30 +111,42 @@ private void OnDisable()
+                 slot.runtime?.Dispose();
+                 slot.runtime = null;
+             }
+-            usedAirSkill = worldTimerPending = false;
++            usedAirSkill = false;
++            worldTimerPending = false;
+             worldDeferrals.Clear();
+             Motor.AirJumpEnabled = previousAirJump;
+         }
+ 
+         public void ApplyLoadout(CharacterLoadout loadout)
+         {
+-            if (loadout == null) throw new ArgumentNullException(nameof(loadout));
++            if (loadout == null)
++                throw new ArgumentNullException(nameof(loadout));
++
+             Initialize();
+             ClearRuntime();
+             loadoutApplied = true;
+             manageAirJump = loadout.ManageAirJump;
+             Motor.AirJumpEnabled = manageAirJump ? false : previousAirJump;
+-            foreach (MechanicDefinition mechanic in loadout.Mechanics) AddMechanic(mechanic);
+-            foreach (SkillDefinition skill in loadout.Skills) GrantSkill(skill);
++            foreach (MechanicDefinition mechanic in loadout.Mechanics)
++                AddMechanic(mechanic);
++
++            foreach (SkillDefinition skill in loadout.Skills)
++                GrantSkill(skill);
+         }
+ 
+         public bool GrantSkill(SkillDefinition definition)
+         {
+             Initialize();
+-            if (definition == null || string.IsNullOrWhiteSpace(definition.Id) || skills.ContainsKey(definition.Id)) return false;
++            if (definition == null || string.IsNullOrWhiteSpace(definition.Id) || skills.ContainsKey(definition.Id))
++                return false;
++
+             // Two skills must not react to the same input action on one actor.
+             foreach (SkillSlot slot in skills.Values)
+-                if (!string.IsNullOrEmpty(definition.InputAction) && slot.definition.InputAction == definition.InputAction) return false;
++            {
++                if (!string.IsNullOrEmpty(definition.InputAction) && slot.definition.InputAction == definition.InputAction)
++                    return false;
++            }
++
+             skills.Add(definition.Id, new SkillSlot { definition = definition });
+             Changed?.Invoke();
+             return true;
+@@ -121,17 +154,25 @@ public bool GrantSkill(SkillDefinition definition)
+ 
+         public bool RevokeSkill(string id)
+         {
+-            if (id == null || !skills.Remove(id)) return false;
+-            if (activeSkillId == id) InterruptSkill();
++            if (id == null || !skills.Remove(id))
++                return false;
++
++            if (activeSkillId == id)
++                InterruptSkill();
++
+             Changed?.Invoke();
+             return true;
+         }
+ 
+         public bool SetSkillEnabled(string id, bool value)
+         {
+-            if (id == null || !skills.TryGetValue(id, out SkillSlot slot)) return false;
++            if (id == null || !skills.TryGetValue(id, out SkillSlot slot))
++                return false;
++
+             slot.enabled = value;
+-            if (!value && activeSkillId == id) InterruptSkill();
++            if (!value && activeSkillId == id)
++                InterruptSkill();
++
+             Changed?.Invoke();
+             return true;
+         }
+@@ -140,17 +181,38 @@ public bool SetSkillEnabled(string id, bool value)
+ 
+         public bool TryUseSkill(string id)
+         {
+-            if (!isActiveAndEnabled || !Motor.isActiveAndEnabled || !Body.simulated) return Deny("角色目前不能使用技能。");
+-            if (id == null || !skills.TryGetValue(id, out SkillSlot slot) || !slot.enabled) return Deny("尚未持有或已停用這項技能。");
+-            if (activeExecution != null) return Deny("技能連段尚未結束。");
+-            if (slot.definition.OncePerAirborne && usedAirSkill) return Deny("落地後才能再次使用。");
++            if (!isActiveAndEnabled || !Motor.isActiveAndEnabled || !Body.simulated)
++                return Deny("角色目前不能使用技能。");
++
++            if (id == null || !skills.TryGetValue(id, out SkillSlot slot) || !slot.enabled)
++                return Deny("尚未持有或已停用這項技能。");
++
++            if (activeExecution != null)
++                return Deny("技能連段尚未結束。");
++
++            if (slot.definition.OncePerAirborne && usedAirSkill)
++                return Deny("落地後才能再次使用。");
++
+             SkillContext context = new(this);
+-            if (!slot.definition.CanStart(context, out string reason)) return Deny(reason);
+-            if (!Motor.TryAcquireMotion(this)) return Deny("角色移動正由其他系統控制。");
++            if (!slot.definition.CanStart(context, out string reason))
++                return Deny(reason);
++
++            if (!Motor.TryAcquireMotion(this))
++                return Deny("角色移動正由其他系統控制。");
++
+             skillGravity = Body.gravityScale;
+             activeSkillId = id;
+-            try { activeExecution = slot.definition.CreateExecution(context) ?? throw new InvalidOperationException("A skill must create an execution."); }
+-            catch { InterruptSkill(); throw; }
++            try
++            {
++                activeExecution = slot.definition.CreateExecution(context)
++                    ?? throw new InvalidOperationException("A skill must create an execution.");
++            }
++            catch
++            {
++                InterruptSkill();
++                throw;
++            }
++
+             usedAirSkill |= slot.definition.OncePerAirborne;
+             LastDenial = null;
+             SkillStarted?.Invoke(id);
+@@ -158,26 +220,50 @@ public bool TryUseSkill(string id)
+             return true;
+         }
+ 
+-        private bool Deny(string reason) { LastDenial = reason; return false; }
++        private bool Deny(string reason)
++        {
++            LastDenial = reason;
++            return false;
++        }
+ 
+         public bool AddMechanic(MechanicDefinition definition)
+         {
+             Initialize();
+-            if (definition == null || string.IsNullOrWhiteSpace(definition.Id) || mechanics.ContainsKey(definition.Id)) return false;
++            if (definition == null || string.IsNullOrWhiteSpace(definition.Id) || mechanics.ContainsKey(definition.Id))
++                return false;
++
+             foreach (MechanicSlot other in mechanics.Values)
+-                if (!string.IsNullOrEmpty(definition.ExclusiveChannel) && other.definition.ExclusiveChannel == definition.ExclusiveChannel) return false;
++            {
++                if (!string.IsNullOrEmpty(definition.ExclusiveChannel) &&
++                    other.definition.ExclusiveChannel == definition.ExclusiveChannel)
++                    return false;
++            }
++
+             MechanicSlot slot = new() { definition = definition };
+             mechanics.Add(definition.Id, slot);
+             RefreshSnapshot();
+-            try { if (isActiveAndEnabled) Attach(slot); }
+-            catch { mechanics.Remove(definition.Id); RefreshSnapshot(); slot.runtime?.Dispose(); throw; }
++            try
++            {
++                if (isActiveAndEnabled)
++                    Attach(slot);
++            }
++            catch
++            {
++                mechanics.Remove(definition.Id);
++                RefreshSnapshot();
++                slot.runtime?.Dispose();
++                throw;
++            }
++
+             Changed?.Invoke();
+             return true;
+         }
+ 
+         public bool RemoveMechanic(string id)
+         {
+-            if (id == null || !mechanics.TryGetValue(id, out MechanicSlot slot)) return false;
++            if (id == null || !mechanics.TryGetValue(id, out MechanicSlot slot))
++                return false;
++
+             mechanics.Remove(id);
+             RefreshSnapshot();
+             slot.runtime?.Dispose();
+@@ -189,11 +275,24 @@ public bool RemoveMechanic(string id)
+ 
+         public bool SetMechanicEnabled(string id, bool value)
+         {
+-            if (id == null || !mechanics.TryGetValue(id, out MechanicSlot slot)) return false;
+-            if (slot.enabled == value) return true;
++            if (id == null || !mechanics.TryGetValue(id, out MechanicSlot slot))
++                return false;
++
++            if (slot.enabled == value)
++                return true;
++
+             slot.enabled = value;
+-            if (value && isActiveAndEnabled) Attach(slot);
+-            else if (!value) { slot.runtime?.Dispose(); slot.runtime = null; InterruptSkill(); }
++            if (value && isActiveAndEnabled)
++            {
++                Attach(slot);
++            }
++            else if (!value)
++            {
++                slot.runtime?.Dispose();
++                slot.runtime = null;
++                InterruptSkill();
++            }
++
+             Changed?.Invoke();
+             return true;
+         }
+@@ -203,25 +302,43 @@ public bool SetMechanicEnabled(string id, bool value)
+         // Route direct status controls through the same authority and locks as E/K input.
+         public bool TrySetGrade(int grade)
+         {
+-            if (!isActiveAndEnabled || !Motor.isActiveAndEnabled || !Body.simulated) return Deny("角色目前不能切換醉階。");
++            if (!isActiveAndEnabled || !Motor.isActiveAndEnabled || !Body.simulated)
++                return Deny("角色目前不能切換醉階。");
++
+             foreach (MechanicSlot slot in mechanicSnapshot)
+             {
+-                if (!IsLive(slot) || slot.runtime is not ICharacterGradeControl control) continue;
+-                if (!control.TrySetGrade(grade, out string reason)) return Deny(reason);
++                if (!IsLive(slot) || slot.runtime is not ICharacterGradeControl control)
++                    continue;
++
++                if (!control.TrySetGrade(grade, out string reason))
++                    return Deny(reason);
++
+                 LastDenial = null;
+                 return true;
+             }
++
+             return Deny("角色尚未啟用醉階機制。");
+         }
+ 
+         public bool HandleAction(string action)
+         {
+-            if (!isActiveAndEnabled || !Motor.isActiveAndEnabled || !Body.simulated) return false;
+-            if (activeExecution == null && Mathf.Abs(input.Move) > 0.01f) Facing = input.Move > 0f ? 1 : -1;
++            if (!isActiveAndEnabled || !Motor.isActiveAndEnabled || !Body.simulated)
++                return false;
++
++            UpdateFacing();
++
+             foreach (MechanicSlot slot in mechanicSnapshot)
+-                if (IsLive(slot) && slot.runtime.HandleAction(action)) return true;
++            {
++                if (IsLive(slot) && slot.runtime.HandleAction(action))
++                    return true;
++            }
++
+             foreach (SkillSlot slot in skills.Values)
+-                if (slot.definition.InputAction == action) return TryUseSkill(slot.definition.Id);
++            {
++                if (slot.definition.InputAction == action)
++                    return TryUseSkill(slot.definition.Id);
++            }
++
+             return false;
+         }
+ 
+@@ -230,34 +347,75 @@ public bool HandleAction(string action)
+         // Explicit tick also lets deterministic verification exercise the same runtime as FixedUpdate.
+         public void Tick(float seconds)
+         {
+-            if (float.IsNaN(seconds) || float.IsInfinity(seconds) || seconds < 0f) throw new ArgumentOutOfRangeException(nameof(seconds));
+-            if (seconds == 0f) return;
+-            if (!isActiveAndEnabled || !Motor.isActiveAndEnabled || !Body.simulated) { InterruptSkill(); return; }
+-            if (activeExecution == null && Mathf.Abs(input.Move) > 0.01f) Facing = input.Move > 0f ? 1 : -1;
+-            foreach (MechanicSlot slot in mechanicSnapshot) if (IsLive(slot)) slot.runtime.Tick(seconds);
++            if (float.IsNaN(seconds) || float.IsInfinity(seconds) || seconds < 0f)
++                throw new ArgumentOutOfRangeException(nameof(seconds));
++
++            if (seconds == 0f)
++                return;
++
++            if (!isActiveAndEnabled || !Motor.isActiveAndEnabled || !Body.simulated)
++            {
++                InterruptSkill();
++                return;
++            }
++
++            UpdateFacing();
++
++            foreach (MechanicSlot slot in mechanicSnapshot)
++            {
++                if (IsLive(slot))
++                    slot.runtime.Tick(seconds);
++            }
++
++            // A callback may cancel or replace the active skill during its tick.
+             SkillExecution execution = activeExecution;
+             execution?.Tick(seconds);
+-            if (execution != null && ReferenceEquals(execution, activeExecution) && execution.IsComplete) EndSkill(false);
+-            if (activeExecution == null && Motor.IsGrounded) usedAirSkill = false;
++            if (execution != null && ReferenceEquals(execution, activeExecution) && execution.IsComplete)
++                EndSkill(false);
++
++            if (activeExecution == null && Motor.IsGrounded)
++                usedAirSkill = false;
++        }
++
++        private void UpdateFacing()
++        {
++            if (activeExecution == null && Mathf.Abs(input.Move) > 0.01f)
++                Facing = input.Move > 0f ? 1 : -1;
+         }
+ 
+         private void Attach(MechanicSlot slot)
+         {
+-            slot.runtime = slot.definition.CreateRuntime(this) ?? throw new InvalidOperationException("A mechanic must create a runtime.");
++            slot.runtime = slot.definition.CreateRuntime(this)
++                ?? throw new InvalidOperationException("A mechanic must create a runtime.");
+             slot.runtime.OnAdded();
+         }
+-        private bool IsLive(MechanicSlot slot) => slot.enabled && slot.runtime != null && mechanics.TryGetValue(slot.definition.Id, out MechanicSlot current) && ReferenceEquals(current, slot);
+-        private void RefreshSnapshot() { mechanicSnapshot = new MechanicSlot[mechanics.Count]; mechanics.Values.CopyTo(mechanicSnapshot, 0); }
++
++        private bool IsLive(MechanicSlot slot) =>
++            slot.enabled && slot.runtime != null &&
++            mechanics.TryGetValue(slot.definition.Id, out MechanicSlot current) && ReferenceEquals(current, slot);
++
++        private void RefreshSnapshot()
++        {
++            // Mechanics may add/remove mechanics from callbacks while this snapshot is being read.
++            mechanicSnapshot = new MechanicSlot[mechanics.Count];
++            mechanics.Values.CopyTo(mechanicSnapshot, 0);
++        }
++
+         public void InterruptSkill() => EndSkill(true);
+ 
+         private void EndSkill(bool cancelled)
+         {
+-            if (activeSkillId == null) return;
++            if (activeSkillId == null)
++                return;
++
+             string id = activeSkillId;
+             SkillExecution execution = activeExecution;
+             activeExecution = null;
+             activeSkillId = null;
+-            try { execution?.Dispose(); }
++            try
++            {
++                execution?.Dispose();
++            }
+             finally
+             {
+                 Body.gravityScale = skillGravity;
+@@ -272,7 +430,12 @@ public void ResetRuntime()
+             InterruptSkill();
+             usedAirSkill = false;
+             worldDeferrals.Clear();
+-            foreach (MechanicSlot slot in mechanicSnapshot) if (IsLive(slot)) slot.runtime.Reset();
++            foreach (MechanicSlot slot in mechanicSnapshot)
++            {
++                if (IsLive(slot))
++                    slot.runtime.Reset();
++            }
++
+             RuntimeReset?.Invoke();
+             Changed?.Invoke();
+         }
+@@ -280,12 +443,18 @@ public void ResetRuntime()
+         private void ClearRuntime()
+         {
+             InterruptSkill();
+-            MechanicSlot[] old = mechanicSnapshot;
++            MechanicSlot[] previousMechanics = mechanicSnapshot;
+             mechanics.Clear();
+             skills.Clear();
+             RefreshSnapshot();
+-            foreach (MechanicSlot slot in old) { slot.runtime?.Dispose(); slot.runtime = null; }
+-            usedAirSkill = worldTimerPending = false;
++            foreach (MechanicSlot slot in previousMechanics)
++            {
++                slot.runtime?.Dispose();
++                slot.runtime = null;
++            }
++
++            usedAirSkill = false;
++            worldTimerPending = false;
+             worldDeferrals.Clear();
+             RuntimeReset?.Invoke();
+         }
+@@ -299,7 +468,20 @@ internal void SetGrade(int grade, int maximum)
+         }
+ 
+         internal void SetWorldPending(bool value) => worldTimerPending = value;
+-        internal void PublishWorldStage(int grade) { WorldGrade = grade; WorldStageChanged?.Invoke(grade); Changed?.Invoke(); }
+-        public void SetWorldDeferred(object owner, bool value) { if (value) worldDeferrals.Add(owner); else worldDeferrals.Remove(owner); }
++
++        internal void PublishWorldStage(int grade)
++        {
++            WorldGrade = grade;
++            WorldStageChanged?.Invoke(grade);
++            Changed?.Invoke();
++        }
++
++        public void SetWorldDeferred(object owner, bool value)
++        {
++            if (value)
++                worldDeferrals.Add(owner);
++            else
++                worldDeferrals.Remove(owner);
++        }
+     }
+ }
+diff --git "a/D:\\Workspace\\Unity Stage\\verification\\readability-20261114\\before\\DrunkStatusManager.cs" "b/Assets\\Scripts\\Runtime\\Abilities\\DrunkStatusManager.cs"
+index 7af8571..41cd21a 100644
+--- "a/D:\\Workspace\\Unity Stage\\verification\\readability-20261114\\before\\DrunkStatusManager.cs"	
++++ "b/Assets\\Scripts\\Runtime\\Abilities\\DrunkStatusManager.cs"
+@@ -4,17 +4,26 @@
+ 
+ namespace OverMyDeadBody.Abilities
+ {
+-    public enum DrunkState { Sober = 0, Drunk1 = 1, Drunk2 = 2, Drunk3 = 3 }
++    public enum DrunkState
++    {
++        Sober = 0,
++        Drunk1 = 1,
++        Drunk2 = 2,
++        Drunk3 = 3
++    }
+ 
+     // A per-character facade, or a scene manager with an explicit target. No second grade store.
+     [DefaultExecutionOrder(50), DisallowMultipleComponent]
+     public sealed class DrunkStatusManager : MonoBehaviour
+     {
+-        [Serializable] public sealed class StateEvent : UnityEvent<DrunkState> { }
++        [Serializable]
++        public sealed class StateEvent : UnityEvent<DrunkState> { }
++
+         [SerializeField, Tooltip("Assign a character, or place this component on the character itself.")]
+         private CharacterAbilityController target;
+         [SerializeField] private StateEvent onStateChanged = new();
+         [SerializeField] private StateEvent onWorldStateChanged = new();
++
+         private CharacterAbilityController boundTarget;
+         private DrunkState lastState, lastWorldState;
+ 
+@@ -25,10 +34,16 @@ public sealed class DrunkStatusManager : MonoBehaviour
+         public DrunkState MaximumState => target != null ? (DrunkState)target.MaximumGrade : DrunkState.Sober;
+         public bool IsTransitioning => target != null && target.IsWorldPending;
+         public string LastDenial { get; private set; }
++
+         public event Action<DrunkState> StateChanged;
+         public event Action<DrunkState> WorldStateChanged;
+ 
+-        private void Awake() { if (target == null) target = GetComponent<CharacterAbilityController>(); }
++        private void Awake()
++        {
++            if (target == null)
++                target = GetComponent<CharacterAbilityController>();
++        }
++
+         private void OnEnable() => Subscribe();
+         private void OnDisable() => Unsubscribe();
+ 
+@@ -37,12 +52,16 @@ public void BindTarget(CharacterAbilityController character)
+             Unsubscribe();
+             target = character;
+             LastDenial = null;
+-            if (isActiveAndEnabled) Subscribe();
++            if (isActiveAndEnabled)
++                Subscribe();
+         }
++
+         private void Subscribe()
+         {
+             Unsubscribe();
+-            if (target == null) return;
++            if (target == null)
++                return;
++
+             boundTarget = target;
+             lastState = CurrentState;
+             lastWorldState = WorldState;
+@@ -53,6 +72,7 @@ private void Subscribe()
+             WorldStateChanged?.Invoke(lastWorldState);
+             onWorldStateChanged.Invoke(lastWorldState);
+         }
++
+         private void Unsubscribe()
+         {
+             if (boundTarget != null)
+@@ -60,29 +80,52 @@ private void Unsubscribe()
+                 boundTarget.GradeChanged -= OnGrade;
+                 boundTarget.WorldStageChanged -= OnWorld;
+             }
++
+             boundTarget = null;
+         }
++
+         private void OnGrade(int grade)
+         {
+             var state = (DrunkState)grade;
+-            if (state == lastState) return;
++            if (state == lastState)
++                return;
++
+             lastState = state;
+             StateChanged?.Invoke(state);
+             onStateChanged.Invoke(state);
+         }
++
+         private void OnWorld(int grade)
+         {
+             var state = (DrunkState)grade;
+-            if (state == lastWorldState) return;
++            if (state == lastWorldState)
++                return;
++
+             lastWorldState = state;
+             WorldStateChanged?.Invoke(state);
+             onWorldStateChanged.Invoke(state);
+         }
++
+         public bool TrySetState(DrunkState state)
+         {
+-            if (!Enum.IsDefined(typeof(DrunkState), state)) { LastDenial = "未知的醉態。"; return false; }
+-            if (!isActiveAndEnabled || target == null) { LastDenial = "請先指定角色並啟用醉態管理器。"; return false; }
+-            if (!target.TrySetGrade((int)state)) { LastDenial = target.LastDenial; return false; }
++            if (!Enum.IsDefined(typeof(DrunkState), state))
++            {
++                LastDenial = "未知的醉態。";
++                return false;
++            }
++
++            if (!isActiveAndEnabled || target == null)
++            {
++                LastDenial = "請先指定角色並啟用醉態管理器。";
++                return false;
++            }
++
++            if (!target.TrySetGrade((int)state))
++            {
++                LastDenial = target.LastDenial;
++                return false;
++            }
++
+             LastDenial = null;
+             return true;
+         }
+diff --git "a/D:\\Workspace\\Unity Stage\\verification\\readability-20261114\\before\\SequenceSkillDefinition.cs" "b/Assets\\Scripts\\Runtime\\Abilities\\SequenceSkillDefinition.cs"
+index b60c212..22e2db1 100644
+--- "a/D:\\Workspace\\Unity Stage\\verification\\readability-20261114\\before\\SequenceSkillDefinition.cs"	
++++ "b/Assets\\Scripts\\Runtime\\Abilities\\SequenceSkillDefinition.cs"
+@@ -19,21 +19,38 @@ public SkillActionDefinition[] ActionsForGrade(int grade)
+         {
+             GradeSequence selected = null;
+             foreach (GradeSequence sequence in sequences)
++            {
+                 if (sequence != null && sequence.minimumGrade <= grade &&
+-                    (selected == null || sequence.minimumGrade > selected.minimumGrade)) selected = sequence;
++                    (selected == null || sequence.minimumGrade > selected.minimumGrade))
++                    selected = sequence;
++            }
++
+             return selected?.actions;
+         }
+ 
+         public override bool CanStart(SkillContext context, out string reason)
+         {
+             SkillActionDefinition[] actions = ActionsForGrade(context.Grade);
+-            if (actions == null || actions.Length == 0) { reason = "還不夠醉，或尚未設定這一階的技能。"; return false; }
++            if (actions == null || actions.Length == 0)
++            {
++                reason = "還不夠醉，或尚未設定這一階的技能。";
++                return false;
++            }
++
+             foreach (SkillActionDefinition action in actions)
+-                if (action == null) { reason = "技能缺少動作資產。"; return false; }
++            {
++                if (action == null)
++                {
++                    reason = "技能缺少動作資產。";
++                    return false;
++                }
++            }
++
+             return actions[0].CanStart(context, out reason);
+         }
+ 
+-        public override SkillExecution CreateExecution(SkillContext context) => new Sequence(context, ActionsForGrade(context.Grade));
++        public override SkillExecution CreateExecution(SkillContext context) =>
++            new Sequence(context, ActionsForGrade(context.Grade));
+ 
+         private sealed class Sequence : SkillExecution
+         {
+@@ -42,6 +59,7 @@ private sealed class Sequence : SkillExecution
+             private int index;
+             private SkillExecution current;
+             private bool cancelled;
++
+             public override bool IsComplete => cancelled || index >= actions.Length;
+             public override bool BlocksGradeChange => current?.BlocksGradeChange ?? false;
+ 
+@@ -54,23 +72,39 @@ public Sequence(SkillContext context, SkillActionDefinition[] actions)
+ 
+             private void BeginNext()
+             {
+-                if (index >= actions.Length) return;
+-                if (!actions[index].CanStart(context, out _)) { cancelled = true; return; }
++                if (index >= actions.Length)
++                    return;
++
++                if (!actions[index].CanStart(context, out _))
++                {
++                    cancelled = true;
++                    return;
++                }
++
+                 current = actions[index].CreateExecution(context);
+             }
+ 
+             public override void Tick(float seconds)
+             {
+-                if (IsComplete) return;
++                if (IsComplete)
++                    return;
++
+                 current.Tick(seconds);
+-                if (!current.IsComplete) return;
++                if (!current.IsComplete)
++                    return;
++
+                 current.Dispose();
+                 current = null;
+                 index++;
+                 BeginNext();
+             }
+ 
+-            public override void Dispose() { cancelled = true; current?.Dispose(); current = null; }
++            public override void Dispose()
++            {
++                cancelled = true;
++                current?.Dispose();
++                current = null;
++            }
+         }
+     }
+ }
+diff --git "a/D:\\Workspace\\Unity Stage\\verification\\readability-20261114\\before\\DelayedWorldMechanicDefinition.cs" "b/Assets\\Scripts\\Runtime\\Abilities\\DelayedWorldMechanicDefinition.cs"
+index f4fc09f..7abc588 100644
+--- "a/D:\\Workspace\\Unity Stage\\verification\\readability-20261114\\before\\DelayedWorldMechanicDefinition.cs"	
++++ "b/Assets\\Scripts\\Runtime\\Abilities\\DelayedWorldMechanicDefinition.cs"
+@@ -6,7 +6,9 @@ namespace OverMyDeadBody.Abilities
+     public sealed class DelayedWorldMechanicDefinition : MechanicDefinition
+     {
+         [SerializeField, Min(0f)] private float delaySeconds = 3f;
+-        public override CharacterMechanic CreateRuntime(CharacterAbilityController character) => new Runtime(character, delaySeconds);
++
++        public override CharacterMechanic CreateRuntime(CharacterAbilityController character) =>
++            new Runtime(character, delaySeconds);
+ 
+         private sealed class Runtime : CharacterMechanic
+         {
+@@ -14,29 +16,49 @@ private sealed class Runtime : CharacterMechanic
+             private float remaining;
+             private int target;
+             private bool pending;
+-            public Runtime(CharacterAbilityController character, float delay) : base(character) => this.delay = Mathf.Max(0f, delay);
+-            public override void OnAdded() { Character.GradeChanged += OnGradeChanged; Reset(); }
++
++            public Runtime(CharacterAbilityController character, float delay) : base(character) =>
++                this.delay = Mathf.Max(0f, delay);
++
++            public override void OnAdded()
++            {
++                Character.GradeChanged += OnGradeChanged;
++                Reset();
++            }
++
+             private void OnGradeChanged(int grade)
+             {
+                 target = grade;
+                 remaining = delay;
+                 pending = true;
+                 Character.SetWorldPending(true);
+-                if (delay == 0f) Commit();
++                if (delay == 0f)
++                    Commit();
+             }
++
+             public override void Tick(float seconds)
+             {
+-                if (!pending) return;
++                if (!pending)
++                    return;
++
+                 remaining -= seconds;
+-                if (remaining <= 0.00001f) Commit();
++                if (remaining <= 0.00001f)
++                    Commit();
+             }
++
+             private void Commit()
+             {
+                 pending = false;
+                 Character.SetWorldPending(false);
+                 Character.PublishWorldStage(target);
+             }
+-            public override void Reset() { target = Character.Grade; Commit(); }
++
++            public override void Reset()
++            {
++                target = Character.Grade;
++                Commit();
++            }
++
+             public override void Dispose()
+             {
+                 Character.GradeChanged -= OnGradeChanged;
+diff --git "a/D:\\Workspace\\Unity Stage\\verification\\readability-20261114\\before\\DrunkGradeMechanicDefinition.cs" "b/Assets\\Scripts\\Runtime\\Abilities\\DrunkGradeMechanicDefinition.cs"
+index bac9c5c..1e0bebd 100644
+--- "a/D:\\Workspace\\Unity Stage\\verification\\readability-20261114\\before\\DrunkGradeMechanicDefinition.cs"	
++++ "b/Assets\\Scripts\\Runtime\\Abilities\\DrunkGradeMechanicDefinition.cs"
+@@ -9,32 +9,59 @@ public sealed class DrunkGradeMechanicDefinition : MechanicDefinition
+         [SerializeField, Range(0, 3)] private int initialGrade;
+         [SerializeField] private string increaseAction = "Drink";
+         [SerializeField] private string decreaseAction = "Sober";
+-        public override CharacterMechanic CreateRuntime(CharacterAbilityController character) => new Runtime(character, this);
++
++        public override CharacterMechanic CreateRuntime(CharacterAbilityController character) =>
++            new Runtime(character, this);
+ 
+         private sealed class Runtime : CharacterMechanic, ICharacterGradeControl
+         {
+             private readonly DrunkGradeMechanicDefinition data;
+-            public Runtime(CharacterAbilityController character, DrunkGradeMechanicDefinition data) : base(character) => this.data = data;
++
++            public Runtime(CharacterAbilityController character, DrunkGradeMechanicDefinition data) : base(character) =>
++                this.data = data;
++
+             public override void OnAdded() => Reset();
+             public override void Reset() => Character.SetGrade(data.initialGrade, data.maximumGrade);
++
+             public override bool HandleAction(string action)
+             {
+                 int delta = action == data.increaseAction ? 1 : action == data.decreaseAction ? -1 : 0;
+-                if (delta == 0) return false;
++                if (delta == 0)
++                    return false;
++
+                 int next = Mathf.Clamp(Character.Grade + delta, 0, data.maximumGrade);
+                 TrySetGrade(next, out _);
+                 return true;
+             }
++
+             public bool TrySetGrade(int grade, out string reason)
+             {
+                 reason = null;
+-                if (grade < 0 || grade > data.maximumGrade) { reason = "醉階超過目前開放的範圍。"; return false; }
+-                if (grade == Character.Grade) return true;
+-                if (Character.IsGradeChangeBlocked) { reason = "目前的技能動作尚未允許切換醉階。"; return false; }
+-                if (Character.IsWorldPending) { reason = "請等待世界切換與延後出現的地形。"; return false; }
++                if (grade < 0 || grade > data.maximumGrade)
++                {
++                    reason = "醉階超過目前開放的範圍。";
++                    return false;
++                }
++
++                if (grade == Character.Grade)
++                    return true;
++
++                if (Character.IsGradeChangeBlocked)
++                {
++                    reason = "目前的技能動作尚未允許切換醉階。";
++                    return false;
++                }
++
++                if (Character.IsWorldPending)
++                {
++                    reason = "請等待世界切換與延後出現的地形。";
++                    return false;
++                }
++
+                 Character.SetGrade(grade, data.maximumGrade);
+                 return true;
+             }
++
+             public override void Dispose() => Character.SetGrade(0, 0);
+         }
+     }
+diff --git "a/D:\\Workspace\\Unity Stage\\verification\\readability-20261114\\before\\CharacterAbilityVerification.cs" "b/Assets\\Scripts\\Editor\\CharacterAbilityVerification.cs"
+index 58b3d05..50c4800 100644
+--- "a/D:\\Workspace\\Unity Stage\\verification\\readability-20261114\\before\\CharacterAbilityVerification.cs"	
++++ "b/Assets\\Scripts\\Editor\\CharacterAbilityVerification.cs"
+@@ -44,6 +44,16 @@ private static void RunRequested()
+         }
+         [Serializable] private sealed class Report { public bool passed; public string message; }
+ 
++        // Batch startup can have an untitled scene, which cannot host an additive test scene.
++        public static void RunBatch()
++        {
++            if (!Application.isBatchMode)
++                throw new InvalidOperationException("Use the menu command outside batch mode to preserve open scenes.");
++
++            EditorSceneManager.OpenScene(WebAbilityInstaller.SandboxPath, OpenSceneMode.Single);
++            Debug.Log(Run());
++        }
++
+         [MenuItem("Over My Dead Body/Abilities/Verify Runtime Architecture")]
+         public static string Run()
+         {

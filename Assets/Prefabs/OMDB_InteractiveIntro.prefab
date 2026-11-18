@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2891797123151780620}
   - component: {fileID: 7737711937479509014}
   - component: {fileID: 4044705438003612239}
+  - component: {fileID: 1085184610437921545}
   m_Layer: 0
   m_Name: OMDB_InteractiveIntro
   m_TagString: Untagged
@@ -83,6 +84,8 @@ MonoBehaviour:
       m_Calls: []
   autoplay: 1
   keyboardControl: 1
+  showGameplayPreview: 1
+  openingDialogue: {fileID: 11400000, guid: c8da8fc5afd884a47a321b298f8b6eaa, type: 2}
   walkSpeed: 350
   jumpSpeed: 650
   gravity: 1800
@@ -328,6 +331,20 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1085184610437921545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 45761966798632960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8edbec82c82449299e6d85271470b6b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.CharacterAudioFx
+  profile: {fileID: 11400000, guid: 736dcb21d841d064887ed42dbf34489d, type: 2}
+  sourcePrefab: {fileID: 5756885653321582574, guid: 13bd469fc136ff04aba8cfda7f0ca368, type: 3}
 --- !u!1 &849177246305217721
 GameObject:
   m_ObjectHideFlags: 0
@@ -394,7 +411,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 22ce73191d6ed90429f887176cb10849, type: 3}
+    m_Font: {fileID: 12800000, guid: c7c272ae5b504d24a81116f556d18de4, type: 3}
     m_FontSize: 64
     m_FontStyle: 0
     m_BestFit: 0

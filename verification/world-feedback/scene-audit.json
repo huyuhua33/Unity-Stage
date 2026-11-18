@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "scenes": [
+    {
+      "scene": "Day1",
+      "passed": true,
+      "feedbackCount": 1
+    },
+    {
+      "scene": "Day2",
+      "passed": true,
+      "feedbackCount": 1
+    },
+    {
+      "scene": "Day3",
+      "passed": true,
+      "feedbackCount": 1
+    },
+    {
+      "scene": "JumpPractice",
+      "passed": true,
+      "feedbackCount": 1
+    },
+    {
+      "scene": "SkillSandbox",
+      "passed": true,
+      "feedbackCount": 1
+    }
+  ]
+}

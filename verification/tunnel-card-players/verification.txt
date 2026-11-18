@@ -1,0 +1,17 @@
+PASS
+Exactly one paired encounter exists in D1.
+Encounter binds to the actual stage player.
+Both supplied eight-frame animation sets are assigned.
+Closed tunnel hides the pair and prevents proximity activation.
+The real drinking action is accepted by the active player.
+Opening the drunk-world tunnel reveals the card players.
+Card-playing frames animate while the player remains far away.
+Idle animation loops without starting the escape.
+Passing above the tunnel does not trigger the encounter.
+Passing below the tunnel does not trigger the encounter.
+Player outside the two-unit approach range leaves the pair playing.
+Entering the approach range automatically starts the escape.
+Escape runs once, completes, and hides the pair.
+Leaving and returning does not replay the escape.
+The stage's real respawn event resets the encounter.
+Restart restores the player start and the card-playing encounter.

@@ -92,6 +92,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageOneZone
   kind: 0
+  hazard: 2
   spawn: {fileID: 0}
   checkpointOrder: 1
   nextObjective: 
@@ -423,6 +424,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageOneZone
   kind: 0
+  hazard: 2
   spawn: {fileID: 0}
   checkpointOrder: 1
   nextObjective: 
@@ -792,6 +794,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageOneZone
   kind: 1
+  hazard: 0
   spawn: {fileID: 2079736254477326548}
   checkpointOrder: 2
   nextObjective: 3-2
@@ -922,6 +925,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageOneZone
   kind: 0
+  hazard: 2
   spawn: {fileID: 0}
   checkpointOrder: 1
   nextObjective: 
@@ -3961,6 +3965,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageOneZone
   kind: 0
+  hazard: 2
   spawn: {fileID: 0}
   checkpointOrder: 1
   nextObjective: 

@@ -1,0 +1,27 @@
+# 主角觸電與碎玻璃死亡
+
+共用 `Assets/Prefabs/Runner.prefab` 包含 `CharacterHazardResponse`，五個遊玩場景直接繼承相同設定。這是每個角色自己的受傷狀態，與原本的清醒／酒醉狀態一起運作。
+
+| 碰撞類型 | 主角反應 | 時長 |
+| --- | --- | --- |
+| Electricity | 觸電，包含原素材的骷髏閃現 | 0.88 秒 |
+| BrokenGlass | 踩踏、死亡表情與最後停留動作 | 1.49 秒 |
+| Generic | 沿用其他障礙物原有的立即重生行為 | 即時 |
+
+兩組動畫各使用使用者提供的八張影格，保留 512 × 512 畫布、100 PPU、中央 pivot、影格註冊位置與參考 GIF 的逐格時間，沒有重畫或拉伸。原始檔留在 Import，正式使用圖檔分別在 `Assets/Art/Characters/Protagonist/Electrocute` 與 `GlassDeath`。
+
+`Runner.controller` 的 `Hazard` 整數參數為 0 正常、1 觸電、2 碎玻璃死亡。新增的 `Electrocuted` 與 `Glass Death` 是原生 Animator 狀態；原本走路、待機與空中動畫保留。空中 Any State 轉場只在正常時生效，因此不會蓋過死亡動畫。
+
+受傷時立即中斷技能，暫停 Motor 與 Rigidbody2D 模擬，固定在受傷處播放；醉態操作與技能因相同的角色控制條件而被拒絕。HUD 同時顯示「觸電」或「踩到碎玻璃死亡」。播完才由原本的 LevelProgressController 回到最近檢查點，恢復操作並清除醉度與待處理的世界切換。
+
+同時碰到其他障礙物不會重播或跳過動畫，也不能趁死亡進入出口。R 隨時可以取消動畫並重開；外部重生或停用元件也會取消舊流程，避免恢復後又被延遲重生。
+
+死亡聲音透過共用 `death` FX cue 交給角色的 `CharacterAudioFx`：特殊受傷在反應開始時發出，一般障礙物與跌落由原本的關卡管理器發出。所有遊玩地圖共用音效設定，立即重生不切斷死亡尾音；R 重玩不額外發出死亡事件。詳見 [玩家音效 FX](Audio.md)。
+
+目前已接上第一關七個碎玻璃區與 Day2 十一個電流區；Day3 的碎玻璃與光束也經由同一受傷入口觸發對應狀態。電流只有通電時觸發。醉漢、轉椅與掉落燈管維持 Generic 的既有障礙物反應。
+
+新增障礙物時，在 `Stage One Zone > Hazard` 下選擇 Electricity 或 Broken Glass；Kind 維持 Hazard。使用共用 Runner 即可。其他關卡管理器也能呼叫 `response.TryReact(kind, respawnCallback)`，由自己的重生流程收尾。不要另外改寫技能或醉態鎖定。
+
+**Over My Dead Body > Character > Install Hazard Reactions** 可重新建立動畫與既有場景接線。執行前儲存場景並停止 Play。Day2 與 Day3 建立工具也保留了對應障礙物類型，重建關卡後不會失去分類。
+
+素材來源核對、原始備份、實際碰撞／八影格／技能中斷／檢查點／R 取消／停用清理測試與 Game View 圖片，見 `verification/character-hazards/`。

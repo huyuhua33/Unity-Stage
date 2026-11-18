@@ -1,0 +1,146 @@
+Assets/Scenes/StageOne.unity dirty=False
+01 - Night Office | Transform | prefab=
+01 - Night Office/Backgrounds | Transform | prefab=
+01 - Night Office/Backgrounds/City Skyline | Transform,SpriteRenderer | prefab=
+01 - Night Office/Backgrounds/Office Interior | Transform,SpriteRenderer | prefab=
+01 - Night Office/Backgrounds/West Light Region | Transform,SpriteRenderer | prefab=
+01 - Night Office/Backgrounds/East Light Region | Transform,SpriteRenderer | prefab=
+01 - Night Office/Terrain Sections (40 px Grid) | Transform | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/Office Entry | Transform,SpriteRenderer,BoxCollider2D | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/Office Floor 02 | Transform,SpriteRenderer,BoxCollider2D | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/Office Floor 03 | Transform,SpriteRenderer,BoxCollider2D | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/Raised Pedestal | Transform,SpriteRenderer,BoxCollider2D | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/Office Landing | Transform,SpriteRenderer,BoxCollider2D | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/Broken Ceiling Beam | Transform,SpriteRenderer | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/Service Landing | Transform,SpriteRenderer,BoxCollider2D,BoxCollider2D,BoxCollider2D | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/Between Walkways | Transform,SpriteRenderer,BoxCollider2D | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/Stairwell Approach | Transform,SpriteRenderer,BoxCollider2D | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/Duct Housing | Transform,SpriteRenderer,BoxCollider2D,BoxCollider2D,BoxCollider2D | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/Duct Housing/Duct Cover (Closed) | Transform,SpriteRenderer,BoxCollider2D | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/Elevator Landing | Transform,SpriteRenderer,BoxCollider2D,BoxCollider2D,PlatformEffector2D,BoxCollider2D,BoxCollider2D | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/East Wall | Transform,SpriteRenderer,BoxCollider2D | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/Foundation Trim | Transform,SpriteRenderer | prefab=
+01 - Night Office/Terrain Sections (40 px Grid)/West Boundary | Transform,BoxCollider2D | prefab=
+01 - Night Office/Gameplay Objects | Transform | prefab=
+01 - Night Office/Gameplay Objects/Broken Glass | Transform | prefab=
+01 - Night Office/Gameplay Objects/Broken Glass/Glass 0200 | Transform,SpriteRenderer,BoxCollider2D,StageOneZone | prefab=
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Broken Glass/Glass 0200
+01 - Night Office/Gameplay Objects/Broken Glass/Glass 0440 | Transform,SpriteRenderer,BoxCollider2D,StageOneZone | prefab=
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Broken Glass/Glass 0440
+01 - Night Office/Gameplay Objects/Broken Glass/Glass 0720 | Transform,SpriteRenderer,BoxCollider2D,StageOneZone | prefab=
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Broken Glass/Glass 0720
+01 - Night Office/Gameplay Objects/Broken Glass/Glass 0960 | Transform,SpriteRenderer,BoxCollider2D,StageOneZone | prefab=
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Broken Glass/Glass 0960
+01 - Night Office/Gameplay Objects/Broken Glass/Glass 1440 | Transform,SpriteRenderer,BoxCollider2D,StageOneZone | prefab=
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Broken Glass/Glass 1440
+01 - Night Office/Gameplay Objects/Broken Glass/Glass 3120 | Transform,SpriteRenderer,BoxCollider2D,StageOneZone | prefab=
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Broken Glass/Glass 3120
+01 - Night Office/Gameplay Objects/Broken Glass/Glass 4080 | Transform,SpriteRenderer,BoxCollider2D,StageOneZone | prefab=
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Broken Glass/Glass 4080
+01 - Night Office/Gameplay Objects/Suspended Cartons | Transform | prefab=
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 01 | Transform,BoxCollider2D,PlatformEffector2D,StageBreakaway | prefab=Assets/Prefabs/StageOne/Carton.prefab
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 01
+  visual -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 01/Visual (SpriteRenderer)
+  surfaces.Array.data[0] -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 01 (BoxCollider2D)
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 01/Visual | Transform,SpriteRenderer | prefab=Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 02 | Transform,BoxCollider2D,PlatformEffector2D,StageBreakaway | prefab=Assets/Prefabs/StageOne/Carton.prefab
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 02
+  visual -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 02/Visual (SpriteRenderer)
+  surfaces.Array.data[0] -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 02 (BoxCollider2D)
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 02/Visual | Transform,SpriteRenderer | prefab=Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 03 | Transform,BoxCollider2D,PlatformEffector2D,StageBreakaway | prefab=Assets/Prefabs/StageOne/Carton.prefab
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 03
+  visual -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 03/Visual (SpriteRenderer)
+  surfaces.Array.data[0] -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 03 (BoxCollider2D)
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 03/Visual | Transform,SpriteRenderer | prefab=Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 04 | Transform,BoxCollider2D,PlatformEffector2D,StageBreakaway | prefab=Assets/Prefabs/StageOne/Carton.prefab
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 04
+  visual -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 04/Visual (SpriteRenderer)
+  surfaces.Array.data[0] -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 04 (BoxCollider2D)
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 04/Visual | Transform,SpriteRenderer | prefab=Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 05 | Transform,BoxCollider2D,PlatformEffector2D,StageBreakaway | prefab=Assets/Prefabs/StageOne/Carton.prefab
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 05
+  visual -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 05/Visual (SpriteRenderer)
+  surfaces.Array.data[0] -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 05 (BoxCollider2D)
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 05/Visual | Transform,SpriteRenderer | prefab=Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 06 | Transform,BoxCollider2D,PlatformEffector2D,StageBreakaway | prefab=Assets/Prefabs/StageOne/Carton.prefab
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 06
+  visual -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 06/Visual (SpriteRenderer)
+  surfaces.Array.data[0] -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 06 (BoxCollider2D)
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 06/Visual | Transform,SpriteRenderer | prefab=Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 07 | Transform,BoxCollider2D,PlatformEffector2D,StageBreakaway | prefab=Assets/Prefabs/StageOne/Carton.prefab
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 07
+  visual -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 07/Visual (SpriteRenderer)
+  surfaces.Array.data[0] -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 07 (BoxCollider2D)
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 07/Visual | Transform,SpriteRenderer | prefab=Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 08 | Transform,BoxCollider2D,PlatformEffector2D,StageBreakaway | prefab=Assets/Prefabs/StageOne/Carton.prefab
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 08
+  visual -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 08/Visual (SpriteRenderer)
+  surfaces.Array.data[0] -> 01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 08 (BoxCollider2D)
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 08/Visual | Transform,SpriteRenderer | prefab=Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Breakaway Vent | Transform,PlatformEffector2D,BoxCollider2D,StageBreakaway | prefab=
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Breakaway Vent
+  visual -> 01 - Night Office/Gameplay Objects/Breakaway Vent/Vent Grille (SpriteRenderer)
+  surfaces.Array.data[0] -> 01 - Night Office/Gameplay Objects/Breakaway Vent (BoxCollider2D)
+  onSteppedOn.m_PersistentCalls.m_Calls.Array.data[0].m_Target -> 01 - Night Office/Terrain Sections (40 px Grid)/Duct Housing (SpriteRenderer)
+  onSteppedOn.m_PersistentCalls.m_Calls.Array.data[1].m_Target -> 01 - Night Office/Terrain Sections (40 px Grid)/Duct Housing/Duct Cover (Closed)
+  onReset.m_PersistentCalls.m_Calls.Array.data[0].m_Target -> 01 - Night Office/Terrain Sections (40 px Grid)/Duct Housing (SpriteRenderer)
+  onReset.m_PersistentCalls.m_Calls.Array.data[1].m_Target -> 01 - Night Office/Terrain Sections (40 px Grid)/Duct Housing/Duct Cover (Closed)
+01 - Night Office/Gameplay Objects/Breakaway Vent/Vent Grille | Transform,SpriteRenderer | prefab=
+01 - Night Office/Gameplay Objects/Conveyor West | Transform,BoxCollider2D,PlatformSurface2D | prefab=Assets/Prefabs/StageOne/Conveyor.prefab
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Conveyor West
+01 - Night Office/Gameplay Objects/Conveyor West/Belt Animation | Transform,SpriteRenderer,StageSpriteLoop | prefab=Assets/Prefabs/StageOne/Conveyor.prefab
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Conveyor West/Belt Animation
+01 - Night Office/Gameplay Objects/Conveyor East | Transform,BoxCollider2D,PlatformSurface2D | prefab=Assets/Prefabs/StageOne/Conveyor.prefab
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Conveyor East
+01 - Night Office/Gameplay Objects/Conveyor East/Belt Animation | Transform,SpriteRenderer,StageSpriteLoop | prefab=Assets/Prefabs/StageOne/Conveyor.prefab
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Conveyor East/Belt Animation
+01 - Night Office/Gameplay Objects/Rolling Swivel Chair | Transform,Rigidbody2D,PlatformSurface2D,BoxCollider2D,StageOneZone | prefab=
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Rolling Swivel Chair
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Rolling Swivel Chair
+01 - Night Office/Gameplay Objects/Rolling Swivel Chair/Chair Animation | Transform,SpriteRenderer,StageSpriteLoop | prefab=
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Rolling Swivel Chair/Chair Animation
+01 - Night Office/Gameplay Objects/Stairwell | Transform | prefab=
+01 - Night Office/Gameplay Objects/Stairwell/Lower Stair | Transform,PlatformEffector2D,BoxCollider2D,BoxCollider2D,BoxCollider2D,BoxCollider2D,BoxCollider2D,BoxCollider2D | prefab=Assets/Prefabs/StageOne/Lower Stair.prefab
+01 - Night Office/Gameplay Objects/Stairwell/Lower Stair/Stair Art | Transform,SpriteRenderer | prefab=Assets/Prefabs/StageOne/Lower Stair.prefab
+01 - Night Office/Gameplay Objects/Stairwell/Moving Platform | Transform,Rigidbody2D,PlatformSurface2D,PlatformEffector2D,BoxCollider2D | prefab=Assets/Prefabs/StageOne/Moving Platform.prefab
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Stairwell/Moving Platform
+01 - Night Office/Gameplay Objects/Stairwell/Moving Platform/Platform | Transform,SpriteRenderer | prefab=Assets/Prefabs/StageOne/Moving Platform.prefab
+01 - Night Office/Gameplay Objects/Stairwell/Breakaway Middle Stair | Transform,PlatformEffector2D,BoxCollider2D,BoxCollider2D,BoxCollider2D,BoxCollider2D,StageBreakaway | prefab=Assets/Prefabs/StageOne/Falling Stair.prefab
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Stairwell/Breakaway Middle Stair
+  visual -> 01 - Night Office/Gameplay Objects/Stairwell/Breakaway Middle Stair/Stair Art (SpriteRenderer)
+  surfaces.Array.data[0] -> 01 - Night Office/Gameplay Objects/Stairwell/Breakaway Middle Stair (BoxCollider2D)
+  surfaces.Array.data[1] -> 01 - Night Office/Gameplay Objects/Stairwell/Breakaway Middle Stair (BoxCollider2D)
+  surfaces.Array.data[2] -> 01 - Night Office/Gameplay Objects/Stairwell/Breakaway Middle Stair (BoxCollider2D)
+  surfaces.Array.data[3] -> 01 - Night Office/Gameplay Objects/Stairwell/Breakaway Middle Stair (BoxCollider2D)
+01 - Night Office/Gameplay Objects/Stairwell/Breakaway Middle Stair/Stair Art | Transform,SpriteRenderer | prefab=Assets/Prefabs/StageOne/Falling Stair.prefab
+01 - Night Office/Gameplay Objects/Stairwell/Upper Stair | Transform,PlatformEffector2D,BoxCollider2D,BoxCollider2D,BoxCollider2D | prefab=Assets/Prefabs/StageOne/Upper Stair.prefab
+01 - Night Office/Gameplay Objects/Stairwell/Upper Stair/Stair Art | Transform,SpriteRenderer | prefab=Assets/Prefabs/StageOne/Upper Stair.prefab
+01 - Night Office/Gameplay Objects/Falling Tube Lights | Transform | prefab=
+01 - Night Office/Gameplay Objects/Falling Tube Lights/West Tube | Transform,SpriteRenderer,Rigidbody2D,BoxCollider2D,StageOneZone,StageFallingLight | prefab=
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Falling Tube Lights/West Tube
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Falling Tube Lights/West Tube
+  player -> Runner (PlatformerMotor)
+  backdropGlow -> 01 - Night Office/Backgrounds/West Light Region (SpriteRenderer)
+01 - Night Office/Gameplay Objects/Falling Tube Lights/East Tube | Transform,SpriteRenderer,Rigidbody2D,BoxCollider2D,StageOneZone,StageFallingLight | prefab=
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Falling Tube Lights/East Tube
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Falling Tube Lights/East Tube
+  player -> Runner (PlatformerMotor)
+  backdropGlow -> 01 - Night Office/Backgrounds/East Light Region (SpriteRenderer)
+01 - Night Office/Gameplay Objects/Falling Tube Lights/Elevator Tube | Transform,SpriteRenderer,Rigidbody2D,BoxCollider2D,StageOneZone,StageFallingLight | prefab=
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Falling Tube Lights/Elevator Tube
+  m_GameObject -> 01 - Night Office/Gameplay Objects/Falling Tube Lights/Elevator Tube
+  player -> Runner (PlatformerMotor)
+01 - Night Office/Stage Flow | Transform | prefab=
+01 - Night Office/Stage Flow/Start | Transform | prefab=
+01 - Night Office/Stage Flow/Office Checkpoint | Transform,BoxCollider2D,StageOneZone | prefab=
+  m_GameObject -> 01 - Night Office/Stage Flow/Office Checkpoint
+  spawn -> 01 - Night Office/Stage Flow/Office Checkpoint (Transform)
+01 - Night Office/Stage Flow/Service Checkpoint | Transform,BoxCollider2D,StageOneZone | prefab=
+  m_GameObject -> 01 - Night Office/Stage Flow/Service Checkpoint
+  spawn -> 01 - Night Office/Stage Flow/Service Checkpoint (Transform)
+01 - Night Office/Stage Flow/Stairwell Checkpoint | Transform,BoxCollider2D,StageOneZone | prefab=
+  m_GameObject -> 01 - Night Office/Stage Flow/Stairwell Checkpoint
+  spawn -> 01 - Night Office/Stage Flow/Stairwell Checkpoint (Transform)
+01 - Night Office/Stage Flow/Elevator Exit | Transform,BoxCollider2D,StageOneZone | prefab=
+  m_GameObject -> 01 - Night Office/Stage Flow/Elevator Exit

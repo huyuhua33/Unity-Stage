@@ -1,0 +1,1 @@
+PASS: Seven terrain surfaces are visible, retain their collision, and all scene object references resolve.

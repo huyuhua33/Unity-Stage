@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "scene": "Assets/Scenes/Day3.unity",
+  "rooms": 20,
+  "roomPrefabs": 20,
+  "missingScripts": 0,
+  "buildScenes": [
+    {
+      "path": "Assets/Scenes/Opening.unity",
+      "enabled": true
+    },
+    {
+      "path": "Assets/Scenes/StageOne.unity",
+      "enabled": true
+    },
+    {
+      "path": "Assets/Scenes/Day2.unity",
+      "enabled": true
+    },
+    {
+      "path": "Assets/Scenes/JumpPractice.unity",
+      "enabled": true
+    },
+    {
+      "path": "Assets/Scenes/Day3.unity",
+      "enabled": true
+    }
+  ],
+  "existingAssetSourcesOnly": true
+}

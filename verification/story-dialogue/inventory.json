@@ -1,0 +1,208 @@
+[{
+  "path": "Assets/Scenes/Day1.unity",
+  "actors": [
+    {
+      "name": "Runner",
+      "pos": "(2.75, 2.21, 0.00)"
+    }
+  ],
+  "glass": [
+    {
+      "name": "Broken Glass",
+      "pos": "(0.00, 0.00, 0.00)"
+    },
+    {
+      "name": "Glass 0200",
+      "pos": "(4.06, 0.92, 0.00)"
+    },
+    {
+      "name": "Glass 0440",
+      "pos": "(8.44, 1.02, 0.00)"
+    },
+    {
+      "name": "Glass 0720",
+      "pos": "(12.81, 1.02, 0.00)"
+    },
+    {
+      "name": "Glass 0960",
+      "pos": "(16.56, 1.02, 0.00)"
+    },
+    {
+      "name": "Glass 1440",
+      "pos": "(29.69, 1.02, 0.00)"
+    },
+    {
+      "name": "Glass 3120",
+      "pos": "(49.69, 0.92, 0.00)"
+    },
+    {
+      "name": "Glass 4080",
+      "pos": "(71.56, 1.02, 0.00)"
+    }
+  ],
+  "tunnels": [
+    {
+      "name": "Secret Tunnel Reveal",
+      "pos": "(50.00, 7.50, 0.00)"
+    },
+    {
+      "name": "Tunnel Card Players",
+      "pos": "(52.50, 4.38, -0.10)"
+    }
+  ],
+  "bottles": [],
+  "worlds": [],
+  "npcs": []
+},{
+  "path": "Assets/Scenes/Day2.unity",
+  "actors": [
+    {
+      "name": "Runner",
+      "pos": "(0.92, 2.45, 0.00)"
+    }
+  ],
+  "glass": [],
+  "tunnels": [],
+  "bottles": [
+    {
+      "name": "Beer 01",
+      "pos": "(2.86, 1.11, 0.00)"
+    },
+    {
+      "name": "Beer 02",
+      "pos": "(6.55, 3.64, 0.00)"
+    },
+    {
+      "name": "Beer 03",
+      "pos": "(22.06, 1.09, 0.00)"
+    },
+    {
+      "name": "Beer 04",
+      "pos": "(26.59, 4.34, 0.00)"
+    },
+    {
+      "name": "Beer 05",
+      "pos": "(28.44, 5.56, 0.00)"
+    },
+    {
+      "name": "Beer 06",
+      "pos": "(42.25, 1.20, 0.00)"
+    },
+    {
+      "name": "Beer 07",
+      "pos": "(55.97, 3.08, 0.00)"
+    },
+    {
+      "name": "Beer 08",
+      "pos": "(66.02, 1.20, 0.00)"
+    },
+    {
+      "name": "Beer 09",
+      "pos": "(102.25, 1.19, 0.00)"
+    },
+    {
+      "name": "Beer 10",
+      "pos": "(157.08, 4.33, 0.00)"
+    }
+  ],
+  "worlds": [
+    {
+      "name": "Sober",
+      "pos": "(41.25, 0.00, 0.00)",
+      "content": "Content",
+      "active": true
+    },
+    {
+      "name": "Drunk",
+      "pos": "(41.25, 0.00, 0.00)",
+      "content": "Content",
+      "active": false
+    },
+    {
+      "name": "Sober",
+      "pos": "(60.00, 0.00, 0.00)",
+      "content": "Content",
+      "active": true
+    },
+    {
+      "name": "Drunk",
+      "pos": "(60.00, 0.00, 0.00)",
+      "content": "Content",
+      "active": false
+    },
+    {
+      "name": "Sober",
+      "pos": "(82.50, 0.00, 0.00)",
+      "content": "Content",
+      "active": true
+    },
+    {
+      "name": "Drunk",
+      "pos": "(82.50, 0.00, 0.00)",
+      "content": "Content",
+      "active": false
+    },
+    {
+      "name": "Sober",
+      "pos": "(150.63, 0.00, 0.00)",
+      "content": "Content",
+      "active": true
+    },
+    {
+      "name": "Drunk",
+      "pos": "(150.63, 0.00, 0.00)",
+      "content": "Content",
+      "active": false
+    }
+  ],
+  "npcs": [
+    {
+      "name": "Drunk",
+      "pos": "(41.25, 0.00, 0.00)",
+      "components": [
+        "Transform",
+        "WorldStageObject"
+      ]
+    },
+    {
+      "name": "Drunk",
+      "pos": "(60.00, 0.00, 0.00)",
+      "components": [
+        "Transform",
+        "WorldStageObject"
+      ]
+    },
+    {
+      "name": "Drunk",
+      "pos": "(82.50, 0.00, 0.00)",
+      "components": [
+        "Transform",
+        "WorldStageObject"
+      ]
+    },
+    {
+      "name": "Drunk",
+      "pos": "(95.21, 1.25, 0.00)",
+      "components": [
+        "Transform",
+        "Animator"
+      ]
+    },
+    {
+      "name": "Drunk",
+      "pos": "(150.63, 0.00, 0.00)",
+      "components": [
+        "Transform",
+        "WorldStageObject"
+      ]
+    },
+    {
+      "name": "Amitabha Sister",
+      "pos": "(154.73, 1.25, 0.00)",
+      "components": [
+        "Transform",
+        "Animator"
+      ]
+    }
+  ]
+}]

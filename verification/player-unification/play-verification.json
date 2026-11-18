@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "frameStart": 6081,
+  "frameEnd": 9216,
+  "messages": [
+    "Idle advances through source sprites while grounded.",
+    "Actual movement, left-facing, jump ascent, fall and landing select the expected states.",
+    "Drink and sober animations advance; both hazard animations interrupt actions, lock controls and recover without stale poses.",
+    "One-shot drink completes and returns to locomotion automatically.",
+    "Day1: shared animation driver, per-level grade limit, drink and reset work in Play mode.",
+    "Day2: shared animation driver, per-level grade limit, drink and reset work in Play mode.",
+    "Day3: shared animation driver, per-level grade limit, drink and reset work in Play mode.",
+    "JumpPractice: shared animation driver, per-level grade limit, drink and reset work in Play mode.",
+    "SkillSandbox: shared animation driver, per-level grade limit, drink and reset work in Play mode."
+  ]
+}

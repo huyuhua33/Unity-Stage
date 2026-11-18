@@ -1,0 +1,49 @@
+01 - Night Office -> Assets/Prefabs/StageOne/Assemblies/Night Office.prefab
+01 - Night Office/Backgrounds -> Assets/Prefabs/StageOne/Presentation/Office Backgrounds.prefab
+01 - Night Office/Terrain Sections (40 px Grid)/Office Entry -> Assets/Prefabs/StageOne/Terrain/Office Entry.prefab
+01 - Night Office/Terrain Sections (40 px Grid)/Office Floor 02 -> Assets/Prefabs/StageOne/Terrain/Office Floor 02.prefab
+01 - Night Office/Terrain Sections (40 px Grid)/Office Floor 03 -> Assets/Prefabs/StageOne/Terrain/Office Floor 03.prefab
+01 - Night Office/Terrain Sections (40 px Grid)/Raised Pedestal -> Assets/Prefabs/StageOne/Terrain/Raised Pedestal.prefab
+01 - Night Office/Terrain Sections (40 px Grid)/Office Landing -> Assets/Prefabs/StageOne/Terrain/Office Landing.prefab
+01 - Night Office/Terrain Sections (40 px Grid)/Broken Ceiling Beam -> Assets/Prefabs/StageOne/Terrain/Broken Ceiling Beam.prefab
+01 - Night Office/Terrain Sections (40 px Grid)/Service Landing -> Assets/Prefabs/StageOne/Terrain/Service Landing.prefab
+01 - Night Office/Terrain Sections (40 px Grid)/Between Walkways -> Assets/Prefabs/StageOne/Terrain/Between Walkways.prefab
+01 - Night Office/Terrain Sections (40 px Grid)/Stairwell Approach -> Assets/Prefabs/StageOne/Terrain/Stairwell Approach.prefab
+01 - Night Office/Terrain Sections (40 px Grid)/Duct Housing -> Assets/Prefabs/StageOne/Terrain/Duct Housing.prefab
+01 - Night Office/Terrain Sections (40 px Grid)/Elevator Landing -> Assets/Prefabs/StageOne/Terrain/Elevator Landing.prefab
+01 - Night Office/Terrain Sections (40 px Grid)/East Wall -> Assets/Prefabs/StageOne/Terrain/East Wall.prefab
+01 - Night Office/Terrain Sections (40 px Grid)/Foundation Trim -> Assets/Prefabs/StageOne/Terrain/Foundation Trim.prefab
+01 - Night Office/Terrain Sections (40 px Grid)/West Boundary -> Assets/Prefabs/StageOne/Terrain/West Boundary.prefab
+01 - Night Office/Gameplay Objects/Broken Glass/Glass 0200 -> Assets/Prefabs/StageOne/Hazards/Broken Glass 120.prefab
+01 - Night Office/Gameplay Objects/Broken Glass/Glass 0440 -> Assets/Prefabs/StageOne/Hazards/Broken Glass 200.prefab
+01 - Night Office/Gameplay Objects/Broken Glass/Glass 0720 -> Assets/Prefabs/StageOne/Hazards/Broken Glass 200.prefab
+01 - Night Office/Gameplay Objects/Broken Glass/Glass 0960 -> Assets/Prefabs/StageOne/Hazards/Broken Glass 200.prefab
+01 - Night Office/Gameplay Objects/Broken Glass/Glass 1440 -> Assets/Prefabs/StageOne/Hazards/Broken Glass 920.prefab
+01 - Night Office/Gameplay Objects/Broken Glass/Glass 3120 -> Assets/Prefabs/StageOne/Hazards/Broken Glass 120.prefab
+01 - Night Office/Gameplay Objects/Broken Glass/Glass 4080 -> Assets/Prefabs/StageOne/Hazards/Broken Glass 1000.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 01 -> Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 02 -> Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 03 -> Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 04 -> Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 05 -> Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 06 -> Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 07 -> Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 08 -> Assets/Prefabs/StageOne/Carton.prefab
+01 - Night Office/Gameplay Objects/Breakaway Vent -> Assets/Prefabs/StageOne/Props/Breakaway Vent.prefab
+01 - Night Office/Gameplay Objects/Conveyor West -> Assets/Prefabs/StageOne/Conveyor.prefab
+01 - Night Office/Gameplay Objects/Conveyor East -> Assets/Prefabs/StageOne/Conveyor.prefab
+01 - Night Office/Gameplay Objects/Rolling Swivel Chair -> Assets/Prefabs/StageOne/Props/Rolling Swivel Chair.prefab
+01 - Night Office/Gameplay Objects/Stairwell/Lower Stair -> Assets/Prefabs/StageOne/Lower Stair.prefab
+01 - Night Office/Gameplay Objects/Stairwell/Moving Platform -> Assets/Prefabs/StageOne/Moving Platform.prefab
+01 - Night Office/Gameplay Objects/Stairwell/Breakaway Middle Stair -> Assets/Prefabs/StageOne/Falling Stair.prefab
+01 - Night Office/Gameplay Objects/Stairwell/Upper Stair -> Assets/Prefabs/StageOne/Upper Stair.prefab
+01 - Night Office/Gameplay Objects/Falling Tube Lights/West Tube -> Assets/Prefabs/StageOne/Hazards/Falling Tube Light.prefab
+01 - Night Office/Gameplay Objects/Falling Tube Lights/East Tube -> Assets/Prefabs/StageOne/Hazards/Falling Tube Light.prefab
+01 - Night Office/Gameplay Objects/Falling Tube Lights/Elevator Tube -> Assets/Prefabs/StageOne/Hazards/Falling Tube Light.prefab
+01 - Night Office/Stage Flow/Office Checkpoint -> Assets/Prefabs/StageOne/Flow/Checkpoint.prefab
+01 - Night Office/Stage Flow/Service Checkpoint -> Assets/Prefabs/StageOne/Flow/Checkpoint.prefab
+01 - Night Office/Stage Flow/Stairwell Checkpoint -> Assets/Prefabs/StageOne/Flow/Checkpoint.prefab
+01 - Night Office/Stage Flow/Elevator Exit -> Assets/Prefabs/StageOne/Flow/Elevator Exit.prefab
+Runner -> Assets/Prefabs/Runner.prefab
+Stage HUD -> Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab
+Main Camera -> Assets/Prefabs/StageOne/Presentation/Stage Camera.prefab

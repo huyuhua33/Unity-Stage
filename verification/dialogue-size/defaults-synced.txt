@@ -1,0 +1,1 @@
+Dialogue defaults synced to 64px after Play Mode ended.

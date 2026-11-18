@@ -1,0 +1,28 @@
+namespace OverMyDeadBody
+{
+    public enum GameStage { Intro, Day1, Day2, Day3 }
+
+    public static class GameStages
+    {
+        public static string Path(GameStage stage) => stage switch
+        {
+            GameStage.Intro => "Assets/Scenes/Opening.unity",
+            GameStage.Day1 => "Assets/Scenes/Day1.unity",
+            GameStage.Day2 => "Assets/Scenes/Day2.unity",
+            GameStage.Day3 => "Assets/Scenes/Day3.unity",
+            _ => throw new System.ArgumentOutOfRangeException(nameof(stage))
+        };
+
+        public static string Label(GameStage stage) => stage switch
+        {
+            GameStage.Intro => "Intro / Title",
+            GameStage.Day1 => "D1 · Night Office",
+            GameStage.Day2 => "D2 · Night Street",
+            GameStage.Day3 => "D3",
+            _ => throw new System.ArgumentOutOfRangeException(nameof(stage))
+        };
+
+        public static bool IsGameScene(string path) => path == Path(GameStage.Intro)
+            || path == Path(GameStage.Day1) || path == Path(GameStage.Day2) || path == Path(GameStage.Day3);
+    }
+}

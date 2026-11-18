@@ -1,0 +1,13 @@
+{
+    "passed": true,
+    "checks": [
+        "Player loop advances in Play mode.",
+        "Opening title loads StageOne once, including repeated start requests.",
+        "Day 1 respawn stays in Day 1.",
+        "The real Day 1 elevator trigger loads Day2 with one active player and camera; previous scenes unload.",
+        "Day2's real exit shows its completion banner and completion fires once.",
+        "Restart restores the stage and permits the next completion.",
+        "No runtime errors or exceptions during the sequence."
+    ],
+    "error": ""
+}

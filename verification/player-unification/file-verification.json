@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "scenes": [
+    {
+      "scene": "Day1",
+      "effective_settings_preserved": true,
+      "settings": {
+        "m_Name": "Runner",
+        "m_GravityScale": "2.9",
+        "moveSpeed": "6",
+        "acceleration": "80",
+        "groundJumpSpeed": "12",
+        "airJumpSpeed": "11.5",
+        "coyoteTime": "0.1",
+        "jumpBuffer": "0.12",
+        "m_SortingOrder": "15",
+        "initialLoadout": "fileID: 11400000, guid: 90d9b830173b68744b3f222175e4ca0b, type: 2",
+        "m_LocalPosition.x": "2.75",
+        "m_LocalPosition.y": "2.21",
+        "m_LocalPosition.z": "0"
+      }
+    },
+    {
+      "scene": "Day2",
+      "effective_settings_preserved": true,
+      "settings": {
+        "m_Name": "Runner",
+        "m_GravityScale": "2.9",
+        "moveSpeed": "6",
+        "acceleration": "80",
+        "groundJumpSpeed": "12",
+        "airJumpSpeed": "11.5",
+        "coyoteTime": "0.1",
+        "jumpBuffer": "0.12",
+        "m_SortingOrder": "50",
+        "initialLoadout": "fileID: 11400000, guid: a58a1c7d391c5bc4bad58db70f2d083b, type: 2",
+        "m_LocalPosition.x": "0.92",
+        "m_LocalPosition.y": "2.45",
+        "m_LocalPosition.z": "0"
+      }
+    },
+    {
+      "scene": "Day3",
+      "effective_settings_preserved": true,
+      "settings": {
+        "m_Name": "\"Runner \\xB7 Day3 Body Ability\"",
+        "m_GravityScale": "3.185525",
+        "moveSpeed": "5.78125",
+        "acceleration": "80",
+        "groundJumpSpeed": "10.3125",
+        "airJumpSpeed": "11.5",
+        "coyoteTime": "0.1",
+        "jumpBuffer": "0.12",
+        "m_SortingOrder": "15",
+        "initialLoadout": "fileID: 11400000, guid: a4284d74acb101e40b0222fd00b8f46a, type: 2",
+        "m_LocalPosition.x": "0.9375",
+        "m_LocalPosition.y": "5.77",
+        "m_LocalPosition.z": "0"
+      }
+    },
+    {
+      "scene": "JumpPractice",
+      "effective_settings_preserved": true,
+      "settings": {
+        "m_Name": "Runner",
+        "m_GravityScale": "2.9",
+        "moveSpeed": "6",
+        "acceleration": "80",
+        "groundJumpSpeed": "12",
+        "airJumpSpeed": "11.5",
+        "coyoteTime": "0.1",
+        "jumpBuffer": "0.12",
+        "m_SortingOrder": "15",
+        "initialLoadout": "fileID: 11400000, guid: 90d9b830173b68744b3f222175e4ca0b, type: 2",
+        "m_LocalPosition.x": "-8.5",
+        "m_LocalPosition.y": "-2.81",
+        "m_LocalPosition.z": "0"
+      }
+    },
+    {
+      "scene": "SkillSandbox",
+      "effective_settings_preserved": true,
+      "settings": {
+        "m_Name": "Runner",
+        "m_GravityScale": "3.185525",
+        "moveSpeed": "5.78125",
+        "acceleration": "50",
+        "groundJumpSpeed": "10.3125",
+        "airJumpSpeed": "11.5",
+        "coyoteTime": "0.1",
+        "jumpBuffer": "0.12",
+        "m_SortingOrder": "15",
+        "initialLoadout": "fileID: 11400000, guid: 3346b95016ab55047bc31c42c82a60b7, type: 2",
+        "m_LocalPosition.x": "-8",
+        "m_LocalPosition.y": "1.1",
+        "m_LocalPosition.z": "0"
+      }
+    }
+  ],
+  "unchanged_scenes": [
+    "Day1.unity",
+    "Day3.unity",
+    "IntroDemo.unity",
+    "JumpPractice.unity",
+    "Opening.unity",
+    "SampleScene.unity",
+    "SkillSandbox.unity",
+    "URP2DSceneTemplate.unity"
+  ],
+  "root_components_unchanged": 10,
+  "retired_prefab_references": 0,
+  "opening_sha256": "f0db37ee9239b393c3f1cd8b9664cc41511bcb004b07019bc70bd5d01a26493d"
+}

@@ -1,0 +1,1 @@
+PASS: both native Animators display all eight supplied frames in Play mode; the cyclist rides 3.75 units in each direction, turns to face travel, loops and keeps its road baseline; no runtime errors.

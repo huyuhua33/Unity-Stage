@@ -1,0 +1,274 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d86e62adeeca24491f94da64dbf7df, type: 3}
+  m_Name: DefaultAbilityFx
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.AbilityFxProfile
+  particleMaterial: {fileID: 2100000, guid: 06ed0f1e1cb93144283b374b2f8b8a8f, type: 2}
+  ribbonMaterial: {fileID: 2100000, guid: 0e368b56187867147835d54531f7a646, type: 2}
+  soundOutput: {fileID: 24300002, guid: a7c83e615dac9d04d8415f67191df66b, type: 2}
+  styles:
+  - cue: fart.start
+    color: {r: 0.55, g: 0.9, b: 0.35, a: 1}
+    particles: 18
+    speed: 3
+    lifetime: 0.4
+    size: 0.16
+    directionBias: 1
+    ringRadius: 0.8
+    flowSeconds: 0
+    flowRate: 45
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips:
+    - {fileID: 8300000, guid: b1e768d05f6792b40842bfaa9aa89844, type: 3}
+    - {fileID: 8300000, guid: 57f5e0a526e136b4e8e7925c1174cac2, type: 3}
+    - {fileID: 8300000, guid: 5f05b2d54f12dea4ead9df1ee6149916, type: 3}
+    soundGainDb: -6
+  - cue: throw.lift
+    color: {r: 0.73, g: 0.45, b: 1, a: 1}
+    particles: 12
+    speed: 1.5
+    lifetime: 0.4
+    size: 0.16
+    directionBias: 0
+    ringRadius: 0.9
+    flowSeconds: 0
+    flowRate: 45
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips:
+    - {fileID: 8300000, guid: cc72095e2a675f240b0eb2376163e9aa, type: 3}
+    soundGainDb: -7
+  - cue: throw.release
+    color: {r: 1, g: 0.65, b: 0.23, a: 1}
+    particles: 28
+    speed: 5
+    lifetime: 0.4
+    size: 0.16
+    directionBias: 0.8
+    ringRadius: 1.4
+    flowSeconds: 0
+    flowRate: 45
+    trailSeconds: 0.85
+    afterimageSeconds: 0.5
+    soundClips:
+    - {fileID: 8300000, guid: 6f0963a214c835945bde21d600346043, type: 3}
+    soundGainDb: -6
+  - cue: charge.start
+    color: {r: 0.2, g: 0.85, b: 1, a: 1}
+    particles: 24
+    speed: 3.8
+    lifetime: 0.4
+    size: 0.16
+    directionBias: 1.1
+    ringRadius: 1.2
+    flowSeconds: 0.7
+    flowRate: 45
+    trailSeconds: 0.9
+    afterimageSeconds: 0.7
+    soundClips:
+    - {fileID: 8300000, guid: 2a46d1060c4903b4aa0ea8be43bda839, type: 3}
+    soundGainDb: -6
+  - cue: charge.end
+    color: {r: 0.45, g: 0.9, b: 1, a: 1}
+    particles: 12
+    speed: 3
+    lifetime: 0.3
+    size: 0.16
+    directionBias: 0
+    ringRadius: 0.7
+    flowSeconds: 0
+    flowRate: 45
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips: []
+    soundGainDb: -6
+  - cue: ascend.start
+    color: {r: 0.75, g: 1, b: 0.25, a: 1}
+    particles: 40
+    speed: 5
+    lifetime: 0.6
+    size: 0.22
+    directionBias: 1.4
+    ringRadius: 1.7
+    flowSeconds: 0.45
+    flowRate: 65
+    trailSeconds: 0.55
+    afterimageSeconds: 0.45
+    soundClips:
+    - {fileID: 8300000, guid: ef57cc3132c3fa649a5e2dd85819837f, type: 3}
+    soundGainDb: -6
+  - cue: grade.up
+    color: {r: 0.75, g: 0.45, b: 1, a: 1}
+    particles: 16
+    speed: 2.5
+    lifetime: 0.4
+    size: 0.16
+    directionBias: 0
+    ringRadius: 1.3
+    flowSeconds: 0
+    flowRate: 45
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips: []
+    soundGainDb: -6
+  - cue: grade.down
+    color: {r: 0.35, g: 0.9, b: 0.65, a: 1}
+    particles: 10
+    speed: 1.7
+    lifetime: 0.4
+    size: 0.16
+    directionBias: 0
+    ringRadius: 0.9
+    flowSeconds: 0
+    flowRate: 45
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips: []
+    soundGainDb: -6
+  - cue: world.shift
+    color: {r: 0.8, g: 0.55, b: 1, a: 1}
+    particles: 28
+    speed: 3.5
+    lifetime: 0.6
+    size: 0.16
+    directionBias: 0
+    ringRadius: 2
+    flowSeconds: 0
+    flowRate: 45
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips: []
+    soundGainDb: -6
+  - cue: impact
+    color: {r: 1, g: 0.8, b: 0.3, a: 1}
+    particles: 32
+    speed: 5.5
+    lifetime: 0.4
+    size: 0.2
+    directionBias: 0
+    ringRadius: 1.5
+    flowSeconds: 0
+    flowRate: 45
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips:
+    - {fileID: 8300000, guid: 1bccf44caa80fe849ac2552433380c76, type: 3}
+    - {fileID: 8300000, guid: 6b027340fababf540a0c7d4afedcd869, type: 3}
+    soundGainDb: -7
+  - cue: jump
+    color: {r: 1, g: 1, b: 1, a: 1}
+    particles: 0
+    speed: 0
+    lifetime: 0.4
+    size: 0.16
+    directionBias: 0
+    ringRadius: 0
+    flowSeconds: 0
+    flowRate: 0
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips:
+    - {fileID: 8300000, guid: 09971a529d80a3a4ab89db9ee22b436e, type: 3}
+    - {fileID: 8300000, guid: 1d1fdf7fcf0b8e44a97803a20bd5cde1, type: 3}
+    soundGainDb: -6
+  - cue: jump.air
+    color: {r: 1, g: 1, b: 1, a: 1}
+    particles: 0
+    speed: 0
+    lifetime: 0.4
+    size: 0.16
+    directionBias: 0
+    ringRadius: 0
+    flowSeconds: 0
+    flowRate: 0
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips:
+    - {fileID: 8300000, guid: 09971a529d80a3a4ab89db9ee22b436e, type: 3}
+    - {fileID: 8300000, guid: 1d1fdf7fcf0b8e44a97803a20bd5cde1, type: 3}
+    soundGainDb: -6
+  - cue: land
+    color: {r: 1, g: 1, b: 1, a: 1}
+    particles: 0
+    speed: 0
+    lifetime: 0.4
+    size: 0.16
+    directionBias: 0
+    ringRadius: 0
+    flowSeconds: 0
+    flowRate: 0
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips:
+    - {fileID: 8300000, guid: 0165647ea4f431d44b9b41dc72f223da, type: 3}
+    - {fileID: 8300000, guid: 4ec6a0d02b5878545a99e2118a7c3d7d, type: 3}
+    soundGainDb: -10
+  - cue: body.leave
+    color: {r: 1, g: 1, b: 1, a: 1}
+    particles: 0
+    speed: 0
+    lifetime: 0.4
+    size: 0.16
+    directionBias: 0
+    ringRadius: 0
+    flowSeconds: 0
+    flowRate: 0
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips:
+    - {fileID: 8300000, guid: 753bb34333ae7cb4791f4635479cfff4, type: 3}
+    soundGainDb: -6
+  - cue: body.recall
+    color: {r: 1, g: 1, b: 1, a: 1}
+    particles: 0
+    speed: 0
+    lifetime: 0.4
+    size: 0.16
+    directionBias: 0
+    ringRadius: 0
+    flowSeconds: 0
+    flowRate: 0
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips:
+    - {fileID: 8300000, guid: 187d968ad56271140b3368c9f3b17ed9, type: 3}
+    soundGainDb: -6
+  - cue: death
+    color: {r: 1, g: 1, b: 1, a: 1}
+    particles: 0
+    speed: 0
+    lifetime: 0.4
+    size: 0.16
+    directionBias: 0
+    ringRadius: 0
+    flowSeconds: 0
+    flowRate: 0
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips:
+    - {fileID: 8300000, guid: ee79ff8b765be7b44853ca608d5af385, type: 3}
+    soundGainDb: -3
+  - cue: body.teleport
+    color: {r: 1, g: 0.8, b: 0.3, a: 1}
+    particles: 32
+    speed: 5.5
+    lifetime: 0.4
+    size: 0.2
+    directionBias: 0
+    ringRadius: 1.5
+    flowSeconds: 0
+    flowRate: 0
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips: []
+    soundGainDb: -6

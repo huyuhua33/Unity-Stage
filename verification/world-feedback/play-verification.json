@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "startFrame": 8590,
+  "endFrame": 30358,
+  "report": [
+    {
+      "scene": "Day1",
+      "observerCount": 0,
+      "changed": 0,
+      "contours": 0,
+      "passed": true,
+      "checks": "pending; 3s delay; committed colour/badge; terrain toggles; sober restoration; reset; disable/enable"
+    },
+    {
+      "scene": "Day2",
+      "observerCount": 8,
+      "changed": 8,
+      "contours": 2,
+      "passed": true,
+      "checks": "pending; 3s delay; committed colour/badge; terrain toggles; sober restoration; reset; disable/enable"
+    },
+    {
+      "scene": "Day3",
+      "observerCount": 87,
+      "changed": 87,
+      "contours": 0,
+      "passed": true,
+      "checks": "pending; 3s delay; committed colour/badge; terrain toggles; sober restoration; reset; disable/enable"
+    },
+    {
+      "scene": "JumpPractice",
+      "observerCount": 0,
+      "changed": 0,
+      "contours": 0,
+      "passed": true,
+      "checks": "pending; 3s delay; committed colour/badge; terrain toggles; sober restoration; reset; disable/enable"
+    },
+    {
+      "scene": "SkillSandbox",
+      "observerCount": 1,
+      "changed": 1,
+      "contours": 1,
+      "passed": true,
+      "checks": "pending; 3s delay; committed colour/badge; terrain toggles; sober restoration; reset; disable/enable"
+    },
+    {
+      "scene": "isolated deferred terrain",
+      "passed": true
+    },
+    {
+      "scene": "Day3 queued transitions",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

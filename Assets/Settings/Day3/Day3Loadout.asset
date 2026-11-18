@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 673e96d92d7734c439829d4f4b36f883, type: 3}
+  m_Name: Day3Loadout
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.CharacterLoadout
+  skills:
+  - {fileID: 11400000, guid: edc71448e9ae1ac40bccdcc9aeabae0d, type: 2}
+  - {fileID: 11400000, guid: 39fc5e59a462504418a78c68165e99c1, type: 2}
+  mechanics:
+  - {fileID: 11400000, guid: 04192c59ac9930f4cbea34ff87183a95, type: 2}
+  manageAirJump: 1

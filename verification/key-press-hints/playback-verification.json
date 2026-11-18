@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "loopCount": 2,
+  "samples": [
+    {
+      "time": 0.05,
+      "sprite": "key-press-1",
+      "glyphY": 12.0
+    },
+    {
+      "time": 0.35,
+      "sprite": "key-press-2",
+      "glyphY": 6.0
+    },
+    {
+      "time": 0.45,
+      "sprite": "key-press-3",
+      "glyphY": -8.0
+    },
+    {
+      "time": 0.7,
+      "sprite": "key-press-4",
+      "glyphY": 6.0
+    },
+    {
+      "time": 0.86,
+      "sprite": "key-press-1",
+      "glyphY": 12.0
+    },
+    {
+      "time": 1.16,
+      "sprite": "key-press-2",
+      "glyphY": 6.0
+    },
+    {
+      "time": 1.26,
+      "sprite": "key-press-3",
+      "glyphY": -8.0
+    },
+    {
+      "time": 1.51,
+      "sprite": "key-press-4",
+      "glyphY": 6.0
+    }
+  ]
+}

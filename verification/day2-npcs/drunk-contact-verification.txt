@@ -1,0 +1,4 @@
+PASS
+The static placement anchor is safe when the drunk has moved away; the trigger tracks the animated body.
+Walking into a resting drunk fires one real contact respawn, clears drunkenness and returns to the supported start.
+Contact with the walking drunk follows its current position and restores room 2's checkpoint.

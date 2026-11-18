@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": [
+    "Startup and replay keep the office intro first.",
+    "Title and press-any-key prompt are visible together on the first title frame.",
+    "The title starts lit with no dialogue or blackout.",
+    "The intro animates naturally into the title without starting gameplay.",
+    "Input delay prevents the title from being skipped on entry.",
+    "The existing title flicker continues after its first frame and settles with both title and prompt visible.",
+    "The title waits for input before gameplay.",
+    "Title input starts demo gameplay exactly once.",
+    "Demo gameplay has a visible runner and clears the intro blackout.",
+    "Replay returns to the office intro and hides the title and prompt.",
+    "Title and press-any-key prompt are visible together on the first title frame.",
+    "The title starts lit with no dialogue or blackout.",
+    "Manual dialogue advance finishes the intro at the title with autoplay disabled.",
+    "The full Opening scene plays the intro first.",
+    "Skipping the full intro also shows the title and prompt together immediately.",
+    "Full Opening loads Day1 on title input with one scene and one player."
+  ],
+  "limitation": "Uses public Advance input and live player-loop frames; desktop keyboard and mouse focus are not tested."
+}

@@ -1,0 +1,9 @@
+PASS
+All sixteen saved sprite references resolve after artwork relocation.
+Every frame retains the intended 320-pixels-per-unit scale.
+Playing and escape frames share the twenty-pixel floor pivot.
+Runtime artwork is isolated from the unrelated shared NPC importer.
+The saved StageOne placement remains a connected Prefab instance.
+The saved closed-cover binding resolves.
+The saved stage respawn event targets the placed encounter.
+The StageOne scene is saved and is outside Play mode.

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "startFrame": 6168,
+  "endFrame": 8837,
+  "checks": [
+    "Real player lands on the repaired floor using the existing support collider.",
+    "Drunk world preserves the restored floor and player support.",
+    "Sober world preserves the restored floor and player support.",
+    "Respawn still lands on the repaired floor."
+  ]
+}

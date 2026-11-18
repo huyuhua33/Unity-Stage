@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "requiredCues": [
+    "jump",
+    "jump.air",
+    "fart.start",
+    "throw.lift",
+    "throw.release",
+    "charge.start",
+    "ascend.start",
+    "impact",
+    "body.leave",
+    "body.recall",
+    "death"
+  ],
+  "mixer": "Assets/Settings/CharacterAbilities/PlayerSfx.mixer",
+  "actors": [
+    {
+      "map": "Day1",
+      "player": "Runner",
+      "profile": "Assets/Settings/CharacterAbilities/DefaultAbilityFx.asset",
+      "source": "Assets/Prefabs/Abilities/FX_PlayerAudio.prefab"
+    },
+    {
+      "map": "Day2",
+      "player": "Runner",
+      "profile": "Assets/Settings/CharacterAbilities/DefaultAbilityFx.asset",
+      "source": "Assets/Prefabs/Abilities/FX_PlayerAudio.prefab"
+    },
+    {
+      "map": "Day3",
+      "player": "Runner · Day3 Body Ability",
+      "profile": "Assets/Settings/CharacterAbilities/DefaultAbilityFx.asset",
+      "source": "Assets/Prefabs/Abilities/FX_PlayerAudio.prefab"
+    },
+    {
+      "map": "JumpPractice",
+      "player": "Runner",
+      "profile": "Assets/Settings/CharacterAbilities/DefaultAbilityFx.asset",
+      "source": "Assets/Prefabs/Abilities/FX_PlayerAudio.prefab"
+    },
+    {
+      "map": "SkillSandbox",
+      "player": "Runner",
+      "profile": "Assets/Settings/CharacterAbilities/DefaultAbilityFx.asset",
+      "source": "Assets/Prefabs/Abilities/FX_PlayerAudio.prefab"
+    },
+    {
+      "map": "Opening",
+      "player": "OMDB_InteractiveIntro",
+      "profile": "Assets/Settings/CharacterAbilities/DefaultAbilityFx.asset",
+      "source": "Assets/Prefabs/Abilities/FX_PlayerAudio.prefab"
+    },
+    {
+      "map": "IntroDemo",
+      "player": "OMDB_InteractiveIntro",
+      "profile": "Assets/Settings/CharacterAbilities/DefaultAbilityFx.asset",
+      "source": "Assets/Prefabs/Abilities/FX_PlayerAudio.prefab"
+    }
+  ]
+}

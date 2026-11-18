@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "previousSpriteIdsPreserved": 7,
+  "colliderCount": 3,
+  "colliderValuesPreserved": true,
+  "slice": "(x:2600.00, y:40.00, width:120.00, height:40.00)",
+  "result": "{\"passed\":true,\"coverage\":1.0,\"center\":\"(41.56, 0.94, 0.00)\",\"size\":\"(1.88, 0.63, 0.20)\",\"colliderCount\":3}"
+}

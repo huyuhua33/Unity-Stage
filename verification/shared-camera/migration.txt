@@ -1,0 +1,8 @@
+Day3 | Main Camera | 5 frames | target=Runner
+IntroDemo | Demo Camera | 1 frames | target=fixed
+JumpPractice | Main Camera | 1 frames | target=Runner
+Opening | Demo Camera | 1 frames | target=fixed
+SampleScene | Main Camera | 1 frames | target=fixed
+SkillSandbox | Sandbox Camera | 1 frames | target=fixed
+StageOne | Main Camera | 4 frames | target=Runner
+URP2DSceneTemplate | Main Camera | 1 frames | target=fixed

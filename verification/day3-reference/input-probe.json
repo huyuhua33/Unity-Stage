@@ -1,0 +1,28 @@
+{
+  "passed": false,
+  "immediate": {
+    "Grade": 1,
+    "ActiveSkillId": null,
+    "LastDenial": null,
+    "performed": 0,
+    "enabled": true,
+    "devices": [
+      "Keyboard",
+      "Mouse"
+    ],
+    "bindings": [
+      "<Keyboard>/j",
+      "<Gamepad>/rightShoulder"
+    ],
+    "keys": true
+  },
+  "after": {
+    "Grade": 1,
+    "ActiveSkillId": null,
+    "LastDenial": null,
+    "performed": 0,
+    "BodyCount": 0,
+    "HasAnchor": true,
+    "position": "(6.50, 7.24)"
+  }
+}

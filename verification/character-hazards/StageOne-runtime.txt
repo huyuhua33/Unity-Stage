@@ -1,0 +1,6 @@
+PASS: StageOne
+Real Collider2D contact selects the correct reaction and interrupts the active skill; movement, drinking and skill input are blocked.
+All 8 native Animator frames played for 1.49s, including the final pose; duplicate/generic hits and exit contact cannot bypass the sequence.
+One checkpoint respawn restores movement, physics, normal animation, sober character/world state and HUD.
+R cancels a live reaction immediately; no stale delayed respawn follows.
+Disable/re-enable cleans up the sequence and restores the body; zero runtime errors.

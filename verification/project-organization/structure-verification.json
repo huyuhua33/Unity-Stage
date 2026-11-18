@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "movedScriptGuidsPreserved": 89,
+  "serializedAssetsChecked": 180,
+  "changedSerializedAssets": [
+    "Assets/Scenes/Day2.unity"
+  ],
+  "errors": []
+}

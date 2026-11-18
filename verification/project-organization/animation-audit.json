@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "messages": [
+    "Idle: 3 source frames, 0.60 seconds.",
+    "Run: 8 source frames, 1.12 seconds.",
+    "Air: 8 source frames, 1.12 seconds.",
+    "Fall: 8 source frames, 1.12 seconds.",
+    "Drink: 7 source frames, 0.98 seconds.",
+    "Fart: 8 source frames, 1.04 seconds.",
+    "Electrocuted: 8 source frames, 0.88 seconds.",
+    "Glass Death: 8 source frames, 1.49 seconds."
+  ]
+}

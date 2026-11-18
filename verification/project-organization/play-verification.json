@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "frameStart": 15959,
+  "frameEnd": 19788,
+  "messages": [
+    "Idle advances through source sprites while grounded.",
+    "Actual movement, left-facing, jump ascent, fall and landing select the expected states.",
+    "Grade reduction has no skill animation or launch; grade-one J fart propels without spending grade, rejects airborne reuse and advances sprites; hazards interrupt and recover cleanly.",
+    "One-shot drink completes and returns to locomotion automatically.",
+    "Day1: J uses the shared grade-one fart, preserves grade and leaves no body; animation, grade limit and reset work in Play mode.",
+    "Day2: J uses the shared grade-one fart, preserves grade and leaves no body; animation, grade limit and reset work in Play mode.",
+    "Day3: J uses the shared grade-one fart, preserves grade and leaves no body; animation, grade limit and reset work in Play mode.",
+    "JumpPractice: J uses the shared grade-one fart, preserves grade and leaves no body; animation, grade limit and reset work in Play mode.",
+    "SkillSandbox: J uses the shared grade-one fart, preserves grade and leaves no body; animation, grade limit and reset work in Play mode."
+  ]
+}

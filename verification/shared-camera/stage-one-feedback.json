@@ -1,0 +1,16 @@
+{
+    "passed": true,
+    "checks": [
+        "All 8 scene cartons are connected to the real respawn reset event.",
+        "Chair height 1.600 units; collider scales with its 1.6x root.",
+        "A real top landing arms the carton; jumping away does not cancel it; collision is gone and four fragments appear after 0.18s.",
+        "Carton remains broken beyond three seconds and resets cleanly for retry.",
+        "Stair releases after 0.25s; ten break frames play at 24fps and finish within 0.7s of contact.",
+        "Idle belt carry -4.25 units/s with an overlapping static floor.",
+        "Walking right against belt 1.75 units/s versus 6.00 on ordinary ground.",
+        "Jumping off the belt restores airborne movement.",
+        "Tube and its own middleground region visibly flicker together (10 transitions sampled) before moving.",
+        "Tube falls after the warning, extinguishes its own glow, leaves the other light lit, shatters, and resets cleanly."
+    ],
+    "error": ""
+}

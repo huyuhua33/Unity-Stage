@@ -1,0 +1,1 @@
+PASS: All 87 scene GameObjects belong to Prefab instances; 49 connected instance roots; 16174 authored property values unchanged; no missing scripts or references.

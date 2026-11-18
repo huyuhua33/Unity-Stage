@@ -1,0 +1,12 @@
+{
+  "fontSize": 64,
+  "savedAssets": [
+    "Assets/Prefabs/Presentation/Narrative System.prefab",
+    "Assets/Prefabs/OMDB_InteractiveIntro.prefab",
+    "Assets/Scenes/Day1.unity",
+    "Assets/Scenes/Day2.unity"
+  ],
+  "liveTextsUpdated": 3,
+  "preservedPlayMode": true,
+  "defaultsSyncAfterPlay": true
+}

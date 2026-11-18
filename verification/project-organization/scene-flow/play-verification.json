@@ -1,0 +1,7 @@
+{
+    "passed": false,
+    "checks": [
+        "Normal Play starts the intro automatically and the title waits for input."
+    ],
+    "error": "System.InvalidOperationException: Timed out waiting for load Day1\r\n  at VerifyFourStageFlow.Until (System.Func`1[TResult] condition, System.String label) [0x0002d] in D:\\Workspace\\Unity Stage\\verification\\project-organization\\VerifyFourStageFlow.cs:174 \r\n  at VerifyFourStageFlow.Stage (OverMyDeadBody.GameStage stage) [0x00075] in D:\\Workspace\\Unity Stage\\verification\\project-organization\\VerifyFourStageFlow.cs:159 \r\n  at VerifyFourStageFlow.Run () [0x0036e] in D:\\Workspace\\Unity Stage\\verification\\project-organization\\VerifyFourStageFlow.cs:58 "
+}

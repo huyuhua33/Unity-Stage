@@ -1,0 +1,9 @@
+PASS: All 8 cameras use RoomCameraController; no missing scene scripts, references or level-bounds bindings.
+Scenes\Day3: 5 frame(s), target=Runner
+Scenes\IntroDemo: 1 frame(s), fixed
+Scenes\JumpPractice: 1 frame(s), target=Runner
+Scenes\Opening: 1 frame(s), fixed
+Scenes\SampleScene: 1 frame(s), fixed
+Scenes\SkillSandbox: 1 frame(s), fixed
+Scenes\StageOne: 4 frame(s), target=Runner
+Scenes\URP2DSceneTemplate: 1 frame(s), fixed

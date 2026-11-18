@@ -1,0 +1,22 @@
+[
+  {
+    "timestampUtc": "2026-11-15T13:47:46.0980551Z",
+    "message": "[CharacterHazardVerification] Training Wire: Electricity, contact at (11.88, 3.87)"
+  },
+  {
+    "timestampUtc": "2026-11-15T13:49:02.5517693Z",
+    "message": "[CharacterHazardVerification] Glass 0200: BrokenGlass, contact at (4.60, 0.74)"
+  },
+  {
+    "timestampUtc": "2026-11-15T13:49:45.1185291Z",
+    "message": "[CharacterHazardVerification] Glass (24-25,10): BrokenGlass, contact at (15.56, 5.63)"
+  },
+  {
+    "timestampUtc": "2026-11-15T13:50:25.5973538Z",
+    "message": "[CharacterHazardVerification] Glass (24-25,10): BrokenGlass, contact at (15.35, 5.55)"
+  },
+  {
+    "timestampUtc": "2026-11-15T13:51:39.9042083Z",
+    "message": "[CharacterHazardVerification] Glass 0200: BrokenGlass, contact at (4.60, 1.59)"
+  }
+]

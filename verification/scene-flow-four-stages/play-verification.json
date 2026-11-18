@@ -1,0 +1,14 @@
+{
+    "passed": true,
+    "checks": [
+        "Normal Play starts the intro automatically and the title waits for input.",
+        "A real Input System R key press at the title starts Day1 (the replay key obeys any-key start).",
+        "Day1's real elevator trigger loads Day2; respawn stays in Day1.",
+        "Day2's real street exit loads Day3; each stage has one active player and camera.",
+        "Day3 keeps its completion screen and completion invokes once.",
+        "F1–F4 jump to Intro/D1/D2/D3, including from completion and title screens, with one shortcut controller.",
+        "Stage Launcher can change stage while Play mode is running.",
+        "No runtime errors or exceptions during progression and stage jumps."
+    ],
+    "error": ""
+}

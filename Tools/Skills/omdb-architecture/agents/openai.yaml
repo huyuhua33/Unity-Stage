@@ -1,0 +1,4 @@
+interface:
+  display_name: "OMDB 架構維護"
+  short_description: "檢查並維護本專案的角色、關卡、場景、管理者職責與 Unity 資產參照"
+  default_prompt: "使用 $omdb-architecture 檢查並維護目前專案的角色、關卡與場景架構。"

@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 1435235743547107396}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.0625, z: 0}
+  m_LocalPosition: {x: 0, y: -0.125, z: 0}
   m_LocalScale: {x: 0.9411765, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -114,7 +114,7 @@ MonoBehaviour:
   - {fileID: -8837992013917736788, guid: c17b17bebe9e265439f36c8670297720, type: 3}
   - {fileID: -8570824799425292960, guid: 0fee9f04096ff1346a2e3cc6c107ab8d, type: 3}
   - {fileID: 1823738574679259519, guid: 1ec1a92f17f1c494a8f07df1f8f32033, type: 3}
-  framesPerSecond: 10
+  framesPerSecond: 14
 --- !u!1 &3457919293091733891
 GameObject:
   m_ObjectHideFlags: 0
@@ -207,7 +207,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b1f27825cb6aa146a065ae538698aaf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.PlatformSurface2D
-  beltSpeed: -1.55
+  beltSpeed: -4.25
   travel: {x: 0, y: 0}
   secondsPerLeg: 1.4
   dwellSeconds: 0.5

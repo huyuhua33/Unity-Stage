@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "startFrame": 4478,
+  "endFrame": 7160,
+  "scenes": [
+    {
+      "scene": "Opening",
+      "passed": true,
+      "playingMusicSources": 1,
+      "outputPeak": 0.138648078,
+      "volume": 0.22,
+      "loop": true
+    },
+    {
+      "scene": "IntroDemo",
+      "passed": true,
+      "playingMusicSources": 1,
+      "outputPeak": 0.138648078,
+      "volume": 0.22,
+      "loop": true
+    },
+    {
+      "scene": "Day1",
+      "passed": true,
+      "playingMusicSources": 1,
+      "outputPeak": 0.138648078,
+      "volume": 0.22,
+      "loop": true
+    },
+    {
+      "scene": "Day2",
+      "passed": true,
+      "playingMusicSources": 1,
+      "outputPeak": 0.138648078,
+      "volume": 0.22,
+      "loop": true
+    },
+    {
+      "scene": "Day3",
+      "passed": true,
+      "playingMusicSources": 1,
+      "outputPeak": 0.138648078,
+      "volume": 0.22,
+      "loop": true
+    },
+    {
+      "scene": "JumpPractice",
+      "passed": true,
+      "playingMusicSources": 1,
+      "outputPeak": 0.138648078,
+      "volume": 0.22,
+      "loop": true
+    },
+    {
+      "scene": "SkillSandbox",
+      "passed": true,
+      "playingMusicSources": 1,
+      "outputPeak": 0.138648078,
+      "volume": 0.22,
+      "loop": true
+    }
+  ],
+  "errors": []
+}

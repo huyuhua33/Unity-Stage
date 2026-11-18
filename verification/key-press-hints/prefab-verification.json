@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "clipLength": 0.81,
+  "loop": true,
+  "prefabs": [
+    {
+      "path": "Assets/Prefabs/Presentation/KeyHints/Key Hint Down.prefab",
+      "glyph": "↓",
+      "fontSize": 42,
+      "unscaledTime": true
+    },
+    {
+      "path": "Assets/Prefabs/Presentation/KeyHints/Key Hint Drink.prefab",
+      "glyph": "E",
+      "fontSize": 42,
+      "unscaledTime": true
+    },
+    {
+      "path": "Assets/Prefabs/Presentation/KeyHints/Key Hint Jump.prefab",
+      "glyph": "Space",
+      "fontSize": 23,
+      "unscaledTime": true
+    },
+    {
+      "path": "Assets/Prefabs/Presentation/KeyHints/Key Hint Left.prefab",
+      "glyph": "←",
+      "fontSize": 42,
+      "unscaledTime": true
+    },
+    {
+      "path": "Assets/Prefabs/Presentation/KeyHints/Key Hint Restart.prefab",
+      "glyph": "R",
+      "fontSize": 42,
+      "unscaledTime": true
+    },
+    {
+      "path": "Assets/Prefabs/Presentation/KeyHints/Key Hint Right.prefab",
+      "glyph": "→",
+      "fontSize": 42,
+      "unscaledTime": true
+    },
+    {
+      "path": "Assets/Prefabs/Presentation/KeyHints/Key Hint Skill.prefab",
+      "glyph": "J",
+      "fontSize": 42,
+      "unscaledTime": true
+    },
+    {
+      "path": "Assets/Prefabs/Presentation/KeyHints/Key Hint Sober.prefab",
+      "glyph": "K",
+      "fontSize": 42,
+      "unscaledTime": true
+    },
+    {
+      "path": "Assets/Prefabs/Presentation/KeyHints/Key Hint Up.prefab",
+      "glyph": "↑",
+      "fontSize": 42,
+      "unscaledTime": true
+    },
+    {
+      "path": "Assets/Prefabs/Presentation/KeyHints/UI Key Hint.prefab",
+      "glyph": "E",
+      "fontSize": 42,
+      "unscaledTime": true
+    }
+  ],
+  "scene": "Assets/Scenes/Day2.unity",
+  "playing": false
+}

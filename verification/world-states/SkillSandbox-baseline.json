@@ -1,0 +1,260 @@
+[
+  {
+    "path": "Sandbox Camera",
+    "active": true,
+    "position": "(0.00, 4.00, -10.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "Camera",
+      "RoomCameraController"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Global Light 2D",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "Light2D"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Floor",
+    "active": true,
+    "position": "(0.00, -0.50, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(30.00, 1.00)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Placeholder/white.png",
+        "sprite": "white",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "Low Platform",
+    "active": true,
+    "position": "(-2.00, 2.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.00, 0.50)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Placeholder/white.png",
+        "sprite": "white",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "High Platform",
+    "active": true,
+    "position": "(4.00, 4.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.00, 0.50)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Placeholder/white.png",
+        "sprite": "white",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "Runner",
+    "active": true,
+    "position": "(-8.00, 1.10, 0.00)",
+    "source": "Assets/Prefabs/Runner.prefab",
+    "components": [
+      "Transform",
+      "Rigidbody2D",
+      "CapsuleCollider2D",
+      "PlayerInput",
+      "PlatformerInput",
+      "PlatformerMotor",
+      "CharacterAbilityController",
+      "CharacterAbilityFx",
+      "DrunkStatusManager"
+    ],
+    "fields": [
+      {
+        "type": "CharacterAbilityController",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Abilities.CharacterAbilityController\",\"initialLoadout\":{\"fileID\":11400000,\"guid\":\"3346b95016ab55047bc31c42c82a60b7\",\"type\":2}}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Runner/Visual",
+    "active": true,
+    "position": "(-8.00, 1.17, 0.00)",
+    "source": "Assets/Prefabs/Runner.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator",
+      "RunnerAnimator"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Intro/run_2.png",
+        "sprite": "run_2",
+        "sortingOrder": 15
+      }
+    ]
+  },
+  {
+    "path": "Spawn",
+    "active": true,
+    "position": "(-8.00, 1.10, 0.00)",
+    "source": "",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Breakable Crate",
+    "active": true,
+    "position": "(0.00, 0.70, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "SpriteRenderer",
+      "SkillImpactTarget"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.00, 1.40)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Placeholder/white.png",
+        "sprite": "white",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "Delayed Platform Observer",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "WorldStageObject"
+    ],
+    "fields": [
+      {
+        "type": "WorldStageObject",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Abilities.WorldStageObject\",\"character\":{\"instanceID\":0},\"content\":{\"instanceID\":0},\"minimumGrade\":1,\"maximumGrade\":3}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Delayed Platform Observer/Delayed Platform",
+    "active": false,
+    "position": "(8.00, 2.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.00, 0.50)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Placeholder/white.png",
+        "sprite": "white",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "Sandbox Controls",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "AbilitySandbox"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  }
+]

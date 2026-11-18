@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "Reusable narrative Prefab exists.",
+    "Dialogue uses fixed 80 reference pixels and #FFFFFF.",
+    "Font is the actual imported Naikai SemiBold face without synthetic bold.",
+    "Assets/Settings/Narrative/StreetArrival.asset: valid sequence.",
+    "Assets/Settings/Narrative/StreetArrival.asset: stable dialogue IDs.",
+    "Assets/Settings/Narrative/StreetInspect.asset: valid sequence.",
+    "Assets/Settings/Narrative/StreetInspect.asset: stable dialogue IDs.",
+    "Playable demo scene exists.",
+    "Existing opening Prefab uses the requested typography."
+  ]
+}

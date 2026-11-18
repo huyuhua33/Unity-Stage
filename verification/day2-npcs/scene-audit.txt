@@ -1,0 +1,1 @@
+PASS: two reusable, eight-frame NPC Prefabs at source 130ms timing; one instance each in Day2; all 209 scene objects remain Prefab instances; Drunk has a moving kinematic hazard trigger; cyclist remains ambient; neither has player input/blocking collision; Fart excluded; all 4 Day2 and 10 Day3 pickups use the specified shared Beer sprite.

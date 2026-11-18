@@ -1,0 +1,5 @@
+PASS
+A real glass trigger returns the player to the active checkpoint.
+Falling below the map returns the player to the active checkpoint.
+Moving platform carries the player: platform 1.45, rider 1.54 units.
+Restart exits debug flight and restores normal movement at the start.

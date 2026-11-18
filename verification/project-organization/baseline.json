@@ -1,0 +1,726 @@
+{
+  "moves": [
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/AbilityFxEvent.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Effects/AbilityFxEvent.cs",
+      "guid": "9c06798d3ffaba140b41b0c2bbc82b05",
+      "sha256": "b135cc402f16b4c89f858e828005975780b4cfe9dfe59c9ec8e0de80cd65f485"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/AbilityFxPool.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Effects/AbilityFxPool.cs",
+      "guid": "fd3f982e42ba5b140b8177a19d644ce1",
+      "sha256": "47aafb40c15075532ce0b41b34ffeabde5acf1bea71850b2fd5d04d6abd7974d"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/AbilityFxProfile.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Effects/AbilityFxProfile.cs",
+      "guid": "25d86e62adeeca24491f94da64dbf7df",
+      "sha256": "578f62b04a9df5721cd47dfc4e2bfacbfa15df89da3b53e3fcbcf619f83952e9"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/AbilityPhysics.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/AbilityPhysics.cs",
+      "guid": "2653167d5443aca45b8b2b4a0aa88a09",
+      "sha256": "edd9fa66b76de6c07f0b305139f8763c9132983db69980348ae5bbc4d020347d"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/AbilitySandbox.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Sandbox/AbilitySandbox.cs",
+      "guid": "4377dcf1e56336240954796759d41316",
+      "sha256": "e905bb38e8b7da1a65da07a8297ebda0cc540d0bd14884d3e5a7e73166effb3c"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/AirJumpMechanicDefinition.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/AirJumpMechanicDefinition.cs",
+      "guid": "658a5d290907d8046bc856cfb34a8971",
+      "sha256": "bbe3d437d06e2e696478809a78e975ca41d6841570ce2bd7aad2fb2a9d9fc181"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/AscendActionDefinition.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/AscendActionDefinition.cs",
+      "guid": "1c3e6b375ea1e1c4ba74d70cf0582315",
+      "sha256": "0f161e120298ab1d33d5e5a96502c0725602e146c0e3060dbe726d9c0d40fcdb"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/CharacterAbilityController.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/CharacterAbilityController.cs",
+      "guid": "9dafde3679d276f4db47e801f0abcd5b",
+      "sha256": "9097b924d820c40d7095b649f91a667f8c18aaeb85ce8b012bd53e5aa2722c7a"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/CharacterAbilityFx.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Effects/CharacterAbilityFx.cs",
+      "guid": "e3dafde4788392041835d162da546efc",
+      "sha256": "429908ed8b2a0e183e907b2ad64a038c83d713dcbf9e76150e266d72dbe4a872"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/CharacterLoadout.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/CharacterLoadout.cs",
+      "guid": "673e96d92d7734c439829d4f4b36f883",
+      "sha256": "c33109515e7c5f9e7971170c50ad303f29e13308a0b9e3fcc2943b312dc4426f"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/CharacterStateHud.cs",
+      "new": "Assets/Scripts/Runtime/Presentation/UI/CharacterStateHud.cs",
+      "guid": "50074fd6951f1ca4ab7e02b2f3d1795c",
+      "sha256": "c87733b5f1c109fcb67469718fcaaf044f72ea9aa32afa15a94e51fde41c1ce4"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/ChargeActionDefinition.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/ChargeActionDefinition.cs",
+      "guid": "0ab66329f407bdc479d38843c1eb5825",
+      "sha256": "ceae42d068f23da18ba9d946e4620bd2131f349e6946c68cabeecaf81e8d0ee5"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/DelayedWorldMechanicDefinition.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/DelayedWorldMechanicDefinition.cs",
+      "guid": "4d5d8ccc256e8ef47b48bc12eff93143",
+      "sha256": "6696eb38e2eb71cf81c70dc8c7e79b9e34363f9d003c08695babfd1611f5292e"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/DrunkGradeMechanicDefinition.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/DrunkGradeMechanicDefinition.cs",
+      "guid": "491d583f635144842bd9224ff94439f8",
+      "sha256": "20c1ce38161f255faa0e86f577efbd1aaa53e5d5f8445a8a046500bb077636d6"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/DrunkStatusManager.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/DrunkStatusManager.cs",
+      "guid": "170203a7b74156342af483df4c996a4a",
+      "sha256": "3e3e47bc1da0ce72c6b2788239552ba8555eee7ed68e267e75043e1c1e9fcebd"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/LevelWorldState.cs",
+      "new": "Assets/Scripts/Runtime/World/State/LevelWorldState.cs",
+      "guid": "26f322f83ad714c428e812259d95eb4b",
+      "sha256": "e8ace9748551613a172d1603e69425d5e6c507475bb106043f25d40c66a06f6c"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/MechanicDefinition.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/MechanicDefinition.cs",
+      "guid": "454ab964ff238f746bb79648638130d4",
+      "sha256": "b0c3edb923dda6e5f9df80df5a0dffcba67432b3bc28bd3c6bfc2b4c5dd17e8a"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/SequenceSkillDefinition.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/SequenceSkillDefinition.cs",
+      "guid": "eb784625b085ff043b7fae0a2c958005",
+      "sha256": "3a4951937ee00a47f10e9b20aea9cc1b6394b3e96757f39efb135954caefac99"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/SkillActionDefinition.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/SkillActionDefinition.cs",
+      "guid": "fb0c7da11c719b447be08c3c6677b926",
+      "sha256": "cfc85348818228714d4c91bc382238cae5ec05d9c3cc8354a821fb0a88610a3e"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/SkillDefinition.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/SkillDefinition.cs",
+      "guid": "ba18de41b154ed641a72bfcc15de0893",
+      "sha256": "6b15dd1fbf3ac0ccffa0bf47778e07eaf166c57abbcecc4ff82541604edc1e61"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/SkillImpactTarget.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/SkillImpactTarget.cs",
+      "guid": "0ee08984afa048b41909886f888a5e86",
+      "sha256": "e6690c1cac7bdcffb1e733f5b9969073ed588e9e6c7ce68a50eff201d670e279"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/ThrowActionDefinition.cs",
+      "new": "Assets/Scripts/Runtime/Characters/Abilities/ThrowActionDefinition.cs",
+      "guid": "4e3bccdf45dfb00429e362bd1406272d",
+      "sha256": "103f7b946bf89addef5f960f3da3b6d6fd6ca19101e851ec2e72a27495c35385"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Abilities/WorldStageObject.cs",
+      "new": "Assets/Scripts/Runtime/World/State/WorldStageObject.cs",
+      "guid": "4fe7f512d603f1d46a7d2687c82abc45",
+      "sha256": "fed12fa8a6984462a7aca01e9e498be51fc952ec9eef1e20f00b18b86585add0"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Platformer/CharacterHazardResponse.cs",
+      "new": "Assets/Scripts/Runtime/Characters/CharacterHazardResponse.cs",
+      "guid": "8a672a67438fbee498e5864fcc495866",
+      "sha256": "86567407abfdd3c2b3149b02080d0f1353b20ec2c110e96ad0636a299964b58c"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Platformer/IPlatformSurface.cs",
+      "new": "Assets/Scripts/Runtime/World/Platforms/IPlatformSurface.cs",
+      "guid": "d6746e2e15fd24c47a4d2d48aa77783a",
+      "sha256": "fd89b738e52352903c200bbea624d5cf2b005cfdf19a6aa9428adf4e25e18ede"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Platformer/PlatformerInput.cs",
+      "new": "Assets/Scripts/Runtime/Characters/PlatformerInput.cs",
+      "guid": "25b302dd966d2484c8a4f0f5e5a83726",
+      "sha256": "da45475a746aa525708684350a87f22aa481d1179270fe179321cf2762494307"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Platformer/PlatformerMotor.cs",
+      "new": "Assets/Scripts/Runtime/Characters/PlatformerMotor.cs",
+      "guid": "246ad61d41f2f1947b6b7f77477f9a5e",
+      "sha256": "5b7775ddb58a9acefd391e8e7f68eef7ea3857907a9a3ea0322fe5175740be94"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Platformer/PlatformSurface2D.cs",
+      "new": "Assets/Scripts/Runtime/World/Platforms/PlatformSurface2D.cs",
+      "guid": "6b1f27825cb6aa146a065ae538698aaf",
+      "sha256": "1690170d294fe643e0d64e339eb4fba30224f63f22ac5375f30c05f15320c56e"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Platformer/PracticeGoal.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Practice/PracticeGoal.cs",
+      "guid": "92e262ae9462cc5408729ff0040819d3",
+      "sha256": "f07523692016947b52d178a21163679e2ecb1b23085e44804e349fc647c62619"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Platformer/PracticeRoomManager.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Practice/PracticeRoomManager.cs",
+      "guid": "a9eca5da90ff44f488c1ee9986e219d5",
+      "sha256": "f7f03ca87bed1b2f4089f1704102be3c5eeb5773891116311bdc8ba2a4ad9538"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Platformer/RoomCamera.cs",
+      "new": "Assets/Scripts/Runtime/Compatibility/Cameras/RoomCamera.cs",
+      "guid": "7902c0c7799eb5e4695f28117debe596",
+      "sha256": "7f78a96ab208294b724e52eb1ab6d2f9d928c2b6a85674e9541501554fdbdb68"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Platformer/RunnerAnimator.cs",
+      "new": "Assets/Scripts/Runtime/Characters/RunnerAnimator.cs",
+      "guid": "1a058df4c6f0d6746b7713678a9eac1a",
+      "sha256": "4f5f436b6480b9267bc91215097632f26a329bb15cd3fe35f619ec7391925320"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/StageOne/StageBreakaway.cs",
+      "new": "Assets/Scripts/Runtime/World/Platforms/StageBreakaway.cs",
+      "guid": "9be76fedf38b4564cb1b709eb285245c",
+      "sha256": "2bc32cc4859b1c5dd0fa4841f693606950b06547299469ba64a2a4da676e2e53"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/StageOne/StageFallingLight.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day1/StageFallingLight.cs",
+      "guid": "95e92660c4dae57469f6176ef54b3b54",
+      "sha256": "5136d4080b7f55efbc7caa56b57453f52690fa0d73712d04e99e9517ec0dcd20"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/StageOne/StageFollowCamera.cs",
+      "new": "Assets/Scripts/Runtime/Compatibility/Cameras/StageFollowCamera.cs",
+      "guid": "7aafb4488ed3ad742922a172a850dc74",
+      "sha256": "7f3dfea20eb10cdaafc329b4148cab66c2802b0cce955586bb91e22cd72a5b98"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/StageOne/StageOneProgress.cs",
+      "new": "Assets/Scripts/Runtime/Levels/LevelProgressController.cs",
+      "guid": "035dbf50c417d8c498e2657c0e087b10",
+      "sha256": "4aa038a3a4e06f356d9a4831cfd0387bc55a83cfacf6021098323de01d4d0793"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/StageOne/StageOneZone.cs",
+      "new": "Assets/Scripts/Runtime/World/Triggers/LevelTrigger.cs",
+      "guid": "8c15088e540a3744a94747d6f354e7b1",
+      "sha256": "b7bb361a3c545e49ec508e17d5c2a2196dc6aaf53bf5d3977f8ab21295126ec2"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/StageOne/StageSecretTunnel.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day1/StageSecretTunnel.cs",
+      "guid": "7ef7acb87c4621b4595b4123693fa67f",
+      "sha256": "09a1c46c840e6060e87bb8fb8c1c769b02f61949580ae4201c98bd9f810de0d4"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/StageOne/StageSpriteLoop.cs",
+      "new": "Assets/Scripts/Runtime/Presentation/Animation/StageSpriteLoop.cs",
+      "guid": "6ee0dd4849f7e53428484da0d05fab6c",
+      "sha256": "5c19454a1b3ffcb9bae569b72066f77cfceb0c0cdb47afec6aea62a90da63298"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/StageOne/TunnelCardPlayers.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day1/TunnelCardPlayers.cs",
+      "guid": "278e9eaa3e402004aaeb84ac2145888d",
+      "sha256": "01fa2dfc1cd8ad34ad34c6570e5ea07d5bd01bd37075db93ab08ab1ee864298f"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day2/Day2ElectricHazard.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day2/Day2ElectricHazard.cs",
+      "guid": "f0c46cd4278154d418641c11e6b6b047",
+      "sha256": "e3a456a4a23884c18b8e83661638f6c398ecb83796632908072c7f03e4ff0a9f"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day2/Day2WorldStatus.cs",
+      "new": "Assets/Scripts/Runtime/Compatibility/UI/Day2WorldStatus.cs",
+      "guid": "e3b68afeb46a1764aadcb3441a85c244",
+      "sha256": "5501bec6eb8ffa713684eabcf71c7174acbad3bc965e869385f488126920e21a"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3AnchorBottle.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3AnchorBottle.cs",
+      "guid": "35f49dc7d1b092447a847ebdfc3ef10d",
+      "sha256": "fd9d6409bce1122cffddbff914e8db532e92511a7f27babc41da45e92da58e5e"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3Beam.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3Beam.cs",
+      "guid": "2eedebdf80bb566459b4bbc3b72483a7",
+      "sha256": "a09e4c6ba7409913397536cd2d2c9ce75deb92ef717b720aedf5f3f3c554c18e"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3BodyController.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3BodyController.cs",
+      "guid": "055fe76b6da299345b687d3d046f5ab0",
+      "sha256": "bda46834afb5e0e189ddd7402042a62ab037323927b559157fbc909cc3d9bada"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3BodyPlank.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3BodyPlank.cs",
+      "guid": "bd31fb8e457bd54418efedca57a12b60",
+      "sha256": "ff80e4224cca2ed62cfd1fcee75d2e0094d756b28e7e91b897454e49c983561c"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3BodySkillDefinition.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3BodySkillDefinition.cs",
+      "guid": "b9acacae2becffb4ab0df166074f1ae6",
+      "sha256": "69d2b682c021dc20a4086905fbefff1fe37cc3d9099274d884ebc0c489f660bb"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3Bottle.cs",
+      "new": "Assets/Scripts/Runtime/World/Pickups/Day3Bottle.cs",
+      "guid": "fad40aa46b223134fbe867f0ac0d71a2",
+      "sha256": "760dd57350c2d83eaaeaf52c45bd87b4a0517951bc7457378e3bc1574a2be70d"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3Bounce.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3Bounce.cs",
+      "guid": "a24906ecb662629429da07529ca49ea8",
+      "sha256": "22f637545c0fbeca656cd35132f5dd8da711ce057b3ef8907bdd7fcdadd288e0"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3Circuit.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3Circuit.cs",
+      "guid": "83c9bd6755026974d9c8d02f9f0c6b82",
+      "sha256": "bec71a868f3ad583a1cdca96093c9ccfe2efb76a22bf65dbfa250b4c87d6e370"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3Collectible.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3Collectible.cs",
+      "guid": "bb5fc30846e11dc4f870515a4a7a8cc5",
+      "sha256": "fd6459082f56d920c6fb27ca90bf896bd80d45bb0d288daf5a4c5c37e1be849e"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3Danger.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3Danger.cs",
+      "guid": "19c83102f40d32f4c8092e2a6a892071",
+      "sha256": "0582aa169ef2ca8100ebf26649de25855110e795ac054e763104c2672d43f275"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3Faller.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3Faller.cs",
+      "guid": "cb4a66250c58655458a61de417779d90",
+      "sha256": "607caea20c5b83932abee16094126c5501cfadaa92792e74d53b1e29e5ab7c3f"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3Flame.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3Flame.cs",
+      "guid": "eecd1ba9a66093041aae07312300f4af",
+      "sha256": "403420f3797285b6ad337ab2517b2ebf6281d282a8bafbdd2bf5377bdf35b2fb"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3Hud.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3Hud.cs",
+      "guid": "a65af1e7642423b46a3c596a9bff3b37",
+      "sha256": "9945e7d78b56dc5ca8c406b5b71f49f8a59fd581e3e0618aaa2c5b4422197a95"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3LoopMechanicDefinition.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3LoopMechanicDefinition.cs",
+      "guid": "c680d6c756adda149a73d58e6fa37f50",
+      "sha256": "01b087fcca3691fca323689650c430b6e4ee9a6ec7d09fb519e5a53062791b59"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3Patrol.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3Patrol.cs",
+      "guid": "13766ee0a8ea07f449ac4bf64ece472c",
+      "sha256": "c46b39d80c4b2bb127b8cb24373eea9a0017d45671c46f50a8794f36e9a0c1e9"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3Room.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3Room.cs",
+      "guid": "0f2b0e01716bb4f40977fbb81d18d46b",
+      "sha256": "ccc91e858c3f4b8f6b1812d5fd0aed663a23c648035281d0dc8528f9db1f5f48"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3RoomCamera.cs",
+      "new": "Assets/Scripts/Runtime/Compatibility/Cameras/Day3RoomCamera.cs",
+      "guid": "ce157e93afa53ba45ab6777d0d8f6f0f",
+      "sha256": "698d55de904a1e3f37321188f31d20de395d17fca9e0c4eb738fc94b295987da"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3RoomExit.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3RoomExit.cs",
+      "guid": "5132bf61155d87643bde80db5c177666",
+      "sha256": "be75f0cfccec413da5792a78f7a4b6663cddd4b48a9116912a9c2941a53cc9c6"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3Route.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3Route.cs",
+      "guid": "6dc87475bd344ad4fa6fc12f556f49aa",
+      "sha256": "b11f9648dbf8a63b6ec5c06d1c2ea8b74d4f2da7179aebe41e156e6ed71a100f"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3Sfx.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3Sfx.cs",
+      "guid": "d253b791851a67949a128151adbdccb9",
+      "sha256": "439d80d17e1545cba68f9b8efa470463394dd256a3e92b266c175cb0d70591ca"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3SfxCue.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Day3/Day3SfxCue.cs",
+      "guid": "efc6cb0fb639e7a47a9c1f37ee0d4a28",
+      "sha256": "c6148610811610f0b16d5b17bc8e460c7cf6859980144f548220dc1142d04f74"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Day3/Day3Shuttle.cs",
+      "new": "Assets/Scripts/Runtime/World/Platforms/ShuttlePlatform2D.cs",
+      "guid": "f3d5b3a92c0f09249a55512277a15e24",
+      "sha256": "7d5ffcf2774a88faa4ba750a561d215172c81f65dedf8717a6be39ac885a02d4"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/GameStages.cs",
+      "new": "Assets/Scripts/Runtime/Flow/GameStages.cs",
+      "guid": "275ba6df59958b04e852d6176e3ea09c",
+      "sha256": "61960040e9779ef6c51fced18e032b66817e7851adcb156c5dde52e5de2f34af"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/ILevelBounds.cs",
+      "new": "Assets/Scripts/Runtime/Cameras/ILevelBounds.cs",
+      "guid": "bb613975f0aaa444d9f5cdd5971a32ee",
+      "sha256": "fa1e23c07f853fb45d6b56a3f92458b1f6dea3e462c1a4a13dee00e96080f7c6"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/IntroStage.cs",
+      "new": "Assets/Scripts/Runtime/Stages/Opening/IntroStage.cs",
+      "guid": "138a5ae135f4d094299275b32242a630",
+      "sha256": "ee3a4ed57cc01d83f3ad6fdea253a0eca6cb7e6b374b405d24b697af25689de0"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/ResponsiveBlinkFrame.cs",
+      "new": "Assets/Scripts/Runtime/Presentation/UI/ResponsiveBlinkFrame.cs",
+      "guid": "9712a8b35674d9c44879c36e676f66c2",
+      "sha256": "62b5e6e322905c7dcbb8ad2ee69910c356deac5fa058947402e07243670b0796"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/RoomCameraController.cs",
+      "new": "Assets/Scripts/Runtime/Cameras/RoomCameraController.cs",
+      "guid": "778fa8a5503ff2c448ccab2fe0359671",
+      "sha256": "28b474894e8b7730034c58246e695a597a1f45c463c0c1148a1b2f3259a73e9f"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/SceneFlowManager.cs",
+      "new": "Assets/Scripts/Runtime/Flow/SceneFlowManager.cs",
+      "guid": "58e3c3d39d011534ab4684cbf3dd9d02",
+      "sha256": "008afd60bbff831b7830123c9cb37e7b9a0df717fe4c8cbb9cd32ce558dd37ac"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/StageJumpShortcuts.cs",
+      "new": "Assets/Scripts/Runtime/Debug/StageJumpShortcuts.cs",
+      "guid": "41bffc8ab3fd9ae46ad67bab4e5f1370",
+      "sha256": "f4a8440f2592e49733f4ca21e1bbe58ee537dbb26f18c954fc38085a8026173e"
+    },
+    {
+      "old": "Assets/Scripts/Editor/AbilityPlayVerification.cs",
+      "new": "Assets/Scripts/Editor/Verification/AbilityPlayVerification.cs",
+      "guid": "35e0149bea4f19a4e9dce6c46f0a710f",
+      "sha256": "bcec63884d36eb185ce77e274ead1d3fdf7d04fd97500f32b30a794c9ee918ed"
+    },
+    {
+      "old": "Assets/Scripts/Editor/AbilityPrefabBuilder.cs",
+      "new": "Assets/Scripts/Editor/Abilities/AbilityPrefabBuilder.cs",
+      "guid": "3fe2c190c0ab68744bc87dda395c86d1",
+      "sha256": "ae8d973154b5b2bd7e585a40c1d680abb62691d8bd156c4f65444c77f4ab6a51"
+    },
+    {
+      "old": "Assets/Scripts/Editor/CharacterAbilityControllerEditor.cs",
+      "new": "Assets/Scripts/Editor/Abilities/CharacterAbilityControllerEditor.cs",
+      "guid": "735e20aaac46c2d4bac2f760a035a678",
+      "sha256": "2d0e429b7519fb3a5695113b1d8d49991e24e06fe9ebdb246499265429e931f5"
+    },
+    {
+      "old": "Assets/Scripts/Editor/CharacterAbilityVerification.cs",
+      "new": "Assets/Scripts/Editor/Verification/CharacterAbilityVerification.cs",
+      "guid": "de810b2f53e000041a601c22f06f205f",
+      "sha256": "b72741276c46dffa2a443d97e5de7b6a8fa613e42a0421f818b4ac80ffdf45a9"
+    },
+    {
+      "old": "Assets/Scripts/Editor/CharacterHazardInstaller.cs",
+      "new": "Assets/Scripts/Editor/Characters/CharacterHazardInstaller.cs",
+      "guid": "633ceb94c9a4c9e47bdfa4a532067a5e",
+      "sha256": "275ded25e3e3b652116f24477e4e804c3e9fbc57a204a5740334e138af2d191f"
+    },
+    {
+      "old": "Assets/Scripts/Editor/Day2Builder.cs",
+      "new": "Assets/Scripts/Editor/Stages/Day2Builder.cs",
+      "guid": "36a89104406f6c84a99780604c8cd731",
+      "sha256": "2a7a3af48f469b09f80a906b12771d339b66069c950cff3beb3de606c9293f3b"
+    },
+    {
+      "old": "Assets/Scripts/Editor/Day3ReferenceBuilder.cs",
+      "new": "Assets/Scripts/Editor/Stages/Day3ReferenceBuilder.cs",
+      "guid": "c1cd1d751fa6f92449062b2b73cb2003",
+      "sha256": "1a709f675213189d968f3cd5f01e0462bac7a2167ddedb30d5b1372bf76ef0fe"
+    },
+    {
+      "old": "Assets/Scripts/Editor/DrunkStatusManagerEditor.cs",
+      "new": "Assets/Scripts/Editor/Abilities/DrunkStatusManagerEditor.cs",
+      "guid": "0f50f3b2684b1674298ff4401003be93",
+      "sha256": "ca4d62ae336f8fac132efa4505df3d11c003dcbe0fb94f0f94074029caf23213"
+    },
+    {
+      "old": "Assets/Scripts/Editor/GameFlowInstaller.cs",
+      "new": "Assets/Scripts/Editor/Stages/GameFlowInstaller.cs",
+      "guid": "d427186d08b0ef8478c6db2d1c4b8ef1",
+      "sha256": "bfa116d1bd19549e3f25ac06be9cb4cfba771fc1abf43bfb97a495d825614699"
+    },
+    {
+      "old": "Assets/Scripts/Editor/IntroStageBuilder.cs",
+      "new": "Assets/Scripts/Editor/Stages/IntroStageBuilder.cs",
+      "guid": "8b4f910de1b713d429f38b45722caf2d",
+      "sha256": "525fc0deab213d9d5cc1d0be5acf9f6b6a6a0a9eba9f44c1c3158acd09b5fcb3"
+    },
+    {
+      "old": "Assets/Scripts/Editor/NpcPrefabBuilder.cs",
+      "new": "Assets/Scripts/Editor/Stages/NpcPrefabBuilder.cs",
+      "guid": "5a6e5588249d7c84d8e5aebd19ab62b1",
+      "sha256": "57241b0c840fda355737ee6c29464cc2e2dce5a83fa0746ff305f13294ea59b2"
+    },
+    {
+      "old": "Assets/Scripts/Editor/PresentationVerification.cs",
+      "new": "Assets/Scripts/Editor/Verification/PresentationVerification.cs",
+      "guid": "100a3064fd2744947a722691c256680b",
+      "sha256": "bcdd4f7d3adfc035bbae616ff80c5d43f679d79e6646ed85badfa25749f8f93e"
+    },
+    {
+      "old": "Assets/Scripts/Editor/SharedWorldInstaller.cs",
+      "new": "Assets/Scripts/Editor/Stages/SharedWorldInstaller.cs",
+      "guid": "71868114683287f40b4a72c03f45e2c0",
+      "sha256": "5234d880ae7af46245e045d5b8d1420fd437e634a5e2b62112131319c6e61d16"
+    },
+    {
+      "old": "Assets/Scripts/Editor/StageLauncherWindow.cs",
+      "new": "Assets/Scripts/Editor/Stages/StageLauncherWindow.cs",
+      "guid": "b1428aa57235a05479d2ea32f19f1354",
+      "sha256": "647c31b8b529a852f91521d64eacae0c68a86d5ab3ab5664b96beea11a2b4b4d"
+    },
+    {
+      "old": "Assets/Scripts/Editor/StageOneFeedbackUpdate.cs",
+      "new": "Assets/Scripts/Editor/Stages/StageOneFeedbackUpdate.cs",
+      "guid": "3abcf52b27e4773448468bfb0c66a0de",
+      "sha256": "184d6077d9b96076e153bd6c0a4f60ba7d7077a49c6d1ee524b0dff14831fe9c"
+    },
+    {
+      "old": "Assets/Scripts/Editor/StageOneFeedbackVerification.cs",
+      "new": "Assets/Scripts/Editor/Verification/StageOneFeedbackVerification.cs",
+      "guid": "1e07bf4da47162f4c9265d6f4aabae4b",
+      "sha256": "ed821018c13349bb65456b4a5b047e12d4a8aefa004efda2e0aa8b57ac201a5e"
+    },
+    {
+      "old": "Assets/Scripts/Editor/WebAbilityInstaller.cs",
+      "new": "Assets/Scripts/Editor/Abilities/WebAbilityInstaller.cs",
+      "guid": "ff770d44e11c019429bef3bbbd757f11",
+      "sha256": "699b8b2282b2c79dae0e555b4cf6b7453b1f67c48f425392fc6cbee7fda51e17"
+    },
+    {
+      "old": "Assets/Editor/Day3Importer.cs",
+      "new": "Assets/Scripts/Editor/Stages/Day3Importer.cs",
+      "guid": "f4301d9cb9ba98244888ea42bba9375b",
+      "sha256": "ba44e30c2a3a2ae36788439fb259db40909f24477e005a3be566835e9b63c43c"
+    }
+  ],
+  "serializedAssets": {
+    "Assets/Animation/Runner.controller": "27079ecce1e72b30ed843c777b1d2cc128f17c360be6cd4a70a26c2b4fe5715a",
+    "Assets/Animation/RunnerAir.anim": "05fd25f7c8a6273cc2a28c9c91cfd13ce573026b72dcd709f51ea1d347ef3062",
+    "Assets/Animation/RunnerDrink.anim": "661826110e1302eb77c11b8acd6e36dcf1a26f8e7ce9f5968c44df4b33a93d3d",
+    "Assets/Animation/RunnerFall.anim": "57e44423635606ffe747a5e9d8d7edbbaf4fd9a79e8bb30f6585c79e4f3a7efb",
+    "Assets/Animation/RunnerFart.anim": "b1f517a70c9316b42df79211bce9a18a2e8f756595f24774970ffa657f999e2a",
+    "Assets/Animation/RunnerIdle.anim": "dce16894a834cdf672a103c0d44963e7eca048a6141188c6126179f9804148de",
+    "Assets/Animation/RunnerRun.anim": "876a5c7e7e78e019438739be6639b410f4238c03009361744e07ad556eb43b5e",
+    "Assets/Prefabs/OMDB_InteractiveIntro.prefab": "da268ce7ae35390bc8cc16abe318dbdb3293b41f88e5885d3cebfa9db0ccf68d",
+    "Assets/Prefabs/Runner.prefab": "08bb93c30cbbac8ba820605d0c4fdb2566d095e9abc61c908b284aa08a24afe6",
+    "Assets/Resources/DOTweenSettings.asset": "438b978f9cae855d17f366503059538c1de5b1010252ce34202ce2aa5f7a52a7",
+    "Assets/Scenes/Day1.unity": "927919ffd5c76ec72e0ad4064915a736c5fdd3782ee75f614ac1fb57caa627b9",
+    "Assets/Scenes/Day2.unity": "a34d3942b964a2aa60aa781a492593f19fbd678b120f044f2be1ed3ca7101da5",
+    "Assets/Scenes/Day3.unity": "5c3c26fcbffe3f61b58a14bd596bfc1a916a134ab830e705c21be95c1f1d3591",
+    "Assets/Scenes/IntroDemo.unity": "c3cca56797ac800136f0207bb0300060f9ea4318fb9f06e8212be7573b429c9c",
+    "Assets/Scenes/JumpPractice.unity": "aaff3d8903222ec17a541571d51527d45ad2833be693f0b9ede85ce67a8b4f75",
+    "Assets/Scenes/Opening.unity": "f0db37ee9239b393c3f1cd8b9664cc41511bcb004b07019bc70bd5d01a26493d",
+    "Assets/Scenes/SampleScene.unity": "9e52869c60d8088d6343fcae887ebea14daa7623f647528b03e17f2bf8056f41",
+    "Assets/Scenes/SkillSandbox.unity": "a3148d256eae83934ae0b40f9c780c5184cb518846051233e2c222f6463c4efc",
+    "Assets/Scenes/URP2DSceneTemplate.unity": "f45a27070cfdcf91fb54174f42bb461c229bd9d32ba06ce8b347e242fc83cf61",
+    "Assets/Settings/DefaultVolumeProfile.asset": "cb88ac788e6f2ac42dda3d6bc1593cefaba460e96aeae1b1c8fa7bef3e90e1e7",
+    "Assets/Settings/InputSystem_Actions.inputactions": "c98630889871ae235ff593bf22987252c2a22d1e30960ec6214999219c6dc363",
+    "Assets/Settings/Renderer2D.asset": "900455794d0d788504847c3aa54e03a0374fd3635afa295ed05c2f646f974705",
+    "Assets/Settings/UniversalRenderPipelineGlobalSettings.asset": "c3751397e9023a96dc262960ae2eba8ab0a6f19fdbee3ee4339c4efff8ba93a8",
+    "Assets/Settings/UniversalRP.asset": "d617d04cee2a11732b596d4ed4c5076499d5c0cbdedf8eb53b120bbeca9fa352",
+    "Assets/Settings/CharacterAbilities/AirJump.asset": "c3b234a4fd69788b6b57e7c1cf36471658612ae00528b6dfc6e6a86d17b0fc2b",
+    "Assets/Settings/CharacterAbilities/AscendAction.asset": "f56e09c4f11ce8df970f092f0655a9f68fe1fef336ba12dadc542270cf42c539",
+    "Assets/Settings/CharacterAbilities/ChargeAction.asset": "8a7db9cb65563c2560395bb1045501af1981edcee2caa29f7c997055bf978fda",
+    "Assets/Settings/CharacterAbilities/DefaultAbilityFx.asset": "3cc8b372f1f5c01b8240e71afe544f7d41c365aeb1b12fa8f0dd6aa19de2d4a6",
+    "Assets/Settings/CharacterAbilities/DelayedWorld.asset": "14156d25b50f10b2ea13fa090338d7fe5ea0af328535b8cd3ff526c72f45a602",
+    "Assets/Settings/CharacterAbilities/DrunkGrade.asset": "cb2476ac77effb53f451ac77893959f0290ea70380546dde66b31a70c6738761",
+    "Assets/Settings/CharacterAbilities/DrunkShadow.asset": "33a73c1b80212048763dd639164ce0e7cdeda44e90ecde52138fdcf6684ac560",
+    "Assets/Settings/CharacterAbilities/RunnerLoadout.asset": "e324ea624b30133dfe6571431636a13c83d3a0b3ff6efc888183e0cc2a41ee1a",
+    "Assets/Settings/CharacterAbilities/StandaloneAscend.asset": "f0b8f559f78369ae67e33de1b39f59a9d01b7c9b661966325691587c1f059a73",
+    "Assets/Settings/CharacterAbilities/StandaloneCharge.asset": "112be6f22e02184e26dac25d8e5f83fb97c7fd821cb2001407dc235cc582ea5a",
+    "Assets/Settings/CharacterAbilities/StandaloneThrow.asset": "83faad4e96597834df8e02ac79428da1a853192bd6b2ea6b47f6b23c5d506bc2",
+    "Assets/Settings/CharacterAbilities/ThrowAction.asset": "39ad268e241b3af84d87ac4455a706cdf27723f33c9454e627888406284cfc5a",
+    "Assets/Settings/CharacterAbilities/WebPuzzleLoadout.asset": "2d6bbb492edf59dd12d2c4eaf38760441ee39ce69b2355b5253ae7fe86e94da4",
+    "Assets/Settings/Day2/Day2DrunkGrade.asset": "4296942ca94b4d5c464debeeab8d1e1e61b1fd0b0867d35f2d1331fa424ab506",
+    "Assets/Settings/Day2/Day2Loadout.asset": "b0de1519882ff76e4aa093f2d7823415fb17a961107578a81e00899ba2c2b0b4",
+    "Assets/Settings/Day3/BottleLoop.asset": "404c64363e579ae2bc70f8a357fb868aad0793581d43dca9f8243430208263aa",
+    "Assets/Settings/Day3/Day3Loadout.asset": "edfb1c03fb225754edc91a7c61a900a622ef368c160c732dfa5ffe1ec7ae9122",
+    "Assets/Settings/Day3/LeaveBody.asset": "65ae87533464480295bdad90b016ff502f9e0a7612197911053574910e779f79",
+    "Assets/Prefabs/Abilities/AbilityFx.prefab": "7f66dcf0b1934b73e917303c561087d331b9d0dadf72375f34d752a0c7f1ce07",
+    "Assets/Prefabs/Abilities/Character State HUD.prefab": "8a5765a38b02da6b1bd4b526dd08e9161347ee97b5addd6f4925a6acf19c8561",
+    "Assets/Prefabs/Abilities/DrunkStatusManager.prefab": "88df1de7b33816726b3dcc28880dc3c8af8fbdb231e1c9ccfbee584fa20e2ec0",
+    "Assets/Prefabs/Abilities/FX_Ascend.prefab": "bbe949eef9e6db9d43720138b1df3338bd1b2ee97c020ac9d43cc7bc436e9ddd",
+    "Assets/Prefabs/Abilities/FX_Charge.prefab": "9eedf19ad6f476cce485c7d1373b79375f22fd9193d13422aff4db4146cfc324",
+    "Assets/Prefabs/Abilities/FX_Throw.prefab": "52782bcf67805f8b46d4e36bb7dfd48a5c9a97b0ab2f258705dd607f9bd02925",
+    "Assets/Prefabs/Day3/Anchor Bottle.prefab": "b408abaa83916c2acd757e80d048e9a467c549eef994d8e3bc5758d063f3eb35",
+    "Assets/Prefabs/Day3/Body Platform.prefab": "1cd535587090494c64e97f54923c5f0acb84913f95eb874b3910d76de1943c31",
+    "Assets/Prefabs/Day3/Bottle.prefab": "abf6501953483dfcc9d1fc4cc1783b538ad05952534fd79a4bfe270125b0ebe0",
+    "Assets/Prefabs/Day3/Cart.prefab": "4f3e7127991ed132e82b0e0ad7eb4ee8acc088587567f96f6cd27f1cb83965b1",
+    "Assets/Prefabs/Day3/Crumble Box.prefab": "b601e9361c825811d65f14c192caa9d1147a3009514baf78e0342ce8105e899b",
+    "Assets/Prefabs/Day3/Guard.prefab": "408df8a3b0c8aa9e7ce2a359bb7d490f89750bdb8cb23f1e2181f66081cf4b82",
+    "Assets/Prefabs/Day3/Spawn.prefab": "01ec1d0b8d1d35ad02ffaf6526f4796301dcb72825f4a454ca69118c284b6a06",
+    "Assets/Prefabs/Day3/Swivel Chair.prefab": "0296008ca189db53aaffe89ec4784d95a72b0465978e2cf01107b6c1c742019f",
+    "Assets/Prefabs/NPCs/Amitabha Sister.prefab": "2c34ab66f4f92bf3b612a9f733d62e700e420f790643527042c1573bd2b7fe89",
+    "Assets/Prefabs/NPCs/Drunk.prefab": "da9c394864acdc52b39d1e00c3ceebaf337f0a717814da85774c0c43c83ed4d6",
+    "Assets/Prefabs/NPCs/Tunnel Card Players.prefab": "25e37cd76b4710c4e9106959cf734e992cb4ca757f4f5f190bb9d5557bec96d9",
+    "Assets/Prefabs/StageOne/Carton.prefab": "4429d585dfbb7c45568a303e090db3fc518b7dc7cc2c52433d432f17563dd8b9",
+    "Assets/Prefabs/StageOne/Conveyor.prefab": "29494beea355ca38f353a8f5c6dea53e5f6b17b2e2e62f10ca8a2891dd706653",
+    "Assets/Prefabs/StageOne/Falling Stair.prefab": "8724f52ad45d9a884613327ba55fe8d071a5ff8292ae6be44a712040f7c824c1",
+    "Assets/Prefabs/StageOne/Lower Stair.prefab": "60e00376472cf638deb1be603a371c25d6553b68a32895140290995ac1360fde",
+    "Assets/Prefabs/StageOne/Moving Platform.prefab": "422a80022a2236bc131e5e2a57352e6e5dd41f78a21ed1a2b46cf25efb4a397b",
+    "Assets/Prefabs/StageOne/Upper Stair.prefab": "8ed551a8b1955b5fc2e7685046561489f8e86c68d9e68fc6d895fb533cbe0790",
+    "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab": "430c971ac4d1ea3db9eb0088d66d63236c5489796daa208000cd4da7264d43f1",
+    "Assets/Prefabs/StageOne/Flow/Checkpoint.prefab": "b8fda0f60748d87a5c9c68ab788421f663e9c3d867c68e3a9c3766009d514f2f",
+    "Assets/Prefabs/StageOne/Flow/Elevator Exit.prefab": "28faee7a20c3b9ef05df63a5a7c5f3786b7fc575d80f813eb8996586a24ad69d",
+    "Assets/Prefabs/StageOne/Hazards/Broken Glass 1000.prefab": "6625c059f5e0d50f5a345ecffc57138f5f738585372d440bd7ede6dea61e358b",
+    "Assets/Prefabs/StageOne/Hazards/Broken Glass 120.prefab": "fe3f39bba5db20f0f4369565a47c2b28f8341449df090cabe41842534124a1da",
+    "Assets/Prefabs/StageOne/Hazards/Broken Glass 200.prefab": "a079cd838791edd63022f9ed250f25c9e9676e0c4466c1f69f5cc8dac3c7942e",
+    "Assets/Prefabs/StageOne/Hazards/Broken Glass 920.prefab": "0734ee7c2eb65dc2ef95ff403ad9791909162ead8db9a68a6a854b8b8c320d51",
+    "Assets/Prefabs/StageOne/Hazards/Falling Tube Light.prefab": "dd362ad865569d7c7eb4abfaa1c00814e13b0726ee58bfa6d3bbc3dc0c19dc0a",
+    "Assets/Prefabs/StageOne/Presentation/Office Backgrounds.prefab": "a6a83795d5cc14ad4e160e01e07ea3a07916ad4d7b3905df6da4d2393751b807",
+    "Assets/Prefabs/StageOne/Presentation/Stage Camera.prefab": "a84b6f1b4def46ebc3801f828bc091c0a4515bfb9bd640061bc765e98ef2aaec",
+    "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab": "11d278719389fe52f1e84129a51a94639a33966da1e3fc760b75d46e7c0b9208",
+    "Assets/Prefabs/StageOne/Props/Breakaway Vent.prefab": "ca51dcf5884fbcda1a3b1d38daad5b42ab4d0ce79c87ccbeb07f1e3a13d9557d",
+    "Assets/Prefabs/StageOne/Props/Rolling Swivel Chair.prefab": "c366299206065b67188e671b4d801d2b82cf8e1c340105539f158e300aacbd08",
+    "Assets/Prefabs/StageOne/Terrain/Between Walkways.prefab": "f9bb9b72d2ee2e00fe44eccb7c1ecdc2d71eb38b514b372781e330fba45463d8",
+    "Assets/Prefabs/StageOne/Terrain/Broken Ceiling Beam.prefab": "7d6146ed6dc9d711bafee0d09e392657cdb4c081f8e780d0e447d37f1f287629",
+    "Assets/Prefabs/StageOne/Terrain/Duct Housing.prefab": "dd9ecc051a518f49c91c03ed2bb3d4e8915ee681e5a274185b02a148aaaf0a36",
+    "Assets/Prefabs/StageOne/Terrain/East Wall.prefab": "f39768c146e4c1eb2a806b786f0e2cd79c4ecbd75b23b0d46bc50bf7179c32de",
+    "Assets/Prefabs/StageOne/Terrain/Elevator Landing.prefab": "0479bf2207f37970897f838433916ae76f1256c7622b1ed214b9486ed0914fd7",
+    "Assets/Prefabs/StageOne/Terrain/Foundation Trim.prefab": "6d0c9b9461e983be36126d2697af787a850828ca38336a08cec20a12686f4a13",
+    "Assets/Prefabs/StageOne/Terrain/Office Entry.prefab": "0165f622bf667127f75c49b31fb3bd99c716955fab2815d311eed7b42bbe8500",
+    "Assets/Prefabs/StageOne/Terrain/Office Floor 02.prefab": "543a3febd94c8573b708aa47c80efd9a5d80268fc4238732a5b2b493bb82276a",
+    "Assets/Prefabs/StageOne/Terrain/Office Floor 03.prefab": "2285c4d11cdb58c21f1f8565908d7c93f56767eecc77d3c5a1d7137b2947f362",
+    "Assets/Prefabs/StageOne/Terrain/Office Landing.prefab": "088d39606ba69ada0263461faef1f9c4e2c20c72404d8fbb3ea52f420cec5e98",
+    "Assets/Prefabs/StageOne/Terrain/Raised Pedestal.prefab": "d433cb111de7595767e2aa628d3b0b8f19b16e335fe66dfa0d21b030d2f20e8a",
+    "Assets/Prefabs/StageOne/Terrain/Service Landing.prefab": "15a328f9bcf72baac1c218f13d2fc7e39b53f955c57b36cf68dc9a9f014ffe9b",
+    "Assets/Prefabs/StageOne/Terrain/Stairwell Approach.prefab": "ff1588cb2d2e642eca3cbe79ae35c7e913ad2a54022ce3af4c90562045721730",
+    "Assets/Prefabs/StageOne/Terrain/West Boundary.prefab": "feca9563b8e77bd4c36389c0e48d11140e61499c16d4f147d792d82f5f168790",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-1.prefab": "e1e60dcc977a5c58c4913c3845de84ecb0c773802e67b18e9fb05f51cd28794e",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-10.prefab": "8a290e292dbbabb8f4a05d586c7a19abcc54a91b9be2401aefeb8cfff92c88a6",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-11.prefab": "86a3f5ba33009fbccee3fbfe90839746c91abe267796b8fd55bb23038dde7c68",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-12.prefab": "245000a32a2f4d2b1c002d6005b4af37cf85da9dfea007eba3a172d6fe4b8d53",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-13.prefab": "43dd098720ecae22e18407fca621e7b6976ae12439d23ee2b318e4f41ce47d44",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-14.prefab": "7e6bea6d2068eb5f8f58cebe5e0ba2065f43a8872a713c4755ee0d1d7dcbed55",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-15.prefab": "da4b8d8f15f33638fd8ba2f41ce10a38c391ecd078c7bfd06d5a3658e9fe1ad2",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-16.prefab": "3eea3f52d99cdfa7e32a9f0040cf4f9ad6c6fe9ffd949f5a9ba5feb74a1126fb",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-17.prefab": "45b8acd65e2956ce3274dd5164adef18ff9d1312cbe763ea6cf579c01f1e8799",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-18.prefab": "9f8e4692ac865d313735605c79e1c1851124a94e14341e7bd83eb0d813a769b0",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-19.prefab": "f77263d9910e6171a027fbc0da221f5ea07b047cfcfa2bb839b369c384e427ba",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-2.prefab": "b10e0594b213aff1f9992d78c44706c38211f41a06d8bfbf38b39dadb604dd14",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-20.prefab": "7ab6893c9219ed41be5517691e96168381484a222754f4c6cf4e25ad3db05b1f",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-3.prefab": "50d0562b6ba194155fb5b4946460710cbb4671efb780cd26aad9df71f7ca1fde",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-4.prefab": "58a37c5d341229d54332727563a3149de43279d7dd21c4a4a408d6300df32178",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-5.prefab": "95600dc6698fabe6ae443c760b9fd3937a2c538014409f2ee8af3a89b0d34d41",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-6.prefab": "6a1db12fcc5699121bd1f546a30d21efaf133dc85cec2608484955f3228f2d51",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-7.prefab": "26b11d50a6c69a70f0c260a82a6eb1d216f2424a2b10c5e28609cbdf33913ddc",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-8.prefab": "e679ddf99d2771a8b59ad33d396a1e9ff23cf742a3c5352a6eda3f8f3fdbfb0b",
+    "Assets/Prefabs/Day3/ReferenceRooms/Room L3-9.prefab": "1f81869e77b4ecb6df3c4c2fe108914822fcdd8478daf9261c305bee9748a104",
+    "Assets/Prefabs/Day3/Rooms/Room L3-1.prefab": "eaeac87296c9ff0ff337ef33b2f21a1762aa1f149b3dd6c5e4e08771954d89c3",
+    "Assets/Prefabs/Day3/Rooms/Room L3-2.prefab": "c46d8c7c232134ce9756315163c03a1e366d04bafafafb7b7cb12a6bad3b323b",
+    "Assets/Prefabs/Day3/Rooms/Room L3-3.prefab": "e30585df5c8fda21c5fa604f2ad8ee94292d269e8d07cc270fedc6c9597122aa",
+    "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab": "5f9eefac8d5e24830dbaccbb7b00253a75dcd1779d55024cd1e0f7a9bfa6df66",
+    "Assets/Prefabs/Day3/Rooms/Room L3-5.prefab": "5dd604a1a38b73e98e6bf8856f9ac613011715d3d37c906582e69df57cc4b43c",
+    "Assets/Prefabs/Day2/Assemblies/Night Street.prefab": "5a2065147646c236bc2f8f98cfb72270f11b6c671f1a17f94579b862b77d0936",
+    "Assets/Prefabs/Day2/Flow/Checkpoint.prefab": "f344eb0603fab7b608385bc9344a203c95fbad260616243fd0ad083a056f41a4",
+    "Assets/Prefabs/Day2/Hazards/Cable200.prefab": "7cdf92922b2ea4ff26d7d08c1533491f3e85411515d511a996afc9ca61f365fc",
+    "Assets/Prefabs/Day2/Hazards/Cable320.prefab": "9ecee5c16f0b5c9e08303033b069f79460c85a677f63b819d90a28916dba8093",
+    "Assets/Prefabs/Day2/Hazards/Cable560.prefab": "6f71b1d6e2aa83ae1e74ff0f34b8759b5940e867017354f5a214c800fbf6d93d",
+    "Assets/Prefabs/Day2/Hazards/Cable600.prefab": "633c6b71ddaec224cfc6ded300cd9d7b4798e5369e6cdb56682104db7937b7bf",
+    "Assets/Prefabs/Day2/Hazards/FallenCanopy.prefab": "00464010b192dddaf942befd47c57d237e722d646ab9d4b55064c4340e9d322c",
+    "Assets/Prefabs/Day2/Hazards/FallenSign.prefab": "76cadd93c676bd7df168f9b6d4dc4d4c7409f1365fd604be7e572f016905438f",
+    "Assets/Prefabs/Day2/Hazards/SmallWire.prefab": "b64519f218ed6a19f5997efa12257719c1cfed302558de56bbb2b160c71eabdf",
+    "Assets/Prefabs/Day2/Presentation/Room Camera.prefab": "72b9770a2748ba7ca316ae04dae14e627ddeeb8c9e5359e9bfffab7dcf746815",
+    "Assets/Prefabs/Day2/Presentation/Street HUD.prefab": "979ae2622d27e6fce9ec5e315abafa2131b4743758e9eba78291ebc651bf55be",
+    "Assets/Prefabs/Day2/Props/Beer Pickup.prefab": "6d4a9ab829315e804f1a7c77ddd742f343ff4a62f7c7acbaba9b9e1e6fd441d1",
+    "Assets/Prefabs/Day2/Props/Bridge.prefab": "1f77e4afd14b6a4a43b7d96fa3835ba3b1728442968dfa30d3c26e6fbd7f42a6",
+    "Assets/Prefabs/Day2/Props/Bridge_Approach_Stand.prefab": "3c8ce46731ac1ad954b1acf3ceaff60150c6b4716ff4086d3b19478573291cad",
+    "Assets/Prefabs/Day2/Props/Canopy_Exit_Post.prefab": "1269e73dfa0678d5d651b35d36ef1e814f781136a9650c0a2de054575fbe676e",
+    "Assets/Prefabs/Day2/Props/East_Cabinet.prefab": "a6dc26084fc9d7b0bb6b0ea09cd91f8d8c6665dd17d543b0e965a1c1254ab81b",
+    "Assets/Prefabs/Day2/Props/Final_Cabinet.prefab": "f56c7bfe6154a07f74782464eec33a51cdbd63b2b4811757af1a280edbf3903d",
+    "Assets/Prefabs/Day2/Props/Moving Cart.prefab": "16abe39fd001ee28d25cb53bf84f5c5594ab970dbf7d49ed0efa34f7f1b0d110",
+    "Assets/Prefabs/Day2/Props/Narrow_Cabinet.prefab": "c994e615ca5aef0d8e2db18cc636e1e8044687c0e0db8795efb4fcf86195d833",
+    "Assets/Prefabs/Day2/Props/Shop_Exit_Stand.prefab": "4eba8a90d2ac93e5d25f63cf8619394dd3382aa8055f22a4579bd5d3b772481a",
+    "Assets/Prefabs/Day2/Props/Shop_Small_Stand.prefab": "b38fa002fa36fb55446e96d80d2b4f2c269bc0c80fae2e24f5f853eaab2dd2c7",
+    "Assets/Prefabs/Day2/Props/Sign_Exit_Post.prefab": "563097230176c79e220afca872b7a9704f2cdd93eadbf0e9fbd6ee570ec69287",
+    "Assets/Prefabs/Day2/Props/Training_Left.prefab": "a7e7fef6ed37bb364caf428cfc0015cf4134cec91a7df7c0e7811afefa364737",
+    "Assets/Prefabs/Day2/Props/Training_Right.prefab": "5fff208dc337fd5c7f3ac14370d69f08e1b4dbc340f0413a210417f64fa24ec6",
+    "Assets/Prefabs/Day2/Props/Training_Wire_Stand.prefab": "16c1c8045336a6b4a5990663a3e9b667730afaf40cd8d88710fd4005790dc233",
+    "Assets/Prefabs/Day2/Props/West_Cabinet.prefab": "879be0cfa39ce0112814cab79e3e0bced96f6894fb20455a98e22d4cbb89ff58",
+    "Assets/Prefabs/Day2/Props/Wire_Alley_Stand.prefab": "6aa1f69331ee12c3c7fa0a9a9561c1fa02cc2ae44657fa9270f283a73ad578fa",
+    "Assets/Prefabs/Day2/Rooms/Street 01.prefab": "1c363f694ca36acd22ccec59ca748b12bb3421b62d716a78ed0683af8c152f23",
+    "Assets/Prefabs/Day2/Rooms/Street 02.prefab": "c3c56219d932b59fa05451782afb504f3d81ae90a57e88a19ae2c4eeaec651d5",
+    "Assets/Prefabs/Day2/Rooms/Street 03.prefab": "fb15946deadfee7191a4476f686bf2db3c48db57aa5acf15f0682d3dd8c24bd7",
+    "Assets/Prefabs/Day2/Rooms/Street 04.prefab": "21597f2fc46bfa9c60e915a8af97092fbf8a3e1364bab561d1839af5b6645e68",
+    "Assets/Prefabs/Day2/Rooms/Street 05.prefab": "360a873aac48b67fe23247286b64b420765ca7110b89f05208204ee5a646d06a",
+    "Assets/Prefabs/Day2/Rooms/Street 06.prefab": "91ec50d9a456e28f1516aca76f3d0870257b949726b6d80700786494a6e5edbd",
+    "Assets/Prefabs/Day2/Rooms/Street 07.prefab": "3932e3b7d6e0d6e3bf70ee87826c9a546900720e50a313eeb4e47160cb88e700",
+    "Assets/Prefabs/Day2/Rooms/Street 08.prefab": "23bac04f6f1c03ed11eed02494f3a0e5d0e6746359818b24e1041d9fe0ce8657",
+    "Assets/Prefabs/Day2/Terrain/Changing Bridge.prefab": "e5ae5e03c524771f769fee2389bb9b9ae2bff34d44677df76ed2476c395c485b",
+    "Assets/Prefabs/Day2/Terrain/Last_Lowered_Road.prefab": "523e92d5d31d449ad17276d228669e6399b9a499e753824e2e53d94d85babca6",
+    "Assets/Prefabs/Day2/Terrain/Raised_Wire_Road.prefab": "883b5ac83552b25aa92f6c3f78f7ec0ace30d5355b4e9703d39b82450304d21c",
+    "Assets/Prefabs/Day2/Terrain/Room_01_Ground_1.prefab": "586b728461f44af2bb60b08fbb777df3c4059e488d28200e1434c3e63fbe4059",
+    "Assets/Prefabs/Day2/Terrain/Room_02_Ground_1.prefab": "d81513df29c7cb4ee87a6b535a56a58d09266358dbe560897b4ddb17e197fa53",
+    "Assets/Prefabs/Day2/Terrain/Room_03_Ground_1.prefab": "bb9d73d4985cd0a70c13a9fd3d2b6af947d3df5bbdfe78cd3a0b938764620e02",
+    "Assets/Prefabs/Day2/Terrain/Room_03_Ground_3.prefab": "fe77561a9b15a652aa6d1065b00cb7328eee8fcef2f38f45fc9abadc3c77871c",
+    "Assets/Prefabs/Day2/Terrain/Room_04_Ground_1.prefab": "af3377abfa98fdb9028f06728804538bb92423a38b79fc3bc8804619fee07ab4",
+    "Assets/Prefabs/Day2/Terrain/Room_05_Ground_1.prefab": "eceffffd73170b3fa5aa8a09b8e7907c356379c4af6258492e6973bb27d916d9",
+    "Assets/Prefabs/Day2/Terrain/Room_05_Ground_3.prefab": "c8ea26a1813d2daa9c268904310abd29c1cad58c2229c46601da54212fa15ec9",
+    "Assets/Prefabs/Day2/Terrain/Room_06_Ground_1.prefab": "8f57e3ff7742b8fbc389f73cd85dc25919a0b5bab448ca7c6228f6c697bcac38",
+    "Assets/Prefabs/Day2/Terrain/Room_07_Ground_1.prefab": "df22c5fa553af239a3068167d0af65212a903b5459adda594019f3d88772001c",
+    "Assets/Prefabs/Day2/Terrain/Room_08_Ground_1.prefab": "006a211f78cdf9ac72b63bc25fd75259d336f0ea7831e5fea6a6d59181a4cc87",
+    "Assets/Prefabs/Day2/Terrain/Room_08_Ground_3.prefab": "e8bc650f43aea46a2e12435ebd0e76c57b03b8c042a8d7b4ad9ba7b093408779",
+    "Assets/Prefabs/Day2/Terrain/Shop_Lowered_Road.prefab": "ac520a4077b49874ce8653f9516e3acca5b0685b7ce74cd28b3eab30f6f26ba6",
+    "Assets/Art/Day3/Tiles/Conveyor.asset": "c6e622b6bc6cd47626b6cb96f45420825bc45868ab425e37f7867fe9e6974477",
+    "Assets/Art/Day3/Tiles/Hallucination Art.asset": "7bbb73bf9dd51f652b1325873f34f10f5bc0f7243b593e53bfc091f4b7b41d16",
+    "Assets/Art/Day3/Tiles/OneWay.asset": "c6aadd52ccbf78bc7dba22ded0cbc18496c49cc9b3407df7b7524452ff67fef4",
+    "Assets/Art/Day3/Tiles/Sofa.asset": "51f3efa94665981ea09e9331c50768594c2e52757551e4e596f00aaeb4f55d70",
+    "Assets/Art/Day3/Tiles/Solid.asset": "688c72208282315a493ee1545887a887606b1069fbb2a40fc8aca9aca95a0780",
+    "Assets/Animation/CharacterHazards/Electrocute.anim": "ebff7738444e60f1d5da11668abdba9fac6942493d7781c8520e2c0c3a66b84a",
+    "Assets/Animation/CharacterHazards/GlassDeath.anim": "a348238dbd6ff98055e90e92ef3e3f343cb684975da4dcc058ea8bdfcc6652f4",
+    "Assets/Animation/NPCs/AmitabhaSister.controller": "0896a2b116edc317d64027d6a0484609a067ecfafbde539491a99b51849ed5bc",
+    "Assets/Animation/NPCs/AmitabhaSisterLoop.anim": "36baa84151f544ab6ddeb606679338fc65d22f933da0347fefe2eea156aa106e",
+    "Assets/Animation/NPCs/AmitabhaSpeech.controller": "13da6d2ead2f345456685c47f764b2a8b4a87264ee3cf709a2836ec781fce74c",
+    "Assets/Animation/NPCs/AmitabhaSpeechLoop.anim": "bd4846665ae68190e83441ce100ae07ba2730d21e4e7859929481e8580b4525a",
+    "Assets/Animation/NPCs/Drunk.controller": "1acb21429acb80c5499943f0c4318db85a39cf4e6471ea2460617af238463cc7",
+    "Assets/Animation/NPCs/DrunkLoop.anim": "25611bb36c18204c4dc0b53f5654e4781c2ba3c8a4b77bea20ae1e06070c0db2"
+  },
+  "renames": {
+    "StageOneProgress": "LevelProgressController",
+    "StageOneZone": "LevelTrigger",
+    "Day3Shuttle": "ShuttlePlatform2D"
+  },
+  "originalScene": "Assets/Scenes/Day2.unity"
+}

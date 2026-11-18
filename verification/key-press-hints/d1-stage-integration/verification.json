@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "saved": true,
+  "scene": "Assets/Scenes/Day1.unity",
+  "group": "01 - Night Office/Jump Hints",
+  "stagePrefab": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+  "hintGroupPrefab": "Assets/Prefabs/StageOne/Presentation/Office Jump Hints.prefab",
+  "font": "Assets/Fonts/Naikai/NaikaiFont-Regular.ttf",
+  "mapUnchanged": true,
+  "hints": [
+    {
+      "path": "01 - Night Office/Jump Hints/Jump Hint 01",
+      "glyph": "Space",
+      "font": "Assets/Fonts/Naikai/NaikaiFont-Regular.ttf",
+      "fontSize": 25,
+      "position": [
+        4.47,
+        4.5,
+        0.0
+      ],
+      "linkedPrefab": "Assets/Prefabs/Presentation/KeyHints/Key Hint Jump.prefab",
+      "pressAndLoop": true
+    },
+    {
+      "path": "01 - Night Office/Jump Hints/Jump Hint 02",
+      "glyph": "Space",
+      "font": "Assets/Fonts/Naikai/NaikaiFont-Regular.ttf",
+      "fontSize": 25,
+      "position": [
+        8.48,
+        4.58,
+        0.0
+      ],
+      "linkedPrefab": "Assets/Prefabs/Presentation/KeyHints/Key Hint Jump.prefab",
+      "pressAndLoop": true
+    },
+    {
+      "path": "01 - Night Office/Jump Hints/Jump Hint 03",
+      "glyph": "Space",
+      "font": "Assets/Fonts/Naikai/NaikaiFont-Regular.ttf",
+      "fontSize": 25,
+      "position": [
+        12.45,
+        4.7,
+        0.0
+      ],
+      "linkedPrefab": "Assets/Prefabs/Presentation/KeyHints/Key Hint Jump.prefab",
+      "pressAndLoop": true
+    },
+    {
+      "path": "01 - Night Office/Jump Hints/Jump Hint 04",
+      "glyph": "Space",
+      "font": "Assets/Fonts/Naikai/NaikaiFont-Regular.ttf",
+      "fontSize": 25,
+      "position": [
+        16.66,
+        4.43,
+        0.0
+      ],
+      "linkedPrefab": "Assets/Prefabs/Presentation/KeyHints/Key Hint Jump.prefab",
+      "pressAndLoop": true
+    }
+  ],
+  "playing": false
+}

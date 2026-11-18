@@ -1,0 +1,8 @@
+PASS
+Electrocuted: 8 source frames, 0.88s, non-looping, source GIF final hold preserved.
+Glass Death: 8 source frames, 1.49s, non-looping, source GIF final hold preserved.
+StageOne: one connected shared character response, 0 electrical and 7 broken-glass zones; no missing scripts/references.
+Day2: one connected shared character response, 11 electrical and 0 broken-glass zones; no missing scripts/references.
+Day3: one connected shared character response, 0 electrical and 10 broken-glass zones; no missing scripts/references.
+JumpPractice: one connected shared character response, 0 electrical and 0 broken-glass zones; no missing scripts/references.
+SkillSandbox: one connected shared character response, 0 electrical and 0 broken-glass zones; no missing scripts/references.

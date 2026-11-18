@@ -9,8 +9,14 @@ EditorBuildSettings:
     path: Assets/Scenes/Opening.unity
     guid: 30929e80a9bd87845be66940a2ef4941
   - enabled: 1
-    path: Assets/Scenes/StageOne.unity
+    path: Assets/Scenes/Day1.unity
     guid: 434b55f6ebd40b54f854332a11fe1ccf
+  - enabled: 1
+    path: Assets/Scenes/Day2.unity
+    guid: 980b385f107a9644a8f7f558660f7898
+  - enabled: 1
+    path: Assets/Scenes/Day3.unity
+    guid: 8dfa89483e8fc954eaa2714c6e7ad6fd
   - enabled: 1
     path: Assets/Scenes/JumpPractice.unity
     guid: e5f3eb35a00d5a54eb32f2448f9ee26b

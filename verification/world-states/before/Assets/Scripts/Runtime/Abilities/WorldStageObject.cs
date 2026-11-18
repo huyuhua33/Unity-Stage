@@ -1,0 +1,81 @@
+using System;
+using UnityEngine;
+
+namespace OverMyDeadBody.Abilities
+{
+    // Keep this observer active; put the stage's content on a separate child object.
+    [DisallowMultipleComponent]
+    public sealed class WorldStageObject : MonoBehaviour
+    {
+        [SerializeField] private CharacterAbilityController character;
+        [SerializeField] private GameObject content;
+        [SerializeField, Range(0, 3)] private int minimumGrade = 1;
+        [SerializeField, Range(0, 3)] private int maximumGrade = 3;
+        private Collider2D[] solids = Array.Empty<Collider2D>();
+        private readonly Collider2D[] overlaps = new Collider2D[32];
+        private ContactFilter2D filter;
+        private bool desired, deferred;
+        public bool IsDeferred => deferred;
+
+        private void Awake()
+        {
+            if (content == null || content == gameObject) return;
+            solids = content.GetComponentsInChildren<Collider2D>(true);
+            filter.useTriggers = false;
+        }
+        private void OnEnable()
+        {
+            if (character == null || content == null || content == gameObject) return;
+            character.WorldStageChanged += SetStage;
+            SetStage(character.WorldGrade);
+        }
+        private void OnDisable()
+        {
+            if (character == null) return;
+            character.WorldStageChanged -= SetStage;
+            character.SetWorldDeferred(this, false);
+            deferred = false;
+        }
+        public void SetStage(int grade)
+        {
+            desired = grade >= minimumGrade && grade <= maximumGrade;
+            TryApply();
+        }
+        private void FixedUpdate() { if (deferred) TryApply(); }
+        public void TryApply()
+        {
+            if (character == null || content == null || content == gameObject) return;
+            deferred = desired && !content.activeSelf && IsOccupied();
+            character.SetWorldDeferred(this, deferred);
+            if (!deferred) content.SetActive(desired);
+        }
+        private bool IsOccupied()
+        {
+            foreach (Collider2D solid in solids)
+            {
+                if (solid == null || solid.isTrigger) continue;
+                Vector2 localSize, offset;
+                if (solid is BoxCollider2D box) { localSize = box.size; offset = box.offset; }
+                else if (solid is CapsuleCollider2D capsule) { localSize = capsule.size; offset = capsule.offset; }
+                else
+                {
+                    // Non-primitive collision should use authored per-cell BoxCollider2D blockers.
+                    // Refuse to materialise an unsupported solid rather than overlap an actor.
+                    return true;
+                }
+                Vector3 scale = solid.transform.lossyScale;
+                Vector2 size = Vector2.Max(Vector2.Scale(localSize, new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y))) - Vector2.one * 0.02f, Vector2.one * 0.001f);
+                int count = Physics2D.OverlapBox(solid.transform.TransformPoint(offset), size,
+                    solid.transform.eulerAngles.z, filter, overlaps);
+                if (count == overlaps.Length) return true; // A saturated buffer cannot prove that the cell is clear.
+                for (int i = 0; i < count; i++)
+                {
+                    Collider2D other = overlaps[i];
+                    if (other.transform.IsChildOf(content.transform)) continue;
+                    if (other.attachedRigidbody != null && other.attachedRigidbody.simulated) return true;
+                }
+            }
+            return false;
+        }
+    }
+}

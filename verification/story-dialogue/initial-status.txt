@@ -1,0 +1,372 @@
+ M Assets/Scenes/Day3.unity
+ M Assets/Scenes/IntroDemo.unity
+ M Assets/Scenes/JumpPractice.unity
+ M Assets/Scenes/Opening.unity
+ M Assets/Scenes/SampleScene.unity
+ D Assets/Scenes/StageOne.unity
+ D Assets/Scenes/StageOne.unity.meta
+ M Assets/Scenes/URP2DSceneTemplate.unity
+ D Assets/Scripts/Editor/IntroStageBuilder.cs
+ D Assets/Scripts/Editor/IntroStageBuilder.cs.meta
+ D Assets/Scripts/Editor/PresentationVerification.cs
+ D Assets/Scripts/Editor/PresentationVerification.cs.meta
+ D Assets/Scripts/Runtime/Day3.meta
+ D Assets/Scripts/Runtime/Day3/Day3Bottle.cs
+ D Assets/Scripts/Runtime/Day3/Day3Bottle.cs.meta
+ D Assets/Scripts/Runtime/Day3/Day3Bounce.cs
+ D Assets/Scripts/Runtime/Day3/Day3Bounce.cs.meta
+ D Assets/Scripts/Runtime/Day3/Day3Room.cs
+ D Assets/Scripts/Runtime/Day3/Day3Room.cs.meta
+ D Assets/Scripts/Runtime/Day3/Day3RoomCamera.cs
+ D Assets/Scripts/Runtime/Day3/Day3RoomCamera.cs.meta
+ D Assets/Scripts/Runtime/Day3/Day3Sfx.cs
+ D Assets/Scripts/Runtime/Day3/Day3Sfx.cs.meta
+ D Assets/Scripts/Runtime/Day3/Day3SfxCue.cs
+ D Assets/Scripts/Runtime/Day3/Day3SfxCue.cs.meta
+ D Assets/Scripts/Runtime/Day3/Day3Shuttle.cs
+ D Assets/Scripts/Runtime/Day3/Day3Shuttle.cs.meta
+ D Assets/Scripts/Runtime/ILevelBounds.cs
+ D Assets/Scripts/Runtime/ILevelBounds.cs.meta
+ D Assets/Scripts/Runtime/IntroStage.cs
+ D Assets/Scripts/Runtime/IntroStage.cs.meta
+ D Assets/Scripts/Runtime/Platformer.meta
+ D Assets/Scripts/Runtime/Platformer/IPlatformSurface.cs
+ D Assets/Scripts/Runtime/Platformer/IPlatformSurface.cs.meta
+ D Assets/Scripts/Runtime/Platformer/PlatformSurface2D.cs
+ D Assets/Scripts/Runtime/Platformer/PlatformSurface2D.cs.meta
+ D Assets/Scripts/Runtime/Platformer/PlatformerInput.cs
+ D Assets/Scripts/Runtime/Platformer/PlatformerInput.cs.meta
+ D Assets/Scripts/Runtime/Platformer/PlatformerMotor.cs
+ D Assets/Scripts/Runtime/Platformer/PlatformerMotor.cs.meta
+ D Assets/Scripts/Runtime/Platformer/PracticeGoal.cs
+ D Assets/Scripts/Runtime/Platformer/PracticeGoal.cs.meta
+ D Assets/Scripts/Runtime/Platformer/PracticeRoomManager.cs
+ D Assets/Scripts/Runtime/Platformer/PracticeRoomManager.cs.meta
+ D Assets/Scripts/Runtime/Platformer/RoomCamera.cs
+ D Assets/Scripts/Runtime/Platformer/RoomCamera.cs.meta
+ D Assets/Scripts/Runtime/Platformer/RunnerAnimator.cs
+ D Assets/Scripts/Runtime/Platformer/RunnerAnimator.cs.meta
+ D Assets/Scripts/Runtime/ResponsiveBlinkFrame.cs
+ D Assets/Scripts/Runtime/ResponsiveBlinkFrame.cs.meta
+ D Assets/Scripts/Runtime/SceneFlowManager.cs
+ D Assets/Scripts/Runtime/SceneFlowManager.cs.meta
+ D Assets/Scripts/Runtime/StageOne.meta
+ D Assets/Scripts/Runtime/StageOne/StageBreakaway.cs
+ D Assets/Scripts/Runtime/StageOne/StageBreakaway.cs.meta
+ D Assets/Scripts/Runtime/StageOne/StageFallingLight.cs
+ D Assets/Scripts/Runtime/StageOne/StageFallingLight.cs.meta
+ D Assets/Scripts/Runtime/StageOne/StageFollowCamera.cs
+ D Assets/Scripts/Runtime/StageOne/StageFollowCamera.cs.meta
+ D Assets/Scripts/Runtime/StageOne/StageOneProgress.cs
+ D Assets/Scripts/Runtime/StageOne/StageOneProgress.cs.meta
+ D Assets/Scripts/Runtime/StageOne/StageOneZone.cs
+ D Assets/Scripts/Runtime/StageOne/StageOneZone.cs.meta
+ D Assets/Scripts/Runtime/StageOne/StageSpriteLoop.cs
+ D Assets/Scripts/Runtime/StageOne/StageSpriteLoop.cs.meta
+ M Assets/Settings/InputSystem_Actions.inputactions
+?? Assets/Scenes/Day1.unity
+?? Assets/Scenes/Day1.unity.meta
+?? Assets/Scenes/Day2.unity
+?? Assets/Scenes/Day2.unity.meta
+?? Assets/Scenes/DialogueDemo.unity
+?? Assets/Scenes/DialogueDemo.unity.meta
+?? Assets/Scenes/SkillSandbox.unity
+?? Assets/Scenes/SkillSandbox.unity.meta
+?? Assets/Scripts/Editor/Abilities.meta
+?? Assets/Scripts/Editor/Abilities/AbilityPrefabBuilder.cs
+?? Assets/Scripts/Editor/Abilities/AbilityPrefabBuilder.cs.meta
+?? Assets/Scripts/Editor/Abilities/CharacterAbilityControllerEditor.cs
+?? Assets/Scripts/Editor/Abilities/CharacterAbilityControllerEditor.cs.meta
+?? Assets/Scripts/Editor/Abilities/DrunkStatusManagerEditor.cs
+?? Assets/Scripts/Editor/Abilities/DrunkStatusManagerEditor.cs.meta
+?? Assets/Scripts/Editor/Abilities/WebAbilityInstaller.cs
+?? Assets/Scripts/Editor/Abilities/WebAbilityInstaller.cs.meta
+?? Assets/Scripts/Editor/Characters.meta
+?? Assets/Scripts/Editor/Characters/CharacterHazardInstaller.cs
+?? Assets/Scripts/Editor/Characters/CharacterHazardInstaller.cs.meta
+?? Assets/Scripts/Editor/Stages.meta
+?? Assets/Scripts/Editor/Stages/Day2Builder.cs
+?? Assets/Scripts/Editor/Stages/Day2Builder.cs.meta
+?? Assets/Scripts/Editor/Stages/Day3Importer.cs
+?? Assets/Scripts/Editor/Stages/Day3Importer.cs.meta
+?? Assets/Scripts/Editor/Stages/Day3ReferenceBuilder.cs
+?? Assets/Scripts/Editor/Stages/Day3ReferenceBuilder.cs.meta
+?? Assets/Scripts/Editor/Stages/GameFlowInstaller.cs
+?? Assets/Scripts/Editor/Stages/GameFlowInstaller.cs.meta
+?? Assets/Scripts/Editor/Stages/IntroStageBuilder.cs
+?? Assets/Scripts/Editor/Stages/IntroStageBuilder.cs.meta
+?? Assets/Scripts/Editor/Stages/LevelMusicInstaller.cs
+?? Assets/Scripts/Editor/Stages/LevelMusicInstaller.cs.meta
+?? Assets/Scripts/Editor/Stages/NarrativeInstaller.cs
+?? Assets/Scripts/Editor/Stages/NarrativeInstaller.cs.meta
+?? Assets/Scripts/Editor/Stages/NpcPrefabBuilder.cs
+?? Assets/Scripts/Editor/Stages/NpcPrefabBuilder.cs.meta
+?? Assets/Scripts/Editor/Stages/SharedWorldInstaller.cs
+?? Assets/Scripts/Editor/Stages/SharedWorldInstaller.cs.meta
+?? Assets/Scripts/Editor/Stages/StageLauncherWindow.cs
+?? Assets/Scripts/Editor/Stages/StageLauncherWindow.cs.meta
+?? Assets/Scripts/Editor/Stages/StageOneFeedbackUpdate.cs
+?? Assets/Scripts/Editor/Stages/StageOneFeedbackUpdate.cs.meta
+?? Assets/Scripts/Editor/Verification.meta
+?? Assets/Scripts/Editor/Verification/AbilityPlayVerification.cs
+?? Assets/Scripts/Editor/Verification/AbilityPlayVerification.cs.meta
+?? Assets/Scripts/Editor/Verification/CharacterAbilityVerification.cs
+?? Assets/Scripts/Editor/Verification/CharacterAbilityVerification.cs.meta
+?? Assets/Scripts/Editor/Verification/PresentationVerification.cs
+?? Assets/Scripts/Editor/Verification/PresentationVerification.cs.meta
+?? Assets/Scripts/Editor/Verification/StageOneFeedbackVerification.cs
+?? Assets/Scripts/Editor/Verification/StageOneFeedbackVerification.cs.meta
+?? Assets/Scripts/Runtime/Cameras.meta
+?? Assets/Scripts/Runtime/Cameras/ILevelBounds.cs
+?? Assets/Scripts/Runtime/Cameras/ILevelBounds.cs.meta
+?? Assets/Scripts/Runtime/Cameras/RoomCameraController.cs
+?? Assets/Scripts/Runtime/Cameras/RoomCameraController.cs.meta
+?? Assets/Scripts/Runtime/Characters.meta
+?? Assets/Scripts/Runtime/Characters/Abilities.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/AbilityPhysics.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/AbilityPhysics.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/AirJumpMechanicDefinition.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/AirJumpMechanicDefinition.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/AscendActionDefinition.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/AscendActionDefinition.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/CharacterAbilityController.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/CharacterAbilityController.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/CharacterLoadout.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/CharacterLoadout.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/ChargeActionDefinition.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/ChargeActionDefinition.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/DelayedWorldMechanicDefinition.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/DelayedWorldMechanicDefinition.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/DrunkGradeMechanicDefinition.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/DrunkGradeMechanicDefinition.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/DrunkStatusManager.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/DrunkStatusManager.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/FartActionDefinition.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/FartActionDefinition.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/MechanicDefinition.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/MechanicDefinition.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/SequenceSkillDefinition.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/SequenceSkillDefinition.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/SkillActionDefinition.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/SkillActionDefinition.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/SkillDefinition.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/SkillDefinition.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/SkillImpactTarget.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/SkillImpactTarget.cs.meta
+?? Assets/Scripts/Runtime/Characters/Abilities/ThrowActionDefinition.cs
+?? Assets/Scripts/Runtime/Characters/Abilities/ThrowActionDefinition.cs.meta
+?? Assets/Scripts/Runtime/Characters/CharacterHazardResponse.cs
+?? Assets/Scripts/Runtime/Characters/CharacterHazardResponse.cs.meta
+?? Assets/Scripts/Runtime/Characters/Effects.meta
+?? Assets/Scripts/Runtime/Characters/Effects/AbilityFxEvent.cs
+?? Assets/Scripts/Runtime/Characters/Effects/AbilityFxEvent.cs.meta
+?? Assets/Scripts/Runtime/Characters/Effects/AbilityFxPool.cs
+?? Assets/Scripts/Runtime/Characters/Effects/AbilityFxPool.cs.meta
+?? Assets/Scripts/Runtime/Characters/Effects/AbilityFxProfile.cs
+?? Assets/Scripts/Runtime/Characters/Effects/AbilityFxProfile.cs.meta
+?? Assets/Scripts/Runtime/Characters/Effects/CharacterAbilityFx.cs
+?? Assets/Scripts/Runtime/Characters/Effects/CharacterAbilityFx.cs.meta
+?? Assets/Scripts/Runtime/Characters/PlatformerInput.cs
+?? Assets/Scripts/Runtime/Characters/PlatformerInput.cs.meta
+?? Assets/Scripts/Runtime/Characters/PlatformerMotor.cs
+?? Assets/Scripts/Runtime/Characters/PlatformerMotor.cs.meta
+?? Assets/Scripts/Runtime/Characters/RunnerAnimator.cs
+?? Assets/Scripts/Runtime/Characters/RunnerAnimator.cs.meta
+?? Assets/Scripts/Runtime/Compatibility.meta
+?? Assets/Scripts/Runtime/Compatibility/Cameras.meta
+?? Assets/Scripts/Runtime/Compatibility/Cameras/Day3RoomCamera.cs
+?? Assets/Scripts/Runtime/Compatibility/Cameras/Day3RoomCamera.cs.meta
+?? Assets/Scripts/Runtime/Compatibility/Cameras/RoomCamera.cs
+?? Assets/Scripts/Runtime/Compatibility/Cameras/RoomCamera.cs.meta
+?? Assets/Scripts/Runtime/Compatibility/Cameras/StageFollowCamera.cs
+?? Assets/Scripts/Runtime/Compatibility/Cameras/StageFollowCamera.cs.meta
+?? Assets/Scripts/Runtime/Compatibility/UI.meta
+?? Assets/Scripts/Runtime/Compatibility/UI/Day2WorldStatus.cs
+?? Assets/Scripts/Runtime/Compatibility/UI/Day2WorldStatus.cs.meta
+?? Assets/Scripts/Runtime/Debug.meta
+?? Assets/Scripts/Runtime/Debug/CharacterDebugFlight.cs
+?? Assets/Scripts/Runtime/Debug/CharacterDebugFlight.cs.meta
+?? Assets/Scripts/Runtime/Debug/StageJumpShortcuts.cs
+?? Assets/Scripts/Runtime/Debug/StageJumpShortcuts.cs.meta
+?? Assets/Scripts/Runtime/Flow.meta
+?? Assets/Scripts/Runtime/Flow/GameStages.cs
+?? Assets/Scripts/Runtime/Flow/GameStages.cs.meta
+?? Assets/Scripts/Runtime/Flow/NarrativePlayer.cs
+?? Assets/Scripts/Runtime/Flow/NarrativePlayer.cs.meta
+?? Assets/Scripts/Runtime/Flow/NarrativeSequence.cs
+?? Assets/Scripts/Runtime/Flow/NarrativeSequence.cs.meta
+?? Assets/Scripts/Runtime/Flow/SceneFlowManager.cs
+?? Assets/Scripts/Runtime/Flow/SceneFlowManager.cs.meta
+?? Assets/Scripts/Runtime/Levels.meta
+?? Assets/Scripts/Runtime/Levels/LevelProgressController.cs
+?? Assets/Scripts/Runtime/Levels/LevelProgressController.cs.meta
+?? Assets/Scripts/Runtime/Presentation.meta
+?? Assets/Scripts/Runtime/Presentation/Animation.meta
+?? Assets/Scripts/Runtime/Presentation/Animation/NarrativeAnimationBridge.cs
+?? Assets/Scripts/Runtime/Presentation/Animation/NarrativeAnimationBridge.cs.meta
+?? Assets/Scripts/Runtime/Presentation/Animation/StageSpriteLoop.cs
+?? Assets/Scripts/Runtime/Presentation/Animation/StageSpriteLoop.cs.meta
+?? Assets/Scripts/Runtime/Presentation/UI.meta
+?? Assets/Scripts/Runtime/Presentation/UI/CharacterStateHud.cs
+?? Assets/Scripts/Runtime/Presentation/UI/CharacterStateHud.cs.meta
+?? Assets/Scripts/Runtime/Presentation/UI/DialogueView.cs
+?? Assets/Scripts/Runtime/Presentation/UI/DialogueView.cs.meta
+?? Assets/Scripts/Runtime/Presentation/UI/NarrativeInput.cs
+?? Assets/Scripts/Runtime/Presentation/UI/NarrativeInput.cs.meta
+?? Assets/Scripts/Runtime/Presentation/UI/ResponsiveBlinkFrame.cs
+?? Assets/Scripts/Runtime/Presentation/UI/ResponsiveBlinkFrame.cs.meta
+?? Assets/Scripts/Runtime/Presentation/WorldStateFeedback.cs
+?? Assets/Scripts/Runtime/Presentation/WorldStateFeedback.cs.meta
+?? Assets/Scripts/Runtime/Stages.meta
+?? Assets/Scripts/Runtime/Stages/Day1.meta
+?? Assets/Scripts/Runtime/Stages/Day1/StageFallingLight.cs
+?? Assets/Scripts/Runtime/Stages/Day1/StageFallingLight.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day1/StageSecretTunnel.cs
+?? Assets/Scripts/Runtime/Stages/Day1/StageSecretTunnel.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day1/TunnelCardPlayers.cs
+?? Assets/Scripts/Runtime/Stages/Day1/TunnelCardPlayers.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day2.meta
+?? Assets/Scripts/Runtime/Stages/Day2/Day2ElectricHazard.cs
+?? Assets/Scripts/Runtime/Stages/Day2/Day2ElectricHazard.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3AnchorBottle.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3AnchorBottle.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Beam.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Beam.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3BodyController.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3BodyController.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3BodyPlank.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3BodyPlank.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3BodySkillDefinition.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3BodySkillDefinition.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Bounce.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Bounce.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Circuit.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Circuit.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Collectible.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Collectible.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Danger.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Danger.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Faller.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Faller.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Flame.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Flame.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Hud.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Hud.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3LoopMechanicDefinition.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3LoopMechanicDefinition.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Patrol.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Patrol.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Room.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Room.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3RoomExit.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3RoomExit.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Route.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Route.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Sfx.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3Sfx.cs.meta
+?? Assets/Scripts/Runtime/Stages/Day3/Day3SfxCue.cs
+?? Assets/Scripts/Runtime/Stages/Day3/Day3SfxCue.cs.meta
+?? Assets/Scripts/Runtime/Stages/Opening.meta
+?? Assets/Scripts/Runtime/Stages/Opening/IntroStage.cs
+?? Assets/Scripts/Runtime/Stages/Opening/IntroStage.cs.meta
+?? Assets/Scripts/Runtime/Stages/Practice.meta
+?? Assets/Scripts/Runtime/Stages/Practice/PracticeGoal.cs
+?? Assets/Scripts/Runtime/Stages/Practice/PracticeGoal.cs.meta
+?? Assets/Scripts/Runtime/Stages/Practice/PracticeRoomManager.cs
+?? Assets/Scripts/Runtime/Stages/Practice/PracticeRoomManager.cs.meta
+?? Assets/Scripts/Runtime/Stages/Sandbox.meta
+?? Assets/Scripts/Runtime/Stages/Sandbox/AbilitySandbox.cs
+?? Assets/Scripts/Runtime/Stages/Sandbox/AbilitySandbox.cs.meta
+?? Assets/Scripts/Runtime/World.meta
+?? Assets/Scripts/Runtime/World/Pickups.meta
+?? Assets/Scripts/Runtime/World/Pickups/Day3Bottle.cs
+?? Assets/Scripts/Runtime/World/Pickups/Day3Bottle.cs.meta
+?? Assets/Scripts/Runtime/World/Platforms.meta
+?? Assets/Scripts/Runtime/World/Platforms/IPlatformSurface.cs
+?? Assets/Scripts/Runtime/World/Platforms/IPlatformSurface.cs.meta
+?? Assets/Scripts/Runtime/World/Platforms/PlatformSurface2D.cs
+?? Assets/Scripts/Runtime/World/Platforms/PlatformSurface2D.cs.meta
+?? Assets/Scripts/Runtime/World/Platforms/ShuttlePlatform2D.cs
+?? Assets/Scripts/Runtime/World/Platforms/ShuttlePlatform2D.cs.meta
+?? Assets/Scripts/Runtime/World/Platforms/StageBreakaway.cs
+?? Assets/Scripts/Runtime/World/Platforms/StageBreakaway.cs.meta
+?? Assets/Scripts/Runtime/World/State.meta
+?? Assets/Scripts/Runtime/World/State/LevelWorldState.cs
+?? Assets/Scripts/Runtime/World/State/LevelWorldState.cs.meta
+?? Assets/Scripts/Runtime/World/State/WorldStageObject.cs
+?? Assets/Scripts/Runtime/World/State/WorldStageObject.cs.meta
+?? Assets/Scripts/Runtime/World/Triggers.meta
+?? Assets/Scripts/Runtime/World/Triggers/LevelTrigger.cs
+?? Assets/Scripts/Runtime/World/Triggers/LevelTrigger.cs.meta
+?? Assets/Scripts/Runtime/World/Triggers/NarrativeTrigger.cs
+?? Assets/Scripts/Runtime/World/Triggers/NarrativeTrigger.cs.meta
+?? Assets/Settings/CharacterAbilities.meta
+?? Assets/Settings/CharacterAbilities/AbilityParticles.mat
+?? Assets/Settings/CharacterAbilities/AbilityParticles.mat.meta
+?? Assets/Settings/CharacterAbilities/AbilityRibbons.mat
+?? Assets/Settings/CharacterAbilities/AbilityRibbons.mat.meta
+?? Assets/Settings/CharacterAbilities/AirJump.asset
+?? Assets/Settings/CharacterAbilities/AirJump.asset.meta
+?? Assets/Settings/CharacterAbilities/AscendAction.asset
+?? Assets/Settings/CharacterAbilities/AscendAction.asset.meta
+?? Assets/Settings/CharacterAbilities/ChargeAction.asset
+?? Assets/Settings/CharacterAbilities/ChargeAction.asset.meta
+?? Assets/Settings/CharacterAbilities/DefaultAbilityFx.asset
+?? Assets/Settings/CharacterAbilities/DefaultAbilityFx.asset.meta
+?? Assets/Settings/CharacterAbilities/DelayedWorld.asset
+?? Assets/Settings/CharacterAbilities/DelayedWorld.asset.meta
+?? Assets/Settings/CharacterAbilities/DrunkGrade.asset
+?? Assets/Settings/CharacterAbilities/DrunkGrade.asset.meta
+?? Assets/Settings/CharacterAbilities/DrunkShadow.asset
+?? Assets/Settings/CharacterAbilities/DrunkShadow.asset.meta
+?? Assets/Settings/CharacterAbilities/FartAction.asset
+?? Assets/Settings/CharacterAbilities/FartAction.asset.meta
+?? Assets/Settings/CharacterAbilities/RunnerLoadout.asset
+?? Assets/Settings/CharacterAbilities/RunnerLoadout.asset.meta
+?? Assets/Settings/CharacterAbilities/StandaloneAscend.asset
+?? Assets/Settings/CharacterAbilities/StandaloneAscend.asset.meta
+?? Assets/Settings/CharacterAbilities/StandaloneCharge.asset
+?? Assets/Settings/CharacterAbilities/StandaloneCharge.asset.meta
+?? Assets/Settings/CharacterAbilities/StandaloneThrow.asset
+?? Assets/Settings/CharacterAbilities/StandaloneThrow.asset.meta
+?? Assets/Settings/CharacterAbilities/ThrowAction.asset
+?? Assets/Settings/CharacterAbilities/ThrowAction.asset.meta
+?? Assets/Settings/CharacterAbilities/WebPuzzleLoadout.asset
+?? Assets/Settings/CharacterAbilities/WebPuzzleLoadout.asset.meta
+?? Assets/Settings/Day2.meta
+?? Assets/Settings/Day2/Day2DrunkGrade.asset
+?? Assets/Settings/Day2/Day2DrunkGrade.asset.meta
+?? Assets/Settings/Day2/Day2Loadout.asset
+?? Assets/Settings/Day2/Day2Loadout.asset.meta
+?? Assets/Settings/Day2/Layout.json
+?? Assets/Settings/Day2/Layout.json.meta
+?? Assets/Settings/Day3.meta
+?? Assets/Settings/Day3/BottleLoop.asset
+?? Assets/Settings/Day3/BottleLoop.asset.meta
+?? Assets/Settings/Day3/Day3Loadout.asset
+?? Assets/Settings/Day3/Day3Loadout.asset.meta
+?? Assets/Settings/Day3/Day3Reference.json
+?? Assets/Settings/Day3/Day3Reference.json.meta
+?? Assets/Settings/Day3/Day3Sprites.mat
+?? Assets/Settings/Day3/Day3Sprites.mat.meta
+?? Assets/Settings/Day3/LeaveBody.asset
+?? Assets/Settings/Day3/LeaveBody.asset.meta
+?? Assets/Settings/Narrative.meta
+?? Assets/Settings/Narrative/StreetArrival.asset
+?? Assets/Settings/Narrative/StreetArrival.asset.meta
+?? Assets/Settings/Narrative/StreetInspect.asset
+?? Assets/Settings/Narrative/StreetInspect.asset.meta
+?? Docs/Architecture.md
+?? Docs/Audio.md
+?? Docs/CameraSystem.md
+?? Docs/CharacterAbilities.md
+?? Docs/CharacterHazards.md
+?? Docs/Day2.md
+?? Docs/Day3.md
+?? Docs/KeyHints.md
+?? Docs/Narrative.md
+?? Docs/Player.md
+?? Docs/ProjectStructure.md
+?? Docs/StageOne.md
+?? Docs/WorldStates.md

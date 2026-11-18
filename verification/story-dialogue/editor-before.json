@@ -1,0 +1,11 @@
+{
+  "scenes": [
+    {
+      "path": "Assets/Scenes/Day1.unity",
+      "isLoaded": true,
+      "isActive": true
+    }
+  ],
+  "selection": "Assets/Import/第二關",
+  "runInBackground": true
+}

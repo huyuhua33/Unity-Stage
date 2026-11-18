@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "firstFrame": 5307,
+  "lastFrame": 8327,
+  "checks": [
+    "Mechanism and dialogue use distinct nonblocking colliders.",
+    "The interior trigger requests the scene's managed tunnel entry.",
+    "Moving the dialogue area does not move the mechanism area.",
+    "Disabling the dialogue component independently preserves reveal and passage.",
+    "Disabling dialogue leaves entrance reveal functional.",
+    "Real physics movement can enter the revealed tunnel with dialogue disabled.",
+    "Entrance contact reveals the passage without locking controls or showing dialogue.",
+    "Partial overlap does not count as full entry.",
+    "Walking fully into the independent area starts the conversation.",
+    "The passage remains open throughout the interior conversation.",
+    "Completion restores controls and records the entry once.",
+    "Leaving still restores the closed tunnel cover.",
+    "Re-entry reveals the tunnel without replaying completed dialogue.",
+    "Full restart rearms the independent dialogue trigger.",
+    "Cancellation does not reopen while the actor stays inside.",
+    "Leaving and returning retries cancelled dialogue."
+  ],
+  "limitations": "Real movement and collisions tested around the tunnel; not a continuous full-level playthrough or desktop keyboard-focus test."
+}

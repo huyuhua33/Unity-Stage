@@ -1,0 +1,24 @@
+Assets/Scenes\Day3.unity | Main Camera | position=(10.00, 5.63, -10.00) | size=5.625 | orthographic=True | components=Transform,Camera,AudioListener,Day3RoomCamera
+  target=Runner
+  panSeconds=0.35
+  D3 room L3-1 cell=(0, 0) origin=(0.00, 0.00, 0.00)
+  D3 room L3-2 cell=(1, 0) origin=(20.00, 0.00, 0.00)
+  D3 room L3-3 cell=(1, -1) origin=(20.00, 11.25, 0.00)
+  D3 room L3-4 cell=(2, -1) origin=(40.00, 11.25, 0.00)
+  D3 room L3-5 cell=(2, 0) origin=(40.00, 0.00, 0.00)
+  runner=Runner at (0.94, 5.76, 0.00)
+Assets/Scenes\IntroDemo.unity | Demo Camera | position=(0.00, 0.00, -10.00) | size=5.65 | orthographic=True | components=Transform,Camera
+Assets/Scenes\JumpPractice.unity | Main Camera | position=(0.00, 0.00, -10.00) | size=5.625 | orthographic=True | components=Transform,Camera,AudioListener,RoomCamera
+  roomSize=(20.00, 11.25)
+  runner=Runner at (-8.50, -2.81, 0.00)
+Assets/Scenes\Opening.unity | Demo Camera | position=(0.00, 0.00, -10.00) | size=5.65 | orthographic=True | components=Transform,Camera
+Assets/Scenes\SampleScene.unity | Main Camera | position=(0.00, 0.00, -10.00) | size=5 | orthographic=True | components=Transform,Camera,AudioListener,UniversalAdditionalCameraData
+Assets/Scenes\SkillSandbox.unity | Sandbox Camera | position=(0.00, 4.00, -10.00) | size=7 | orthographic=True | components=Transform,Camera
+  runner=Runner at (-8.00, 1.10, 0.00)
+Assets/Scenes\StageOne.unity | Main Camera | position=(10.00, 5.63, -10.00) | size=5.625 | orthographic=True | components=Transform,AudioListener,Camera,StageFollowCamera
+  target=Runner
+  levelMin=(0.00, 0.00)
+  levelMax=(80.00, 11.25)
+  smoothTime=0.18
+  runner=Runner at (0.97, 2.02, 0.00)
+Assets/Scenes\URP2DSceneTemplate.unity | Main Camera | position=(0.00, 0.00, -10.00) | size=5 | orthographic=True | components=Transform,Camera,AudioListener,UniversalAdditionalCameraData

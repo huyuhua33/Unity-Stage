@@ -1,0 +1,1808 @@
+[
+  {
+    "path": "Assets/Art/Day2/Props/Training_Left.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      240,
+      160
+    ],
+    "crop": [
+      360,
+      120,
+      600,
+      280
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/Training_Wire_Stand.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      320,
+      120
+    ],
+    "crop": [
+      600,
+      160,
+      920,
+      280
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/Training_Right.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      240,
+      160
+    ],
+    "crop": [
+      920,
+      120,
+      1160,
+      280
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/West_Cabinet.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      480,
+      280
+    ],
+    "crop": [
+      2000,
+      0,
+      2480,
+      280
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/Narrow_Cabinet.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      80,
+      160
+    ],
+    "crop": [
+      2960,
+      160,
+      3040,
+      320
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/Bridge_Approach_Stand.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      240,
+      160
+    ],
+    "crop": [
+      3640,
+      120,
+      3880,
+      280
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/East_Cabinet.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      240,
+      240
+    ],
+    "crop": [
+      4920,
+      40,
+      5160,
+      280
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/Shop_Small_Stand.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      120,
+      80
+    ],
+    "crop": [
+      5160,
+      200,
+      5280,
+      280
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/Shop_Exit_Stand.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      160,
+      80
+    ],
+    "crop": [
+      6280,
+      200,
+      6440,
+      280
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/Wire_Alley_Stand.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      80,
+      160
+    ],
+    "crop": [
+      7480,
+      120,
+      7560,
+      280
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/Sign_Exit_Post.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      40,
+      120
+    ],
+    "crop": [
+      8800,
+      160,
+      8840,
+      280
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/Canopy_Exit_Post.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      40,
+      120
+    ],
+    "crop": [
+      9600,
+      160,
+      9640,
+      280
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/Final_Cabinet.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      160,
+      240
+    ],
+    "crop": [
+      10080,
+      40,
+      10240,
+      280
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R01_1_Sober.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      1280,
+      360
+    ],
+    "crop": [
+      0,
+      0,
+      1280,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R01_Sky.png",
+    "source": "Assets/Import/第二關/背景/背景.png",
+    "source_sha256": "c7ece06fb386a9b70c0b04562bbdd8a22c8d19b9efbe28037ad6ec30e48c4245",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R01_Buildings.png",
+    "source": "Assets/Import/第二關/背景/中景.png",
+    "source_sha256": "4e63c63d69927fc9e47ac99b410567e7e517628238fd6ae9257a4e86c05b7cfc",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R02_1_Sober.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      1280,
+      360
+    ],
+    "crop": [
+      1280,
+      0,
+      2560,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R02_Sky.png",
+    "source": "Assets/Import/第二關/背景/背景.png",
+    "source_sha256": "c7ece06fb386a9b70c0b04562bbdd8a22c8d19b9efbe28037ad6ec30e48c4245",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      1280,
+      0,
+      2560,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R02_Buildings.png",
+    "source": "Assets/Import/第二關/背景/中景.png",
+    "source_sha256": "4e63c63d69927fc9e47ac99b410567e7e517628238fd6ae9257a4e86c05b7cfc",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      1280,
+      0,
+      2560,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R03_1_Sober.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      80,
+      360
+    ],
+    "crop": [
+      2560,
+      0,
+      2640,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R03_2_Sober.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      1040,
+      360
+    ],
+    "crop": [
+      2640,
+      0,
+      3680,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R03_2_Drunk.png",
+    "source": "Assets/Import/第二關/背景/前景改變地形.png",
+    "source_sha256": "35a382e43ca9917b2ed1de4b43b4feebcc9e9a0c7a76cc4c531232a8eb3ea18c",
+    "size": [
+      1040,
+      360
+    ],
+    "crop": [
+      2640,
+      0,
+      3680,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R03_3_Sober.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      160,
+      360
+    ],
+    "crop": [
+      3680,
+      0,
+      3840,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R03_Sky.png",
+    "source": "Assets/Import/第二關/背景/背景.png",
+    "source_sha256": "c7ece06fb386a9b70c0b04562bbdd8a22c8d19b9efbe28037ad6ec30e48c4245",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      2560,
+      0,
+      3840,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R03_Buildings.png",
+    "source": "Assets/Import/第二關/背景/中景.png",
+    "source_sha256": "4e63c63d69927fc9e47ac99b410567e7e517628238fd6ae9257a4e86c05b7cfc",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      2560,
+      0,
+      3840,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R04_1_Sober.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      1280,
+      360
+    ],
+    "crop": [
+      3840,
+      0,
+      5120,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R04_Sky.png",
+    "source": "Assets/Import/第二關/背景/背景.png",
+    "source_sha256": "c7ece06fb386a9b70c0b04562bbdd8a22c8d19b9efbe28037ad6ec30e48c4245",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      3840,
+      0,
+      5120,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R04_Buildings.png",
+    "source": "Assets/Import/第二關/背景/中景.png",
+    "source_sha256": "4e63c63d69927fc9e47ac99b410567e7e517628238fd6ae9257a4e86c05b7cfc",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      3840,
+      0,
+      5120,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R05_1_Sober.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      160,
+      360
+    ],
+    "crop": [
+      5120,
+      0,
+      5280,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R05_2_Sober.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      1040,
+      360
+    ],
+    "crop": [
+      5280,
+      0,
+      6320,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R05_2_Drunk.png",
+    "source": "Assets/Import/第二關/背景/前景改變地形.png",
+    "source_sha256": "35a382e43ca9917b2ed1de4b43b4feebcc9e9a0c7a76cc4c531232a8eb3ea18c",
+    "size": [
+      1040,
+      360
+    ],
+    "crop": [
+      5280,
+      0,
+      6320,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R05_3_Sober.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      80,
+      360
+    ],
+    "crop": [
+      6320,
+      0,
+      6400,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R05_Sky.png",
+    "source": "Assets/Import/第二關/背景/背景.png",
+    "source_sha256": "c7ece06fb386a9b70c0b04562bbdd8a22c8d19b9efbe28037ad6ec30e48c4245",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      5120,
+      0,
+      6400,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R05_Buildings.png",
+    "source": "Assets/Import/第二關/背景/中景.png",
+    "source_sha256": "4e63c63d69927fc9e47ac99b410567e7e517628238fd6ae9257a4e86c05b7cfc",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      5120,
+      0,
+      6400,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R06_1_Sober.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      1280,
+      360
+    ],
+    "crop": [
+      6400,
+      0,
+      7680,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R06_Sky.png",
+    "source": "Assets/Import/第二關/背景/背景.png",
+    "source_sha256": "c7ece06fb386a9b70c0b04562bbdd8a22c8d19b9efbe28037ad6ec30e48c4245",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      6400,
+      0,
+      7680,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R06_Buildings.png",
+    "source": "Assets/Import/第二關/背景/中景.png",
+    "source_sha256": "4e63c63d69927fc9e47ac99b410567e7e517628238fd6ae9257a4e86c05b7cfc",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      6400,
+      0,
+      7680,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R07_1_Sober.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      1280,
+      360
+    ],
+    "crop": [
+      7680,
+      0,
+      8960,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R07_Sky.png",
+    "source": "Assets/Import/第二關/背景/背景.png",
+    "source_sha256": "c7ece06fb386a9b70c0b04562bbdd8a22c8d19b9efbe28037ad6ec30e48c4245",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      7680,
+      0,
+      8960,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R07_Buildings.png",
+    "source": "Assets/Import/第二關/背景/中景.png",
+    "source_sha256": "4e63c63d69927fc9e47ac99b410567e7e517628238fd6ae9257a4e86c05b7cfc",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      7680,
+      0,
+      8960,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R08_1_Sober.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      680,
+      360
+    ],
+    "crop": [
+      8960,
+      0,
+      9640,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R08_2_Sober.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      440,
+      360
+    ],
+    "crop": [
+      9640,
+      0,
+      10080,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R08_2_Drunk.png",
+    "source": "Assets/Import/第二關/背景/前景改變地形.png",
+    "source_sha256": "35a382e43ca9917b2ed1de4b43b4feebcc9e9a0c7a76cc4c531232a8eb3ea18c",
+    "size": [
+      440,
+      360
+    ],
+    "crop": [
+      9640,
+      0,
+      10080,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Terrain/R08_3_Sober.png",
+    "source": "Assets/Import/第二關/背景/前景.png",
+    "source_sha256": "ad3e66b8998afa9d997bca0757a8d2a707df6ef08166864b8505f69a23f052a7",
+    "size": [
+      160,
+      360
+    ],
+    "crop": [
+      10080,
+      0,
+      10240,
+      360
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R08_Sky.png",
+    "source": "Assets/Import/第二關/背景/背景.png",
+    "source_sha256": "c7ece06fb386a9b70c0b04562bbdd8a22c8d19b9efbe28037ad6ec30e48c4245",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      8960,
+      0,
+      10240,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Backgrounds/R08_Buildings.png",
+    "source": "Assets/Import/第二關/背景/中景.png",
+    "source_sha256": "4e63c63d69927fc9e47ac99b410567e7e517628238fd6ae9257a4e86c05b7cfc",
+    "size": [
+      1280,
+      720
+    ],
+    "crop": [
+      8960,
+      0,
+      10240,
+      720
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/Bridge.png",
+    "source": "Assets/Import/第二關/背景/橋.png",
+    "source_sha256": "31e24bebbd43cbc661a12e670df411b02a9dc273b6faa5300319ad62ae27a3a9",
+    "size": [
+      372,
+      48
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/MovingCart.png",
+    "source": "Assets/Import/第二關/moving_cart.png",
+    "source_sha256": "4cd4905da18efd17c3cbc882ff7adecc634533dd099e7d35de3598be2b4dd72a",
+    "size": [
+      120,
+      48
+    ],
+    "crop": null,
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Props/Beer.png",
+    "source": "Assets/Import/第二關/Beer.png",
+    "source_sha256": "9335b1a76686df4ca6b897e35a940a54ae4e4c762e6bcc4619277441c1383ef7",
+    "size": [
+      64,
+      64
+    ],
+    "crop": null,
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/UI/ThoughtBubble.png",
+    "source": "Assets/Import/第二關/思考泡泡.png",
+    "source_sha256": "6aaef8b7b8793332cb6bcd92a5d4eb8988e6100cdf9bf22ac1d6b1083cda6c3d",
+    "size": [
+      640,
+      256
+    ],
+    "crop": null,
+    "pivot": "Center",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable200/Frame01.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/200/cable-200-01.png",
+    "source_sha256": "8664860f240020f634d7208d4846a236a7e26ba81b8674314f244486e9067896",
+    "size": [
+      200,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable200/Frame02.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/200/cable-200-02.png",
+    "source_sha256": "277e071676db9610468b3413f1dc1e15b1edbd97024fddd3e05743de5cee2eae",
+    "size": [
+      200,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable200/Frame03.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/200/cable-200-03.png",
+    "source_sha256": "26db28f406cbec553eadc018d44f220998aaa83f99f56c04c31401822191fc1e",
+    "size": [
+      200,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable200/Frame04.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/200/cable-200-04.png",
+    "source_sha256": "cc3e63a8fe872be70edff5962df4b4577ab3c5eeeeba1cc7061a936437c75eff",
+    "size": [
+      200,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable200/Frame05.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/200/cable-200-05.png",
+    "source_sha256": "521722acd23a255fb9e35535253a8ab4f9ab2d9dcfc1a1422980fccbf1084775",
+    "size": [
+      200,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable200/Frame06.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/200/cable-200-06.png",
+    "source_sha256": "e1b83cf81f913de159e6329dc3a32b4b77f90d300d182ee6612dd79baf1cc04f",
+    "size": [
+      200,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable200/Frame07.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/200/cable-200-07.png",
+    "source_sha256": "9a81dbe1a354bf344e58b271814af59202f586260b91cc08d00cece8b5455006",
+    "size": [
+      200,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable200/Frame08.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/200/cable-200-08.png",
+    "source_sha256": "e37b785ae57ef1f84a5655282b833dfc8f6df3aaf7ed7a8bd19f5322650c3084",
+    "size": [
+      200,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable320/Frame01.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/320/cable-320-01.png",
+    "source_sha256": "28bba72bc1d6a3ce58d1eb76ce1f3004ea236e92a99f7188522c8fb96b252038",
+    "size": [
+      320,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable320/Frame02.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/320/cable-320-02.png",
+    "source_sha256": "7f0dbd9dfffb44a4148de72319c16506fa0649993d94d1ce081f1303260d3be3",
+    "size": [
+      320,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable320/Frame03.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/320/cable-320-03.png",
+    "source_sha256": "1be4199321331cadd3c29a2c78088b2eabac321e4d5dae76d03de62a2459ad15",
+    "size": [
+      320,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable320/Frame04.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/320/cable-320-04.png",
+    "source_sha256": "0cd8b4e9676cb04c1ff756ac2d5bfbe81f69ef3399fceb0fcd4a40f386e6308a",
+    "size": [
+      320,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable320/Frame05.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/320/cable-320-05.png",
+    "source_sha256": "4bba0a8eff1557234424245d6eeda4df208d1d6ae9e2b1d7669669d45c27cc82",
+    "size": [
+      320,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable320/Frame06.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/320/cable-320-06.png",
+    "source_sha256": "e2274cc599f78394593b5a3c6efaac5be16e02c1fb95751a5a6dfad8bdc46502",
+    "size": [
+      320,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable320/Frame07.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/320/cable-320-07.png",
+    "source_sha256": "6fe7edfc527bee8f243dca6f8776716ae1cca5df65879cba6fc6473fb2c2aaa3",
+    "size": [
+      320,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable320/Frame08.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/320/cable-320-08.png",
+    "source_sha256": "685bd98a73bbcdfdc5fd8e86a36c81153eaca358211e19511bab5e4eae042cee",
+    "size": [
+      320,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable560/Frame01.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/560/cable-560-01.png",
+    "source_sha256": "c8eb8fe912e5bfba459d644d8d4548baca60d936b31148e093b3ccfb431bf631",
+    "size": [
+      560,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable560/Frame02.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/560/cable-560-02.png",
+    "source_sha256": "12a1ef42731fca226e6d1ef173befb87679cdf40abcbf37c8cba75d6a85ccbb9",
+    "size": [
+      560,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable560/Frame03.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/560/cable-560-03.png",
+    "source_sha256": "b3e77a93f4796451ef9281baf7eb121eef1e792951160c1d05c13ab9a92f3c1a",
+    "size": [
+      560,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable560/Frame04.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/560/cable-560-04.png",
+    "source_sha256": "6e3b475f6154c4965d3b02f9c8d53fbd4057de3d14a8ca55c70ba71821810641",
+    "size": [
+      560,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable560/Frame05.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/560/cable-560-05.png",
+    "source_sha256": "b4a17664bd6c2070175bac58908e73bbd0148a672b5de2d42f29444c8c594acc",
+    "size": [
+      560,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable560/Frame06.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/560/cable-560-06.png",
+    "source_sha256": "6451f84e4eb622bc863ebfbebccba097ee80caf19384c2a4c53aeccfb24afc6a",
+    "size": [
+      560,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable560/Frame07.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/560/cable-560-07.png",
+    "source_sha256": "24350b3cdcebcea9b9b6fb488025667af963073e853c432dc99c99cf8554efd8",
+    "size": [
+      560,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable560/Frame08.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/560/cable-560-08.png",
+    "source_sha256": "541318a6266bb497cc96a2c337def085bc8926356d3489403ac6c80ba74c3b0d",
+    "size": [
+      560,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable600/Frame01.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/600/cable-600-01.png",
+    "source_sha256": "b6aaaf8e100830c313829846a1911acc08869c47400974b2c242552cbeb2e5af",
+    "size": [
+      600,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable600/Frame02.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/600/cable-600-02.png",
+    "source_sha256": "12ad9cd8be92adfe2f74f2db5b7c1c3bb613c8975d817a9807489c6a8de2732a",
+    "size": [
+      600,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable600/Frame03.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/600/cable-600-03.png",
+    "source_sha256": "c545a809a6db08633bd4504dff27646bc30f9aeee842878f8e521fcd048529f3",
+    "size": [
+      600,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable600/Frame04.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/600/cable-600-04.png",
+    "source_sha256": "dbb087b80ef7470701e3ada450f3583c51be751d516938a8b333a8a7304861ec",
+    "size": [
+      600,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable600/Frame05.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/600/cable-600-05.png",
+    "source_sha256": "32ec3839e4cfb9808b527fc36ceaf36aff76d4987e22d8b16a615c1c6217a473",
+    "size": [
+      600,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable600/Frame06.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/600/cable-600-06.png",
+    "source_sha256": "1edffb152f8fd32b48aebf530377da677e650a94dc5f25a03564b808f47ba9a5",
+    "size": [
+      600,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable600/Frame07.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/600/cable-600-07.png",
+    "source_sha256": "aefab74b4998b7f1f67cc245f4b94af048154713ef2bd626bb3db8ebe99457ab",
+    "size": [
+      600,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Cable600/Frame08.png",
+    "source": "Assets/Import/第二關/通電障礙物/電線/600/cable-600-08.png",
+    "source_sha256": "a1da8dc666cd86378dab8f32add01dceba005a85c58cff9e7dc06331287ab694",
+    "size": [
+      600,
+      36
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenSign/Frame01.png",
+    "source": "Assets/Import/第二關/通電障礙物/招牌/fallen-sign-01.png",
+    "source_sha256": "4361884344926e77513f3232b4796ab8b8e0b71402735a73594051dd97e2cce6",
+    "size": [
+      960,
+      58
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenSign/Frame02.png",
+    "source": "Assets/Import/第二關/通電障礙物/招牌/fallen-sign-02.png",
+    "source_sha256": "834bc55d74dbe154405e13e24a5ee651565009e9a1236535801dccbb7ec06609",
+    "size": [
+      960,
+      58
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenSign/Frame03.png",
+    "source": "Assets/Import/第二關/通電障礙物/招牌/fallen-sign-03.png",
+    "source_sha256": "a81381072e78fc5dce2a9f944abbb561a581cd0812b8c09576818c1129ea289d",
+    "size": [
+      960,
+      58
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenSign/Frame04.png",
+    "source": "Assets/Import/第二關/通電障礙物/招牌/fallen-sign-04.png",
+    "source_sha256": "93343189ab7998b179ff19d57f849194feae52f43c764f9cb06d54cef1b3691f",
+    "size": [
+      960,
+      58
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenSign/Frame05.png",
+    "source": "Assets/Import/第二關/通電障礙物/招牌/fallen-sign-05.png",
+    "source_sha256": "66a84446170df127a5599886c4f4b4fce85938cc31cfe730ffb3c83c5f6c5c11",
+    "size": [
+      960,
+      58
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenSign/Frame06.png",
+    "source": "Assets/Import/第二關/通電障礙物/招牌/fallen-sign-06.png",
+    "source_sha256": "a1e20333bf9e8a3d47126a837f1147126c015bdc5e0425e180e735684cff8441",
+    "size": [
+      960,
+      58
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenSign/Frame07.png",
+    "source": "Assets/Import/第二關/通電障礙物/招牌/fallen-sign-07.png",
+    "source_sha256": "94f820ed7aedbc57bbe65b3b88894c38b34ad7527bf542e2efeb69d06025e5ef",
+    "size": [
+      960,
+      58
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenSign/Frame08.png",
+    "source": "Assets/Import/第二關/通電障礙物/招牌/fallen-sign-08.png",
+    "source_sha256": "8220862d72f8500928f69affbe7c38a6bf1aa222f324cecbe0cdde1d6df4c91e",
+    "size": [
+      960,
+      58
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenCanopy/Frame01.png",
+    "source": "Assets/Import/第二關/通電障礙物/棚子/fallen-canopy-01.png",
+    "source_sha256": "064cc9eec110f68b4cb0326af89f6320eec0c7dc171c2448ad6ac663e9b2254d",
+    "size": [
+      480,
+      48
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenCanopy/Frame02.png",
+    "source": "Assets/Import/第二關/通電障礙物/棚子/fallen-canopy-02.png",
+    "source_sha256": "e8ccbe261fd4afeb0a57214ebb5a273ce1f051f87ea34bb884096a6d7bc39f22",
+    "size": [
+      480,
+      48
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenCanopy/Frame03.png",
+    "source": "Assets/Import/第二關/通電障礙物/棚子/fallen-canopy-03.png",
+    "source_sha256": "ba61d0a336636c5da9666a9ae9f755d17976773133dc38f9760bc5da9c9c6976",
+    "size": [
+      480,
+      48
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenCanopy/Frame04.png",
+    "source": "Assets/Import/第二關/通電障礙物/棚子/fallen-canopy-04.png",
+    "source_sha256": "08e188a47da5b36f552663145ec7587ce1ff755dfaf2b67f6c5f9b24212998c0",
+    "size": [
+      480,
+      48
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenCanopy/Frame05.png",
+    "source": "Assets/Import/第二關/通電障礙物/棚子/fallen-canopy-05.png",
+    "source_sha256": "cc07ee14c04080ecffd190c7a58f6f2baa32738e3f5c8428d27ece441ffdfc8b",
+    "size": [
+      480,
+      48
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenCanopy/Frame06.png",
+    "source": "Assets/Import/第二關/通電障礙物/棚子/fallen-canopy-06.png",
+    "source_sha256": "4e09c77cb020ae5997e6925b79316eeacc7dc6d4be11979855ff11532167258b",
+    "size": [
+      480,
+      48
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenCanopy/Frame07.png",
+    "source": "Assets/Import/第二關/通電障礙物/棚子/fallen-canopy-07.png",
+    "source_sha256": "e2d47c1b6ad025e3d76a7318fa749382a3a91db91184bbf7fc7d09a5f69a273c",
+    "size": [
+      480,
+      48
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/FallenCanopy/Frame08.png",
+    "source": "Assets/Import/第二關/通電障礙物/棚子/fallen-canopy-08.png",
+    "source_sha256": "c34b66d20a97dd4d368a56a717c3af0054a96e25b3196b1ed12303576c4db4c4",
+    "size": [
+      480,
+      48
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/SmallWire/Frame01.png",
+    "source": "Assets/Import/第二關/通電障礙物/小電線/small-wire-01.png",
+    "source_sha256": "f5e33b2ac9f953b972e072aab3af73134231d4ce50ff89f0de65c30f38acc7f4",
+    "size": [
+      40,
+      40
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/SmallWire/Frame02.png",
+    "source": "Assets/Import/第二關/通電障礙物/小電線/small-wire-02.png",
+    "source_sha256": "cdaec8ed2b25fee70094ee11997c4680f0c2db35b4755a4b4a4db74107953899",
+    "size": [
+      40,
+      40
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/SmallWire/Frame03.png",
+    "source": "Assets/Import/第二關/通電障礙物/小電線/small-wire-03.png",
+    "source_sha256": "144e60b11861967bf3077c66fbef44a871abb68b67a4d9fb2ccb08c042468f15",
+    "size": [
+      40,
+      40
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/SmallWire/Frame04.png",
+    "source": "Assets/Import/第二關/通電障礙物/小電線/small-wire-04.png",
+    "source_sha256": "7b8fbc33d49e25b84b60bfe90fece88464a1a5b4c7266327b52571437691c01d",
+    "size": [
+      40,
+      40
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/SmallWire/Frame05.png",
+    "source": "Assets/Import/第二關/通電障礙物/小電線/small-wire-05.png",
+    "source_sha256": "84d0e7ac9d01a6929a162bb0a598f681b5677ada46b8a57a6bf6d12bd82886f0",
+    "size": [
+      40,
+      40
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/SmallWire/Frame06.png",
+    "source": "Assets/Import/第二關/通電障礙物/小電線/small-wire-06.png",
+    "source_sha256": "ec1dd2c0cb70d4cce6fbe3f1a52642abd945d6042c706bd96aa9f5ff1e022c05",
+    "size": [
+      40,
+      40
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/SmallWire/Frame07.png",
+    "source": "Assets/Import/第二關/通電障礙物/小電線/small-wire-07.png",
+    "source_sha256": "831310128d17a0f987262275462cb9f540006f1711464d19c2c29eb4c6c2a509",
+    "size": [
+      40,
+      40
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/SmallWire/Frame08.png",
+    "source": "Assets/Import/第二關/通電障礙物/小電線/small-wire-08.png",
+    "source_sha256": "fb6b3891e84cb1038dc566090b30c9c42f3a145b31bd0ecba066b9b3084ca4bc",
+    "size": [
+      40,
+      40
+    ],
+    "crop": null,
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Off/Training_Wire.png",
+    "source": "Assets/Import/第二關/第二關.png",
+    "source_sha256": "1dcfc9f9da31c7fbfbad30ba8f673cc15e239efbca81a142be48fddd4aeb6352",
+    "size": [
+      320,
+      36
+    ],
+    "crop": [
+      600,
+      480,
+      920,
+      516
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Off/West_Long_Wire.png",
+    "source": "Assets/Import/第二關/第二關.png",
+    "source_sha256": "1dcfc9f9da31c7fbfbad30ba8f673cc15e239efbca81a142be48fddd4aeb6352",
+    "size": [
+      560,
+      36
+    ],
+    "crop": [
+      1440,
+      640,
+      2000,
+      676
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Off/Raised_Short_Wire.png",
+    "source": "Assets/Import/第二關/第二關.png",
+    "source_sha256": "1dcfc9f9da31c7fbfbad30ba8f673cc15e239efbca81a142be48fddd4aeb6352",
+    "size": [
+      200,
+      36
+    ],
+    "crop": [
+      2760,
+      640,
+      2960,
+      676
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Off/Raised_Long_Wire.png",
+    "source": "Assets/Import/第二關/第二關.png",
+    "source_sha256": "1dcfc9f9da31c7fbfbad30ba8f673cc15e239efbca81a142be48fddd4aeb6352",
+    "size": [
+      600,
+      36
+    ],
+    "crop": [
+      3040,
+      640,
+      3640,
+      676
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Off/Bridge_Exit_Wire.png",
+    "source": "Assets/Import/第二關/第二關.png",
+    "source_sha256": "1dcfc9f9da31c7fbfbad30ba8f673cc15e239efbca81a142be48fddd4aeb6352",
+    "size": [
+      600,
+      36
+    ],
+    "crop": [
+      4320,
+      640,
+      4920,
+      676
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Off/East_Street_Wire.png",
+    "source": "Assets/Import/第二關/第二關.png",
+    "source_sha256": "1dcfc9f9da31c7fbfbad30ba8f673cc15e239efbca81a142be48fddd4aeb6352",
+    "size": [
+      320,
+      36
+    ],
+    "crop": [
+      6960,
+      640,
+      7280,
+      676
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Off/Fallen_Street_Sign.png",
+    "source": "Assets/Import/第二關/第二關.png",
+    "source_sha256": "1dcfc9f9da31c7fbfbad30ba8f673cc15e239efbca81a142be48fddd4aeb6352",
+    "size": [
+      960,
+      58
+    ],
+    "crop": [
+      7840,
+      640,
+      8800,
+      698
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Off/Alley_Small_Wire_A.png",
+    "source": "Assets/Import/第二關/第二關.png",
+    "source_sha256": "1dcfc9f9da31c7fbfbad30ba8f673cc15e239efbca81a142be48fddd4aeb6352",
+    "size": [
+      40,
+      40
+    ],
+    "crop": [
+      8080,
+      520,
+      8120,
+      560
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Off/Alley_Small_Wire_B.png",
+    "source": "Assets/Import/第二關/第二關.png",
+    "source_sha256": "1dcfc9f9da31c7fbfbad30ba8f673cc15e239efbca81a142be48fddd4aeb6352",
+    "size": [
+      40,
+      40
+    ],
+    "crop": [
+      8360,
+      520,
+      8400,
+      560
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Off/Fallen_Shop_Canopy.png",
+    "source": "Assets/Import/第二關/第二關.png",
+    "source_sha256": "1dcfc9f9da31c7fbfbad30ba8f673cc15e239efbca81a142be48fddd4aeb6352",
+    "size": [
+      480,
+      48
+    ],
+    "crop": [
+      9120,
+      640,
+      9600,
+      688
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  },
+  {
+    "path": "Assets/Art/Day2/Hazards/Off/Last_Small_Wire.png",
+    "source": "Assets/Import/第二關/第二關.png",
+    "source_sha256": "1dcfc9f9da31c7fbfbad30ba8f673cc15e239efbca81a142be48fddd4aeb6352",
+    "size": [
+      40,
+      40
+    ],
+    "crop": [
+      9360,
+      520,
+      9400,
+      560
+    ],
+    "pivot": "BottomLeft",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided imported artwork; deterministic crop/resize only."
+  }
+]

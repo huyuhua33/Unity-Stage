@@ -1,0 +1,210 @@
+[
+  {
+    "source": "Assets/Import/角色/主角/Electrocute/electrocute_1.png",
+    "target": "Assets/Art/Characters/Protagonist/Electrocute/electrocute_1.png",
+    "sha256": "1f288da6cee98700b53cf6ea0e75ab93624481f768143a59291fdf28f903de57",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.14
+  },
+  {
+    "source": "Assets/Import/角色/主角/Electrocute/electrocute_2.png",
+    "target": "Assets/Art/Characters/Protagonist/Electrocute/electrocute_2.png",
+    "sha256": "953db44f2ecd7f4b19bc0c483c1a2ebc8b585265f9fb8189db93ac7ba75111c8",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.09
+  },
+  {
+    "source": "Assets/Import/角色/主角/Electrocute/electrocute_3.png",
+    "target": "Assets/Art/Characters/Protagonist/Electrocute/electrocute_3.png",
+    "sha256": "98ee251fbade10d56bb57fcdb83de69c4cb441001816de48f42f2afc5ea18d81",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.08
+  },
+  {
+    "source": "Assets/Import/角色/主角/Electrocute/electrocute_4.png",
+    "target": "Assets/Art/Characters/Protagonist/Electrocute/electrocute_4.png",
+    "sha256": "7e4838ee44ce776b4e9fa30fb58aa192b9ca7dd82be8b36bd9afba8c81c98e10",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.08
+  },
+  {
+    "source": "Assets/Import/角色/主角/Electrocute/electrocute_5.png",
+    "target": "Assets/Art/Characters/Protagonist/Electrocute/electrocute_5.png",
+    "sha256": "b96724d8af4d91126675faa6595393ce2bdfc91a7e981aa1e1f85fd7b3b47671",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.08
+  },
+  {
+    "source": "Assets/Import/角色/主角/Electrocute/electrocute_6.png",
+    "target": "Assets/Art/Characters/Protagonist/Electrocute/electrocute_6.png",
+    "sha256": "d9389a31d89700ac7f946cf743fe98bd48720ca3e4f4ac902b057c9ceb2cc1ac",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.08
+  },
+  {
+    "source": "Assets/Import/角色/主角/Electrocute/electrocute_7.png",
+    "target": "Assets/Art/Characters/Protagonist/Electrocute/electrocute_7.png",
+    "sha256": "96d7bc4a67e6c6810264f70cd4ab288060cc45ed6664a817578aba3d44f0e89c",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.08
+  },
+  {
+    "source": "Assets/Import/角色/主角/Electrocute/electrocute_8.png",
+    "target": "Assets/Art/Characters/Protagonist/Electrocute/electrocute_8.png",
+    "sha256": "0b03301f9104af4b04777affbd8605e45ac497b2836416c29603d99d276597f2",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.25
+  },
+  {
+    "source": "Assets/Import/角色/主角/step-death/step_death_1.png",
+    "target": "Assets/Art/Characters/Protagonist/GlassDeath/step_death_1.png",
+    "sha256": "9d920a80bed7ed3a8a32ec25f4a1dfeb3969d077b36fd2aaeeebffd7802901d2",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.08
+  },
+  {
+    "source": "Assets/Import/角色/主角/step-death/step_death_2.png",
+    "target": "Assets/Art/Characters/Protagonist/GlassDeath/step_death_2.png",
+    "sha256": "c1d63811ee6beaff5b3e56382b82182e5779fbce3059dc504392a09743f56d08",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.06
+  },
+  {
+    "source": "Assets/Import/角色/主角/step-death/step_death_3.png",
+    "target": "Assets/Art/Characters/Protagonist/GlassDeath/step_death_3.png",
+    "sha256": "9f8a8eda0f5a1524276458900a32dd37aeeedf0f1bc8eb596d7c4ebefe450f14",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.07
+  },
+  {
+    "source": "Assets/Import/角色/主角/step-death/step_death_4.png",
+    "target": "Assets/Art/Characters/Protagonist/GlassDeath/step_death_4.png",
+    "sha256": "a11dd3983c9fb8640e4792aab12b22c77efb35977227e49378d0968d57926472",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.08
+  },
+  {
+    "source": "Assets/Import/角色/主角/step-death/step_death_5.png",
+    "target": "Assets/Art/Characters/Protagonist/GlassDeath/step_death_5.png",
+    "sha256": "92279627e896e2a8a0980b3d62ea4136357ba42e0a4d0c0598c8daf45778c30a",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.1
+  },
+  {
+    "source": "Assets/Import/角色/主角/step-death/step_death_6.png",
+    "target": "Assets/Art/Characters/Protagonist/GlassDeath/step_death_6.png",
+    "sha256": "0bdbb226a14424b94ae6b808b108616282c0488740339e4082af5793746b09cf",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.1
+  },
+  {
+    "source": "Assets/Import/角色/主角/step-death/step_death_7.png",
+    "target": "Assets/Art/Characters/Protagonist/GlassDeath/step_death_7.png",
+    "sha256": "75f51acc75abc4110e4a7b2d88cdea19597c294e2e2c31adde88b9b7ed053fa4",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.1
+  },
+  {
+    "source": "Assets/Import/角色/主角/step-death/step_death_8.png",
+    "target": "Assets/Art/Characters/Protagonist/GlassDeath/step_death_8.png",
+    "sha256": "d1aefc34d8dde787357ce91adb5639f1d5324b84708e909393657549be545616",
+    "original_size": [
+      512,
+      512
+    ],
+    "unchanged_pixels": true,
+    "pivot": "Center",
+    "pixels_per_unit": 100,
+    "duration": 0.9
+  }
+]

@@ -1,0 +1,154 @@
+[
+  {
+    "name": "Office Entry",
+    "path": "Assets/Art/StageOne/Terrain/OfficeSurfaces.png",
+    "box": "(0.00, 0.00)",
+    "center": "(1.56, 0.94, 0.00)",
+    "size": "(3.13, 0.63)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Office Floor 02",
+    "path": "Assets/Art/StageOne/Terrain/OfficeSurfaces.png",
+    "box": "(0.00, 0.00)",
+    "center": "(5.94, 0.94, 0.00)",
+    "size": "(1.88, 0.63)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Office Floor 03",
+    "path": "Assets/Art/StageOne/Terrain/OfficeSurfaces.png",
+    "box": "(0.00, 0.00)",
+    "center": "(10.63, 0.94, 0.00)",
+    "size": "(1.25, 0.63)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Raised Pedestal",
+    "path": "Assets/Art/StageOne/Terrain/OfficeSurfaces.png",
+    "box": "(0.00, 0.00)",
+    "center": "(14.69, 1.56, 0.00)",
+    "size": "(0.63, 1.88)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Office Landing",
+    "path": "Assets/Art/StageOne/Terrain/OfficeSurfaces.png",
+    "box": "(0.00, 0.00)",
+    "center": "(20.31, 0.94, 0.00)",
+    "size": "(4.38, 0.63)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Service Landing",
+    "path": "Assets/Art/StageOne/Background/前景通道開.png",
+    "box": "(0.00, 1.56)",
+    "center": "(39.69, 4.38, 0.00)",
+    "size": "(5.63, 1.25)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Service Landing",
+    "path": "Assets/Art/StageOne/Background/前景通道開.png",
+    "box": "(-0.94, -0.63)",
+    "center": "(38.75, 2.19, 0.00)",
+    "size": "(3.75, 3.13)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Service Landing",
+    "path": "Assets/Art/StageOne/Background/前景通道開.png",
+    "box": "(1.88, -1.88)",
+    "center": "(41.56, 0.94, 0.00)",
+    "size": "(1.88, 0.63)",
+    "coverage": 0.020833334
+  },
+  {
+    "name": "Between Walkways",
+    "path": "Assets/Art/StageOne/Terrain/OfficeSurfaces.png",
+    "box": "(0.00, 0.00)",
+    "center": "(48.13, 0.94, 0.00)",
+    "size": "(0.63, 0.63)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Stairwell Approach",
+    "path": "Assets/Art/StageOne/Terrain/OfficeSurfaces.png",
+    "box": "(0.00, 0.00)",
+    "center": "(59.69, 0.94, 0.00)",
+    "size": "(8.13, 0.63)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Duct Housing",
+    "path": "Assets/Art/StageOne/Background/前景通道開.png",
+    "box": "(-8.44, 1.88)",
+    "center": "(41.56, 9.38, 0.00)",
+    "size": "(4.38, 3.75)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Duct Housing",
+    "path": "Assets/Art/StageOne/Background/前景通道開.png",
+    "box": "(2.19, 1.25)",
+    "center": "(52.19, 8.75, 0.00)",
+    "size": "(16.88, 5.00)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Duct Housing",
+    "path": "Assets/Art/StageOne/Background/前景通道開.png",
+    "box": "(2.19, -3.44)",
+    "center": "(52.19, 4.06, 0.00)",
+    "size": "(16.88, 0.63)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Duct Cover (Closed)",
+    "path": "Assets/Art/StageOne/Background/前景通道未開.png",
+    "box": "(2.19, -2.19)",
+    "center": "(52.19, 5.31, 0.00)",
+    "size": "(16.88, 1.88)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Elevator Landing",
+    "path": "Assets/Art/StageOne/Background/前景通道開.png",
+    "box": "(0.56, -0.27)",
+    "center": "(76.88, 8.44, 0.00)",
+    "size": "(6.25, 0.63)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Elevator Landing",
+    "path": "Assets/Art/StageOne/Background/前景通道開.png",
+    "box": "(3.38, -0.81)",
+    "center": "(79.69, 7.90, 0.00)",
+    "size": "(0.63, 0.45)",
+    "coverage": 1.0
+  },
+  {
+    "name": "Elevator Landing",
+    "path": "Assets/Art/StageOne/Background/前景通道開.png",
+    "box": "(-3.34, -0.65)",
+    "center": "(72.98, 8.06, 0.00)",
+    "size": "(0.58, 0.13)",
+    "coverage": 0.6510417
+  },
+  {
+    "name": "Elevator Landing",
+    "path": "Assets/Art/StageOne/Background/前景通道開.png",
+    "box": "(-2.87, -0.32)",
+    "center": "(73.45, 8.39, 0.00)",
+    "size": "(0.64, 0.13)",
+    "coverage": 0.8732639
+  },
+  {
+    "name": "East Wall",
+    "path": "Assets/Art/StageOne/Background/前景通道開.png",
+    "box": "(0.00, 0.00)",
+    "center": "(79.69, 4.15, 0.00)",
+    "size": "(0.63, 7.05)",
+    "coverage": 1.0
+  }
+]

@@ -1,0 +1,2010 @@
+[
+  {
+    "path": "01 - Night Office",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Backgrounds",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Office Backgrounds.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Backgrounds/City Skyline",
+    "active": true,
+    "position": "(40.00, 5.63, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Office Backgrounds.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Background/背景.png",
+        "sprite": "背景_0",
+        "sortingOrder": -30
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Backgrounds/Office Interior",
+    "active": true,
+    "position": "(40.00, 5.63, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Office Backgrounds.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Background/中景關燈.png",
+        "sprite": "中景關燈_0",
+        "sortingOrder": -20
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Backgrounds/West Light Region",
+    "active": true,
+    "position": "(45.00, 2.63, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Office Backgrounds.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Background/中景開燈.png",
+        "sprite": "West Light Region",
+        "sortingOrder": -19
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Backgrounds/East Light Region",
+    "active": true,
+    "position": "(53.00, 2.63, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Office Backgrounds.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Background/中景開燈.png",
+        "sprite": "East Light Region",
+        "sortingOrder": -19
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/Office Entry",
+    "active": true,
+    "position": "(1.56, 0.94, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/Office Entry.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.13, 0.63)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Terrain/OfficeSurfaces.png",
+        "sprite": "Office Entry",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/Office Floor 02",
+    "active": true,
+    "position": "(5.94, 0.94, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/Office Floor 02.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.88, 0.63)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Terrain/OfficeSurfaces.png",
+        "sprite": "Office Floor 02",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/Office Floor 03",
+    "active": true,
+    "position": "(10.63, 0.94, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/Office Floor 03.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.25, 0.63)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Terrain/OfficeSurfaces.png",
+        "sprite": "Office Floor 03",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/Raised Pedestal",
+    "active": true,
+    "position": "(14.69, 1.56, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/Raised Pedestal.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.63, 1.88)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Terrain/OfficeSurfaces.png",
+        "sprite": "Raised Pedestal",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/Office Landing",
+    "active": true,
+    "position": "(20.31, 0.94, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/Office Landing.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(4.38, 0.63)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Terrain/OfficeSurfaces.png",
+        "sprite": "Office Landing",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/Broken Ceiling Beam",
+    "active": true,
+    "position": "(20.00, 7.50, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/Broken Ceiling Beam.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Background/前景通道開.png",
+        "sprite": "Broken Ceiling Beam",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/Service Landing",
+    "active": true,
+    "position": "(39.69, 2.81, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/Service Landing.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(5.63, 1.25)",
+        "offset": "(0.00, 1.56)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(3.75, 3.13)",
+        "offset": "(-0.94, -0.63)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(1.88, 0.63)",
+        "offset": "(1.88, -1.88)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Background/前景通道開.png",
+        "sprite": "Service Landing",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/Between Walkways",
+    "active": true,
+    "position": "(48.13, 0.94, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/Between Walkways.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.63, 0.63)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Terrain/OfficeSurfaces.png",
+        "sprite": "Between Walkways",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/Stairwell Approach",
+    "active": true,
+    "position": "(59.69, 0.94, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/Stairwell Approach.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(8.13, 0.63)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Terrain/OfficeSurfaces.png",
+        "sprite": "Stairwell Approach",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/Duct Housing",
+    "active": true,
+    "position": "(50.00, 7.50, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/Duct Housing.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(4.38, 3.75)",
+        "offset": "(-8.44, 1.88)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(16.88, 5.00)",
+        "offset": "(2.19, 1.25)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(16.88, 0.63)",
+        "offset": "(2.19, -3.44)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": false,
+        "source": "Assets/Art/StageOne/Background/前景通道開.png",
+        "sprite": "Duct Housing",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/Duct Housing/Duct Cover (Closed)",
+    "active": true,
+    "position": "(50.00, 7.50, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/Duct Housing.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(16.88, 1.88)",
+        "offset": "(2.19, -2.19)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Background/前景通道未開.png",
+        "sprite": "Duct Cover",
+        "sortingOrder": 1
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/Elevator Landing",
+    "active": true,
+    "position": "(76.31, 8.71, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/Elevator Landing.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "PlatformEffector2D",
+      "BoxCollider2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(6.25, 0.63)",
+        "offset": "(0.56, -0.27)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.63, 0.45)",
+        "offset": "(3.38, -0.81)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.58, 0.13)",
+        "offset": "(-3.34, -0.65)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.64, 0.13)",
+        "offset": "(-2.87, -0.32)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Background/前景通道開.png",
+        "sprite": "Elevator Landing",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/East Wall",
+    "active": true,
+    "position": "(79.69, 4.15, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/East Wall.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.63, 7.05)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Background/前景通道開.png",
+        "sprite": "East Wall",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/Foundation Trim",
+    "active": true,
+    "position": "(40.00, 0.31, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/Foundation Trim.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Background/前景通道開.png",
+        "sprite": "Foundation Trim",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Terrain Sections (40 px Grid)/West Boundary",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Terrain/West Boundary.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.38, 11.25)",
+        "offset": "(-0.19, 5.63)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Broken Glass",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Broken Glass/Glass 0200",
+    "active": true,
+    "position": "(4.06, 0.92, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Hazards/Broken Glass 120.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.78, 0.47)",
+        "offset": "(0.00, -0.23)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Glass/玻璃120.png",
+        "sprite": "玻璃120_0",
+        "sortingOrder": 2
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Broken Glass/Glass 0440",
+    "active": true,
+    "position": "(8.44, 1.02, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Hazards/Broken Glass 200.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.03, 0.47)",
+        "offset": "(0.00, -0.34)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Glass/玻璃200.png",
+        "sprite": "玻璃200_0",
+        "sortingOrder": 2
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Broken Glass/Glass 0720",
+    "active": true,
+    "position": "(12.81, 1.02, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Hazards/Broken Glass 200.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.03, 0.47)",
+        "offset": "(0.00, -0.34)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Glass/玻璃200.png",
+        "sprite": "玻璃200_0",
+        "sortingOrder": 2
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Broken Glass/Glass 0960",
+    "active": true,
+    "position": "(16.56, 1.02, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Hazards/Broken Glass 200.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.03, 0.47)",
+        "offset": "(0.00, -0.34)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Glass/玻璃200.png",
+        "sprite": "玻璃200_0",
+        "sortingOrder": 2
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Broken Glass/Glass 1440",
+    "active": true,
+    "position": "(29.69, 1.02, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Hazards/Broken Glass 920.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(14.28, 0.47)",
+        "offset": "(0.00, -0.33)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Glass/玻璃920.png",
+        "sprite": "玻璃920_0",
+        "sortingOrder": 2
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Broken Glass/Glass 3120",
+    "active": true,
+    "position": "(49.69, 0.92, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Hazards/Broken Glass 120.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.78, 0.47)",
+        "offset": "(0.00, -0.23)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Glass/玻璃120.png",
+        "sprite": "玻璃120_0",
+        "sortingOrder": 2
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Broken Glass/Glass 4080",
+    "active": true,
+    "position": "(71.56, 1.02, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Hazards/Broken Glass 1000.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(15.53, 0.47)",
+        "offset": "(0.00, -0.33)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Glass/玻璃1000.png",
+        "sprite": "玻璃1000_0",
+        "sortingOrder": 2
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 01",
+    "active": true,
+    "position": "(24.06, 2.19, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "PlatformEffector2D",
+      "StageBreakaway"
+    ],
+    "fields": [
+      {
+        "type": "StageBreakaway",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      }
+    ],
+    "colliders": [
+      {
+        "size": "(0.63, 0.63)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 01/Visual",
+    "active": true,
+    "position": "(24.06, 2.19, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/紙箱2.png",
+        "sprite": "紙箱2_0",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 02",
+    "active": true,
+    "position": "(24.69, 2.19, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "PlatformEffector2D",
+      "StageBreakaway"
+    ],
+    "fields": [
+      {
+        "type": "StageBreakaway",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      }
+    ],
+    "colliders": [
+      {
+        "size": "(0.63, 0.63)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 02/Visual",
+    "active": true,
+    "position": "(24.69, 2.19, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/紙箱2.png",
+        "sprite": "紙箱2_0",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 03",
+    "active": true,
+    "position": "(26.56, 3.44, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "PlatformEffector2D",
+      "StageBreakaway"
+    ],
+    "fields": [
+      {
+        "type": "StageBreakaway",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      }
+    ],
+    "colliders": [
+      {
+        "size": "(0.63, 0.63)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 03/Visual",
+    "active": true,
+    "position": "(26.56, 3.44, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/紙箱2.png",
+        "sprite": "紙箱2_0",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 04",
+    "active": true,
+    "position": "(27.19, 3.44, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "PlatformEffector2D",
+      "StageBreakaway"
+    ],
+    "fields": [
+      {
+        "type": "StageBreakaway",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      }
+    ],
+    "colliders": [
+      {
+        "size": "(0.63, 0.63)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 04/Visual",
+    "active": true,
+    "position": "(27.19, 3.44, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/紙箱2.png",
+        "sprite": "紙箱2_0",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 05",
+    "active": true,
+    "position": "(29.06, 4.69, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "PlatformEffector2D",
+      "StageBreakaway"
+    ],
+    "fields": [
+      {
+        "type": "StageBreakaway",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      }
+    ],
+    "colliders": [
+      {
+        "size": "(0.63, 0.63)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 05/Visual",
+    "active": true,
+    "position": "(29.06, 4.69, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/紙箱2.png",
+        "sprite": "紙箱2_0",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 06",
+    "active": true,
+    "position": "(29.69, 4.69, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "PlatformEffector2D",
+      "StageBreakaway"
+    ],
+    "fields": [
+      {
+        "type": "StageBreakaway",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      }
+    ],
+    "colliders": [
+      {
+        "size": "(0.63, 0.63)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 06/Visual",
+    "active": true,
+    "position": "(29.69, 4.69, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/紙箱2.png",
+        "sprite": "紙箱2_0",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 07",
+    "active": true,
+    "position": "(32.19, 4.69, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "PlatformEffector2D",
+      "StageBreakaway"
+    ],
+    "fields": [
+      {
+        "type": "StageBreakaway",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      }
+    ],
+    "colliders": [
+      {
+        "size": "(0.63, 0.63)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 07/Visual",
+    "active": true,
+    "position": "(32.19, 4.69, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/紙箱2.png",
+        "sprite": "紙箱2_0",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 08",
+    "active": true,
+    "position": "(34.69, 4.69, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "PlatformEffector2D",
+      "StageBreakaway"
+    ],
+    "fields": [
+      {
+        "type": "StageBreakaway",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      }
+    ],
+    "colliders": [
+      {
+        "size": "(0.63, 0.63)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Suspended Cartons/Carton 08/Visual",
+    "active": true,
+    "position": "(34.69, 4.69, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Carton.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/紙箱2.png",
+        "sprite": "紙箱2_0",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Breakaway Vent",
+    "active": true,
+    "position": "(43.13, 5.00, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Props/Breakaway Vent.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D",
+      "StageBreakaway"
+    ],
+    "fields": [
+      {
+        "type": "StageBreakaway",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.699999988079071,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":false,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[{\"m_Target\":{\"instanceID\":0},\"m_TargetAssemblyTypeName\":\"UnityEngine.Renderer, UnityEngine\",\"m_MethodName\":\"set_enabled\",\"m_Mode\":6,\"m_Arguments\":{\"m_ObjectArgument\":{\"instanceID\":0},\"m_ObjectArgumentAssemblyTypeName\":\"\",\"m_IntArgument\":0,\"m_FloatArgument\":0.0,\"m_StringArgument\":\"\",\"m_BoolArgument\":true},\"m_CallState\":2},{\"m_Target\":{\"instanceID\":0},\"m_TargetAssemblyTypeName\":\"UnityEngine.GameObject, UnityEngine\",\"m_MethodName\":\"SetActive\",\"m_Mode\":6,\"m_Arguments\":{\"m_ObjectArgument\":{\"instanceID\":0},\"m_ObjectArgumentAssemblyTypeName\":\"\",\"m_IntArgument\":0,\"m_FloatArgument\":0.0,\"m_StringArgument\":\"\",\"m_BoolArgument\":false},\"m_CallState\":2}]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[{\"m_Target\":{\"instanceID\":0},\"m_TargetAssemblyTypeName\":\"UnityEngine.Renderer, UnityEngine\",\"m_MethodName\":\"set_enabled\",\"m_Mode\":6,\"m_Arguments\":{\"m_ObjectArgument\":{\"instanceID\":0},\"m_ObjectArgumentAssemblyTypeName\":\"\",\"m_IntArgument\":0,\"m_FloatArgument\":0.0,\"m_StringArgument\":\"\",\"m_BoolArgument\":false},\"m_CallState\":2},{\"m_Target\":{\"instanceID\":0},\"m_TargetAssemblyTypeName\":\"UnityEngine.GameObject, UnityEngine\",\"m_MethodName\":\"SetActive\",\"m_Mode\":6,\"m_Arguments\":{\"m_ObjectArgument\":{\"instanceID\":0},\"m_ObjectArgumentAssemblyTypeName\":\"\",\"m_IntArgument\":0,\"m_FloatArgument\":0.0,\"m_StringArgument\":\"\",\"m_BoolArgument\":true},\"m_CallState\":2}]}}}}"
+      }
+    ],
+    "colliders": [
+      {
+        "size": "(1.25, 0.25)",
+        "offset": "(0.00, -0.13)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Breakaway Vent/Vent Grille",
+    "active": true,
+    "position": "(43.13, 4.69, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Props/Breakaway Vent.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/通風口.png",
+        "sprite": "通風口_0",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Conveyor West",
+    "active": true,
+    "position": "(45.00, 1.25, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Conveyor.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "PlatformSurface2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(5.00, 0.59)",
+        "offset": "(0.00, -0.33)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Conveyor West/Belt Animation",
+    "active": true,
+    "position": "(45.00, 1.13, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Conveyor.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "StageSpriteLoop"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Walkway/walkway_1.png",
+        "sprite": "walkway_1_0",
+        "sortingOrder": 3
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Conveyor East",
+    "active": true,
+    "position": "(53.13, 1.25, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Conveyor.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "PlatformSurface2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(5.00, 0.59)",
+        "offset": "(0.00, -0.33)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Conveyor East/Belt Animation",
+    "active": true,
+    "position": "(53.13, 1.13, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Conveyor.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "StageSpriteLoop"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Walkway/walkway_1.png",
+        "sprite": "walkway_1_0",
+        "sortingOrder": 3
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Rolling Swivel Chair",
+    "active": true,
+    "position": "(61.66, 1.25, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Props/Rolling Swivel Chair.prefab",
+    "components": [
+      "Transform",
+      "Rigidbody2D",
+      "PlatformSurface2D",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.44, 0.70)",
+        "offset": "(0.00, 0.40)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Rolling Swivel Chair/Chair Animation",
+    "active": true,
+    "position": "(61.66, 2.00, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Props/Rolling Swivel Chair.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "StageSpriteLoop"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/SwivelChair/chair_1.PNG",
+        "sprite": "chair_1_0",
+        "sortingOrder": 6
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Stairwell",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Stairwell/Lower Stair",
+    "active": true,
+    "position": "(65.62, 2.23, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Lower Stair.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.44, 0.11)",
+        "offset": "(-0.82, -0.98)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.52, 0.13)",
+        "offset": "(-0.39, -0.73)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.58, 0.13)",
+        "offset": "(-0.02, -0.47)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.59, 0.13)",
+        "offset": "(0.35, -0.20)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.58, 0.13)",
+        "offset": "(0.67, 0.09)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.56, 0.13)",
+        "offset": "(0.91, 0.38)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Stairwell/Lower Stair/Stair Art",
+    "active": true,
+    "position": "(65.62, 2.23, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Lower Stair.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Stairs/樓梯1.png",
+        "sprite": "樓梯1_0",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Stairwell/Moving Platform",
+    "active": true,
+    "position": "(63.56, 3.90, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Moving Platform.prefab",
+    "components": [
+      "Transform",
+      "Rigidbody2D",
+      "PlatformSurface2D",
+      "PlatformEffector2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.88, 0.19)",
+        "offset": "(0.00, -0.09)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Stairwell/Moving Platform/Platform",
+    "active": true,
+    "position": "(63.56, 3.59, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Moving Platform.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/移動平台.png",
+        "sprite": "移動平台_0",
+        "sortingOrder": 5
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Stairwell/Breakaway Middle Stair",
+    "active": true,
+    "position": "(68.34, 5.97, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Falling Stair.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "StageBreakaway"
+    ],
+    "fields": [
+      {
+        "type": "StageBreakaway",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0}],\"warningSeconds\":0.25,\"requireContinuousContact\":false,\"restoreSeconds\":3.0,\"breakFrames\":[{\"fileID\":4797061217008804344,\"guid\":\"1d0683e32b506c044bf222a3fba6d27d\",\"type\":3},{\"fileID\":-8280246975454247598,\"guid\":\"1cf77afb0fd6ec64d98ba0772f12e9f4\",\"type\":3},{\"fileID\":-1001458477853552474,\"guid\":\"e00e496a969a5334a8572d78a15ec2f4\",\"type\":3},{\"fileID\":-5489108777797349346,\"guid\":\"c06d19c0246d7bc4194612ce5260dfa2\",\"type\":3},{\"fileID\":-1555469631124778923,\"guid\":\"6fc704c91b8c2e24584fac365734f372\",\"type\":3},{\"fileID\":5492921732945414145,\"guid\":\"418bcea3ccfd4b146aa94e6861fc2619\",\"type\":3},{\"fileID\":7811522514294248235,\"guid\":\"bf7b9b679339b9a4db5079d3ea3aad87\",\"type\":3},{\"fileID\":8716966832444132880,\"guid\":\"547ac21f0765fe543a7c7ce871e70a5d\",\"type\":3},{\"fileID\":-3625771033875370160,\"guid\":\"ccdc6d82db31bdb4191937e8aeb7d0d1\",\"type\":3},{\"fileID\":-3122199086173534439,\"guid\":\"ad12596b64a00eb4495d4fe3adb44293\",\"type\":3}],\"crumbleIntoPieces\":false,\"framesPerSecond\":24.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      }
+    ],
+    "colliders": [
+      {
+        "size": "(0.50, 0.13)",
+        "offset": "(-0.61, -0.73)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.59, 0.13)",
+        "offset": "(-0.23, -0.48)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.59, 0.13)",
+        "offset": "(0.20, -0.20)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.78, 0.13)",
+        "offset": "(0.67, 0.13)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Stairwell/Breakaway Middle Stair/Stair Art",
+    "active": true,
+    "position": "(68.34, 5.97, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Falling Stair.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Stairs/樓梯2.png",
+        "sprite": "樓梯2_0",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Stairwell/Upper Stair",
+    "active": true,
+    "position": "(70.97, 7.78, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Upper Stair.prefab",
+    "components": [
+      "Transform",
+      "PlatformEffector2D",
+      "BoxCollider2D",
+      "BoxCollider2D",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.00, 0.13)",
+        "offset": "(-0.48, -0.67)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(0.92, 0.13)",
+        "offset": "(0.07, -0.31)",
+        "isTrigger": false,
+        "enabled": true
+      },
+      {
+        "size": "(1.00, 0.13)",
+        "offset": "(0.63, 0.08)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Stairwell/Upper Stair/Stair Art",
+    "active": true,
+    "position": "(70.97, 7.78, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Upper Stair.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Stairs/樓梯 3.png",
+        "sprite": "樓梯 3_0",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Falling Tube Lights",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Falling Tube Lights/West Tube",
+    "active": true,
+    "position": "(44.88, 3.55, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Hazards/Falling Tube Light.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Rigidbody2D",
+      "BoxCollider2D",
+      "StageOneZone",
+      "StageFallingLight"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.00, 0.22)",
+        "offset": "(0.00, -0.02)",
+        "isTrigger": true,
+        "enabled": false
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Tube/tube-break-01.png",
+        "sprite": "tube-break-01_0",
+        "sortingOrder": 7
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Falling Tube Lights/East Tube",
+    "active": true,
+    "position": "(53.00, 3.55, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Hazards/Falling Tube Light.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Rigidbody2D",
+      "BoxCollider2D",
+      "StageOneZone",
+      "StageFallingLight"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.00, 0.22)",
+        "offset": "(0.00, -0.02)",
+        "isTrigger": true,
+        "enabled": false
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Tube/tube-break-01.png",
+        "sprite": "tube-break-01_0",
+        "sortingOrder": 7
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Gameplay Objects/Falling Tube Lights/Elevator Tube",
+    "active": true,
+    "position": "(77.89, 11.05, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Hazards/Falling Tube Light.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Rigidbody2D",
+      "BoxCollider2D",
+      "StageOneZone",
+      "StageFallingLight"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.00, 0.22)",
+        "offset": "(0.00, -0.02)",
+        "isTrigger": true,
+        "enabled": false
+      }
+    ],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/StageOne/Objects/Tube/tube-break-01.png",
+        "sprite": "tube-break-01_0",
+        "sortingOrder": 7
+      }
+    ]
+  },
+  {
+    "path": "01 - Night Office/Stage Flow",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Stage Flow/Start",
+    "active": true,
+    "position": "(0.97, 2.02, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Stage Flow/Office Checkpoint",
+    "active": true,
+    "position": "(21.33, 2.02, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Flow/Checkpoint.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.34, 2.38)",
+        "offset": "(0.00, 0.41)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Stage Flow/Service Checkpoint",
+    "active": true,
+    "position": "(41.28, 5.77, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Flow/Checkpoint.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.34, 2.38)",
+        "offset": "(0.00, 0.41)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Stage Flow/Stairwell Checkpoint",
+    "active": true,
+    "position": "(63.23, 2.02, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Flow/Checkpoint.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.34, 2.38)",
+        "offset": "(0.00, 0.41)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "01 - Night Office/Stage Flow/Elevator Exit",
+    "active": true,
+    "position": "(77.89, 8.75, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Flow/Elevator Exit.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.69, 1.80)",
+        "offset": "(0.55, 0.88)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Runner",
+    "active": true,
+    "position": "(0.97, 2.02, 0.00)",
+    "source": "Assets/Prefabs/Runner.prefab",
+    "components": [
+      "Transform",
+      "Rigidbody2D",
+      "CapsuleCollider2D",
+      "PlayerInput",
+      "PlatformerInput",
+      "PlatformerMotor",
+      "CharacterAbilityController",
+      "CharacterAbilityFx",
+      "DrunkStatusManager",
+      "StageOneProgress"
+    ],
+    "fields": [
+      {
+        "type": "CharacterAbilityController",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Abilities.CharacterAbilityController\",\"initialLoadout\":{\"fileID\":11400000,\"guid\":\"90d9b830173b68744b3f222175e4ca0b\",\"type\":2}}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Runner/Visual",
+    "active": true,
+    "position": "(0.97, 2.08, 0.00)",
+    "source": "Assets/Prefabs/Runner.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator",
+      "RunnerAnimator"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Intro/run_2.png",
+        "sprite": "run_2",
+        "sortingOrder": 15
+      }
+    ]
+  },
+  {
+    "path": "Stage HUD",
+    "active": true,
+    "position": "(400.20, 198.50, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+    "components": [
+      "RectTransform",
+      "Canvas",
+      "CanvasScaler"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Objective Card",
+    "active": true,
+    "position": "(12.51, 385.33, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Image"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Objective Card/Stage Title",
+    "active": true,
+    "position": "(22.51, 380.33, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Objective Card/Objective",
+    "active": true,
+    "position": "(22.51, 360.32, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Controls Card",
+    "active": true,
+    "position": "(12.51, 3.75, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Image"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Controls Card/Controls",
+    "active": true,
+    "position": "(22.09, 23.35, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Completion Banner",
+    "active": false,
+    "position": "(400.20, 198.50, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Image"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Completion Banner/Stage Clear",
+    "active": true,
+    "position": "(235.53, 228.10, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Completion Banner/Restart Hint",
+    "active": true,
+    "position": "(235.53, 191.41, 0.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Main Camera",
+    "active": true,
+    "position": "(10.00, 5.63, -10.00)",
+    "source": "Assets/Prefabs/StageOne/Presentation/Stage Camera.prefab",
+    "components": [
+      "Transform",
+      "AudioListener",
+      "Camera",
+      "RoomCameraController"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  }
+]

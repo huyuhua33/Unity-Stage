@@ -1,0 +1,6 @@
+PASS
+StageOne: one shared actor/status HUD, 1 bound terrain observers; no missing scripts or references.
+Day2: one shared actor/status HUD, 8 bound terrain observers; no missing scripts or references.
+Day3: one shared actor/status HUD, 2 bound terrain observers; no missing scripts or references.
+JumpPractice: one shared actor/status HUD, 0 bound terrain observers; no missing scripts or references.
+SkillSandbox: one shared actor/status HUD, 1 bound terrain observers; no missing scripts or references.

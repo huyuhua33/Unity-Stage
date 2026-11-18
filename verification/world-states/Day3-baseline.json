@@ -1,0 +1,1916 @@
+[
+  {
+    "path": "Day 3 Map",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-1",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-1.prefab",
+    "components": [
+      "Transform",
+      "Grid",
+      "Day3Room"
+    ],
+    "fields": [
+      {
+        "type": "Day3Room",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Day3Room\",\"id\":\"L3-1\",\"roomName\":\"留位置\",\"theme\":\"office\",\"at\":{\"x\":0,\"y\":0},\"exits\":[{\"side\":\"right\",\"target\":\"L3-2\"}],\"cartSpeed\":0.0,\"patrol\":\"\",\"staticLayers\":{\"instanceID\":0},\"soberLayers\":{\"instanceID\":0},\"drunkLayers\":{\"instanceID\":0}}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-1/Background",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-1.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Maps/map-L3-1.png",
+        "sprite": "map-L3-1",
+        "sortingOrder": -100
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-1/Static",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-1.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-1/Static/Solid",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-1.prefab",
+    "components": [
+      "Transform",
+      "Tilemap",
+      "TilemapRenderer",
+      "TilemapCollider2D"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-1/Static/Objects",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-1.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-1/Static/Objects/Spawn (1,9)",
+    "active": true,
+    "position": "(0.94, 5.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-1/Static/Objects/Spawn (1,9)/Point",
+    "active": true,
+    "position": "(0.94, 5.76, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-1/Static/Objects/Spawn (1,9)/Visual",
+    "active": true,
+    "position": "(0.94, 5.31, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Placeholder/white.png",
+        "sprite": "white",
+        "sortingOrder": 5
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-1/Static/Objects/Bottle (4,9)",
+    "active": true,
+    "position": "(2.81, 5.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3Bottle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.38, 0.56)",
+        "offset": "(0.00, 0.31)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-1/Static/Objects/Bottle (4,9)/Visual",
+    "active": true,
+    "position": "(2.81, 5.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Props/Beer.png",
+        "sprite": "Beer",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-1/Static/Broken Glass",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-1.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-1/Static/Broken Glass/Glass (24-25,10)",
+    "active": true,
+    "position": "(15.63, 4.69, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-1.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.13, 0.44)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-1/Static/Broken Glass/Glass (7-19,16)",
+    "active": true,
+    "position": "(8.44, 0.94, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-1.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(8.00, 0.44)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-1/Room Checkpoint",
+    "active": true,
+    "position": "(10.00, 5.63, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-1.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(20.00, 11.25)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-2.prefab",
+    "components": [
+      "Transform",
+      "Grid",
+      "Day3Room"
+    ],
+    "fields": [
+      {
+        "type": "Day3Room",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Day3Room\",\"id\":\"L3-2\",\"roomName\":\"台車\",\"theme\":\"pantry\",\"at\":{\"x\":1,\"y\":0},\"exits\":[{\"side\":\"top\",\"target\":\"L3-3\"},{\"side\":\"left\",\"target\":\"L3-1\"}],\"cartSpeed\":220.0,\"patrol\":\"\",\"staticLayers\":{\"instanceID\":0},\"soberLayers\":{\"instanceID\":0},\"drunkLayers\":{\"instanceID\":0}}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Background",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-2.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Maps/map-L3-2.png",
+        "sprite": "map-L3-2",
+        "sortingOrder": -100
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-2.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Solid",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-2.prefab",
+    "components": [
+      "Transform",
+      "Tilemap",
+      "TilemapRenderer",
+      "TilemapCollider2D"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/OneWay",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-2.prefab",
+    "components": [
+      "Transform",
+      "Tilemap",
+      "TilemapRenderer",
+      "TilemapCollider2D",
+      "PlatformEffector2D"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Objects",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-2.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Objects/Bottle (6,8)",
+    "active": true,
+    "position": "(24.06, 5.63, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3Bottle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.38, 0.56)",
+        "offset": "(0.00, 0.31)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Objects/Bottle (6,8)/Visual",
+    "active": true,
+    "position": "(24.06, 5.63, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Props/Beer.png",
+        "sprite": "Beer",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Objects/Spawn (1,9)",
+    "active": true,
+    "position": "(20.94, 5.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Objects/Spawn (1,9)/Point",
+    "active": true,
+    "position": "(20.94, 5.76, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Objects/Spawn (1,9)/Visual",
+    "active": true,
+    "position": "(20.94, 5.31, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Placeholder/white.png",
+        "sprite": "white",
+        "sortingOrder": 5
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Objects/Bottle (3,9)",
+    "active": true,
+    "position": "(22.19, 5.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3Bottle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.38, 0.56)",
+        "offset": "(0.00, 0.31)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Objects/Bottle (3,9)/Visual",
+    "active": true,
+    "position": "(22.19, 5.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Props/Beer.png",
+        "sprite": "Beer",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Objects/Cart (5,10)",
+    "active": true,
+    "position": "(23.44, 4.38, 0.00)",
+    "source": "Assets/Prefabs/Day3/Cart.prefab",
+    "components": [
+      "Transform",
+      "Rigidbody2D",
+      "BoxCollider2D",
+      "PlatformEffector2D",
+      "Day3Shuttle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.25, 0.25)",
+        "offset": "(0.00, 0.50)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Objects/Cart (5,10)/Visual",
+    "active": true,
+    "position": "(23.44, 4.56, 0.00)",
+    "source": "Assets/Prefabs/Day3/Cart.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Objects/cart.png",
+        "sprite": "cart",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Broken Glass",
+    "active": true,
+    "position": "(20.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-2.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Broken Glass/Glass (21-22,5)",
+    "active": true,
+    "position": "(33.75, 7.81, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-2.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.13, 0.44)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Broken Glass/Glass (24-25,5)",
+    "active": true,
+    "position": "(35.63, 7.81, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-2.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.13, 0.44)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Broken Glass/Glass (11-11,8)",
+    "active": true,
+    "position": "(27.19, 5.94, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-2.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.50, 0.44)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Static/Broken Glass/Glass (4-16,16)",
+    "active": true,
+    "position": "(26.56, 0.94, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-2.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(8.00, 0.44)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-2/Room Checkpoint",
+    "active": true,
+    "position": "(30.00, 5.63, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-2.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(20.00, 11.25)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-3",
+    "active": true,
+    "position": "(20.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-3.prefab",
+    "components": [
+      "Transform",
+      "Grid",
+      "Day3Room"
+    ],
+    "fields": [
+      {
+        "type": "Day3Room",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Day3Room\",\"id\":\"L3-3\",\"roomName\":\"續攤\",\"theme\":\"street\",\"at\":{\"x\":1,\"y\":-1},\"exits\":[{\"side\":\"right\",\"target\":\"L3-4\"}],\"cartSpeed\":0.0,\"patrol\":\"\",\"staticLayers\":{\"instanceID\":0},\"soberLayers\":{\"instanceID\":0},\"drunkLayers\":{\"instanceID\":0}}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Background",
+    "active": true,
+    "position": "(20.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-3.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Maps/map-L3-3.png",
+        "sprite": "map-L3-3",
+        "sortingOrder": -100
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static",
+    "active": true,
+    "position": "(20.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-3.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static/Solid",
+    "active": true,
+    "position": "(20.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-3.prefab",
+    "components": [
+      "Transform",
+      "Tilemap",
+      "TilemapRenderer",
+      "TilemapCollider2D"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static/OneWay",
+    "active": true,
+    "position": "(20.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-3.prefab",
+    "components": [
+      "Transform",
+      "Tilemap",
+      "TilemapRenderer",
+      "TilemapCollider2D",
+      "PlatformEffector2D"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static/Objects",
+    "active": true,
+    "position": "(20.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-3.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static/Objects/Bottle (14,6)",
+    "active": true,
+    "position": "(29.06, 18.13, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3Bottle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.38, 0.56)",
+        "offset": "(0.00, 0.31)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static/Objects/Bottle (14,6)/Visual",
+    "active": true,
+    "position": "(29.06, 18.13, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Props/Beer.png",
+        "sprite": "Beer",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static/Objects/Bottle (17,8)",
+    "active": true,
+    "position": "(30.94, 16.88, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3Bottle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.38, 0.56)",
+        "offset": "(0.00, 0.31)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static/Objects/Bottle (17,8)/Visual",
+    "active": true,
+    "position": "(30.94, 16.88, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Props/Beer.png",
+        "sprite": "Beer",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static/Objects/Bottle (21,10)",
+    "active": true,
+    "position": "(33.44, 15.63, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3Bottle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.38, 0.56)",
+        "offset": "(0.00, 0.31)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static/Objects/Bottle (21,10)/Visual",
+    "active": true,
+    "position": "(33.44, 15.63, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Props/Beer.png",
+        "sprite": "Beer",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static/Objects/Spawn (27,15)",
+    "active": true,
+    "position": "(37.19, 12.50, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static/Objects/Spawn (27,15)/Point",
+    "active": true,
+    "position": "(37.19, 13.26, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static/Objects/Spawn (27,15)/Visual",
+    "active": true,
+    "position": "(37.19, 12.81, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Placeholder/white.png",
+        "sprite": "white",
+        "sortingOrder": 5
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static/Conveyor",
+    "active": true,
+    "position": "(20.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-3.prefab",
+    "components": [
+      "Transform",
+      "Tilemap",
+      "TilemapRenderer",
+      "TilemapCollider2D",
+      "PlatformSurface2D"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Static/Sofa",
+    "active": true,
+    "position": "(20.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-3.prefab",
+    "components": [
+      "Transform",
+      "Tilemap",
+      "TilemapRenderer",
+      "TilemapCollider2D",
+      "Day3Bounce"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-3/Room Checkpoint",
+    "active": true,
+    "position": "(30.00, 16.88, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-3.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(20.00, 11.25)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4",
+    "active": true,
+    "position": "(40.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform",
+      "Grid",
+      "Day3Room"
+    ],
+    "fields": [
+      {
+        "type": "Day3Room",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Day3Room\",\"id\":\"L3-4\",\"roomName\":\"斷橋\",\"theme\":\"lobby\",\"at\":{\"x\":2,\"y\":-1},\"exits\":[{\"side\":\"bottom\",\"target\":\"L3-5\"},{\"side\":\"left\",\"target\":\"L3-3\"}],\"cartSpeed\":0.0,\"patrol\":\"guard\",\"staticLayers\":{\"instanceID\":0},\"soberLayers\":{\"instanceID\":0},\"drunkLayers\":{\"instanceID\":0}}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Background",
+    "active": true,
+    "position": "(40.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Maps/map-L3-4.png",
+        "sprite": "map-L3-4",
+        "sortingOrder": -100
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static",
+    "active": true,
+    "position": "(40.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static/Solid",
+    "active": true,
+    "position": "(40.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform",
+      "Tilemap",
+      "TilemapRenderer",
+      "TilemapCollider2D"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static/Objects",
+    "active": true,
+    "position": "(40.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static/Objects/Bottle (3,4)",
+    "active": true,
+    "position": "(42.19, 19.38, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3Bottle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.38, 0.56)",
+        "offset": "(0.00, 0.31)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static/Objects/Bottle (3,4)/Visual",
+    "active": true,
+    "position": "(42.19, 19.38, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Props/Beer.png",
+        "sprite": "Beer",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static/Objects/Spawn (1,5)",
+    "active": true,
+    "position": "(40.94, 18.75, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static/Objects/Spawn (1,5)/Point",
+    "active": true,
+    "position": "(40.94, 19.51, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static/Objects/Spawn (1,5)/Visual",
+    "active": true,
+    "position": "(40.94, 19.06, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Placeholder/white.png",
+        "sprite": "white",
+        "sortingOrder": 5
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static/Objects/Guard (9,15)",
+    "active": true,
+    "position": "(45.94, 12.50, 0.00)",
+    "source": "Assets/Prefabs/Day3/Guard.prefab",
+    "components": [
+      "Transform",
+      "Rigidbody2D",
+      "BoxCollider2D",
+      "StageOneZone",
+      "Day3Shuttle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.69, 1.72)",
+        "offset": "(0.00, 0.86)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static/Objects/Guard (9,15)/Visual",
+    "active": true,
+    "position": "(45.94, 12.44, 0.00)",
+    "source": "Assets/Prefabs/Day3/Guard.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Objects/guard.png",
+        "sprite": "guard",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static/Objects/Bottle (30,15)",
+    "active": true,
+    "position": "(59.06, 12.50, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3Bottle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.38, 0.56)",
+        "offset": "(0.00, 0.31)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static/Objects/Bottle (30,15)/Visual",
+    "active": true,
+    "position": "(59.06, 12.50, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Props/Beer.png",
+        "sprite": "Beer",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static/Broken Glass",
+    "active": true,
+    "position": "(40.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static/Broken Glass/Glass (5-23,8)",
+    "active": true,
+    "position": "(49.06, 17.19, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(11.75, 0.44)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Static/Broken Glass/Glass (20-21,16)",
+    "active": true,
+    "position": "(53.13, 12.19, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.13, 0.44)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Sober",
+    "active": true,
+    "position": "(40.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Sober/Solid",
+    "active": true,
+    "position": "(40.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform",
+      "Tilemap",
+      "TilemapRenderer",
+      "TilemapCollider2D"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Sober/Solid/Solid Art",
+    "active": true,
+    "position": "(40.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform",
+      "Tilemap",
+      "TilemapRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Drunk",
+    "active": false,
+    "position": "(40.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Drunk/Solid",
+    "active": true,
+    "position": "(40.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform",
+      "Tilemap",
+      "TilemapRenderer",
+      "TilemapCollider2D"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Drunk/Solid/Solid Art",
+    "active": true,
+    "position": "(40.00, 11.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform",
+      "Tilemap",
+      "TilemapRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-4/Room Checkpoint",
+    "active": true,
+    "position": "(50.00, 16.88, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-4.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(20.00, 11.25)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-5.prefab",
+    "components": [
+      "Transform",
+      "Grid",
+      "Day3Room"
+    ],
+    "fields": [
+      {
+        "type": "Day3Room",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Day3Room\",\"id\":\"L3-5\",\"roomName\":\"下班\",\"theme\":\"street\",\"at\":{\"x\":2,\"y\":0},\"exits\":[{\"side\":\"right\",\"target\":\"\"}],\"cartSpeed\":0.0,\"patrol\":\"\",\"staticLayers\":{\"instanceID\":0},\"soberLayers\":{\"instanceID\":0},\"drunkLayers\":{\"instanceID\":0}}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Background",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-5.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Maps/map-L3-5.png",
+        "sprite": "map-L3-5",
+        "sortingOrder": -100
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-5.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Solid",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-5.prefab",
+    "components": [
+      "Transform",
+      "Tilemap",
+      "TilemapRenderer",
+      "TilemapCollider2D"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Objects",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-5.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Objects/Spawn (2,7)",
+    "active": true,
+    "position": "(41.56, 6.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Objects/Spawn (2,7)/Point",
+    "active": true,
+    "position": "(41.56, 7.01, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Objects/Spawn (2,7)/Visual",
+    "active": true,
+    "position": "(41.56, 6.56, 0.00)",
+    "source": "Assets/Prefabs/Day3/Spawn.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Placeholder/white.png",
+        "sprite": "white",
+        "sortingOrder": 5
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Objects/Crumble Box (8,13)",
+    "active": true,
+    "position": "(45.31, 2.50, 0.00)",
+    "source": "Assets/Prefabs/Day3/Crumble Box.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3SfxCue",
+      "StageBreakaway"
+    ],
+    "fields": [
+      {
+        "type": "StageBreakaway",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.44999998807907107,\"requireContinuousContact\":false,\"restoreSeconds\":2.5,\"breakFrames\":[],\"crumbleIntoPieces\":false,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[{\"m_Target\":{\"instanceID\":0},\"m_TargetAssemblyTypeName\":\"OverMyDeadBody.Day3SfxCue, Assembly-CSharp\",\"m_MethodName\":\"Play\",\"m_Mode\":5,\"m_Arguments\":{\"m_ObjectArgument\":{\"instanceID\":0},\"m_ObjectArgumentAssemblyTypeName\":\"\",\"m_IntArgument\":0,\"m_FloatArgument\":0.0,\"m_StringArgument\":\"crumble\",\"m_BoolArgument\":false},\"m_CallState\":2}]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      }
+    ],
+    "colliders": [
+      {
+        "size": "(0.63, 0.63)",
+        "offset": "(0.00, 0.31)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Objects/Crumble Box (8,13)/Visual",
+    "active": true,
+    "position": "(45.31, 2.84, 0.00)",
+    "source": "Assets/Prefabs/Day3/Crumble Box.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Day3/Objects/boxes.png",
+        "sprite": "boxes",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Objects/Bottle (12,15)",
+    "active": true,
+    "position": "(47.81, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3Bottle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.38, 0.56)",
+        "offset": "(0.00, 0.31)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Objects/Bottle (12,15)/Visual",
+    "active": true,
+    "position": "(47.81, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Props/Beer.png",
+        "sprite": "Beer",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Objects/Bottle (16,15)",
+    "active": true,
+    "position": "(50.31, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "Day3Bottle"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.38, 0.56)",
+        "offset": "(0.00, 0.31)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Objects/Bottle (16,15)/Visual",
+    "active": true,
+    "position": "(50.31, 1.25, 0.00)",
+    "source": "Assets/Prefabs/Day3/Bottle.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Props/Beer.png",
+        "sprite": "Beer",
+        "sortingOrder": 10
+      }
+    ]
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Conveyor",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-5.prefab",
+    "components": [
+      "Transform",
+      "Tilemap",
+      "TilemapRenderer",
+      "TilemapCollider2D",
+      "PlatformSurface2D"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Broken Glass",
+    "active": true,
+    "position": "(40.00, 0.00, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-5.prefab",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Broken Glass/Glass (1-10,16)",
+    "active": true,
+    "position": "(43.75, 0.94, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-5.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(6.13, 0.44)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Static/Broken Glass/Glass (19-26,16)",
+    "active": true,
+    "position": "(54.38, 0.94, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-5.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(4.88, 0.44)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Room Checkpoint",
+    "active": true,
+    "position": "(50.00, 5.63, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-5.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(20.00, 11.25)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Day 3 Map/Room L3-5/Day Exit",
+    "active": true,
+    "position": "(59.84, 5.94, 0.00)",
+    "source": "Assets/Prefabs/Day3/Rooms/Room L3-5.prefab",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "StageOneZone"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.31, 1.88)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Runner",
+    "active": true,
+    "position": "(0.94, 5.76, 0.00)",
+    "source": "Assets/Prefabs/Runner.prefab",
+    "components": [
+      "Transform",
+      "Rigidbody2D",
+      "CapsuleCollider2D",
+      "PlayerInput",
+      "PlatformerInput",
+      "PlatformerMotor",
+      "CharacterAbilityController",
+      "CharacterAbilityFx",
+      "DrunkStatusManager",
+      "StageOneProgress"
+    ],
+    "fields": [
+      {
+        "type": "CharacterAbilityController",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Abilities.CharacterAbilityController\",\"initialLoadout\":{\"fileID\":11400000,\"guid\":\"90d9b830173b68744b3f222175e4ca0b\",\"type\":2}}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Runner/Visual",
+    "active": true,
+    "position": "(0.94, 5.83, 0.00)",
+    "source": "Assets/Prefabs/Runner.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator",
+      "RunnerAnimator"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Intro/run_2.png",
+        "sprite": "run_2",
+        "sortingOrder": 15
+      }
+    ]
+  },
+  {
+    "path": "Main Camera",
+    "active": true,
+    "position": "(10.00, 5.63, -10.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "Camera",
+      "AudioListener",
+      "RoomCameraController"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Sound Effects",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "AudioSource",
+      "Day3Sfx"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD",
+    "active": true,
+    "position": "(400.20, 198.50, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "Canvas",
+      "CanvasScaler"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Room",
+    "active": true,
+    "position": "(15.66, 385.26, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text",
+      "Shadow"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Controls",
+    "active": true,
+    "position": "(15.66, 11.74, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text",
+      "Shadow"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Completion Banner",
+    "active": false,
+    "position": "(400.20, 198.50, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Image"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Completion Banner/Day Clear",
+    "active": true,
+    "position": "(400.20, 221.99, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text",
+      "Shadow"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Stage HUD/Completion Banner/Restart Hint",
+    "active": true,
+    "position": "(400.20, 175.01, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text",
+      "Shadow"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Music",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Music/bgm-sober",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "AudioSource"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Music/bgm-drunk",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "AudioSource"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  }
+]

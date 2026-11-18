@@ -259,8 +259,8 @@ MonoBehaviour:
   - {fileID: 2242860551748279611}
   - {fileID: 1329867520150314230}
   - {fileID: 3329058798332737838}
-  warningSeconds: 0.95
-  requireContinuousContact: 1
+  warningSeconds: 0.25
+  requireContinuousContact: 0
   restoreSeconds: 3
   breakFrames:
   - {fileID: 4797061217008804344, guid: 1d0683e32b506c044bf222a3fba6d27d, type: 3}
@@ -273,8 +273,12 @@ MonoBehaviour:
   - {fileID: 8716966832444132880, guid: 547ac21f0765fe543a7c7ce871e70a5d, type: 3}
   - {fileID: -3625771033875370160, guid: ccdc6d82db31bdb4191937e8aeb7d0d1, type: 3}
   - {fileID: -3122199086173534439, guid: ad12596b64a00eb4495d4fe3adb44293, type: 3}
-  framesPerSecond: 12
+  crumbleIntoPieces: 0
+  framesPerSecond: 24
   onSteppedOn:
+    m_PersistentCalls:
+      m_Calls: []
+  onDropped:
     m_PersistentCalls:
       m_Calls: []
   onReset:

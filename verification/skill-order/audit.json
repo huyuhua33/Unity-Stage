@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "sequence": [
+    "1: Fart",
+    "2: Charge > Throw",
+    "3: Ascend > Charge > Throw"
+  ],
+  "loadouts": [
+    "Assets/Settings/CharacterAbilities/RunnerLoadout.asset",
+    "Assets/Settings/CharacterAbilities/WebPuzzleLoadout.asset",
+    "Assets/Settings/Day2/Day2Loadout.asset",
+    "Assets/Settings/Day3/Day3Loadout.asset"
+  ],
+  "actors": [
+    {
+      "scene": "Assets/Scenes/Day1.unity",
+      "actor": "Runner",
+      "loadout": "RunnerLoadout",
+      "sharedSequence": "Assets/Settings/CharacterAbilities/DrunkShadow.asset"
+    },
+    {
+      "scene": "Assets/Scenes/Day2.unity",
+      "actor": "Runner",
+      "loadout": "Day2Loadout",
+      "sharedSequence": "Assets/Settings/CharacterAbilities/DrunkShadow.asset"
+    },
+    {
+      "scene": "Assets/Scenes/Day3.unity",
+      "actor": "Runner · Day3 Body Ability",
+      "loadout": "Day3Loadout",
+      "sharedSequence": "Assets/Settings/CharacterAbilities/DrunkShadow.asset"
+    },
+    {
+      "scene": "Assets/Scenes/JumpPractice.unity",
+      "actor": "Runner",
+      "loadout": "RunnerLoadout",
+      "sharedSequence": "Assets/Settings/CharacterAbilities/DrunkShadow.asset"
+    },
+    {
+      "scene": "Assets/Scenes/SkillSandbox.unity",
+      "actor": "Runner",
+      "loadout": "WebPuzzleLoadout",
+      "sharedSequence": "Assets/Settings/CharacterAbilities/DrunkShadow.asset"
+    }
+  ],
+  "nonPlayerScenes": [
+    "Assets/Scenes/IntroDemo.unity",
+    "Assets/Scenes/Opening.unity",
+    "Assets/Scenes/SampleScene.unity",
+    "Assets/Scenes/URP2DSceneTemplate.unity"
+  ]
+}

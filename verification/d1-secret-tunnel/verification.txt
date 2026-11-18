@@ -1,0 +1,38 @@
+PASS
+The real player remains simulated with its capsule enabled for trigger tests.
+The saved tunnel starts concealed with a separate, active 2D reveal trigger.
+The tunnel has no drunkenness observer.
+Grade 0 leaves the unoccupied tunnel concealed, including after the world delay.
+At grade 0, actual player contact at the left entrance reveals the passage and card players immediately.
+Revealing removes the concealed wall's collision.
+The tunnel stays revealed while occupied before reaching the card players.
+At grade 0, leaving the tunnel conceals it and its NPCs again.
+Drunkenness can change to grade 1 outside the tunnel.
+Grade 1 leaves the unoccupied tunnel concealed, including after the world delay.
+At grade 1, actual player contact at the left entrance reveals the passage and card players immediately.
+Revealing removes the concealed wall's collision.
+The tunnel stays revealed while occupied before reaching the card players.
+At grade 1, leaving the tunnel conceals it and its NPCs again.
+Drunkenness can change to grade 2 outside the tunnel.
+Grade 2 leaves the unoccupied tunnel concealed, including after the world delay.
+At grade 2, actual player contact at the left entrance reveals the passage and card players immediately.
+Revealing removes the concealed wall's collision.
+The tunnel stays revealed while occupied before reaching the card players.
+At grade 2, leaving the tunnel conceals it and its NPCs again.
+Drunkenness can change to grade 3 outside the tunnel.
+Grade 3 leaves the unoccupied tunnel concealed, including after the world delay.
+At grade 3, actual player contact at the left entrance reveals the passage and card players immediately.
+Revealing removes the concealed wall's collision.
+The tunnel stays revealed while occupied before reaching the card players.
+At grade 3, leaving the tunnel conceals it and its NPCs again.
+Passing above the tunnel does not reveal it.
+Passing below the tunnel does not reveal it.
+Contact at the right entrance also reveals the tunnel.
+The character can sober while inside the tunnel.
+Sobering does not hide an occupied tunnel or create a terrain deferral.
+Approaching the revealed card players starts their escape while sober.
+The card-player escape completes and hides the pair.
+Checkpoint respawn conceals the tunnel and resets the card-player encounter.
+Re-entry after respawn reveals the tunnel again.
+R restart conceals the tunnel and returns the character to the stage start.
+PASS: Real D-key movement from the service landing reveals and enters the hidden tunnel while sober; position=(52.63, 5.12); card players triggered=True.

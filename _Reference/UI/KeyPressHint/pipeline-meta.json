@@ -1,0 +1,330 @@
+{
+  "target": "asset",
+  "mode": "key-press",
+  "prompt": "Create a production-ready 2D animated keyboard-key hint sprite sheet for Over My Dead Body, a hand-painted pixel-textured night-city side-scrolling game.\n\nREFERENCE ROLES: use the attached MapleStory screenshot ONLY as the functional reference for a raised beveled keyboard key floating over a platform to teach controls. Use the two project screenshots (night office and blue night street) as the art-style and palette references: muted deep indigo/plum outlines, dusty blue-gray material, warm ivory highlights, restrained golden amber accents, softly painted pixel texture, crisp readable shapes. Do not reproduce their backgrounds, UI panels, lettering, characters or scenery.\n\nASSET: one single compact square keyboard keycap, seen front-on with just enough top/front bevel to see its travel, a restrained chunky silhouette with slightly rounded corners. Permanent dark-indigo socket/base, warm slate-blue outer beveled rim, light warm parchment/ivory top face left completely BLANK so the engine can add the correct key glyph. Medium dark outline, subtle painted pixels and simple 3-tone shading, very legible when displayed at 48-72 pixels. Match the project’s illustrated pixel-texture rather than glossy plastic, 3D photorealism, noisy grunge, neon, ornate fantasy or sterile vector art. No symbol, no letter, no number, no text anywhere.\n\nSHEET: exactly FOUR frames arranged in a precise 2 columns by 2 rows grid, equal 512x512 cells, total 1024x1024 image. Reading order left-to-right, top-to-bottom. Frame 1 key fully raised with visibly tall dark front bevel; frame 2 key cap halfway depressed into the fixed base; frame 3 key fully pressed, top face lower by about 38 raw pixels, front bevel compressed, thin subtle warm amber inner edge showing the active press; frame 4 key halfway released, identical to frame 2. This is a quiet endlessly repeating key press and release animation, NOT a button changing size, spinning, wobbling or being translated wholesale. The socket/base shape, width, bottom line, left and right extent MUST be pixel-consistent in all four frames. Only keycap/top-face travel and front-bevel depth change. No finger, hand, cursor, motion lines, text or detached glow. Preserve identical camera angle, scale, material and silhouette identity in all four frames.\n\nCONTAINMENT: each whole key and its base are centered horizontally in its cell. Each key is about 66% of cell width and 60% of cell height. All four permanent base bottom edges sit at exactly 80% of cell height. Keep the entire key inside the central 70% safe area of each cell, abundant clear padding on all sides. Nothing may cross a cell boundary. No grid lines, no separator borders, no labels. Background is pure flat solid #FF00FF magenta, including all padding and space between keys. NO background gradient, shadow cast onto background, environmental lighting or vignette. Do not use magenta or pink in the key itself.\n",
+  "role": "",
+  "input": "_Reference\\UI\\KeyPressHint\\raw-sheet.png",
+  "threshold": 100,
+  "edge_threshold": 150,
+  "duration": [
+    310,
+    100,
+    200,
+    200
+  ],
+  "rows": 2,
+  "cols": 2,
+  "cell_size": 128,
+  "fit_scale": 0.84,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "bottom",
+  "shared_scale": true,
+  "scale_strategy": "fit",
+  "component_mode": "largest",
+  "component_padding": 0,
+  "min_component_area": 1,
+  "edge_touch_margin": 0,
+  "frame_labels": [
+    "key-press-1",
+    "key-press-2",
+    "key-press-3",
+    "key-press-4"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 164979,
+      "selected_component_bbox": [
+        78,
+        121,
+        541,
+        515
+      ],
+      "crop_bbox": [
+        78,
+        121,
+        541,
+        515
+      ],
+      "source_frame_size": [
+        619,
+        619
+      ],
+      "is_empty": false,
+      "subject_area": 164979,
+      "body_core_area": 121431,
+      "body_area_fraction": 0.31691899749713565,
+      "anchor_source": [
+        309.5,
+        507.0
+      ],
+      "source_edge_touch": false,
+      "output_edge_touch": false,
+      "edge_touch": false,
+      "output_size": [
+        107,
+        91
+      ],
+      "paste_position": [
+        10,
+        27
+      ],
+      "paste_clamped": false,
+      "aligned_bbox": [
+        10,
+        27,
+        117,
+        118
+      ],
+      "source_to_output_scale": 0.23222462203023758,
+      "bbox_scale_applied": true,
+      "scale_strategy": "fit",
+      "scale_changed": true
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 156746,
+      "selected_component_bbox": [
+        78,
+        146,
+        541,
+        515
+      ],
+      "crop_bbox": [
+        78,
+        146,
+        541,
+        515
+      ],
+      "source_frame_size": [
+        619,
+        619
+      ],
+      "is_empty": false,
+      "subject_area": 156746,
+      "body_core_area": 114082,
+      "body_area_fraction": 0.29773907052126913,
+      "anchor_source": [
+        309.5,
+        507.0
+      ],
+      "source_edge_touch": false,
+      "output_edge_touch": false,
+      "edge_touch": false,
+      "output_size": [
+        107,
+        85
+      ],
+      "paste_position": [
+        10,
+        33
+      ],
+      "paste_clamped": false,
+      "aligned_bbox": [
+        10,
+        33,
+        117,
+        118
+      ],
+      "source_to_output_scale": 0.23222462203023758,
+      "bbox_scale_applied": true,
+      "scale_strategy": "fit",
+      "scale_changed": true
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 144860,
+      "selected_component_bbox": [
+        78,
+        181,
+        541,
+        515
+      ],
+      "crop_bbox": [
+        78,
+        181,
+        541,
+        515
+      ],
+      "source_frame_size": [
+        619,
+        619
+      ],
+      "is_empty": false,
+      "subject_area": 144860,
+      "body_core_area": 103214,
+      "body_area_fraction": 0.2693750146805129,
+      "anchor_source": [
+        310.0,
+        507.0
+      ],
+      "source_edge_touch": false,
+      "output_edge_touch": false,
+      "edge_touch": false,
+      "output_size": [
+        107,
+        77
+      ],
+      "paste_position": [
+        10,
+        41
+      ],
+      "paste_clamped": false,
+      "aligned_bbox": [
+        10,
+        41,
+        117,
+        118
+      ],
+      "source_to_output_scale": 0.23222462203023758,
+      "bbox_scale_applied": true,
+      "scale_strategy": "fit",
+      "scale_changed": true
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 156315,
+      "selected_component_bbox": [
+        78,
+        146,
+        541,
+        515
+      ],
+      "crop_bbox": [
+        78,
+        146,
+        541,
+        515
+      ],
+      "source_frame_size": [
+        619,
+        619
+      ],
+      "is_empty": false,
+      "subject_area": 156315,
+      "body_core_area": 113741,
+      "body_area_fraction": 0.2968491052064276,
+      "anchor_source": [
+        309.0,
+        506.0
+      ],
+      "source_edge_touch": false,
+      "output_edge_touch": false,
+      "edge_touch": false,
+      "output_size": [
+        107,
+        85
+      ],
+      "paste_position": [
+        10,
+        33
+      ],
+      "paste_clamped": false,
+      "aligned_bbox": [
+        10,
+        33,
+        117,
+        118
+      ],
+      "source_to_output_scale": 0.23222462203023758,
+      "bbox_scale_applied": true,
+      "scale_strategy": "fit",
+      "scale_changed": true
+    }
+  ],
+  "edge_touch_frames": [],
+  "source_edge_touch_frames": [],
+  "output_edge_touch_frames": [],
+  "empty_frames": [],
+  "paste_clamped_frames": [],
+  "qc_summary": {
+    "frame_count": 4,
+    "valid_frame_count": 4,
+    "empty_count": 0,
+    "edge_touch_count": 0,
+    "paste_clamped_count": 0,
+    "body_scale_mean": 0.5431156036341478,
+    "output_subject_height_mean": 84.5,
+    "body_scale_cv": 0.028877842161572374,
+    "anchor_x_std": 0.0005711686439309784,
+    "anchor_y_std": 0.0006995358673541303,
+    "anchor_y_mean": 0.8186591276252019
+  },
+  "qc_config": {
+    "strict_qc": true,
+    "reject_edge_touch": false,
+    "allow_source_edge_touch": false,
+    "max_body_scale_cv": null,
+    "max_anchor_y_std": null,
+    "max_profile_scale_drift": null
+  },
+  "unity": {
+    "animation": "Assets/Animation/KeyHints/KeyPressLoop.anim",
+    "controller": "Assets/Animation/KeyHints/KeyPressLoop.controller",
+    "prefabs": "Assets/Prefabs/Presentation/KeyHints",
+    "face_label_y": [
+      12,
+      6,
+      -8,
+      6
+    ],
+    "loop": true,
+    "font": "Assets/Fonts/Naikai/NaikaiFont-Bold.ttf",
+    "glyphs": [
+      "left",
+      "right",
+      "up",
+      "down",
+      "Space",
+      "E",
+      "K",
+      "J",
+      "R"
+    ]
+  }
+}

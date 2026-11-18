@@ -2788,6 +2788,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageOneZone
   kind: 1
+  hazard: 0
   spawn: {fileID: 2513352565925259782}
   checkpointOrder: 3
   nextObjective: 3-3

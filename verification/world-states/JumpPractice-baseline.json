@@ -1,0 +1,798 @@
+[
+  {
+    "path": "Main Camera",
+    "active": true,
+    "position": "(0.00, 0.00, -10.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "Camera",
+      "AudioListener",
+      "RoomCameraController"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Night Street",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Intro/Scene 05.png",
+        "sprite": "Scene 05",
+        "sortingOrder": -10
+      }
+    ]
+  },
+  {
+    "path": "Platforms",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Platforms/01 - Starting Floor",
+    "active": true,
+    "position": "(-7.70, -3.96, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.80, 0.72)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Platforms/01 - Starting Floor/Body",
+    "active": true,
+    "position": "(-7.70, -3.96, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "Platforms/01 - Starting Floor/Top Edge",
+    "active": true,
+    "position": "(-7.70, -3.66, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 1
+      }
+    ]
+  },
+  {
+    "path": "Platforms/01 - Starting Floor/Bottom Edge",
+    "active": true,
+    "position": "(-7.70, -4.28, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 1
+      }
+    ]
+  },
+  {
+    "path": "Platforms/02 - Single Jump",
+    "active": true,
+    "position": "(-2.78, -3.01, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.54, 0.72)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Platforms/02 - Single Jump/Body",
+    "active": true,
+    "position": "(-2.78, -3.01, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "Platforms/02 - Single Jump/Top Edge",
+    "active": true,
+    "position": "(-2.78, -2.71, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 1
+      }
+    ]
+  },
+  {
+    "path": "Platforms/02 - Single Jump/Bottom Edge",
+    "active": true,
+    "position": "(-2.78, -3.33, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 1
+      }
+    ]
+  },
+  {
+    "path": "Platforms/03 - Double Jump",
+    "active": true,
+    "position": "(2.68, 0.04, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "PlatformEffector2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.96, 0.72)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Platforms/03 - Double Jump/Body",
+    "active": true,
+    "position": "(2.68, 0.04, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "Platforms/03 - Double Jump/Top Edge",
+    "active": true,
+    "position": "(2.68, 0.35, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 1
+      }
+    ]
+  },
+  {
+    "path": "Platforms/03 - Double Jump/Bottom Edge",
+    "active": true,
+    "position": "(2.68, -0.28, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 1
+      }
+    ]
+  },
+  {
+    "path": "Platforms/04 - Exit Floor",
+    "active": true,
+    "position": "(7.93, -0.21, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(3.35, 0.72)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Platforms/04 - Exit Floor/Body",
+    "active": true,
+    "position": "(7.93, -0.21, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 0
+      }
+    ]
+  },
+  {
+    "path": "Platforms/04 - Exit Floor/Top Edge",
+    "active": true,
+    "position": "(7.93, 0.10, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 1
+      }
+    ]
+  },
+  {
+    "path": "Platforms/04 - Exit Floor/Bottom Edge",
+    "active": true,
+    "position": "(7.93, -0.53, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 1
+      }
+    ]
+  },
+  {
+    "path": "Platforms/Left Boundary",
+    "active": true,
+    "position": "(-9.72, 0.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.20, 13.00)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Platforms/Right Boundary",
+    "active": true,
+    "position": "(9.72, 0.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(0.20, 13.00)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": false,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Spawn Point",
+    "active": true,
+    "position": "(-8.50, -2.81, 0.00)",
+    "source": "",
+    "components": [
+      "Transform"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Runner",
+    "active": true,
+    "position": "(-8.50, -2.81, 0.00)",
+    "source": "Assets/Prefabs/Runner.prefab",
+    "components": [
+      "Transform",
+      "Rigidbody2D",
+      "CapsuleCollider2D",
+      "PlayerInput",
+      "PlatformerInput",
+      "PlatformerMotor",
+      "CharacterAbilityController",
+      "CharacterAbilityFx",
+      "DrunkStatusManager"
+    ],
+    "fields": [
+      {
+        "type": "CharacterAbilityController",
+        "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.Abilities.CharacterAbilityController\",\"initialLoadout\":{\"fileID\":11400000,\"guid\":\"90d9b830173b68744b3f222175e4ca0b\",\"type\":2}}}"
+      }
+    ],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Runner/Visual",
+    "active": true,
+    "position": "(-8.50, -2.74, 0.00)",
+    "source": "Assets/Prefabs/Runner.prefab",
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator",
+      "RunnerAnimator"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Intro/run_2.png",
+        "sprite": "run_2",
+        "sortingOrder": 15
+      }
+    ]
+  },
+  {
+    "path": "Practice Room Manager",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "PracticeRoomManager"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Exit Goal",
+    "active": true,
+    "position": "(8.90, 1.17, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "BoxCollider2D",
+      "PracticeGoal"
+    ],
+    "fields": [],
+    "colliders": [
+      {
+        "size": "(1.08, 1.98)",
+        "offset": "(0.00, 0.00)",
+        "isTrigger": true,
+        "enabled": true
+      }
+    ],
+    "sprites": []
+  },
+  {
+    "path": "Exit Goal/Door Shadow",
+    "active": true,
+    "position": "(8.90, 1.17, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 2
+      }
+    ]
+  },
+  {
+    "path": "Exit Goal/Door Panel",
+    "active": true,
+    "position": "(8.90, 1.13, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 3
+      }
+    ]
+  },
+  {
+    "path": "Exit Goal/Threshold Light",
+    "active": true,
+    "position": "(8.90, 0.20, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "Exit Goal/Door Header",
+    "active": true,
+    "position": "(8.90, 1.94, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "Exit Goal/Handle",
+    "active": true,
+    "position": "(9.16, 1.17, 0.00)",
+    "source": "",
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": [
+      {
+        "enabled": true,
+        "source": "Assets/Art/Common/PlatformSwatch.png",
+        "sprite": "PlatformSwatch",
+        "sortingOrder": 4
+      }
+    ]
+  },
+  {
+    "path": "Practice HUD",
+    "active": true,
+    "position": "(0.00, 0.00, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "Canvas"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Practice HUD/Title Card",
+    "active": true,
+    "position": "(-5.85, 4.05, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Image"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Practice HUD/Title Card/Accent",
+    "active": true,
+    "position": "(-9.27, 4.05, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Image"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Practice HUD/Title Card/Section",
+    "active": true,
+    "position": "(-5.85, 4.51, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Practice HUD/Title Card/Title",
+    "active": true,
+    "position": "(-5.85, 3.82, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Practice HUD/Control Card",
+    "active": true,
+    "position": "(5.74, 4.05, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Image"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Practice HUD/Control Card/Controls Title",
+    "active": true,
+    "position": "(5.74, 4.51, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Practice HUD/Control Card/Controls",
+    "active": true,
+    "position": "(5.74, 3.82, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Practice HUD/Start",
+    "active": true,
+    "position": "(-7.70, -3.98, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Practice HUD/Single Jump Hint",
+    "active": true,
+    "position": "(-2.78, -3.05, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Practice HUD/Double Jump Hint",
+    "active": true,
+    "position": "(2.68, 0.01, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Practice HUD/Exit Hint",
+    "active": true,
+    "position": "(7.93, -0.24, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Practice HUD/Completion Banner",
+    "active": false,
+    "position": "(0.00, 2.30, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Image"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  },
+  {
+    "path": "Practice HUD/Completion Banner/Completion",
+    "active": true,
+    "position": "(0.00, 2.30, 0.00)",
+    "source": "",
+    "components": [
+      "RectTransform",
+      "CanvasRenderer",
+      "Text"
+    ],
+    "fields": [],
+    "colliders": [],
+    "sprites": []
+  }
+]

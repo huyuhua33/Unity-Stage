@@ -1,0 +1,27 @@
+Assets/Prefabs/StageOne/Hazards/Broken Glass 120.prefab
+Assets/Prefabs/StageOne/Hazards/Broken Glass 200.prefab
+Assets/Prefabs/StageOne/Hazards/Broken Glass 920.prefab
+Assets/Prefabs/StageOne/Hazards/Broken Glass 1000.prefab
+Assets/Prefabs/StageOne/Props/Rolling Swivel Chair.prefab
+Assets/Prefabs/StageOne/Props/Breakaway Vent.prefab
+Assets/Prefabs/StageOne/Hazards/Falling Tube Light.prefab
+Assets/Prefabs/StageOne/Terrain/Office Entry.prefab
+Assets/Prefabs/StageOne/Terrain/Office Floor 02.prefab
+Assets/Prefabs/StageOne/Terrain/Office Floor 03.prefab
+Assets/Prefabs/StageOne/Terrain/Raised Pedestal.prefab
+Assets/Prefabs/StageOne/Terrain/Office Landing.prefab
+Assets/Prefabs/StageOne/Terrain/Broken Ceiling Beam.prefab
+Assets/Prefabs/StageOne/Terrain/Service Landing.prefab
+Assets/Prefabs/StageOne/Terrain/Between Walkways.prefab
+Assets/Prefabs/StageOne/Terrain/Stairwell Approach.prefab
+Assets/Prefabs/StageOne/Terrain/Duct Housing.prefab
+Assets/Prefabs/StageOne/Terrain/Elevator Landing.prefab
+Assets/Prefabs/StageOne/Terrain/East Wall.prefab
+Assets/Prefabs/StageOne/Terrain/Foundation Trim.prefab
+Assets/Prefabs/StageOne/Terrain/West Boundary.prefab
+Assets/Prefabs/StageOne/Presentation/Office Backgrounds.prefab
+Assets/Prefabs/StageOne/Flow/Checkpoint.prefab
+Assets/Prefabs/StageOne/Flow/Elevator Exit.prefab
+Assets/Prefabs/StageOne/Assemblies/Night Office.prefab
+Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab
+Assets/Prefabs/StageOne/Presentation/Stage Camera.prefab

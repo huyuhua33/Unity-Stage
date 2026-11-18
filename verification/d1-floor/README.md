@@ -1,0 +1,1 @@
+The D1 Service Landing floor repair was reverted at the user's request. The live prefab and sprite metadata match the `before/` snapshots exactly. Captures and verification reports in this directory are historical records of the reverted repair; see `reverted.json` for the current result.

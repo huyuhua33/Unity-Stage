@@ -1,0 +1,142 @@
+# Manager 與 OOP 架構
+
+專案以「管理者協調流程、元件執行行為、資產保存設定、執行物件保存狀態」分工。角色使用 Unity 元件組合；各關卡透過 Loadout 和場景設定取得不同玩法。
+
+## 程式位置
+
+```text
+Assets/Scripts/
+├─ Runtime/
+│  ├─ Characters/       共用主角的輸入、移動、動畫、受傷
+│  │  ├─ Abilities/     技能定義、機制定義、配置與執行狀態
+│  │  └─ Effects/       角色特效、Profile、物件池
+│  ├─ Levels/           共用關卡進度、檢查點、重生與完成
+│  ├─ World/
+│  │  ├─ Platforms/     移動平台、輸送帶、可崩落物件與介面
+│  │  ├─ Pickups/       共用喝酒拾取物
+│  │  ├─ State/         世界狀態接線與地形觀察者
+│  │  └─ Triggers/      危險區、檢查點、出口
+│  ├─ Cameras/          房間相機與關卡邊界介面
+│  ├─ Flow/             場景載入與關卡識別
+│  ├─ Presentation/     共用 HUD、畫面框與逐格播放
+│  ├─ Debug/            關卡快捷鍵、角色飛行工作階段
+│  ├─ Stages/           Opening、Day1、Day2、Day3、Practice、Sandbox
+│  └─ Compatibility/    保留給既有外部資產的相容元件
+└─ Editor/
+   ├─ Abilities/        技能 Inspector、資產與 Prefab 建立工具
+   ├─ Characters/       角色受傷動畫安裝工具
+   ├─ Stages/           關卡建立器、匯入器與 Stage Launcher
+   └─ Verification/     共用技能、輸入與關卡驗證指令
+```
+
+`Assets/Scenes`、`Prefabs`、`Art`、`Animation`、`Audio`、`Settings` 保留各自的資產用途。`Assets/Plugins` 保存第三方套件。來源素材位於 `Assets/Import` 與 `_Reference`；驗證與還原資料放在 `verification`。
+
+## 管理邊界
+
+| 概念 | 實際類別／物件 | 負責的工作 | 狀態歸屬 |
+| --- | --- | --- | --- |
+| 場景管理 | `SceneFlowManager` | 載入目標場景，避免競爭載入 | 目的地由場景設定；載入鎖為共用暫態 |
+| 關卡管理 | `LevelProgressController` | 檢查點、跌落／受傷重生、重玩、完成事件 | 每個關卡中的角色實例 |
+| 第三關房間管理 | `Day3Route` | 房間切換、出生位置、重置物件、收集統計 | 第三關實例 |
+| 練習關卡管理 | `PracticeRoomManager` | 練習關卡重玩、完成顯示 | 練習場景實例 |
+| 角色本體 | `Runner.prefab` | 組合角色元件與 Visual | 每個角色各自一份 |
+| 技能與狀態管理 | `CharacterAbilityController` | 持有技能、機制、執行技能、醉度與世界狀態發布 | 每個角色各自一份 |
+| 醉態操作入口 | `DrunkStatusManager` | 提供命名狀態、按鈕／UnityEvent 介面 | 讀寫指定角色的控制器，不建立第二份醉度 |
+| 輸入轉換 | `PlatformerInput` | 將 Input Actions 轉為方向與事件 | 每個角色各自一份 |
+| 移動控制 | `PlatformerMotor` | 跑、跳、地面偵測、平台速度與移動控制權 | 每個角色的物理狀態 |
+| 世界接線 | `LevelWorldState` | 將關卡的地形觀察者綁定到角色 | 場景參照；角色仍持有世界階段來源 |
+| 地形行為 | `WorldStageObject` | 依狀態顯示地形，實體重疊時延後出現 | 每個地形物件 |
+| 相機管理 | `RoomCameraController` | 房間取景、平移、切鏡與邊界 | 每台相機各自一份 |
+| 特效管理 | `CharacterAbilityFx`、`AbilityFxPool` | 接收角色事件、播放與重用特效 | 每個角色獨立物件池 |
+| 玩家音效 FX | `CharacterAudioFx` | 共用 FX Profile 的跳躍、放屁、技能、死亡音效與 Mixer 路由 | 每個角色獨立的動作／死亡聲道；Runner 與開場角色 Prefab 共用設定 |
+| 場景音效服務 | `Day3Sfx` | 第三關酒瓶、機關與收集音效；不再訂閱玩家跳躍／二段跳／落地 | 場景服務，目前有 active 實例入口 |
+| HUD | `CharacterStateHud`、`Day3Hud` | 呈現角色與世界狀態 | 顯示元件不擁有遊戲規則 |
+| 世界變化提示 | `WorldStateFeedback` | 共用視野色調、狀態提示、可變地形輪廓 | 讀取角色狀態與地形實際顯示事件；只保存視覺暫態 |
+| 背景音樂 | `Background Music.prefab`／`AudioSource` | 七個開場／遊玩場景共用音軌、音量與循環設定 | 每個場景一個有效音源，隨場景卸載；Editor 接線工具為 `LevelMusicInstaller`，見 [關卡音樂](Audio.md) |
+| 敘事序列 | `NarrativePlayer`／`NarrativeSequence` | 場景內觸發、對話、等待與演出 cue；見 [觸發與對話](Narrative.md) | ScriptableObject 保存設定；播放器保存每次進度與角色控制權；觸發器保存本場景完成標記 |
+| 對話與動畫呈現 | `DialogueView`／`NarrativeAnimationBridge` | TMP 固定字級分頁、逐字顯示，接 Animator／Timeline | 只持有顯示暫態、場景動畫綁定與自己啟動的 Timeline；不另存關卡規則 |
+| 關卡劇情 | `LevelNarrative`／`Day1Narrative`／`Day2Narrative` | 共用場景請求佇列；各關觀察密道、逃跑、拾取與實際地形條件 | 完成標記由場景組合持有；關卡重玩事件重設，檢查點重生保留已完成台詞 |
+| 獨立劇情區域 | `LevelNarrativeTrigger` | 角色完整進入對話區後請求指定劇情，和機制觸發區分別調整 | 區域只保存本次接觸狀態；完成紀錄仍由 `LevelNarrative` 持有 |
+| 角色演出與短台詞 | `NarrativeCharacterCues`／`NarrativeCaption` | 走路、驚嘆號、喝酒、真實技能與縮放；不鎖操作的碰撞提示 | 演出以移動權交接協調，取消時清理自己的技能與鏡頭；短台詞只保存顯示暫態 |
+| 除錯飛行 | `CharacterDebugFlight` | 飛行移動、安全退出、暫時物理控制 | 由關卡控制器建立的單一角色工作階段 |
+
+目前沒有獨立的全局 `GameManager` 或管理所有角色的 `CharacterManager`。現有職責由上表各自處理；新增全局系統時再依實際需求設定其生命週期。
+
+## 角色的組合關係
+
+```mermaid
+flowchart TD
+    Runner[Runner 角色實例] --> Input[PlatformerInput]
+    Runner --> Motor[PlatformerMotor]
+    Runner --> Actor[CharacterAbilityController]
+    Runner --> Hurt[CharacterHazardResponse]
+    Runner --> Visual[RunnerAnimator 與圖像]
+    Loadout[CharacterLoadout 資產] --> Actor
+    Actor --> Execution[SkillExecution / CharacterMechanic]
+    Execution -->|取得與釋放移動權| Motor
+    Actor -->|事件通知| Visual
+    Actor -->|事件通知| UI[HUD / 特效 / 世界物件]
+    Level[LevelProgressController] -->|重生位置與完成流程| Motor
+    Level --> Flight[CharacterDebugFlight]
+    Flight -->|暫時關閉正常移動與模擬| Motor
+```
+
+管理者的參照關係與 Unity Hierarchy 的父子關係不同。`LevelProgressController` 目前附加在關卡的 Runner 實例上；關卡事件參照場景 UI 與機關，不把這些場景參照寫進共用 Runner Prefab。
+
+## 設定、狀態與多型
+
+| 類型 | 責任 |
+| --- | --- |
+| `CharacterLoadout` | ScriptableObject；角色初始技能、機制與二段跳管理配置 |
+| `SkillDefinition` | 抽象技能定義；穩定 ID、輸入名稱、啟動規則與執行物件建立 |
+| `SkillActionDefinition` | 抽象動作定義；丟、衝、升天等可組合行為 |
+| `MechanicDefinition` | 抽象機制定義；建立每個角色自己的規則執行物件 |
+| `SkillExecution` | 一次技能執行的進度、Tick 與 Dispose 清理 |
+| `CharacterMechanic` | 每個角色的計時器、剩餘次數、事件訂閱與重置 |
+| `IPlatformSurface` | 提供支撐表面的速度，讓角色能被不同平台承載 |
+| `ILevelBounds` | 提供邊界限制，供相機及除錯飛行協作 |
+
+資產保存可共用的設定；計時器、醉度與執行進度保留在角色或執行物件中。控制器透過 `CreateExecution`／`CreateRuntime` 使用不同實作，新增技能時延伸既有抽象類別。
+
+## 各場景的角色配置
+
+| 場景 | Loadout | 主要差異 |
+| --- | --- | --- |
+| Day1 | `RunnerLoadout` | 共用醉影連段、醉度機制、延遲世界、二段跳 |
+| Day2 | `Day2Loadout` | 共用醉影與二段跳，醉度上限為 2 |
+| Day3 | `Day3Loadout` | 一階醉度、共用 J 放屁、獨立 B 留下／收回身體、排程三秒世界變化 |
+| JumpPractice | `RunnerLoadout` | 共用角色練習 |
+| SkillSandbox | `WebPuzzleLoadout` | 技能試驗配置，預設沒有二段跳機制 |
+
+所有 Loadout 的 J 都引用同一份 `DrunkShadow.asset`，一階放屁、二階衝→丟、三階升天→衝→丟；關卡上限只限制可用階數。第三關留身體是獨立 `LeaveBody`（B）操作，不能覆蓋 `Shadow`（J）。Day1／Day2 的一般醉度規則會阻擋世界切換期間的再次調整。Day3 使用變化佇列；身體返回保留倒數，死亡與房間切換重置狀態。
+
+## 本次整理與後續維護
+
+| 舊名稱 | 目前名稱／位置 |
+| --- | --- |
+| `StageOneProgress` | `Levels/LevelProgressController.cs` |
+| `StageOneZone` | `World/Triggers/LevelTrigger.cs` |
+| `Day3Shuttle` | `World/Platforms/ShuttlePlatform2D.cs` |
+| `Assets/Editor/Day3Importer.cs` | `Assets/Scripts/Editor/Stages/Day3Importer.cs` |
+
+三個更名類別保留原腳本 GUID，並加入 `MovedFrom`。序列化欄位、事件方法名稱、命名空間與組件名稱保留；目前建構器及驗證輔助腳本使用新名稱。Day2 的四個重生事件目標型別名稱已遷移，方法仍為 `ResetShuttle`。
+
+除錯飛行的移動與碰撞退出抽到 `CharacterDebugFlight`；Inspector 上的原飛行參數由 `LevelProgressController` 保留，既有場景數值可繼續使用。飛行的可用條件、檢查點與任務文字由關卡控制器決定。
+
+本次保留既有第三方套件的編譯方式。加入 `.asmdef` 前，需先處理 DOTween C# 整合模組與預設 plugin assembly 的依賴，再檢查 UnityEvent 的組件名稱。
+
+目前驗證與整理前快照位於 `verification/project-organization/`。較早的 `verification/**/before/` 為歷史證據，保留當時的檔名與路徑。
+
+其他操作說明見 [專案目錄](ProjectStructure.md)、[共用主角](Player.md)、[角色技能](CharacterAbilities.md)、[世界狀態](WorldStates.md)、[第三關](Day3.md)。
+
+## 架構維護 Skill
+
+`$omdb-architecture` 已安裝到 Codex 的使用者技能目錄。專案內的可維護來源為 [Tools/Skills/omdb-architecture/SKILL.md](../Tools/Skills/omdb-architecture/SKILL.md)，包含職責規範、關卡差異、序列化遷移注意事項與相關驗證入口。
+
+可使用「使用 `$omdb-architecture` 檢查本專案架構，列出問題與建議」來啟用檢查。若需要實作，再在請求中指定要修改的範圍。
+
+```powershell
+python Tools/Skills/omdb-architecture/scripts/check_architecture.py --project . --strict --json
+```
+
+檢查程式只讀取檔案，涵蓋核心系統定義、程式分類、舊型別、Editor 依賴、關卡耦合、GUID 與腳本參照；目前已知 `Day3Bottle` 對 `Day3Sfx` 的相依例外會列在結果中。靜態通過仍需搭配 Unity 編譯與實際行為驗證。

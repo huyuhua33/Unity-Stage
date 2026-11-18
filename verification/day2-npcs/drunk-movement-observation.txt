@@ -1,0 +1,6 @@
+Observed 22 seconds of native Animator playback.
+Local travel range: -1.10 to 1.05; peak speed: 1.16 units/s.
+Observed complete pauses: 1.63s, 1.22s, 1.95s, 1.38s, 2.68s.
+Walking sprite changes inside pause interiors: 0.
+Rightward and leftward travel face correctly: True, True.
+Sway range: -3.74 to 3.73 degrees; distinct walking frames: 8.

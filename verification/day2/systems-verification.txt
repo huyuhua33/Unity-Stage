@@ -1,0 +1,10 @@
+PASS
+Spawn is supported by the visible floor; shared loadout caps drunkenness at grade 2.
+Unpowered wire is passable; the real power cycle kills on contact and respawns at the checkpoint.
+Electricity uses the imported animation frames and enables its hazard trigger only while powered.
+Touching the imported beer changes grade immediately and terrain after three seconds.
+Sobering on a lowered road preserves support, defers the new upper strip, then safely restores it after a jump.
+Room checkpoints and fall recovery return to a supported safe position.
+Moving cart carries the idle runner: cart=1.33, runner=1.36 world units.
+Exit displays completion; R restores controls, start, checkpoints, grade, world and pickups.
+No runtime errors during verification.

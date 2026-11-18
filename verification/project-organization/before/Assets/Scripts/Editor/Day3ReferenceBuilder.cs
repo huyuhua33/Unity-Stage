@@ -1,0 +1,444 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Newtonsoft.Json.Linq;
+using OverMyDeadBody.Abilities;
+using UnityEditor;
+using UnityEditor.Events;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+
+namespace OverMyDeadBody.Editor
+{
+    public static class Day3ReferenceBuilder
+    {
+        public const string DataPath = "Assets/Settings/Day3/Day3Reference.json";
+        public const string ScenePath = "Assets/Scenes/Day3.unity";
+        private const string Root = "Assets/Prefabs/Day3/ReferenceRooms";
+        private const string Settings = "Assets/Settings/Day3/";
+        private const float T = Day3Room.TileSize;
+        private static Sprite white, glass;
+        private static Material material;
+        private static GameObject bottlePrefab, bodyPrefab;
+
+        [MenuItem("Over My Dead Body/Day 3/Build Video Reference Route")]
+        public static string Build()
+        {
+            if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play mode before building Day3.");
+            if (EditorSceneManager.GetActiveScene().isDirty) throw new InvalidOperationException("Save the current scene before building Day3.");
+            Directory.CreateDirectory(Root);
+            AssetDatabase.Refresh();
+            white = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Day3/Placeholder/white.png");
+            glass = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/StageOne/Objects/Glass/玻璃200.png");
+            if (white == null || glass == null) throw new InvalidDataException("Existing Day3/office sprites are missing.");
+            material = AssetDatabase.LoadAssetAtPath<Material>(Settings + "Day3Sprites.mat");
+            if (material == null)
+            {
+                material = new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default"));
+                AssetDatabase.CreateAsset(material, Settings + "Day3Sprites.mat");
+            }
+            BuildAbilityPrefabs();
+            CharacterLoadout loadout = BuildLoadout();
+            JObject map = JObject.Parse(File.ReadAllText(DataPath))["maps"].Children<JObject>().Single();
+            var definitions = map["rooms"].Children<JObject>().ToArray();
+            if (definitions.Length != 20) throw new InvalidDataException("The reference route must contain twenty rooms.");
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var mapRoot = new GameObject("Day 3 · Video Reference Route");
+            var level = mapRoot.AddComponent<LevelWorldState>();
+            var roomEntries = new List<Day3Route.Room>();
+
+            foreach (JObject definition in definitions)
+            {
+                GameObject room = BuildRoom(definition);
+                string path = $"{Root}/Room {(string)definition["id"]}.prefab";
+                GameObject prefab = PrefabUtility.SaveAsPrefabAsset(room, path);
+                UnityEngine.Object.DestroyImmediate(room);
+                room = (GameObject)PrefabUtility.InstantiatePrefab(prefab, mapRoot.transform);
+                var data = room.GetComponent<Day3Room>();
+                room.transform.position = new Vector3(data.at.x * 20f, -data.at.y * 11.25f, 0f);
+                roomEntries.Add(new Day3Route.Room { data = data, spawn = room.transform.Find("Spawn") });
+            }
+            GameObject runner = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Runner.prefab"));
+            runner.name = "Runner · Day3 Body Ability";
+            runner.transform.position = roomEntries[0].spawn.position;
+            var actor = runner.GetComponent<CharacterAbilityController>();
+            Set(actor, "initialLoadout", loadout);
+            var bodies = runner.AddComponent<Day3BodyController>();
+            Set(bodies, "bodyPrefab", bodyPrefab);
+            var motor = runner.GetComponent<PlatformerMotor>();
+            // The movie uses a single ground jump and K's bottle-powered hop.
+            var physics = runner.GetComponent<Rigidbody2D>();
+            physics.gravityScale = 31.25f / Mathf.Abs(Physics2D.gravity.y);
+            Set(motor, "moveSpeed", 5.78125f);
+            Set(motor, "groundJumpSpeed", 10.3125f);
+
+            var cameraObject = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
+            Camera camera = cameraObject.GetComponent<Camera>();
+            camera.orthographic = true;
+            camera.orthographicSize = 5.625f;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = new Color(0.14f, 0.16f, 0.2f);
+            camera.transform.position = new Vector3(10f, 5.625f, -10f);
+            var roomCamera = cameraObject.AddComponent<RoomCameraController>();
+            roomCamera.Configure(runner.transform, roomEntries.Select(r => new RoomCameraController.RoomFrame(r.data.id,
+                r.data.transform, new Rect(Vector2.zero, Day3Room.Size), r.data.at)).ToArray());
+
+            var hud = BuildHud();
+            var progress = runner.AddComponent<StageOneProgress>();
+            Set(progress, "start", roomEntries[0].spawn);
+            Set(progress, "fallLimit", -2f);
+            Set(progress, "objective", hud.room);
+            Set(progress, "openingObjective", "3-1　留位置");
+            Set(progress, "completionBanner", hud.banner);
+            Set(progress, "levelCamera", roomCamera);
+            var route = runner.AddComponent<Day3Route>();
+            Set(route, "roomCamera", roomCamera);
+            Set(route, "collectibles", hud.caps);
+            var so = new SerializedObject(route);
+            var list = so.FindProperty("rooms"); list.arraySize = roomEntries.Count;
+            for (int i = 0; i < roomEntries.Count; i++)
+            {
+                list.GetArrayElementAtIndex(i).FindPropertyRelative("data").objectReferenceValue = roomEntries[i].data;
+                list.GetArrayElementAtIndex(i).FindPropertyRelative("spawn").objectReferenceValue = roomEntries[i].spawn;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+            UnityEventTools.AddPersistentListener(Event(progress, "onRespawn"), route.ResetCurrentRoom);
+            var status = hud.room.transform.parent.gameObject.AddComponent<Day3Hud>();
+            Set(status, "actor", actor); Set(status, "bodies", bodies); Set(status, "label", hud.state);
+            Set(level, "character", actor);
+            foreach (StageFallingLight light in mapRoot.GetComponentsInChildren<StageFallingLight>(true)) Set(light, "player", motor);
+            BuildAudio(motor);
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            AssetDatabase.SaveAssets();
+            string report = $"Day3 reference built: {roomEntries.Count} rooms, {mapRoot.GetComponentsInChildren<Day3AnchorBottle>(true).Length} bottle anchors, " +
+                $"{mapRoot.GetComponentsInChildren<Day3Collectible>(true).Length} collectibles. All visual sources already existed in Assets.";
+            Directory.CreateDirectory("verification/day3-reference");
+            File.WriteAllText("verification/day3-reference/build-report.txt", report);
+            Debug.Log(report);
+            return report;
+        }
+
+        private static CharacterLoadout BuildLoadout()
+        {
+            var loop = Asset<Day3LoopMechanicDefinition>("BottleLoop");
+            Set(loop, "id", "day3-bottle-loop"); Set(loop, "exclusiveChannel", "grade");
+            var skill = Asset<Day3BodySkillDefinition>("LeaveBody");
+            Set(skill, "id", "day3-body"); Set(skill, "displayName", "留身體／收回");
+            Set(skill, "inputAction", "Shadow"); Set(skill, "oncePerAirborne", false);
+            var loadout = Asset<CharacterLoadout>("Day3Loadout");
+            var so = new SerializedObject(loadout);
+            var skills = so.FindProperty("skills"); skills.arraySize = 1; skills.GetArrayElementAtIndex(0).objectReferenceValue = skill;
+            var mechanics = so.FindProperty("mechanics"); mechanics.arraySize = 1; mechanics.GetArrayElementAtIndex(0).objectReferenceValue = loop;
+            so.FindProperty("manageAirJump").boolValue = true;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(loadout);
+            return loadout;
+        }
+        private static TAsset Asset<TAsset>(string name) where TAsset : ScriptableObject
+        {
+            string path = Settings + name + ".asset";
+            var asset = AssetDatabase.LoadAssetAtPath<TAsset>(path);
+            if (asset != null) return asset;
+            asset = ScriptableObject.CreateInstance<TAsset>(); AssetDatabase.CreateAsset(asset, path); return asset;
+        }
+        private static void BuildAbilityPrefabs()
+        {
+            var body = new GameObject("Body Platform", typeof(Day3BodyPlank));
+            var box = body.AddComponent<BoxCollider2D>(); box.size = new Vector2(1.3125f, 0.34375f); box.usedByEffector = true;
+            body.AddComponent<PlatformEffector2D>().useOneWay = true;
+            var visual = Sprite(body.transform, "Visual", Art("body"), new Vector2(0f, -0.17f), 1.75f);
+            visual.sortingOrder = 25;
+            bodyPrefab = PrefabUtility.SaveAsPrefabAsset(body, "Assets/Prefabs/Day3/Body Platform.prefab");
+            UnityEngine.Object.DestroyImmediate(body);
+            var bottle = new GameObject("Anchor Bottle");
+            var trigger = bottle.AddComponent<BoxCollider2D>(); trigger.isTrigger = true;
+            trigger.size = new Vector2(0.38f, 0.65f); trigger.offset = new Vector2(0f, 0.3f);
+            visual = Sprite(bottle.transform, "Visual", AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Props/Beer.png"), Vector2.zero, 0.34f);
+            visual.transform.localScale = Vector3.one * (T / visual.sprite.bounds.size.y);
+            var anchor = bottle.AddComponent<Day3AnchorBottle>();
+            Set(anchor, "visual", visual); Set(anchor, "fullSprite", visual.sprite); Set(anchor, "emptySprite", Art("bottle-empty"));
+            bottlePrefab = PrefabUtility.SaveAsPrefabAsset(bottle, "Assets/Prefabs/Day3/Anchor Bottle.prefab");
+            UnityEngine.Object.DestroyImmediate(bottle);
+        }
+        private static GameObject BuildRoom(JObject definition)
+        {
+            string id = (string)definition["id"];
+            string[] rows = definition["tiles"].Values<string>().ToArray();
+            if (rows.Length != 18 || rows.Any(row => row.Length != 32)) throw new InvalidDataException(id + " must be 32 × 18.");
+            string[] overlay = definition["stages"]?["1"]?.Values<string>().ToArray();
+            var root = new GameObject("Room " + id);
+            var data = root.AddComponent<Day3Room>();
+            data.id = id; data.roomName = (string)definition["name"]; data.theme = (string)definition["theme"];
+            data.at = new Vector2Int((int)definition["at"][0], (int)definition["at"][1]);
+            data.staticLayers = Child(root.transform, "Static");
+            data.soberLayers = Child(root.transform, "Sober");
+            data.drunkLayers = Child(root.transform, "Drunk");
+            string source = (string)definition["background"];
+            bool painted = !string.IsNullOrEmpty(source);
+            if (painted)
+            {
+                string filename = Path.GetFileNameWithoutExtension(source);
+                var background = Sprite(root.transform, "Existing Room Artwork", AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Art/Day3/Maps/{filename}.png"), Vector2.zero);
+                background.sortingOrder = -100;
+            }
+            else
+            {
+                Rectangle(root.transform, "Backdrop", new Vector2(10f, 5.625f), Day3Room.Size, new Color(0.145f, 0.165f, 0.2f), -100);
+            }
+            var sensors = new List<BoxCollider2D>(); var gates = new List<Day3Circuit.Gate>();
+            bool hasSpawn = false;
+            for (int r = 0; r < 18; r++)
+            for (int x = 0; x < 32;)
+            {
+                char sober = rows[r][x];
+                char drunk = Overlay(sober, overlay, r, x);
+                if (sober == drunk)
+                {
+                    int width = 1;
+                    if ("#=<>S^gGFf".Contains(sober))
+                        while (x + width < 32 && rows[r][x + width] == sober && Overlay(sober, overlay, r, x + width) == sober) width++;
+                    Place(data.staticLayers.transform, sober, x, r, width, painted, rows, definition, sensors, gates);
+                    x += width;
+                }
+                else
+                {
+                    PlaceVariant(data.soberLayers.transform, sober, x, r, false, painted, rows, definition, sensors, gates);
+                    PlaceVariant(data.drunkLayers.transform, drunk, x, r, true, painted, rows, definition, sensors, gates);
+                    x++;
+                }
+            }
+            for (int r = 0; r < 18; r++)
+            for (int x = 0; x < 32; x++)
+                if (rows[r][x] == 'P')
+                {
+                    var spawn = Child(root.transform, "Spawn");
+                    spawn.transform.localPosition = new Vector2((x + 0.5f) * T, (17 - r) * T + 0.77f);
+                    hasSpawn = true;
+                }
+            if (!hasSpawn) throw new InvalidDataException(id + " needs one P spawn.");
+            if (sensors.Count > 0 || gates.Count > 0)
+            {
+                var circuit = root.AddComponent<Day3Circuit>(); var so = new SerializedObject(circuit);
+                var array = so.FindProperty("sensors"); array.arraySize = sensors.Count;
+                for (int i = 0; i < sensors.Count; i++) array.GetArrayElementAtIndex(i).objectReferenceValue = sensors[i];
+                array = so.FindProperty("gates"); array.arraySize = gates.Count;
+                for (int i = 0; i < gates.Count; i++)
+                {
+                    array.GetArrayElementAtIndex(i).FindPropertyRelative("content").objectReferenceValue = gates[i].content;
+                    array.GetArrayElementAtIndex(i).FindPropertyRelative("bridge").boolValue = gates[i].bridge;
+                }
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+            if (!painted)
+            {
+                for (int x = 0; x <= 32; x++) Rectangle(root.transform, "Grid", new Vector2(x * T, 5.625f), new Vector2(0.012f, 11.25f), new Color(0.08f, 0.1f, 0.14f, 0.26f), 1);
+                for (int y = 0; y <= 18; y++) Rectangle(root.transform, "Grid", new Vector2(10f, y * T), new Vector2(20f, 0.012f), new Color(0.08f, 0.1f, 0.14f, 0.26f), 1);
+            }
+            foreach (JProperty exit in ((JObject)definition["exits"]).Properties())
+            {
+                string side = exit.Name;
+                data.exits.Add(new Day3Room.Exit { side = side, target = (string)exit.Value });
+                Vector2 size = side == "left" || side == "right" ? new Vector2(0.14f, 11.25f) : new Vector2(20f, 0.14f);
+                Vector2 position = side switch { "left" => new Vector2(0.03f, 5.625f), "right" => new Vector2(19.97f, 5.625f), "top" => new Vector2(10f, 11.22f), _ => new Vector2(10f, 0.03f) };
+                var go = Child(root.transform, side + " Exit"); go.transform.localPosition = position;
+                var trigger = go.AddComponent<BoxCollider2D>(); trigger.size = size; trigger.isTrigger = true;
+                var portal = go.AddComponent<Day3RoomExit>(); Set(portal, "fromRoom", id); Set(portal, "targetRoom", (string)exit.Value ?? ""); Set(portal, "side", side);
+            }
+            return root;
+        }
+        private static char Overlay(char sober, string[] overlay, int r, int x) => overlay == null || overlay[r][x] == '.' ? sober : overlay[r][x] == '_' ? '.' : overlay[r][x];
+        private static void PlaceVariant(Transform parent, char c, int x, int r, bool drunk, bool painted, string[] rows, JObject definition, List<BoxCollider2D> sensors, List<Day3Circuit.Gate> gates)
+        {
+            if (c == '.') return;
+            var observer = Child(parent, $"{(drunk ? "Drunk" : "Sober")} {c} ({x},{r})");
+            var content = Child(observer.transform, "Content");
+            Place(content.transform, c, x, r, 1, painted, rows, definition, sensors, gates);
+            var state = observer.AddComponent<WorldStageObject>();
+            Set(state, "content", content); Set(state, "minimumGrade", drunk ? 1 : 0); Set(state, "maximumGrade", drunk ? 1 : 0);
+            content.SetActive(!drunk);
+        }
+        private static void Place(Transform parent, char c, int x, int r, int width, bool painted, string[] rows, JObject definition, List<BoxCollider2D> sensors, List<Day3Circuit.Gate> gates)
+        {
+            if (c == '.' || c == 'P') return;
+            Vector2 bottom = new Vector2((x + width * 0.5f) * T, (17 - r) * T);
+            Vector2 center = bottom + Vector2.up * T * 0.5f;
+            string name = $"{c} ({x},{r})";
+            if ("#=<>SgG".Contains(c))
+            {
+                bool oneWay = c == '='; bool gate = c == 'G' || c == 'g';
+                var go = Child(parent, name); go.transform.localPosition = oneWay ? bottom + Vector2.up * T * 0.9f : center;
+                var box = go.AddComponent<BoxCollider2D>(); box.size = new Vector2(width * T, oneWay ? T * 0.12f : T);
+                if (oneWay) { box.usedByEffector = true; go.AddComponent<PlatformEffector2D>().useOneWay = true; }
+                Color color = c == 'G' || c == 'g' ? new Color(0.3f, 0.82f, 0.75f) : c == 'S' ? new Color(0.66f, 0.38f, 0.73f) : c == '>' || c == '<' ? new Color(0.37f, 0.48f, 0.61f) : c == '=' ? new Color(0.75f, 0.8f, 0.88f) : new Color(0.44f, 0.47f, 0.52f);
+                if (!painted || gate) Rectangle(go.transform, "Surface", Vector2.zero, box.size - Vector2.one * 0.014f, color, 0);
+                if (c == '>' || c == '<')
+                {
+                    var surface = go.AddComponent<PlatformSurface2D>(); Set(surface, "beltSpeed", c == '>' ? 2.8125f : -2.8125f);
+                    if (!painted) Rectangle(go.transform, "Belt", new Vector2(0f, T * 0.44f), new Vector2(width * T, 0.045f), new Color(0.65f, 0.76f, 0.88f), 1);
+                }
+                if (c == 'S') go.AddComponent<Day3Bounce>();
+                if (gate) gates.Add(new Day3Circuit.Gate { content = go, bridge = c == 'g' });
+                return;
+            }
+            if (c == '^' || c == 'F' || c == 'f')
+            {
+                var go = Child(parent, c == '^' ? "Glass " + name : "Embers " + name);
+                go.transform.localPosition = bottom + Vector2.up * 0.12f;
+                if (c == 'f')
+                {
+                    go.transform.localPosition += Vector3.up * T;
+                    var floor = Child(parent, "Scorched Floor " + name); floor.transform.localPosition = center;
+                    floor.AddComponent<BoxCollider2D>().size = new Vector2(width * T, T);
+                    Rectangle(floor.transform, "Surface", Vector2.zero, new Vector2(width * T, T), new Color(0.37f, 0.39f, 0.43f), 0);
+                }
+                var box = go.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = new Vector2(width * T - 0.04f, 0.2f);
+                var visual = Sprite(go.transform, "Existing Glass", glass, new Vector2(0f, -0.13f), width * T);
+                visual.transform.localScale = Vector3.one;
+                visual.drawMode = SpriteDrawMode.Sliced;
+                visual.size = new Vector2(width * T, 0.32f);
+                visual.sortingOrder = 4; if (painted && c == '^') visual.enabled = false;
+                if (c == '^') go.AddComponent<Day3Danger>();
+                else { var flame = go.AddComponent<Day3Flame>(); Set(flame, "visual", visual); Set(flame, "phase", x * 0.13f); }
+                return;
+            }
+            if (c == 'H')
+            {
+                var go = Child(parent, "Sensor " + name); go.transform.localPosition = center;
+                var box = go.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = Vector2.one * T;
+                Rectangle(go.transform, "Sensor Field", Vector2.zero, Vector2.one * T, new Color(0.25f, 0.83f, 0.75f, 0.28f), 3);
+                sensors.Add(box); return;
+            }
+            if (c == 'V')
+            {
+                var go = Child(parent, "Light Beam " + name); go.transform.localPosition = bottom;
+                Rectangle(go.transform, "Fixture", Vector2.up * T * 0.5f, new Vector2(T, T), new Color(0.28f, 0.32f, 0.38f), 5);
+                Rectangle(go.transform, "Red LED", Vector2.up * T * 0.5f, Vector2.one * 0.13f, new Color(1f, 0.28f, 0.3f), 6);
+                var ray = Rectangle(go.transform, "Beam", Vector2.zero, new Vector2(0.06f, T), new Color(1f, 0.88f, 0.4f), 6);
+                var beam = go.AddComponent<Day3Beam>(); Set(beam, "ray", ray); Set(beam, "maximumLength", (18 - r) * T); return;
+            }
+            if (c == '*')
+            {
+                var go = Child(parent, "Cocktail " + name); go.transform.localPosition = center;
+                var box = go.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = Vector2.one * 0.55f;
+                var icon = Rectangle(go.transform, "Glass", Vector2.zero, Vector2.one * 0.25f, new Color(1f, 0.54f, 0.68f), 20);
+                icon.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+                Rectangle(go.transform, "Stem", new Vector2(0f, -0.25f), new Vector2(0.035f, 0.25f), Color.white, 20);
+                var cap = go.AddComponent<Day3Collectible>(); Set(cap, "visual", icon); return;
+            }
+            if (c == 'L')
+            {
+                var go = Child(parent, "Falling Sign " + name); go.transform.localPosition = center;
+                var renderer = go.AddComponent<SpriteRenderer>(); renderer.sprite = white; renderer.sharedMaterial = material;
+                renderer.drawMode = SpriteDrawMode.Sliced; renderer.size = new Vector2(1.125f, 0.3f); renderer.color = new Color(1f, 0.79f, 0.2f); renderer.sortingOrder = 10;
+                var box = go.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = renderer.size;
+                var danger = go.AddComponent<Day3Danger>(); Set(danger, "hazard", (int)CharacterHazardKind.Generic);
+                go.AddComponent<Day3Faller>(); return;
+            }
+            if (c == 'D')
+            {
+                var bottle = (GameObject)PrefabUtility.InstantiatePrefab(bottlePrefab, parent); bottle.name += $" ({x},{r})";
+                bottle.transform.localPosition = bottom; return;
+            }
+            if (c == 'C' || c == 'M' || c == 'R' || c == 'B')
+            {
+                bool guard = (string)definition["patrol"] == "guard" || (string)definition["theme"] == "street";
+                string prefab = c == 'M' ? "Cart" : c == 'R' ? guard ? "Guard" : "Swivel Chair" : "Crumble Box";
+                var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Day3/{prefab}.prefab"), parent);
+                instance.name = prefab + $" ({x},{r})"; instance.transform.localPosition = bottom;
+                foreach (var renderer in instance.GetComponentsInChildren<SpriteRenderer>(true)) renderer.sharedMaterial = material;
+                if (c == 'M')
+                {
+                    float speed = ((float?)definition["cartSpeed"] ?? 120f) / 64f;
+                    ConfigureCart(instance.GetComponent<Day3Shuttle>(), rows, x, r, speed);
+                }
+                if (c == 'R')
+                {
+                    UnityEngine.Object.DestroyImmediate(instance.GetComponent<Day3Shuttle>());
+                    var patrol = instance.AddComponent<Day3Patrol>(); Set(patrol, "visual", instance.transform.Find("Visual"));
+                }
+                return;
+            }
+            throw new InvalidDataException($"Unsupported Day3 tile '{c}' in {definition["id"]}.");
+        }
+        private static void ConfigureCart(Day3Shuttle shuttle, string[] rows, int x, int r, float speed)
+        {
+            bool Free(int column) => column >= 0 && column < 32 && "#CG".IndexOf(rows[r][column]) < 0;
+            int left = x, right = x;
+            while (Free(left - 1)) left--; while (Free(right + 1)) right++;
+            Set(shuttle, "speed", speed);
+            Set(shuttle, "leftTravel", Mathf.Max(0f, x - left - 0.5f) * T);
+            Set(shuttle, "rightTravel", Mathf.Max(0f, right - x - 0.5f) * T);
+        }
+        private static (Text room, Text caps, Text state, GameObject banner) BuildHud()
+        {
+            Font font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Naikai/NaikaiFont-Regular.ttf");
+            var canvas = new GameObject("Day3 HUD", typeof(Canvas), typeof(CanvasScaler));
+            canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = canvas.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1280, 720); scaler.matchWidthOrHeight = 0.5f;
+            Text room = Label(canvas.transform, font, "Room", "3-1　留位置", new Vector2(18f, -14f), new Vector2(400f, 34f), 23);
+            Text caps = Label(canvas.transform, font, "Cocktails", "◇ 0 / 15", new Vector2(900f, -14f), new Vector2(360f, 34f), 21);
+            Text state = Label(canvas.transform, font, "Body and World", "", new Vector2(18f, -52f), new Vector2(470f, 60f), 18);
+            Label(canvas.transform, font, "Controls", "A / D 移動　Space 跳　碰瓶喝酒　J 留身體／收回　K 清醒跳　R 重來　G 飛行", new Vector2(18f, -686f), new Vector2(1220f, 28f), 17);
+            var banner = new GameObject("Day3 Clear", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)); banner.transform.SetParent(canvas.transform, false);
+            var rect = (RectTransform)banner.transform; rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = rect.offsetMax = Vector2.zero;
+            banner.GetComponent<Image>().color = new Color(0.04f, 0.04f, 0.09f, 0.88f);
+            Label(banner.transform, font, "Finish", "天快亮了。\n第三天完成\n\nR 再走一次", new Vector2(380f, -240f), new Vector2(600f, 240f), 42);
+            banner.SetActive(false);
+            return (room, caps, state, banner);
+        }
+        private static Text Label(Transform parent, Font font, string name, string text, Vector2 position, Vector2 size, int fontSize)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Text)); go.transform.SetParent(parent, false);
+            var rect = (RectTransform)go.transform; rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f); rect.anchoredPosition = position; rect.sizeDelta = size;
+            Text label = go.GetComponent<Text>(); label.font = font; label.text = text; label.fontSize = fontSize; label.color = Color.white; label.raycastTarget = false;
+            go.AddComponent<Shadow>().effectColor = new Color(0f, 0f, 0f, 0.9f); return label;
+        }
+        private static void BuildAudio(PlatformerMotor motor)
+        {
+            var go = new GameObject("Existing Day3 Sound Effects", typeof(AudioSource), typeof(Day3Sfx));
+            go.GetComponent<AudioSource>().playOnAwake = false;
+            var sfx = go.GetComponent<Day3Sfx>(); var so = new SerializedObject(sfx); so.FindProperty("runner").objectReferenceValue = motor;
+            var groups = AssetDatabase.FindAssets("t:AudioClip", new[] { "Assets/Audio/Day3/Sfx" }).Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<AudioClip>)
+                .Where(clip => clip.name.Contains('-')).GroupBy(clip => clip.name.Substring(0, clip.name.LastIndexOf('-'))).ToArray();
+            var cues = so.FindProperty("cues"); cues.arraySize = groups.Length;
+            for (int i = 0; i < groups.Length; i++)
+            {
+                var cue = cues.GetArrayElementAtIndex(i); cue.FindPropertyRelative("name").stringValue = groups[i].Key; cue.FindPropertyRelative("volume").floatValue = 0.65f;
+                var clips = cue.FindPropertyRelative("clips"); clips.arraySize = groups[i].Count(); int index = 0;
+                foreach (var clip in groups[i]) clips.GetArrayElementAtIndex(index++).objectReferenceValue = clip;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+        private static Sprite Art(string name) => AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Art/Day3/Objects/{name}.png");
+        private static GameObject Child(Transform parent, string name) { var go = new GameObject(name); go.transform.SetParent(parent, false); return go; }
+        private static SpriteRenderer Sprite(Transform parent, string name, Sprite sprite, Vector2 position, float width = 0f)
+        {
+            if (sprite == null) throw new InvalidDataException("Missing existing sprite: " + name);
+            var go = Child(parent, name); go.transform.localPosition = position;
+            var renderer = go.AddComponent<SpriteRenderer>(); renderer.sprite = sprite; renderer.sharedMaterial = material; renderer.sortingOrder = 10;
+            if (width > 0f) go.transform.localScale = Vector3.one * (width / sprite.bounds.size.x);
+            return renderer;
+        }
+        private static SpriteRenderer Rectangle(Transform parent, string name, Vector2 position, Vector2 size, Color color, int order)
+        {
+            var renderer = Sprite(parent, name, white, position); renderer.drawMode = SpriteDrawMode.Sliced; renderer.size = size; renderer.color = color; renderer.sortingOrder = order; return renderer;
+        }
+        private static UnityEvent Event(UnityEngine.Object target, string field) => (UnityEvent)target.GetType().GetField(field, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(target);
+        private static void Set(UnityEngine.Object target, string field, object value)
+        {
+            var so = new SerializedObject(target); SerializedProperty property = so.FindProperty(field);
+            if (property == null) throw new MissingFieldException(target.GetType().Name, field);
+            if (value is UnityEngine.Object obj) property.objectReferenceValue = obj;
+            else if (value is bool boolean) property.boolValue = boolean;
+            else if (value is int integer) property.intValue = integer;
+            else if (value is float number) property.floatValue = number;
+            else if (value is string text) property.stringValue = text;
+            else throw new InvalidOperationException("Unsupported serialized value " + field);
+            so.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(target);
+        }
+    }
+}

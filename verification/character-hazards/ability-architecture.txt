@@ -1,0 +1,47 @@
+PASS: 46 ability architecture checks
+sober grade refuses shadow without acquiring movement
+Web grade 1/2/3 action sequences
+grade changes immediately while world remains old
+pending world change cannot be redirected
+world stays unchanged before three seconds
+world follows after exactly three seconds
+shadow preserves grade and acquires exclusive movement
+grade changes are blocked while a sequence runs
+revoking an active lift restores gravity and movement
+revoke/grant and duplicate-ID rejection
+new-grade skill can start during the old-world delay
+disabling a running skill cancels it
+removing a delayed-world mechanic cancels its pending callback
+a newly added world mechanic synchronizes with current grade
+dynamically grant air jump
+disable an individual mechanic
+re-enable then remove an individual mechanic
+disable/enable preserves dynamically granted skill inventory
+actors sharing assets do not share runtime grade
+respawn reset clears skills and pending world state
+real motor respawn invokes ability cleanup
+Web throw flight permits grade changes after release
+ceiling rejects lifting before consuming movement control
+occupied world cell waits instead of materialising through an actor
+deferred cell appears after the actor leaves
+existing PlayerInput asset includes migrated actions
+Runner prefab and playable sandbox are wired
+status manager binds its own actor and reads Sober
+manager can select Drunk2 directly while the world remains Sober
+same-state selection is idempotent and pending transition rejects redirection
+idempotent status selection does not extend the three-second delay
+named UnityEvent methods select Drunk1
+manager respects active skill grade-change locks
+named UnityEvent method selects Drunk3
+invalid named states cannot corrupt the grade
+status manager cannot bypass removal of the grade mechanic
+rebinding detaches the previous actor's state events
+scene-style manager changes only its explicit target
+disabled status manager cannot change its target
+status manager re-enable does not duplicate event subscriptions
+FX pool prefab contains its authored particle, trail, pulse and afterimage references
+ready-to-use RunnerAbilities variant wires status manager and FX prefab to its own actor
+standalone manager prefab leaves target assignment explicit
+FX_Throw is an independent one-shot particle prefab
+FX_Charge is an independent one-shot particle prefab
+FX_Ascend is an independent one-shot particle prefab

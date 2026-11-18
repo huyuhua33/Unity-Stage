@@ -1,0 +1,622 @@
+{
+  "scene": "Assets/Scenes/Day1.unity",
+  "dirty": true,
+  "hierarchy": [
+    {
+      "path": "01 - Night Office",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "children": 4
+    },
+    {
+      "path": "01 - Night Office/Backgrounds",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Office Backgrounds.prefab",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "children": 4
+    },
+    {
+      "path": "01 - Night Office/Backgrounds/City Skyline",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Office Backgrounds.prefab",
+      "position": [
+        40.0,
+        5.625,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Backgrounds/Office Interior",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Office Backgrounds.prefab",
+      "position": [
+        40.0,
+        5.625,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Backgrounds/West Light Region",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Office Backgrounds.prefab",
+      "position": [
+        45.0,
+        2.625,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Backgrounds/East Light Region",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Office Backgrounds.prefab",
+      "position": [
+        53.0,
+        2.625,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "children": 14
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)/Office Entry",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Terrain/Office Entry.prefab",
+      "position": [
+        1.5625,
+        0.9375,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)/Office Floor 02",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Terrain/Office Floor 02.prefab",
+      "position": [
+        5.9375,
+        0.9375,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)/Office Floor 03",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Terrain/Office Floor 03.prefab",
+      "position": [
+        10.625,
+        0.9375,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)/Raised Pedestal",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Terrain/Raised Pedestal.prefab",
+      "position": [
+        14.6875,
+        1.5625,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)/Office Landing",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Terrain/Office Landing.prefab",
+      "position": [
+        20.3125,
+        0.9375,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)/Broken Ceiling Beam",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Terrain/Broken Ceiling Beam.prefab",
+      "position": [
+        20.0,
+        7.5,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)/Service Landing",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Terrain/Service Landing.prefab",
+      "position": [
+        39.6875,
+        2.8125,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)/Between Walkways",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Terrain/Between Walkways.prefab",
+      "position": [
+        48.125,
+        0.9375,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)/Stairwell Approach",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Terrain/Stairwell Approach.prefab",
+      "position": [
+        59.6875,
+        0.9375,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)/Duct Housing",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Terrain/Duct Housing.prefab",
+      "position": [
+        50.0,
+        7.5,
+        0.0
+      ],
+      "children": 1
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)/Elevator Landing",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Terrain/Elevator Landing.prefab",
+      "position": [
+        76.3125,
+        8.7109375,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)/East Wall",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Terrain/East Wall.prefab",
+      "position": [
+        79.6875,
+        4.1484375,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)/Foundation Trim",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Terrain/Foundation Trim.prefab",
+      "position": [
+        40.0,
+        0.3125,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Terrain Sections (40 px Grid)/West Boundary",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Terrain/West Boundary.prefab",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Gameplay Objects",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "children": 9
+    },
+    {
+      "path": "01 - Night Office/Gameplay Objects/Broken Glass",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "children": 7
+    },
+    {
+      "path": "01 - Night Office/Gameplay Objects/Suspended Cartons",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "children": 8
+    },
+    {
+      "path": "01 - Night Office/Gameplay Objects/Breakaway Vent",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Props/Breakaway Vent.prefab",
+      "position": [
+        43.125,
+        5.0,
+        0.0
+      ],
+      "children": 1
+    },
+    {
+      "path": "01 - Night Office/Gameplay Objects/Conveyor West",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Conveyor.prefab",
+      "position": [
+        45.0,
+        1.25,
+        0.0
+      ],
+      "children": 1
+    },
+    {
+      "path": "01 - Night Office/Gameplay Objects/Conveyor East",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Conveyor.prefab",
+      "position": [
+        53.125,
+        1.25,
+        0.0
+      ],
+      "children": 1
+    },
+    {
+      "path": "01 - Night Office/Gameplay Objects/Rolling Swivel Chair",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Props/Rolling Swivel Chair.prefab",
+      "position": [
+        61.65625,
+        1.25,
+        0.0
+      ],
+      "children": 1
+    },
+    {
+      "path": "01 - Night Office/Gameplay Objects/Stairwell",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "children": 4
+    },
+    {
+      "path": "01 - Night Office/Gameplay Objects/Falling Tube Lights",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "children": 3
+    },
+    {
+      "path": "01 - Night Office/Gameplay Objects/Tunnel Card Players",
+      "active": true,
+      "prefab": "Assets/Prefabs/NPCs/Tunnel Card Players.prefab",
+      "position": [
+        52.5,
+        4.375,
+        -0.1
+      ],
+      "children": 1
+    },
+    {
+      "path": "01 - Night Office/Stage Flow",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "children": 5
+    },
+    {
+      "path": "01 - Night Office/Stage Flow/Start",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+      "position": [
+        0.96875,
+        2.015625,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Stage Flow/Office Checkpoint",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Flow/Checkpoint.prefab",
+      "position": [
+        21.328125,
+        2.015625,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Stage Flow/Service Checkpoint",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Flow/Checkpoint.prefab",
+      "position": [
+        41.28125,
+        5.765625,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Stage Flow/Stairwell Checkpoint",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Flow/Checkpoint.prefab",
+      "position": [
+        63.234375,
+        2.015625,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "01 - Night Office/Stage Flow/Elevator Exit",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Flow/Elevator Exit.prefab",
+      "position": [
+        77.890625,
+        8.75,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "Runner",
+      "active": true,
+      "prefab": "Assets/Prefabs/Runner.prefab",
+      "position": [
+        2.75,
+        2.21,
+        0.0
+      ],
+      "children": 1
+    },
+    {
+      "path": "Runner/Visual",
+      "active": true,
+      "prefab": "Assets/Prefabs/Runner.prefab",
+      "position": [
+        2.75,
+        2.277,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "Stage HUD",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+      "position": [
+        501.4,
+        306.9,
+        0.0
+      ],
+      "children": 3
+    },
+    {
+      "path": "Stage HUD/Objective Card",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+      "position": [
+        15.6687622,
+        599.175842,
+        0.0
+      ],
+      "children": 2
+    },
+    {
+      "path": "Stage HUD/Objective Card/Stage Title",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+      "position": [
+        28.2037354,
+        592.9083,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "Stage HUD/Objective Card/Objective",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+      "position": [
+        28.2037354,
+        567.8383,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "Stage HUD/Controls Card",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+      "position": [
+        15.6687622,
+        4.70062256,
+        0.0
+      ],
+      "children": 1
+    },
+    {
+      "path": "Stage HUD/Controls Card/Controls",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+      "position": [
+        27.6814575,
+        29.2483215,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "Stage HUD/Completion Banner",
+      "active": false,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+      "position": [
+        501.4,
+        306.9,
+        0.0
+      ],
+      "children": 2
+    },
+    {
+      "path": "Stage HUD/Completion Banner/Stage Clear",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+      "position": [
+        295.0948,
+        343.9827,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "Stage HUD/Completion Banner/Restart Hint",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab",
+      "position": [
+        295.0948,
+        298.021027,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "Main Camera",
+      "active": true,
+      "prefab": "Assets/Prefabs/StageOne/Presentation/Stage Camera.prefab",
+      "position": [
+        10.0,
+        5.625,
+        -10.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "Character State HUD",
+      "active": true,
+      "prefab": "Assets/Prefabs/Abilities/Character State HUD.prefab",
+      "position": [
+        501.4,
+        306.9,
+        0.0
+      ],
+      "children": 1
+    },
+    {
+      "path": "Character State HUD/State Card",
+      "active": true,
+      "prefab": "Assets/Prefabs/Abilities/Character State HUD.prefab",
+      "position": [
+        13.0758057,
+        488.489929,
+        0.0
+      ],
+      "children": 1
+    },
+    {
+      "path": "Character State HUD/State Card/Character and World State",
+      "active": true,
+      "prefab": "Assets/Prefabs/Abilities/Character State HUD.prefab",
+      "position": [
+        244.627014,
+        457.1624,
+        0.0
+      ],
+      "children": 0
+    },
+    {
+      "path": "Scene Flow Manager",
+      "active": true,
+      "prefab": "",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "children": 0
+    }
+  ],
+  "hints": [],
+  "fonts": [
+    {
+      "path": "Stage HUD/Objective Card/Stage Title",
+      "text": "01   夜間辦公室",
+      "font": "Assets/Fonts/Naikai/NaikaiFont-Regular.ttf"
+    },
+    {
+      "path": "Stage HUD/Objective Card/Objective",
+      "text": "跳過碎玻璃，前往電梯",
+      "font": "Assets/Fonts/Naikai/NaikaiFont-Regular.ttf"
+    },
+    {
+      "path": "Stage HUD/Controls Card/Controls",
+      "text": "A / D  移動     空白鍵  跳躍／二段跳     R  重來",
+      "font": "Assets/Fonts/Naikai/NaikaiFont-Regular.ttf"
+    },
+    {
+      "path": "Stage HUD/Completion Banner/Stage Clear",
+      "text": "第一關完成",
+      "font": "Assets/Fonts/Naikai/NaikaiFont-Regular.ttf"
+    },
+    {
+      "path": "Stage HUD/Completion Banner/Restart Hint",
+      "text": "已抵達電梯   /   R  再玩一次",
+      "font": "Assets/Fonts/Naikai/NaikaiFont-Regular.ttf"
+    },
+    {
+      "path": "Character State HUD/State Card/Character and World State",
+      "text": "角色：清醒　世界：清醒\nJ 醉影：清醒時不可用　E 喝酒／K 清醒",
+      "font": "Assets/Fonts/Naikai/NaikaiFont-Bold.ttf"
+    }
+  ]
+}

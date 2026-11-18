@@ -1,0 +1,16 @@
+{
+  "project": "D:\\Workspace\\Unity Stage",
+  "passed": true,
+  "scriptFilesChecked": 90,
+  "assetMetaFilesChecked": 1535,
+  "serializedAssetsChecked": 168,
+  "errors": [],
+  "warnings": [],
+  "knownDependencyExceptions": [
+    {
+      "file": "Assets/Scripts/Runtime/World/Pickups/Day3Bottle.cs",
+      "dependency": "Day3Sfx"
+    }
+  ],
+  "limitations": "Static structural checks only; compilation and relevant behavior checks remain required."
+}

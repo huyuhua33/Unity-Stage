@@ -1337,20 +1337,31 @@ namespace VTabs
 
         static void EnsureTabVisibleOnScroller(EditorWindow window)
         {
+            if (!window) return;
+
+            var dockArea = GetDockArea(window);
+
+            // Toolbar hosts can report as docked without owning a tab strip.
+            if (!t_DockArea.IsInstanceOfType(dockArea)) return;
+
             var pos = GetOptimalTabScrollerPosition(window);
 
             if (!pos.Approx(0))
                 pos += nonZeroTabScrollOffset;
 
-            GetDockArea(window).SetFieldValue("m_ScrollOffset", pos);
+            dockArea.SetFieldValue("m_ScrollOffset", pos);
 
         }
         static void EnsureActiveTabsVisibleOnScroller() => allEditorWindows.Where(r => r.hasFocus && !r.maximized && r.docked).ForEach(r => EnsureTabVisibleOnScroller(r));
 
         static float GetOptimalTabScrollerPosition(EditorWindow activeTab)
         {
+            if (!activeTab) return 0;
 
-            var dockArea = activeTab.GetMemberValue("m_Parent");
+            var dockArea = GetDockArea(activeTab);
+
+            if (!t_DockArea.IsInstanceOfType(dockArea)) return 0;
+
             var tabAreaWidth = dockArea.GetFieldValue<Rect>("m_TabAreaRect").width;
 
             if (tabAreaWidth == 0)
@@ -1507,8 +1518,9 @@ namespace VTabs
 
         static void OnSomeGUI()
         {
-            toCallInGUI?.Invoke();
+            var callbacks = toCallInGUI;
             toCallInGUI = null;
+            callbacks?.Invoke();
 
             CheckIfFocusedWindowChanged();
 

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "Opening starts its intro.",
+    "Opening supports its title phase.",
+    "Day1: one scene, player and room camera.",
+    "Respawn remains in Day1.",
+    "Day2: one scene, player and room camera.",
+    "Day3: one scene, player and room camera.",
+    "Day3 completion stays terminal.",
+    "Stage Launcher -> Day2: one scene, player and room camera."
+  ],
+  "limitation": "Exercises title gameplay event and physical exit callbacks, not desktop keyboard focus or F1-F4 input."
+}

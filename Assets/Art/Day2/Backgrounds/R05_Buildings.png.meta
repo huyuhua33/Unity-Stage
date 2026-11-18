@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: 3233cf8e130229c418ad8dc4670685ab
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -652686574056546998
+    second: R05_Buildings_0
+  - first:
+      213: 6491873321741655570
+    second: R05_Buildings_1
+  - first:
+      213: -5028049451201287824
+    second: R05_Buildings_2
+  - first:
+      213: 2937050636942029218
+    second: R05_Buildings_3
+  - first:
+      213: 5205091524763912435
+    second: R05_Buildings_4
+  - first:
+      213: -884254463241866830
+    second: R05_Buildings_5
+  - first:
+      213: 6198092654140459379
+    second: R05_Buildings_6
+  - first:
+      213: 5049227008261931294
+    second: R05_Buildings_7
+  - first:
+      213: -6570471122695290279
+    second: R05_Buildings_8
+  - first:
+      213: 6123893855439099853
+    second: R05_Buildings_9
+  - first:
+      213: 8640631193862202382
+    second: R05_Buildings_10
+  - first:
+      213: 4571326974432191292
+    second: R05_Buildings_11
+  - first:
+      213: -2967708036101546458
+    second: R05_Buildings_12
+  - first:
+      213: 3202575253950738879
+    second: R05_Buildings_13
+  - first:
+      213: -3123786281626264268
+    second: R05_Buildings_14
+  - first:
+      213: 8410992596656817641
+    second: R05_Buildings_15
+  - first:
+      213: -1082640716948485330
+    second: R05_Buildings_16
+  - first:
+      213: -335137808049758626
+    second: R05_Buildings_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 6
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: R05_Buildings_0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 674
+        width: 39
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4d51bbd40131f6f0800000000000000
+      internalID: -652686574056546998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_1
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 704
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e1f350464c71a50800000000000000
+      internalID: 6491873321741655570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_2
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 711
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 079ac04f9a7c83ab0800000000000000
+      internalID: -5028049451201287824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_3
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 692
+        width: 62
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a1b34e3eff72c820800000000000000
+      internalID: 2937050636942029218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_4
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 715
+        width: 15
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f803fcf9233c3840800000000000000
+      internalID: 5205091524763912435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_5
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 704
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b13a6b204f7ab3f0800000000000000
+      internalID: -884254463241866830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_6
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 674
+        width: 70
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37900071e6c040650800000000000000
+      internalID: 6198092654140459379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_7
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 678
+        width: 70
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11c2c94635721640800000000000000
+      internalID: 5049227008261931294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_8
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 659
+        width: 50
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95209c4635ff0d4a0800000000000000
+      internalID: -6570471122695290279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_9
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 678
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc715a704017cf450800000000000000
+      internalID: 6123893855439099853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_10
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 692
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e04e0517a40b9e770800000000000000
+      internalID: 8640631193862202382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_11
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 690
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c33213fc9ad907f30800000000000000
+      internalID: 4571326974432191292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_12
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 674
+        width: 24
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e5817c34590d6d0800000000000000
+      internalID: -2967708036101546458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_13
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 681
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb1b03ab935d17c20800000000000000
+      internalID: 3202575253950738879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_14
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 636
+        width: 32
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43d9d696de416a4d0800000000000000
+      internalID: -3123786281626264268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_15
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 645
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e58b2c0439d9b470800000000000000
+      internalID: 8410992596656817641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_16
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 659
+        width: 27
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2b49e60100b9f0f0800000000000000
+      internalID: -1082640716948485330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: R05_Buildings_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1280
+        height: 481
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e146070f9595bf0800000000000000
+      internalID: -335137808049758626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      R05_Buildings_0: -652686574056546998
+      R05_Buildings_1: 6491873321741655570
+      R05_Buildings_10: 8640631193862202382
+      R05_Buildings_11: 4571326974432191292
+      R05_Buildings_12: -2967708036101546458
+      R05_Buildings_13: 3202575253950738879
+      R05_Buildings_14: -3123786281626264268
+      R05_Buildings_15: 8410992596656817641
+      R05_Buildings_16: -1082640716948485330
+      R05_Buildings_17: -335137808049758626
+      R05_Buildings_2: -5028049451201287824
+      R05_Buildings_3: 2937050636942029218
+      R05_Buildings_4: 5205091524763912435
+      R05_Buildings_5: -884254463241866830
+      R05_Buildings_6: 6198092654140459379
+      R05_Buildings_7: 5049227008261931294
+      R05_Buildings_8: -6570471122695290279
+      R05_Buildings_9: 6123893855439099853
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

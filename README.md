@@ -1,20 +1,37 @@
 # Over My Dead Body · Unity 試玩
 
-用 Unity 6000.5.5f1 開啟 `Unity Stage`。在 Project 視窗開啟 `Assets/Scenes/StageOne.unity`，按 Play 並讓 Game 視窗取得焦點。從 `Opening.unity` 播放時，`Esc` 可直接跳到標題，再按鍵或點擊進入第一關。Build Profiles 以 `Opening` 為第一個場景。
+管理者與物件分工見 [Manager／OOP 架構](Docs/Architecture.md)；程式與資產位置見 [專案目錄](Docs/ProjectStructure.md)；技能設定與擴充見 [角色技能與機制](Docs/CharacterAbilities.md)。
+
+維護架構時可使用已安裝的 `$omdb-architecture`，其可維護來源在 [專案架構 Skill](Tools/Skills/omdb-architecture/SKILL.md)。終端機可執行 `python Tools/Skills/omdb-architecture/scripts/check_architecture.py --project . --strict` 進行唯讀檢查；實際程式變更仍需 Unity 編譯與相關行為驗證。
+
+所有場景已統一使用 Day3 衍生的 `RoomCameraController`：相鄰房間平移、重生直接切換，開場與單房間場景使用固定構圖。設定方式見 [共用相機系統](Docs/CameraSystem.md)。
+
+清醒／酒醉與技能也共用同一套角色系統：E 增加醉度、K 降低醉度，這些是可控元素；所有地圖的 J 都是一階放屁、二階衝→丟、三階升天→衝→丟。放屁提供向上推力且不消耗醉度，K 不施展技能；第三關留身體／收回改用 B，不佔用 J 的技能階序。角色醉度立即改變，世界地形三秒後切換。第一關密道由角色碰觸時揭開、離開後隱藏，與醉度無關；第二關切換路面與橋樑，第三關使用 Sober／Drunk 地形。各關 HUD 顯示角色與世界狀態，詳見 [共用世界狀態](Docs/WorldStates.md)。
+
+共用主角已加入觸電與踩碎玻璃死亡動畫，使用匯入的原始八格素材。受傷時中斷技能並播放對應動畫，再回到最近檢查點；按 R 可立即重開。接線與動畫設定見 [主角受傷狀態](Docs/CharacterHazards.md)。
+
+用 Unity 6000.5.5f1 開啟 `Unity Stage`。一般按 Play 會從開場自動播放，標題出現後按任意鍵或點擊開始第一關（`Day1`）。第一關的電梯出口載入第二關（`Day2`），第二關的街道出口載入第三關（`Day3`）。四個場景各自保留，Build Profiles 順序為 `Opening` → `Day1` → `Day2` → `Day3`。
+
+要直接測試某一關，開啟 **Over My Dead Body > Stages > Stage Launcher**，按對應的 **Play** 即可；播放中也能切關。Game 視窗取得焦點後，Editor／Development Build 可按 **F1 開場、F2 D1、F3 D2、F4 D3**。Launcher 的 **Normal Play starts from Intro** 預設開啟；關閉後，Unity 的一般 Play 會播放目前編輯的場景。**Open** 可開啟場景進行編輯。若重建關卡，執行 **Stages > Repair Scene Links** 可重新接好出口並整理 Build Profiles。
 
 | 操作 | 行為 |
 | --- | --- |
 | A／D 或 ←／→ | 左右移動 |
 | 空白鍵、W 或 ↑ | 起跳。放開後在空中再按一次可二段跳，落地重置 |
 | R | 從關卡起點重玩 |
+| F1／F2／F3／F4 | Editor／Development Build：跳到開場／D1／D2／D3 |
 
 ## 第一關 · 夜間辦公室
+
+第一關地圖資產與維護方式見 [Stage One map guide](Docs/StageOne.md)。更新版前景圖缺少的七處地板已獨立整理到 `Assets/Art/StageOne/Terrain/OfficeSurfaces.png`，場景中的圖面與原有碰撞保持對齊。
 
 在 Game 視窗按 **G** 切換無敵飛行。用 WASD 或方向鍵穿越地形，按住 Shift 加速。飛行時會跳過傷害、檢查點與出口觸發。在空曠處再按 G 恢復正常移動，或按 R 回到起點並退出飛行。
 
 跳過碎玻璃，踩紙箱到通風口，再經服務走廊或密道前往樓梯。輸送帶向左推，燈管閃爍後墜落，轉椅會來回滑動。搭乘移動平台跨過斷裂樓梯，走進電梯即可完成。碰到危險物件會回到最近的檢查點。
 
-紙箱與斷裂樓梯會在玩家站穩一小段時間後掉落。提前跳開會取消倒數。掉落約三秒後，原位置空出時會恢復。
+紙箱第一次踩到後約 0.18 秒就會碎成四片；跳開也不會取消，直到死亡或重玩才恢復。樓梯2踩到後約 0.25 秒崩落，破碎動畫為 24 fps；約三秒後在原位置空出時恢復。
+
+第一關美術已同步 Google Drive 2026-11-12～13 的更新。燈管墜落前預警 0.8 秒，與對應中景光源一起閃爍；掉落後該處熄燈，另一處燈光保持亮著。輸送帶向左推力為 4.25 單位／秒，角色往右走時約為 1.75 單位／秒（一般地面為 6）；轉椅與碰撞範圍一起放大為原本的 1.6 倍。沒有新增黑色透明遮罩。
 
 | 要修改的內容 | 在哪裡改 |
 | --- | --- |
@@ -24,9 +41,19 @@
 | 紙箱、通風口、斷梯和燈管 | `Stage Breakaway > Warning Seconds` 控制預警時間，`Restore Seconds` 控制恢復時間。`Stage Falling Light` 可調觸發距離、預警時間與落下距離 |
 | 檢查點與電梯出口 | `Stage Flow` 下的物件。移動檢查點會一起移動觸發區和重生位置 |
 
+`Over My Dead Body > Stage One > Verify Feedback In Play Mode` 可在第一關 Play 模式執行踩箱、斷梯、輸送帶接觸與燈光重置檢查。它會移動角色並建立暫時測試物件；測試後停止 Play 模式即可回到已儲存場景。驗證結果與截圖位於 `verification/stage-one-update-20261114`。
+
+## 第二關 · 夜歸街道（Day2）
+
+開啟 `Assets/Scenes/Day2.unity` 即可遊玩。八個街道區段使用 `Assets/Import/第二關` 的背景、地形、橋、推車與通電障礙動畫，全部整理為 Prefab 並沿用共用相機。碰到啤酒或按 E 提高醉度，K 清醒，世界三秒後切換；搭推車、跳過電線並抵達右側巷口。完整操作、規則與編輯方式見 [Day2 關卡指南](Docs/Day2.md)。
+
+## 第三關 · 醉影（Day3）
+
+開啟 `Assets/Scenes/Day3.unity`。二十間房重用現有美術，一階 J 使用共用放屁技能。碰酒瓶後按 B 留下可站立、壓感應區與擋光束的身體，並返回最後一瓶酒；清醒時 B 收回身體，K 僅降低醉度。角色狀態立即改變，世界三秒後切換。操作、影片配置差異、Prefab 編輯與驗證見 [Day3 關卡指南](Docs/Day3.md)。
+
 ## 跳躍練習
 
-開啟 `JumpPractice.unity` 可單獨練習跑跳。
+在 Stage Launcher 關閉 **Normal Play starts from Intro**，開啟 `JumpPractice.unity` 後按 Play 可單獨練習跑跳。
 
 第一個缺口可單跳跨越，第二個高台可從下方穿過，接近第一跳最高點時再跳一次即可登上。穿過右側出口會顯示完成提示，掉入缺口會回到起點。
 
@@ -35,6 +62,8 @@
 | 要修改的內容 | 在哪裡改 |
 | --- | --- |
 | 開場、標題到關卡的路徑 | `Opening` 中的 `IntroStage` 透過 **On Gameplay** 呼叫 `SceneFlowManager.LoadGameplay`。Manager 的 **Gameplay Scene** 填 Build Profiles 中已啟用的場景路徑 |
+| 關卡間的路徑 | `Day1`／`Day2` 的 Runner 上，`LevelProgressController > On Completed` 呼叫場景內 `Scene Flow Manager > LoadGameplay`，目的地分別為 `Day2.unity`／`Day3.unity`。`Day3` 保留完成畫面 |
+| 直接跳關與預設起始場景 | **Over My Dead Body > Stages > Stage Launcher**，或播放時按 F1–F4。場景路徑集中於 `GameStages.cs` |
 | 按鍵與輸入事件 | `Assets/Settings/InputSystem_Actions.inputactions` 的 `Player` action map。Runner 上的 `PlayerInput` 把 Move、Jump、Restart 交給 `PlatformerInput` |
 | 移速、跳高、輸入緩衝 | `Prefabs/Runner.prefab` 的 `PlatformerMotor`，以及同物件的 `Rigidbody2D > Gravity Scale`。Motor 只在物理更新時推進移動，並依腳下接觸重置空中跳 |
 | 角色姿勢與跑步影格 | `Animation/Runner.controller` 和同資料夾的三個 clips。Visual 上的 `RunnerAnimator` 將速度與接地狀態送給 Animator。Idle 和 Air 各取一張既有跑步圖當姿勢 |
@@ -45,7 +74,7 @@
 
 ## Interactive intro stage
 
-Open `Assets/Scenes/IntroDemo.unity` and press Play. Click the Game view to give it keyboard focus.
+To test the standalone prefab demo, turn off **Normal Play starts from Intro** in the Stage Launcher, open `Assets/Scenes/IntroDemo.unity`, and press Play. Click the Game view to give it keyboard focus. The full game starts from `Opening.unity`.
 
 The reference is `Comp 1 (1) (1).mp4` (20 seconds, 24 fps). This prefab recreates the office zoom, dialogue typing, camera drift, closing bars, blackout, title pulse and seven-frame running character from the supplied source art. The title waits for input instead of using the movie's fixed timing. The gameplay office uses the available Scene 01 illustration; it differs from the wide office background in the movie. No soundtrack is included.
 
@@ -55,7 +84,7 @@ Dialogue uses 64-point text at the 1920×1080 reference size (previously 38), ve
 
 ## Controls
 
-On the title screen, the street background swaps between `Scene 04.png` (lights off) and `Scene 05.png` (lights on). `Title.png` is shown only with the lit frame, so the lettering and both street lights flash together twice before staying lit, matching the reference. The prompt and runner remain visible through the flicker.
+After the office intro, the title and prompt appear together immediately with the street lights on. The street background then swaps between `Scene 04.png` (lights off) and `Scene 05.png` (lights on). `Title.png` is shown only with the lit frame, so the lettering and both street lights flash together twice before staying lit. The prompt and runner remain visible through the flicker.
 
 - Enter / left click: reveal the current line, then advance the intro.
 - Esc: skip to title. Any key / click at title: begin gameplay.

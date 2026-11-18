@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 15
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 91795bc9bc3fb7941a137998d39f1343, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d45894be7592d2d47b548dcfa6765fbd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -129,6 +129,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.RunnerAnimator
   motor: {fileID: 4627854525026792552}
+  character: {fileID: 8920870894233691897}
+  drink: {fileID: 7400000, guid: b2b232ec02e7f884b975f5ebc4c46869, type: 2}
+  fart: {fileID: 7400000, guid: 1ed0452eb01bdf44d9e02dc02fc5fce1, type: 2}
 --- !u!1 &6549996341035015270
 GameObject:
   m_ObjectHideFlags: 0
@@ -143,6 +146,11 @@ GameObject:
   - component: {fileID: 7977244907820455819}
   - component: {fileID: 3066680029005620937}
   - component: {fileID: 4627854525026792552}
+  - component: {fileID: 8920870894233691897}
+  - component: {fileID: 8772496054237948885}
+  - component: {fileID: 6833341712061868144}
+  - component: {fileID: 4903078442302465551}
+  - component: {fileID: 4782952622017831499}
   m_Layer: 0
   m_Name: Runner
   m_TagString: Untagged
@@ -293,3 +301,82 @@ MonoBehaviour:
   groundLayers:
     serializedVersion: 2
     m_Bits: 1
+--- !u!114 &8920870894233691897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6549996341035015270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dafde3679d276f4db47e801f0abcd5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.CharacterAbilityController
+  initialLoadout: {fileID: 11400000, guid: 90d9b830173b68744b3f222175e4ca0b, type: 2}
+--- !u!114 &8772496054237948885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6549996341035015270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3dafde4788392041835d162da546efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.CharacterAbilityFx
+  profile: {fileID: 11400000, guid: 736dcb21d841d064887ed42dbf34489d, type: 2}
+  poolPrefab: {fileID: 4153125407664584822, guid: c0f884f10aaf9874a9d555355858604e, type: 3}
+  intensity: 1
+  showTrails: 1
+  showAfterimages: 1
+  reducedMotion: 0
+--- !u!114 &6833341712061868144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6549996341035015270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 170203a7b74156342af483df4c996a4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.DrunkStatusManager
+  target: {fileID: 8920870894233691897}
+  onStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  onWorldStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &4903078442302465551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6549996341035015270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a672a67438fbee498e5864fcc495866, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.CharacterHazardResponse
+  visual: {fileID: 9057356504080666014}
+  electrocute: {fileID: 7400000, guid: 576a9cfdad5fe944eb27751009668ddc, type: 2}
+  glassDeath: {fileID: 7400000, guid: fa8b03c8530b8e446b7cae5e2bee0084, type: 2}
+--- !u!114 &4782952622017831499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6549996341035015270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8edbec82c82449299e6d85271470b6b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.CharacterAudioFx
+  profile: {fileID: 11400000, guid: 736dcb21d841d064887ed42dbf34489d, type: 2}
+  sourcePrefab: {fileID: 5756885653321582574, guid: 13bd469fc136ff04aba8cfda7f0ca368, type: 3}

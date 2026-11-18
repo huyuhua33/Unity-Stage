@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb784625b085ff043b7fae0a2c958005, type: 3}
+  m_Name: StandaloneAscend
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.SequenceSkillDefinition
+  id: ascend
+  displayName: "\u5347\u5929"
+  inputAction: AscendSkill
+  oncePerAirborne: 1
+  sequences:
+  - minimumGrade: 0
+    actions:
+    - {fileID: 11400000, guid: ccb22ae99c411b946834fee3e5dc7eff, type: 2}

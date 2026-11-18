@@ -1,0 +1,13 @@
+PASS: all 12 reference placements, correct parent rooms, 10 pickups, 25 reset callbacks, prefab links, scripts/references, 11 electric hazards, 4 carts and 8 camera rooms.
+Beer 01: (2.85938, 1.10938), Street 01
+Beer 02: (6.54688, 3.64063), Street 01
+Beer 03: (22.06250, 1.09375), Street 02
+Beer 04: (26.59375, 4.34375), Street 02
+Beer 05: (28.43750, 5.56250), Street 02
+Beer 06: (42.25000, 1.20313), Street 03
+Beer 07: (55.96875, 3.07813), Street 03
+Beer 08: (66.01563, 1.20313), Street 04
+Beer 09: (102.25000, 1.18750), Street 06
+Beer 10: (157.07810, 4.32813), Street 08
+Drunk: (95.21094, 1.25000), Street 05
+Amitabha Sister: (154.72660, 1.25000), Street 08

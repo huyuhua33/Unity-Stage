@@ -1,0 +1,1 @@
+PASS: Day2 has 212 Prefab GameObjects, 8 camera rooms, 11 electric hazards, 4 carts, 4 beer pickups, 8 world observers and 19 reset connections; no missing scripts/references; scene enabled in Build Profiles.

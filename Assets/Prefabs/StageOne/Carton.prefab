@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8888889, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6282265243385242938}
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 366016688968888584, guid: 57f4ca6e21253a540a59287779051022, type: 3}
+  m_Sprite: {fileID: 8282830692618962769, guid: 97350cfacd96bac4b832f59cdfb1bc3e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -207,12 +207,16 @@ MonoBehaviour:
   visual: {fileID: 434840848445473101}
   surfaces:
   - {fileID: 6898354506698679655}
-  warningSeconds: 0.7
-  requireContinuousContact: 1
-  restoreSeconds: 3
+  warningSeconds: 0.18
+  requireContinuousContact: 0
+  restoreSeconds: 0
   breakFrames: []
+  crumbleIntoPieces: 1
   framesPerSecond: 12
   onSteppedOn:
+    m_PersistentCalls:
+      m_Calls: []
+  onDropped:
     m_PersistentCalls:
       m_Calls: []
   onReset:

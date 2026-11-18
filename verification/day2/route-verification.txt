@@ -1,0 +1,14 @@
+PASS
+Waited for the moving drunk hazard, jumped clear, and collected the tutorial beer.
+Boarded West Ferry using jumps from the road.
+Rode West Ferry through the obstacle section.
+Crossed the raised drunk road and reached the bridge approach.
+Boarded Bridge Ferry using jumps from the road.
+Rode Bridge Ferry through the obstacle section.
+Crossed the moved bridge, lowered shop road and short street wire.
+Boarded Sign Ferry using jumps from the road.
+Rode Sign Ferry through the obstacle section.
+Boarded Canopy Ferry using jumps from the road.
+Rode Canopy Ferry through the obstacle section.
+Reached the eighth-room exit and completion UI through continuous walking, jumping and cart rides; no teleports or god mode.
+No runtime errors during verification.

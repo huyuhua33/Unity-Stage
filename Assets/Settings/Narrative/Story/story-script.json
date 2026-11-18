@@ -1,0 +1,278 @@
+{
+  "sourceUrl": "https://docs.google.com/document/d/1wMPNHDLEWhix77B8xtf9WIYeQPOjrIcKY_AsSl3X-YA",
+  "sourceRevision": "AHj4eMRdLrDFwrKNyis4q4vhgrwdn3BxC2nCEyAyf1BYUq4-AAFKrVc0OEubNSeLfDUfL5O9JXCkas6qCzriUB6-3FzEzzRMzt3FEJjS3NI",
+  "tabId": "t.0",
+  "sequences": [
+    {
+      "id": "intro",
+      "stage": "Opening",
+      "onEnter": true,
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "story.30",
+          "speaker": "主角",
+          "text": "連假前的最後一晚⋯⋯"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.53",
+          "speaker": "主角",
+          "text": "真想快點回家睡覺。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.81",
+          "speaker": "主角",
+          "text": "送出資料就能回家了，我一定要喝一杯慶祝"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.103",
+          "speaker": "主角",
+          "text": "咦⋯⋯奇怪⋯⋯"
+        }
+      ]
+    },
+    {
+      "id": "day1.arrival",
+      "stage": "Day1",
+      "onEnter": true,
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "story.147",
+          "speaker": "主角",
+          "text": "咦，我怎麼睡著了？"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.159",
+          "speaker": "主角",
+          "text": "是我不小心喝醉嗎？"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.171",
+          "speaker": "主角",
+          "text": "要快點回家才行⋯⋯"
+        },
+        {
+          "kind": "Cue",
+          "cue": "actor.approach-glass",
+          "waitForCompletion": true
+        },
+        {
+          "kind": "Cue",
+          "cue": "actor.surprised",
+          "waitForCompletion": true
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.212",
+          "speaker": "主角",
+          "text": "辦公室怎麼變成這樣？"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.225",
+          "speaker": "主角",
+          "text": "哇⋯⋯要小心不要踩到碎玻璃"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.241",
+          "speaker": "主角",
+          "text": "還是快點回家吧。"
+        },
+        {
+          "kind": "Cue",
+          "cue": "hint.jump",
+          "waitForCompletion": false
+        }
+      ]
+    },
+    {
+      "id": "day1.tunnel",
+      "stage": "Day1",
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "story.299",
+          "speaker": "主角",
+          "text": "以前就聽說公司有很多密道"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.314",
+          "speaker": "主角",
+          "text": "沒想到竟然是真的"
+        }
+      ]
+    },
+    {
+      "id": "day1.cards",
+      "stage": "Day1",
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "story.347",
+          "speaker": "主角",
+          "text": "欸！別跑啊！"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.356",
+          "speaker": "主角",
+          "text": "這些人是誰啊？"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.366",
+          "speaker": "主角",
+          "text": "不管了，還是快點搭電梯離開吧"
+        }
+      ]
+    },
+    {
+      "id": "day2.arrival",
+      "stage": "Day2",
+      "onEnter": true,
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "story.403",
+          "speaker": "主角",
+          "text": "呼！終於離開公司了"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.415",
+          "speaker": "主角",
+          "text": "先喝口酒壓壓驚吧"
+        },
+        {
+          "kind": "Cue",
+          "cue": "actor.drink",
+          "waitForCompletion": true
+        }
+      ]
+    },
+    {
+      "id": "day2.first-bottle",
+      "stage": "Day2",
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "story.464",
+          "speaker": "主角",
+          "text": "咦路上怎麼有那麼多酒？"
+        },
+        {
+          "kind": "Cue",
+          "cue": "actor.first-fart",
+          "waitForCompletion": true
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.501",
+          "speaker": "主角",
+          "text": "蛤？喝了酒竟然會放屁噴射⋯⋯"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.522",
+          "speaker": "主角",
+          "text": "不管了，趕快回家吧"
+        },
+        {
+          "kind": "Cue",
+          "cue": "hint.skill",
+          "waitForCompletion": false
+        }
+      ]
+    },
+    {
+      "id": "day2.world-change",
+      "stage": "Day2",
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "story.622",
+          "speaker": "主角",
+          "text": "咦⋯⋯道路剛剛好像改變了？"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.638",
+          "speaker": "主角",
+          "text": "嗝.....地板在移動誒，哈哈哈哈..."
+        }
+      ]
+    },
+    {
+      "id": "day2.sister-contact",
+      "stage": "Caption",
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "story.746",
+          "speaker": "主角",
+          "text": "被超度了......阿彌陀佛"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "story.763",
+          "speaker": "阿彌陀佛姐",
+          "text": "阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛"
+        }
+      ]
+    },
+    {
+      "id": "day2.drunk-contact",
+      "stage": "Caption",
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "story.852",
+          "speaker": "醉漢",
+          "text": "誒! 乾啦哈哈哈哈"
+        }
+      ]
+    },
+    {
+      "id": "hint.jump",
+      "stage": "Caption",
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "tutorial.jump",
+          "text": "Space　跳躍"
+        }
+      ]
+    },
+    {
+      "id": "hint.skill",
+      "stage": "Caption",
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "tutorial.skill",
+          "text": "J　施放醉影技能"
+        }
+      ]
+    },
+    {
+      "id": "day2.sister-bubble",
+      "stage": "Caption",
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "story.663",
+          "speaker": "阿彌陀佛姐",
+          "text": "阿彌陀佛"
+        }
+      ]
+    }
+  ]
+}

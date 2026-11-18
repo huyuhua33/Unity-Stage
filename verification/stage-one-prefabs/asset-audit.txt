@@ -1,0 +1,1 @@
+PASS: All 27 new Prefab assets load, use local origin zero, and have no missing scripts or references.

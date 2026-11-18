@@ -1,0 +1,320 @@
+[
+  {
+    "path": "Assets/Art/Characters/NPCs/Drunk/Frame01.png",
+    "source": "Assets/Import/角色/醉漢/醉漢_1.PNG",
+    "source_url": "https://drive.google.com/file/d/1SDlL9tZ0YjkzqL---4fNuB5YbwcuWlF0/view?usp=drivesdk",
+    "source_sha256": "ad99054cce4a8390c887c8ab2dcedfca0087f5515a25371baea3193fd718c1a1",
+    "size": [
+      91,
+      128
+    ],
+    "crop": [
+      93,
+      28,
+      418,
+      486
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/Drunk/Frame02.png",
+    "source": "Assets/Import/角色/醉漢/醉漢_2.PNG",
+    "source_url": "https://drive.google.com/file/d/1-PNDML2KbGLm4FhWbwUrtGr6eiCAP2sQ/view?usp=drivesdk",
+    "source_sha256": "a2e128db88ce99c0a31da71688c38c54f8429c781c3be47c687fc1f2e143fd9e",
+    "size": [
+      91,
+      128
+    ],
+    "crop": [
+      93,
+      28,
+      418,
+      486
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/Drunk/Frame03.png",
+    "source": "Assets/Import/角色/醉漢/醉漢_3.PNG",
+    "source_url": "https://drive.google.com/file/d/1pW4BIuZaC1eHuzqXsMPvoZAgIfu5FbTr/view?usp=drivesdk",
+    "source_sha256": "19b1d121055c997247c402f7a85a8384f1d036c4635629a8b6d9233291232cc7",
+    "size": [
+      91,
+      128
+    ],
+    "crop": [
+      93,
+      28,
+      418,
+      486
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/Drunk/Frame04.png",
+    "source": "Assets/Import/角色/醉漢/醉漢_4.PNG",
+    "source_url": "https://drive.google.com/file/d/1pguZo0N5sF8yhB5KtM3c_jk__vOG6gIF/view?usp=drivesdk",
+    "source_sha256": "cfe17d6dcec20167cec4796a6f27ae987caeeacb57d77e2e210d859ae5894a5f",
+    "size": [
+      91,
+      128
+    ],
+    "crop": [
+      93,
+      28,
+      418,
+      486
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/Drunk/Frame05.png",
+    "source": "Assets/Import/角色/醉漢/醉漢_5.PNG",
+    "source_url": "https://drive.google.com/file/d/1ld46tPDMgQecBkCm0-z8hZRcS9ygx_DV/view?usp=drivesdk",
+    "source_sha256": "ff7964d9860b15a48ea7b3f3b8b28b51126a9304874f62f9b86291c09bb3c3ab",
+    "size": [
+      91,
+      128
+    ],
+    "crop": [
+      93,
+      28,
+      418,
+      486
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/Drunk/Frame06.png",
+    "source": "Assets/Import/角色/醉漢/醉漢_6.PNG",
+    "source_url": "https://drive.google.com/file/d/1Z14K8EBXM4Hefeh46TK_43z74ypEyf1K/view?usp=drivesdk",
+    "source_sha256": "3c8dac9391fff030750b05fa3eafa4732aedb76a37cc749709e46a27d31af1b4",
+    "size": [
+      91,
+      128
+    ],
+    "crop": [
+      93,
+      28,
+      418,
+      486
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/Drunk/Frame07.png",
+    "source": "Assets/Import/角色/醉漢/醉漢_7.PNG",
+    "source_url": "https://drive.google.com/file/d/1beaufND-U3k4Au2ODY4XvXC9eA1YSAKa/view?usp=drivesdk",
+    "source_sha256": "8cc8b3d347748b93a3019d2514f9a3fcfaa6d582c9cce98344592fc8a862c4c2",
+    "size": [
+      91,
+      128
+    ],
+    "crop": [
+      93,
+      28,
+      418,
+      486
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/Drunk/Frame08.png",
+    "source": "Assets/Import/角色/醉漢/醉漢_8.PNG",
+    "source_url": "https://drive.google.com/file/d/1bqQLwKTP2KB78LKYMaWDMoLhyxUWjCq0/view?usp=drivesdk",
+    "source_sha256": "c2156c68f907d2a5cf49158baae76599e5aec23a7644555ab6107a37d880ca5e",
+    "size": [
+      91,
+      128
+    ],
+    "crop": [
+      93,
+      28,
+      418,
+      486
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/AmitabhaSister/Frame01.png",
+    "source": "Assets/Import/角色/阿彌陀佛姐/bicycle_1.PNG",
+    "source_url": "https://drive.google.com/file/d/1754r3cG5GCTGT7FAjPKck_fd-txZxVFk/view?usp=drivesdk",
+    "source_sha256": "ebfb6dd5e29c00551699a4d35aab3eeddf575f0eb55527fccd415bded29bf04d",
+    "size": [
+      115,
+      128
+    ],
+    "crop": [
+      52,
+      33,
+      455,
+      481
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/AmitabhaSister/Frame02.png",
+    "source": "Assets/Import/角色/阿彌陀佛姐/bicycle_2.PNG",
+    "source_url": "https://drive.google.com/file/d/1Jj7wpTi-wFqqawPA27fJhRIEx8rwtqgq/view?usp=drivesdk",
+    "source_sha256": "ca45fe47a2117f907b7e546e428ecd165511dd40c88b81c581e6130a0ccee46c",
+    "size": [
+      115,
+      128
+    ],
+    "crop": [
+      52,
+      33,
+      455,
+      481
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/AmitabhaSister/Frame03.png",
+    "source": "Assets/Import/角色/阿彌陀佛姐/bicycle_3.PNG",
+    "source_url": "https://drive.google.com/file/d/15npYQIsxa7hpQQK0QldQud6Q-BWJadog/view?usp=drivesdk",
+    "source_sha256": "edbc073f7965b9ec762ec7dcfd10b9d3c5212df28edd5f0f7365cd69ff5cb32f",
+    "size": [
+      115,
+      128
+    ],
+    "crop": [
+      52,
+      33,
+      455,
+      481
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/AmitabhaSister/Frame04.png",
+    "source": "Assets/Import/角色/阿彌陀佛姐/bicycle_4.PNG",
+    "source_url": "https://drive.google.com/file/d/1di-K-B8dLh1gBpGM_nSSsHR2vwAxV4SJ/view?usp=drivesdk",
+    "source_sha256": "ef3f406fb212e05794c8865cb92949b77072c4be0804890c3373f37e15dd289f",
+    "size": [
+      115,
+      128
+    ],
+    "crop": [
+      52,
+      33,
+      455,
+      481
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/AmitabhaSister/Frame05.png",
+    "source": "Assets/Import/角色/阿彌陀佛姐/bicycle_5.PNG",
+    "source_url": "https://drive.google.com/file/d/1Vg6aiqq9gliXpuXftfWgR-2wVByyNNVy/view?usp=drivesdk",
+    "source_sha256": "b8a1cf5d66e6f979d8c8a59e500eefd769a2927ec1774b4308036b53269ae550",
+    "size": [
+      115,
+      128
+    ],
+    "crop": [
+      52,
+      33,
+      455,
+      481
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/AmitabhaSister/Frame06.png",
+    "source": "Assets/Import/角色/阿彌陀佛姐/bicycle_6.PNG",
+    "source_url": "https://drive.google.com/file/d/1bGVNCPpfaCvMeGwGQRHcZqcdDwFDtkI6/view?usp=drivesdk",
+    "source_sha256": "5b901e8ab6a71f95b4b10829c1ea4aa3271bf897e020fd1ec7617e81e2ca0b28",
+    "size": [
+      115,
+      128
+    ],
+    "crop": [
+      52,
+      33,
+      455,
+      481
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/AmitabhaSister/Frame07.png",
+    "source": "Assets/Import/角色/阿彌陀佛姐/bicycle_7.PNG",
+    "source_url": "https://drive.google.com/file/d/1WlXYoNg0z6__dojoyTbTM53OJPdQ_Ak0/view?usp=drivesdk",
+    "source_sha256": "190698fb5a5fed6bffbe9df1c7aa37cc43805892836670a9e0804e3f023587a9",
+    "size": [
+      115,
+      128
+    ],
+    "crop": [
+      52,
+      33,
+      455,
+      481
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Characters/NPCs/AmitabhaSister/Frame08.png",
+    "source": "Assets/Import/角色/阿彌陀佛姐/bicycle_8.PNG",
+    "source_url": "https://drive.google.com/file/d/1RDJQ98fW0_OmT-d1s9Pw0_pEzrlRbT20/view?usp=drivesdk",
+    "source_sha256": "4d3c71ceeb509fb874c8d2b42abc45d3cb049ff5096352bfe86b6f1367370511",
+    "size": [
+      115,
+      128
+    ],
+    "crop": [
+      52,
+      33,
+      455,
+      481
+    ],
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  },
+  {
+    "path": "Assets/Art/Props/Beer.png",
+    "source": "Assets/Import/第二關/Beer.png",
+    "source_url": "https://drive.google.com/file/d/1LVqBGg2xV4Tjwv0cQtNeFFsDBPOTEn-K/view",
+    "source_sha256": "9335b1a76686df4ca6b897e35a940a54ae4e4c762e6bcc4619277441c1383ef7",
+    "size": [
+      64,
+      64
+    ],
+    "crop": null,
+    "pivot": "BottomCenter",
+    "pixels_per_unit": 64,
+    "provenance": "User-provided artwork; byte-verified against linked Drive originals."
+  }
+]
