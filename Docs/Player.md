@@ -15,7 +15,7 @@ Day1、Day2、Day3、JumpPractice、SkillSandbox 都連到同一個來源。原�
 | Jump（Air 狀態） | 8 | 離地上升 |
 | Fall | 8 | 離地下落 |
 | Drink | 7 | 醉度增加 |
-| Fart | 8 | 一階醉度按 J 施展放屁技能 |
+| Fart | 8 | 二段跳，或一階醉度按 J 施展放屁技能 |
 | Electrocute | 8 | 觸電 |
 | GlassDeath | 8 | 踩碎玻璃死亡 |
 

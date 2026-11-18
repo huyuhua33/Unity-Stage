@@ -30,7 +30,7 @@
           "kind": "Dialogue",
           "lineId": "story.103",
           "speaker": "主角",
-          "text": "咦⋯⋯奇怪⋯⋯"
+          "text": "咦？奇怪⋯⋯"
         }
       ]
     },
@@ -84,11 +84,6 @@
           "lineId": "story.241",
           "speaker": "主角",
           "text": "還是快點回家吧。"
-        },
-        {
-          "kind": "Cue",
-          "cue": "hint.jump",
-          "waitForCompletion": false
         }
       ]
     },
@@ -258,7 +253,7 @@
         {
           "kind": "Dialogue",
           "lineId": "tutorial.skill",
-          "text": "J　施放醉影技能"
+          "text": "J　施放技能"
         }
       ]
     },

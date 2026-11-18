@@ -55,8 +55,9 @@ namespace OverMyDeadBody.Editor
             Font font=null;
             foreach(var p in Directory.GetFiles("Assets","NaikaiFont-SemiBold.ttf",SearchOption.AllDirectories))font=AssetDatabase.LoadAssetAtPath<Font>(p.Replace('\\','/'));
             if(font==null)font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            stage.dialogue=Label(t,"Dialogue",font,64,new Vector2(1640,110),new Vector2(-20,-405));
+            stage.dialogue=Label(t,"Dialogue",font,64,new Vector2(1640,110),new Vector2(-20,-399));
             stage.dialogue.alignment=TextAnchor.MiddleLeft;
+            stage.dialogue.alignByGeometry=true;
             stage.arrow=Picture(t,"Continue Arrow",Art("Arrow.png"),new Vector2(70,70),new Vector2(850,-425));
             stage.help=Label(t,"Controls",Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"),22,new Vector2(1800,40),new Vector2(0,505));
             stage.help.alignment=TextAnchor.MiddleCenter;
@@ -88,7 +89,8 @@ namespace OverMyDeadBody.Editor
             stage.dialogue.fontSize=64;stage.dialogue.color=Color.white;stage.dialogue.resizeTextForBestFit=false;
             stage.dialogue.alignment=TextAnchor.MiddleLeft;
             stage.dialogue.rectTransform.sizeDelta=new Vector2(1640,110);
-            stage.dialogue.rectTransform.anchoredPosition=new Vector2(-20,-405);
+            stage.dialogue.rectTransform.anchoredPosition=new Vector2(-20,-399);
+            stage.dialogue.alignByGeometry=true;
             var blink=stage.GetComponent<ResponsiveBlinkFrame>();
             if(blink==null)blink=stage.gameObject.AddComponent<ResponsiveBlinkFrame>();
             blink.top=stage.topBar;blink.bottom=stage.bottomBar;blink.blackout=stage.fade;

@@ -1,3 +1,5 @@
+using System;
+using UniRx;
 using UnityEngine;
 
 namespace OverMyDeadBody.Abilities
@@ -8,9 +10,20 @@ namespace OverMyDeadBody.Abilities
         public override CharacterMechanic CreateRuntime(CharacterAbilityController character) => new Runtime(character);
         private sealed class Runtime : CharacterMechanic
         {
+            private IDisposable subscription;
             public Runtime(CharacterAbilityController character) : base(character) { }
-            public override void OnAdded() => Character.Motor.AirJumpEnabled = true;
-            public override void Dispose() => Character.Motor.AirJumpEnabled = false;
+            public override void OnAdded()
+            {
+                Character.Motor.AirJumpEnabled = true;
+                subscription = Character.Motor.AirJumped.Subscribe(_ =>
+                    Character.RequestFx(AbilityFxCues.Fart, Character.Body.position, Vector2.down));
+            }
+            public override void Dispose()
+            {
+                subscription?.Dispose();
+                subscription = null;
+                Character.Motor.AirJumpEnabled = false;
+            }
         }
     }
 }

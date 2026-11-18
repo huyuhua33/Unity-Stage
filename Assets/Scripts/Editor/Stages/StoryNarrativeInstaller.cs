@@ -34,7 +34,7 @@ namespace OverMyDeadBody.Editor
                 if (alreadyOpen && scene.isDirty) throw new InvalidOperationException("Save scene changes before installing: " + path);
                 Backup(path);
                 if (!alreadyOpen) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
-                try { InstallStage(scene, stage, source); EditorSceneManager.SaveScene(scene); }
+                try { InstallStage(scene, stage, source); PlaytestFeedbackUpdate.ApplyStage(scene); EditorSceneManager.SaveScene(scene); }
                 finally { if (!alreadyOpen) EditorSceneManager.CloseScene(scene, true); }
             }
             InstallOpening();
@@ -106,10 +106,13 @@ namespace OverMyDeadBody.Editor
             Set(story, "caption", caption);
             settings = new SerializedObject(story);
             var captions = settings.FindProperty("captions");
-            captions.arraySize = 1;
+            captions.arraySize = stage == "Day1" ? 0 : 1;
             string hint = stage == "Day1" ? "hint.jump" : "hint.skill";
-            captions.GetArrayElementAtIndex(0).FindPropertyRelative("cue").stringValue = hint;
-            captions.GetArrayElementAtIndex(0).FindPropertyRelative("sequence").objectReferenceValue = AssetDatabase.LoadAssetAtPath<NarrativeSequence>(SequencePath(hint));
+            if (captions.arraySize > 0)
+            {
+                captions.GetArrayElementAtIndex(0).FindPropertyRelative("cue").stringValue = hint;
+                captions.GetArrayElementAtIndex(0).FindPropertyRelative("sequence").objectReferenceValue = AssetDatabase.LoadAssetAtPath<NarrativeSequence>(SequencePath(hint));
+            }
             settings.ApplyModifiedPropertiesWithoutUndo();
             var cues = root.GetComponent<NarrativeCharacterCues>();
             if (cues == null) cues = root.AddComponent<NarrativeCharacterCues>();

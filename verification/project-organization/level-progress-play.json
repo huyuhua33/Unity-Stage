@@ -1,7 +1,7 @@
 {
   "passed": true,
-  "firstFrame": 9960,
-  "lastFrame": 12244,
+  "firstFrame": 31256,
+  "lastFrame": 33314,
   "checks": [
     "Day1: flight exclusively owns physical movement.",
     "Day1: flight blocks character status changes.",

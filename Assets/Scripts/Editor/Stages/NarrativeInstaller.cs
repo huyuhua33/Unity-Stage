@@ -164,8 +164,8 @@ namespace OverMyDeadBody.Editor
             rect.anchorMin = new Vector2(0f, 0f);
             rect.anchorMax = new Vector2(1f, 0f);
             rect.pivot = new Vector2(0.5f, 0f);
-            rect.offsetMin = new Vector2(40f, 40f);
-            rect.offsetMax = new Vector2(-40f, 340f);
+            rect.offsetMin = new Vector2(38f, 40f);
+            rect.offsetMax = new Vector2(-36f, 242f);
             var image = panel.GetComponent<Image>();
             image.sprite = frame;
             image.type = Image.Type.Sliced;
@@ -173,9 +173,10 @@ namespace OverMyDeadBody.Editor
             var group = panel.GetComponent<CanvasGroup>();
             group.interactable = group.blocksRaycasts = false;
             var name = Label("Speaker", panel.transform, font, 32, "主角");
-            Stretch(name.rectTransform, new Vector2(90, 238), new Vector2(-90, -22));
+            Stretch(name.rectTransform, new Vector2(90, 154), new Vector2(-90, -8));
             var body = Label("Dialogue", panel.transform, font, 64, "終於下班了……");
-            Stretch(body.rectTransform, new Vector2(90, 40), new Vector2(-120, -65));
+            Stretch(body.rectTransform, new Vector2(90, 46), new Vector2(-120, -46));
+            body.alignment = TextAlignmentOptions.MidlineLeft;
             body.overflowMode = TextOverflowModes.Page;
             body.textWrappingMode = TextWrappingModes.Normal;
             var indicator = Create("Continue Arrow", scene, panel.transform, typeof(RectTransform), typeof(Image));

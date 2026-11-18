@@ -33,20 +33,22 @@ Enter、Space、滑鼠左鍵、手把南鍵：先顯示目前頁面的完整文�
 
 ## 文件劇情與正式觸發
 
-來源為 [劇情 Google 文件](https://docs.google.com/document/d/1wMPNHDLEWhix77B8xtf9WIYeQPOjrIcKY_AsSl3X-YA)。26 句引號台詞完整保留原文、標點與念佛重複次數。擷取版本、原段落索引與來源 revision 保存在 `verification/story-dialogue/source-document.json`；可編輯資料為 `Assets/Settings/Narrative/Story/story-script.json`，每句 `story.<段落索引>` 可回查原稿。
+來源為 [劇情 Google 文件](https://docs.google.com/document/d/1wMPNHDLEWhix77B8xtf9WIYeQPOjrIcKY_AsSl3X-YA)。保留 26 句引號台詞與念佛重複次數；開場最後一句依試玩回饋更新為「咦？奇怪⋯⋯」。擷取版本、原段落索引與來源 revision 保存在 `verification/story-dialogue/source-document.json`；可編輯資料為 `Assets/Settings/Narrative/Story/story-script.json`，每句 `story.<段落索引>` 可回查原稿。
 
 | 正式事件 | 實際接線 |
 | --- | --- |
 | Intro 首次開場 | 四句資料接到既有三個鏡頭；第三鏡頭先顯示送出資料的台詞，再顯示奇怪的台詞，之後沿用眨眼、黑畫面與標題 |
-| Day1 進入 | 三句醒來台詞 → 自動向玻璃前走 0.55 單位 → 驚嘆號 → 三句玻璃警告 → Space 跳躍提示 → 恢復操作 |
+| Day1 進入 | 三句醒來台詞 → 自動向玻璃前走 0.55 單位 → 驚嘆號 → 三句玻璃警告 → 恢復操作；跳躍沿用場景按鍵提示，不另開教學對話框 |
 | Day1 密道內部 | 入口 `Secret Tunnel Reveal` 只負責揭開密道；角色的完整碰撞體進入獨立 `Tunnel Dialogue Trigger` 後，才請求密道兩句對話 |
 | Day1 打牌者逃跑 | 觀察 `TunnelCardPlayers.HasTriggered`，逃跑動畫照常運作，同時接續三句對話 |
 | Day2 進入 | 兩句出公司台詞與喝酒動畫；此演出不額外改變醉度 |
 | Day2 首次撿酒 | 綁定地上的 `Beer 01.IsTaken`；疑問台詞 → 縮放鏡頭並透過現有一階技能施放真實放屁 → 等待實際落地 → 後續兩句 → J 技能提示 |
-| Day2 第一次改變地形 | 靠近第一段可變地面，且其 `WorldStageObject.Content` 已確實切換後，播放道路兩句；原三秒世界延遲、防夾與二階上限不變 |
+| Day2 第一次改變地形 | 玩家在第一段可變路面附近、相機穩定且畫面內實際觀察到 `WorldStageObject.Content` 切換後，等待 0.8 秒才請求道路台詞；畫面外的切換不觸發。原三秒世界延遲、防夾與二階上限保留 |
 | Day2 NPC 碰撞 | 醉漢、阿彌陀佛姐依既有關卡進度回到檢查點，同時顯示不鎖操作、會自動分頁的短台詞；阿彌陀佛姐仍循環顯示原稿指定泡泡 |
 
 文件一處要求 NPC 不再開啟阻擋流程的對話，後面又列出碰撞台詞，因此採用自動消失／分頁的 `NarrativeCaption`。長串念佛仍完整保留。新的阻擋式對話開始時收起舊教學提示，避免重疊。
+
+試玩調整將 Day1／Day2 的對話框統一為 Intro 繪製區域的 202px 高度（1920×1080 參考畫布），文字依字形垂直置中；J 教學文字為「J　施放技能」。開場最後一句顯示後才開始閉眼。兩關收起常駐目標、操作說明與角色技能狀態表，只在受傷／墜落時短暫顯示死亡原因。`PlaytestFeedbackUpdate.Apply()` 更新既有 Prefab 並重新接線；`Install Document Story` 也保留場景配置。驗證入口為 `verification/playtest-feedback/VerifyFeedback.cs`。
 
 `LevelNarrative` 只持有當前場景的請求佇列與完成標記，`Day1Narrative`／`Day2Narrative` 讀取各自關卡的真實條件。完成的劇情在檢查點重生後不重複；R 全關重玩會透過 `LevelProgressController.Restarted` 重新啟用進場劇情。取消未完成的區域對話後，須離開並重新觸發，不會每影格強制重開。
 

@@ -34,5 +34,11 @@ namespace OverMyDeadBody
                     break;
             }
         }
+
+        // A restored/powered obstacle must also catch an actor already inside its area.
+        private void OnTriggerStay2D(Collider2D other)
+        {
+            if (kind == Kind.Hazard) OnTriggerEnter2D(other);
+        }
     }
 }

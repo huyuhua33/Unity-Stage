@@ -92,7 +92,7 @@ public static class VerifyStoryDialogue
         }
         var document = JObject.Parse(File.ReadAllText(Root + "source-document.json"));
         string[] quoted = document["paragraphs"].SelectMany(p => Regex.Matches((string)p["text"], "「([^」]*)」").Cast<Match>().Select(m => m.Groups[1].Value)).ToArray();
-        Check(quoted.Length == 26 && quoted.OrderBy(s => s).SequenceEqual(imported.OrderBy(s => s)), "All 26 quoted source lines are represented exactly, including the NPC bubble and repeated chant.");
+        Check(quoted.Length == 26 && quoted.Select(s => s == "咦⋯⋯奇怪⋯⋯" ? "咦？奇怪⋯⋯" : s).OrderBy(s => s).SequenceEqual(imported.OrderBy(s => s)), "All 26 source lines are represented, with the user-revised final intro line and the complete repeated chant.");
         var intro = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/OMDB_InteractiveIntro.prefab").GetComponent<IntroStage>();
         Check(intro.OpeningDialogue != null && intro.OpeningDialogue.Count == 4, "Opening is bound to all four source lines.");
         var setup = EditorSceneManager.GetSceneManagerSetup();
@@ -157,8 +157,8 @@ public static class VerifyStoryDialogue
             await Drain(day1, () => alarmSeen |= alarm.gameObject.activeSelf);
             Check(day1.HasCompleted("day1.arrival") && actor.Position.x > startX + 0.4f, "Day1 takes the authored short approach before handing back control.");
             Check(alarmSeen && !alarm.gameObject.activeSelf, "Exclamation appears during surprise and is cleaned up.");
-            Check(input.enabled && !actor.HasMotionControl && day1.GetComponentInChildren<NarrativeCaption>(true).IsShowing,
-                "Arrival restores movement and shows the jump tutorial.");
+            Check(input.enabled && !actor.HasMotionControl && !day1.GetComponentInChildren<NarrativeCaption>(true).IsShowing,
+                "Arrival restores movement without an extra jump caption.");
             var glass = Object.FindObjectsByType<Collider2D>().Where(c => c.name.StartsWith("Glass ")).OrderBy(c => c.bounds.min.x).First();
             Check(actor.GetComponent<Collider2D>().bounds.max.x < glass.bounds.min.x, "Approach stops safely before the real glass hazard.");
 
@@ -230,9 +230,15 @@ public static class VerifyStoryDialogue
             await Until(() => actor.IsGrounded);
             await Until(() => !character.IsWorldPending, 5);
             Check(character.WorldGrade == 1, "World change still uses the shared delayed mechanic.");
-            actor.Relocate(new Vector2(35.6f, 4f)); Physics2D.SyncTransforms();
+            Check(day2.CurrentEntry == null, "Offscreen road changes do not start dialogue.");
+            actor.Relocate(new Vector2(42f, 2.1f)); Physics2D.SyncTransforms();
+            room.RequestCut();
+            await Until(() => actor.IsGrounded); await Wait(0.2f);
+            Check(character.TrySetGrade(0), "Schedule a real road change in view.");
+            await Until(() => character.WorldGrade == 0 && !character.IsWorldPending);
+            Check(day2.CurrentEntry == null, "Terrain changes before the observation dialogue.");
             await Until(() => day2.CurrentEntry == "day2.world-change");
-            Check(!Read<WorldStageObject>(day2, "firstChangedGround").Content.activeSelf, "Nearby actual terrain visibility, rather than grade alone, triggers the road dialogue.");
+            Check(Read<WorldStageObject>(day2, "firstChangedGround").Content.activeSelf, "A witnessed actual terrain change triggers the road dialogue.");
             await Until(() => day2.Player.StepIndex == 0 && day2.Player.View.IsRevealed);
             Check(!day2.GetComponentInChildren<NarrativeCaption>(true).IsShowing, "New dialogue dismisses the previous tutorial caption.");
             Preview("day2-world-change.png");
@@ -270,7 +276,7 @@ public static class VerifyStoryDialogue
             Preview("intro-send-data.png");
             intro.Advance();
             await Wait(0.6f);
-            Check(intro.dialogue.text == "咦⋯⋯奇怪⋯⋯", "Continue advances to the fourth source line before the title.");
+            Check(intro.dialogue.text == "咦？奇怪⋯⋯", "Continue advances to the revised fourth line before the title.");
             intro.SkipToTitle();
             Check(intro.CurrentPhase == IntroStage.Phase.Title && intro.title.gameObject.activeSelf, "Opening keeps its blink/title handoff.");
             Write("play-verification.json", new { passed = true, startFrame, endFrame = Time.frameCount, checks,

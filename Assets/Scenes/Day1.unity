@@ -320,6 +320,14 @@ PrefabInstance:
       propertyPath: character
       value: 
       objectReference: {fileID: 1050792862}
+    - target: {fileID: 7297862769133292713, guid: 9211f756bcc19a24a99de98e1683e5b1, type: 3}
+      propertyPath: showDetails
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9137957284370270300, guid: 9211f756bcc19a24a99de98e1683e5b1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -855,6 +863,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2016503735720408828, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4177525338154893893, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
@@ -953,9 +965,7 @@ MonoBehaviour:
     sequence: {fileID: 11400000, guid: e26af1f95c52a434b838f42d343b34d9, type: 2}
     onEnter: 0
   caption: {fileID: 1654559844}
-  captions:
-  - cue: hint.jump
-    sequence: {fileID: 11400000, guid: a9c0355bb2a99f6429e8e51adbfc8788, type: 2}
+  captions: []
   cardPlayers: {fileID: 3010073025696062413}
 --- !u!114 &1280926644 stripped
 MonoBehaviour:
@@ -1566,6 +1576,14 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1050792859}
+    - target: {fileID: 3100997195002487524, guid: 3281fac4d1b81b14389fd3bf53fb3c82, type: 3}
+      propertyPath: warningSeconds
+      value: 1.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3100997195002487524, guid: 3281fac4d1b81b14389fd3bf53fb3c82, type: 3}
+      propertyPath: requireContinuousContact
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3795292633979207074, guid: 3281fac4d1b81b14389fd3bf53fb3c82, type: 3}
       propertyPath: player
       value: 
@@ -1618,6 +1636,14 @@ PrefabInstance:
       propertyPath: character
       value: 
       objectReference: {fileID: 1050792862}
+    - target: {fileID: 6618108129063998862, guid: 3281fac4d1b81b14389fd3bf53fb3c82, type: 3}
+      propertyPath: warningSeconds
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6618108129063998862, guid: 3281fac4d1b81b14389fd3bf53fb3c82, type: 3}
+      propertyPath: requireContinuousContact
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7263599614582878957, guid: 3281fac4d1b81b14389fd3bf53fb3c82, type: 3}
       propertyPath: player
       value: 
@@ -1654,6 +1680,10 @@ PrefabInstance:
     - target: {fileID: 3264743750677921852, guid: 1750a0e2ecf6dc646a6aa7954a491e7b, type: 3}
       propertyPath: m_Name
       value: Stage HUD
+      objectReference: {fileID: 0}
+    - target: {fileID: 4345139562466030354, guid: 1750a0e2ecf6dc646a6aa7954a491e7b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5945920339079584503, guid: 1750a0e2ecf6dc646a6aa7954a491e7b, type: 3}
       propertyPath: m_Pivot.x
@@ -1733,6 +1763,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5945920339079584503, guid: 1750a0e2ecf6dc646a6aa7954a491e7b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6437631220152495250, guid: 1750a0e2ecf6dc646a6aa7954a491e7b, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

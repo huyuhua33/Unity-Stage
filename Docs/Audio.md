@@ -14,8 +14,8 @@ Opening、IntroDemo、Day1、Day2、Day3、JumpPractice 與 SkillSandbox 均使�
 
 | 玩家事件 | FX cue | 使用素材 |
 | --- | --- | --- |
-| 地面跳躍／二段跳 | `jump`／`jump.air` | `jump-1`、`jump-2` |
-| 一階 J 放屁 | `fart.start` | `fart-1`～`fart-3` |
+| 地面跳躍 | `jump` | `jump-1`、`jump-2` |
+| 二段跳／一階 J 放屁 | `fart.start` | `fart-1`～`fart-3` |
 | 醉影舉起／丟出 | `throw.lift`／`throw.release` | `lift-1`／`throw-1` |
 | 衝刺／升天 | `charge.start`／`ascend.start` | `knock-1`／`bigfart-1` |
 | 技能破壞 | `impact` | `break-1`、`break-2` |

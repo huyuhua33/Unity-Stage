@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace OverMyDeadBody
 {
-    public enum CharacterHazardKind { Generic, Electricity, BrokenGlass }
+    public enum CharacterHazardKind { Generic, Electricity, BrokenGlass, Fall }
 
     // A per-character reaction. Stage progress still owns checkpoints and respawning.
     [DisallowMultipleComponent, RequireComponent(typeof(PlatformerMotor), typeof(Rigidbody2D))]
@@ -13,6 +13,7 @@ namespace OverMyDeadBody
         [SerializeField] private RunnerAnimator visual;
         [SerializeField] private AnimationClip electrocute;
         [SerializeField] private AnimationClip glassDeath;
+        [SerializeField, Min(0f)] private float fallPauseSeconds = 0.85f;
 
         public CharacterHazardKind CurrentState { get; private set; }
         public bool IsReacting => CurrentState != CharacterHazardKind.Generic;
@@ -44,7 +45,7 @@ namespace OverMyDeadBody
             AnimationClip clip = kind == CharacterHazardKind.Electricity ? electrocute
                 : kind == CharacterHazardKind.BrokenGlass ? glassDeath : null;
             if (!isActiveAndEnabled || !motor.isActiveAndEnabled || !body.simulated ||
-                visual == null || clip == null) return false;
+                visual == null || (clip == null && kind != CharacterHazardKind.Fall)) return false;
 
             restoreMotor = motor.enabled;
             restoreSimulation = body.simulated;
@@ -53,10 +54,10 @@ namespace OverMyDeadBody
             motor.enabled = false;
             body.linearVelocity = Vector2.zero;
             body.simulated = false;
-            visual.SetHazardState(kind);
+            if (kind != CharacterHazardKind.Fall) visual.SetHazardState(kind);
             character?.RequestFx(Abilities.AbilityFxCues.Death, body.position, Vector2.zero);
             StateChanged?.Invoke();
-            sequence = StartCoroutine(FinishAfter(clip.length, onFinished));
+            sequence = StartCoroutine(FinishAfter(kind == CharacterHazardKind.Fall ? fallPauseSeconds : clip.length, onFinished));
             return true;
         }
 

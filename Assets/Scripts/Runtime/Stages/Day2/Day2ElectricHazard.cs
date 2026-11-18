@@ -16,11 +16,23 @@ namespace OverMyDeadBody
         [SerializeField, Min(0f)] private float warningSeconds = 0.45f;
         [SerializeField, Min(1f)] private float framesPerSecond = 14f;
         [SerializeField, Min(0f)] private float phaseOffset;
+        [SerializeField, Tooltip("Start powered when this world-state obstacle reappears.")]
+        private bool powerOnWorldRestore;
 
         private float origin;
+        private bool hasBeenEnabled;
         public bool IsPowered { get; private set; }
 
-        private void OnEnable() => ResetObstacle();
+        private void OnEnable()
+        {
+            ResetObstacle();
+            if (powerOnWorldRestore && hasBeenEnabled)
+            {
+                origin = Time.time + phaseOffset - offSeconds - 0.01f;
+                Apply();
+            }
+            hasBeenEnabled = true;
+        }
         private void OnDisable()
         {
             if (hitbox != null) hitbox.enabled = false;

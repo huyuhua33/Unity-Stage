@@ -16,7 +16,7 @@ MonoBehaviour:
   - kind: 0
     lineId: tutorial.skill
     speaker: 
-    text: "J\u3000\u65BD\u653E\u9189\u5F71\u6280\u80FD"
+    text: "J\u3000\u65BD\u653E\u6280\u80FD"
     seconds: 1
     cue: 
     waitForCompletion: 0

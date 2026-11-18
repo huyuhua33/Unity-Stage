@@ -1,0 +1,1049 @@
+[
+  {
+    "scene": "Day1",
+    "objects": [
+      {
+        "name": "Secret Tunnel Reveal",
+        "position": "(50.00, 7.50, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "StageSecretTunnel"
+        ],
+        "colliders": [
+          {
+            "name": "Secret Tunnel Reveal",
+            "pos": "(50.00, 7.50, 0.00)",
+            "bounds": "Center: (52.19, 5.31, 0.00), Extents: (8.54, 0.94, 0.00)",
+            "isTrigger": true
+          },
+          {
+            "name": "Duct Cover (Closed)",
+            "pos": "(50.00, 7.50, 0.00)",
+            "bounds": "Center: (52.19, 5.31, 0.00), Extents: (8.44, 0.94, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Carton 01",
+        "position": "(24.06, 2.19, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "PlatformEffector2D",
+          "StageBreakaway"
+        ],
+        "colliders": [
+          {
+            "name": "Carton 01",
+            "pos": "(24.06, 2.19, 0.00)",
+            "bounds": "Center: (24.06, 2.19, 0.00), Extents: (0.31, 0.31, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": null,
+        "breakaway": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      },
+      {
+        "name": "Carton 02",
+        "position": "(24.69, 2.19, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "PlatformEffector2D",
+          "StageBreakaway"
+        ],
+        "colliders": [
+          {
+            "name": "Carton 02",
+            "pos": "(24.69, 2.19, 0.00)",
+            "bounds": "Center: (24.69, 2.19, 0.00), Extents: (0.31, 0.31, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": null,
+        "breakaway": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      },
+      {
+        "name": "Carton 03",
+        "position": "(26.56, 3.44, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "PlatformEffector2D",
+          "StageBreakaway"
+        ],
+        "colliders": [
+          {
+            "name": "Carton 03",
+            "pos": "(26.56, 3.44, 0.00)",
+            "bounds": "Center: (26.56, 3.44, 0.00), Extents: (0.31, 0.31, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": null,
+        "breakaway": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      },
+      {
+        "name": "Carton 04",
+        "position": "(27.19, 3.44, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "PlatformEffector2D",
+          "StageBreakaway"
+        ],
+        "colliders": [
+          {
+            "name": "Carton 04",
+            "pos": "(27.19, 3.44, 0.00)",
+            "bounds": "Center: (27.19, 3.44, 0.00), Extents: (0.31, 0.31, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": null,
+        "breakaway": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      },
+      {
+        "name": "Carton 05",
+        "position": "(29.06, 4.69, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "PlatformEffector2D",
+          "StageBreakaway"
+        ],
+        "colliders": [
+          {
+            "name": "Carton 05",
+            "pos": "(29.06, 4.69, 0.00)",
+            "bounds": "Center: (29.06, 4.69, 0.00), Extents: (0.31, 0.31, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": null,
+        "breakaway": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      },
+      {
+        "name": "Carton 06",
+        "position": "(29.69, 4.69, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "PlatformEffector2D",
+          "StageBreakaway"
+        ],
+        "colliders": [
+          {
+            "name": "Carton 06",
+            "pos": "(29.69, 4.69, 0.00)",
+            "bounds": "Center: (29.69, 4.69, 0.00), Extents: (0.31, 0.31, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": null,
+        "breakaway": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      },
+      {
+        "name": "Carton 07",
+        "position": "(32.19, 4.69, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "PlatformEffector2D",
+          "StageBreakaway"
+        ],
+        "colliders": [
+          {
+            "name": "Carton 07",
+            "pos": "(32.19, 4.69, 0.00)",
+            "bounds": "Center: (32.19, 4.69, 0.00), Extents: (0.31, 0.31, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": null,
+        "breakaway": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      },
+      {
+        "name": "Carton 08",
+        "position": "(34.69, 4.69, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "PlatformEffector2D",
+          "StageBreakaway"
+        ],
+        "colliders": [
+          {
+            "name": "Carton 08",
+            "pos": "(34.69, 4.69, 0.00)",
+            "bounds": "Center: (34.69, 4.69, 0.00), Extents: (0.31, 0.31, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": null,
+        "breakaway": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.18000000715255738,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":true,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      },
+      {
+        "name": "Breakaway Vent",
+        "position": "(43.13, 5.00, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "PlatformEffector2D",
+          "BoxCollider2D",
+          "StageBreakaway"
+        ],
+        "colliders": [
+          {
+            "name": "Breakaway Vent",
+            "pos": "(43.13, 5.00, 0.00)",
+            "bounds": "Center: (43.13, 4.88, 0.00), Extents: (0.63, 0.13, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": null,
+        "breakaway": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0}],\"warningSeconds\":0.699999988079071,\"requireContinuousContact\":false,\"restoreSeconds\":0.0,\"breakFrames\":[],\"crumbleIntoPieces\":false,\"framesPerSecond\":12.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      },
+      {
+        "name": "Breakaway Middle Stair",
+        "position": "(68.34, 5.97, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "PlatformEffector2D",
+          "BoxCollider2D",
+          "BoxCollider2D",
+          "BoxCollider2D",
+          "BoxCollider2D",
+          "StageBreakaway"
+        ],
+        "colliders": [
+          {
+            "name": "Breakaway Middle Stair",
+            "pos": "(68.34, 5.97, 0.00)",
+            "bounds": "Center: (67.73, 5.23, 0.00), Extents: (0.25, 0.06, 0.00)",
+            "isTrigger": false
+          },
+          {
+            "name": "Breakaway Middle Stair",
+            "pos": "(68.34, 5.97, 0.00)",
+            "bounds": "Center: (68.11, 5.48, 0.00), Extents: (0.30, 0.06, 0.00)",
+            "isTrigger": false
+          },
+          {
+            "name": "Breakaway Middle Stair",
+            "pos": "(68.34, 5.97, 0.00)",
+            "bounds": "Center: (68.55, 5.77, 0.00), Extents: (0.30, 0.06, 0.00)",
+            "isTrigger": false
+          },
+          {
+            "name": "Breakaway Middle Stair",
+            "pos": "(68.34, 5.97, 0.00)",
+            "bounds": "Center: (69.02, 6.09, 0.00), Extents: (0.39, 0.06, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": null,
+        "breakaway": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::OverMyDeadBody.StageBreakaway\",\"visual\":{\"instanceID\":0},\"surfaces\":[{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0}],\"warningSeconds\":0.25,\"requireContinuousContact\":false,\"restoreSeconds\":3.0,\"breakFrames\":[{\"fileID\":4797061217008804344,\"guid\":\"1d0683e32b506c044bf222a3fba6d27d\",\"type\":3},{\"fileID\":-8280246975454247598,\"guid\":\"1cf77afb0fd6ec64d98ba0772f12e9f4\",\"type\":3},{\"fileID\":-1001458477853552474,\"guid\":\"e00e496a969a5334a8572d78a15ec2f4\",\"type\":3},{\"fileID\":-5489108777797349346,\"guid\":\"c06d19c0246d7bc4194612ce5260dfa2\",\"type\":3},{\"fileID\":-1555469631124778923,\"guid\":\"6fc704c91b8c2e24584fac365734f372\",\"type\":3},{\"fileID\":5492921732945414145,\"guid\":\"418bcea3ccfd4b146aa94e6861fc2619\",\"type\":3},{\"fileID\":7811522514294248235,\"guid\":\"bf7b9b679339b9a4db5079d3ea3aad87\",\"type\":3},{\"fileID\":8716966832444132880,\"guid\":\"547ac21f0765fe543a7c7ce871e70a5d\",\"type\":3},{\"fileID\":-3625771033875370160,\"guid\":\"ccdc6d82db31bdb4191937e8aeb7d0d1\",\"type\":3},{\"fileID\":-3122199086173534439,\"guid\":\"ad12596b64a00eb4495d4fe3adb44293\",\"type\":3}],\"crumbleIntoPieces\":false,\"framesPerSecond\":24.0,\"onSteppedOn\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onDropped\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"onReset\":{\"m_PersistentCalls\":{\"m_Calls\":[]}}}}"
+      },
+      {
+        "name": "Jump Hints",
+        "position": "(0.00, 0.00, 0.00)",
+        "active": true,
+        "components": [
+          "Transform"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Jump Hint 01",
+        "position": "(4.47, 4.50, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "Canvas"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Animated Key",
+        "position": "(4.47, 4.50, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "Animator"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Jump Hint 02",
+        "position": "(8.48, 4.58, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "Canvas"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Animated Key",
+        "position": "(8.48, 4.58, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "Animator"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Jump Hint 03",
+        "position": "(12.45, 4.70, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "Canvas"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Animated Key",
+        "position": "(12.45, 4.70, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "Animator"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Jump Hint 04",
+        "position": "(16.66, 4.43, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "Canvas"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Animated Key",
+        "position": "(16.66, 4.43, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "Animator"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Objective Card",
+        "position": "(14.09, 534.25, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "CanvasRenderer",
+          "Image"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Objective",
+        "position": "(25.37, 506.06, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "CanvasRenderer",
+          "Text"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Controls",
+        "position": "(24.90, 26.31, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "CanvasRenderer",
+          "Text"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Restart Hint",
+        "position": "(265.43, 265.71, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "CanvasRenderer",
+          "Text"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      }
+    ],
+    "npcClips": [
+      {
+        "name": "Animated Key",
+        "clips": [
+          {
+            "name": "KeyPressLoop",
+            "curves": [
+              {
+                "path": "Glyph",
+                "propertyName": "m_AnchoredPosition.y",
+                "min": -8.0,
+                "max": 12.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Animated Key",
+        "clips": [
+          {
+            "name": "KeyPressLoop",
+            "curves": [
+              {
+                "path": "Glyph",
+                "propertyName": "m_AnchoredPosition.y",
+                "min": -8.0,
+                "max": 12.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Animated Key",
+        "clips": [
+          {
+            "name": "KeyPressLoop",
+            "curves": [
+              {
+                "path": "Glyph",
+                "propertyName": "m_AnchoredPosition.y",
+                "min": -8.0,
+                "max": 12.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Animated Key",
+        "clips": [
+          {
+            "name": "KeyPressLoop",
+            "curves": [
+              {
+                "path": "Glyph",
+                "propertyName": "m_AnchoredPosition.y",
+                "min": -8.0,
+                "max": 12.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene": "Day2",
+    "objects": [
+      {
+        "name": "Training Wire",
+        "position": "(9.38, 3.19, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "LevelTrigger",
+          "Day2ElectricHazard"
+        ],
+        "colliders": [
+          {
+            "name": "Training Wire",
+            "pos": "(9.38, 3.19, 0.00)",
+            "bounds": "Center: (9.38, 3.19, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": true
+          }
+        ],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "West Long Wire",
+        "position": "(22.50, 0.69, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "LevelTrigger",
+          "Day2ElectricHazard"
+        ],
+        "colliders": [
+          {
+            "name": "West Long Wire",
+            "pos": "(22.50, 0.69, 0.00)",
+            "bounds": "Center: (22.50, 0.69, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": true
+          }
+        ],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Sober",
+        "position": "(41.25, 0.00, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "WorldStageObject"
+        ],
+        "colliders": [
+          {
+            "name": "Raised Short Wire",
+            "pos": "(43.13, 0.69, 0.00)",
+            "bounds": "Center: (43.13, 0.69, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": true
+          },
+          {
+            "name": "Raised Long Wire",
+            "pos": "(47.50, 0.69, 0.00)",
+            "bounds": "Center: (47.50, 0.69, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": true
+          }
+        ],
+        "content": "Content",
+        "breakaway": null
+      },
+      {
+        "name": "Raised Short Wire",
+        "position": "(43.13, 0.69, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "LevelTrigger",
+          "Day2ElectricHazard"
+        ],
+        "colliders": [
+          {
+            "name": "Raised Short Wire",
+            "pos": "(43.13, 0.69, 0.00)",
+            "bounds": "Center: (43.13, 0.69, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": true
+          }
+        ],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Raised Long Wire",
+        "position": "(47.50, 0.69, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "LevelTrigger",
+          "Day2ElectricHazard"
+        ],
+        "colliders": [
+          {
+            "name": "Raised Long Wire",
+            "pos": "(47.50, 0.69, 0.00)",
+            "bounds": "Center: (47.50, 0.69, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": true
+          }
+        ],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Drunk",
+        "position": "(41.25, 0.00, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "WorldStageObject"
+        ],
+        "colliders": [
+          {
+            "name": "Content",
+            "pos": "(41.25, 0.00, 0.00)",
+            "bounds": "Center: (41.25, 0.00, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": false
+          },
+          {
+            "name": "Content",
+            "pos": "(41.25, 0.00, 0.00)",
+            "bounds": "Center: (41.25, 0.00, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": "Content",
+        "breakaway": null
+      },
+      {
+        "name": "Sober",
+        "position": "(60.00, 0.00, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "WorldStageObject"
+        ],
+        "colliders": [
+          {
+            "name": "Bridge",
+            "pos": "(61.88, 0.50, 0.00)",
+            "bounds": "Center: (64.78, 1.18, 0.00), Extents: (2.89, 0.07, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": "Content",
+        "breakaway": null
+      },
+      {
+        "name": "Drunk",
+        "position": "(60.00, 0.00, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "WorldStageObject"
+        ],
+        "colliders": [
+          {
+            "name": "Bridge",
+            "pos": "(70.00, 1.75, 0.00)",
+            "bounds": "Center: (70.00, 1.75, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": "Content",
+        "breakaway": null
+      },
+      {
+        "name": "Bridge Exit Wire",
+        "position": "(67.50, 0.69, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "LevelTrigger",
+          "Day2ElectricHazard"
+        ],
+        "colliders": [
+          {
+            "name": "Bridge Exit Wire",
+            "pos": "(67.50, 0.69, 0.00)",
+            "bounds": "Center: (67.50, 0.69, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": true
+          }
+        ],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Sober",
+        "position": "(82.50, 0.00, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "WorldStageObject"
+        ],
+        "colliders": [
+          {
+            "name": "Content",
+            "pos": "(82.50, 0.00, 0.00)",
+            "bounds": "Center: (90.31, 0.94, 0.00), Extents: (7.81, 0.31, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": "Content",
+        "breakaway": null
+      },
+      {
+        "name": "Drunk",
+        "position": "(82.50, 0.00, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "WorldStageObject"
+        ],
+        "colliders": [],
+        "content": "Content",
+        "breakaway": null
+      },
+      {
+        "name": "Drunk",
+        "position": "(95.21, 1.25, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "Animator"
+        ],
+        "colliders": [
+          {
+            "name": "Visual",
+            "pos": "(95.21, 1.25, 0.00)",
+            "bounds": "Center: (95.21, 2.15, 0.00), Extents: (0.35, 0.86, 0.00)",
+            "isTrigger": true
+          }
+        ],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "East Street Wire",
+        "position": "(108.75, 0.69, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "LevelTrigger",
+          "Day2ElectricHazard"
+        ],
+        "colliders": [
+          {
+            "name": "East Street Wire",
+            "pos": "(108.75, 0.69, 0.00)",
+            "bounds": "Center: (108.75, 0.69, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": true
+          }
+        ],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Fallen Street Sign",
+        "position": "(122.50, 0.34, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "LevelTrigger",
+          "Day2ElectricHazard"
+        ],
+        "colliders": [
+          {
+            "name": "Fallen Street Sign",
+            "pos": "(122.50, 0.34, 0.00)",
+            "bounds": "Center: (122.50, 0.34, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": true
+          }
+        ],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Alley Small Wire A",
+        "position": "(126.25, 2.50, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "LevelTrigger",
+          "Day2ElectricHazard"
+        ],
+        "colliders": [
+          {
+            "name": "Alley Small Wire A",
+            "pos": "(126.25, 2.50, 0.00)",
+            "bounds": "Center: (126.25, 2.50, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": true
+          }
+        ],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Alley Small Wire B",
+        "position": "(130.63, 2.50, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "LevelTrigger",
+          "Day2ElectricHazard"
+        ],
+        "colliders": [
+          {
+            "name": "Alley Small Wire B",
+            "pos": "(130.63, 2.50, 0.00)",
+            "bounds": "Center: (130.63, 2.50, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": true
+          }
+        ],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Sober",
+        "position": "(150.63, 0.00, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "WorldStageObject"
+        ],
+        "colliders": [
+          {
+            "name": "Content",
+            "pos": "(150.63, 0.00, 0.00)",
+            "bounds": "Center: (154.06, 0.94, 0.00), Extents: (3.44, 0.31, 0.00)",
+            "isTrigger": false
+          }
+        ],
+        "content": "Content",
+        "breakaway": null
+      },
+      {
+        "name": "Drunk",
+        "position": "(150.63, 0.00, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "WorldStageObject"
+        ],
+        "colliders": [],
+        "content": "Content",
+        "breakaway": null
+      },
+      {
+        "name": "Fallen Shop Canopy",
+        "position": "(142.50, 0.50, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "LevelTrigger",
+          "Day2ElectricHazard"
+        ],
+        "colliders": [
+          {
+            "name": "Fallen Shop Canopy",
+            "pos": "(142.50, 0.50, 0.00)",
+            "bounds": "Center: (142.50, 0.50, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": true
+          }
+        ],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Last Small Wire",
+        "position": "(146.25, 2.50, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "BoxCollider2D",
+          "LevelTrigger",
+          "Day2ElectricHazard"
+        ],
+        "colliders": [
+          {
+            "name": "Last Small Wire",
+            "pos": "(146.25, 2.50, 0.00)",
+            "bounds": "Center: (146.25, 2.50, 0.00), Extents: (0.00, 0.00, 0.00)",
+            "isTrigger": true
+          }
+        ],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Amitabha Sister",
+        "position": "(154.73, 1.25, 0.00)",
+        "active": true,
+        "components": [
+          "Transform",
+          "Animator"
+        ],
+        "colliders": [
+          {
+            "name": "Visual",
+            "pos": "(154.73, 1.25, 0.00)",
+            "bounds": "Center: (154.73, 2.10, 0.00), Extents: (0.40, 0.85, 0.00)",
+            "isTrigger": true
+          }
+        ],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Speech Bubble",
+        "position": "(154.73, 3.95, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "Canvas",
+          "CanvasScaler",
+          "CanvasGroup",
+          "Animator"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Objective Card",
+        "position": "(14.09, 534.25, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "CanvasRenderer",
+          "Image"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Objective",
+        "position": "(25.37, 506.06, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "CanvasRenderer",
+          "Text"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Controls",
+        "position": "(24.90, 31.95, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "CanvasRenderer",
+          "Text"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Restart Hint",
+        "position": "(265.43, 265.71, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "CanvasRenderer",
+          "Text"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "World Hint",
+        "position": "(886.97, 535.19, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "CanvasRenderer",
+          "Image"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      },
+      {
+        "name": "Hint Text",
+        "position": "(802.40, 505.82, 0.00)",
+        "active": true,
+        "components": [
+          "RectTransform",
+          "CanvasRenderer",
+          "Text"
+        ],
+        "colliders": [],
+        "content": null,
+        "breakaway": null
+      }
+    ],
+    "npcClips": [
+      {
+        "name": "Drunk",
+        "clips": [
+          {
+            "name": "DrunkLoop",
+            "curves": [
+              {
+                "path": "Visual",
+                "propertyName": "m_LocalPosition.x",
+                "min": -1.1,
+                "max": 1.05
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Amitabha Sister",
+        "clips": [
+          {
+            "name": "AmitabhaSisterLoop",
+            "curves": [
+              {
+                "path": "Visual",
+                "propertyName": "m_LocalPosition.x",
+                "min": 0.0,
+                "max": 3.75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Speech Bubble",
+        "clips": [
+          {
+            "name": "AmitabhaSpeechLoop",
+            "curves": []
+          }
+        ]
+      }
+    ]
+  }
+]

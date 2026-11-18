@@ -90,7 +90,7 @@ namespace OverMyDeadBody
             completed.Add(id);
             EntryCompleted?.Invoke(id);
         }
-        private void OnRespawn()
+        protected virtual void OnRespawn()
         {
             if (player != null) player.CancelOwned(this);
             pending.Clear();

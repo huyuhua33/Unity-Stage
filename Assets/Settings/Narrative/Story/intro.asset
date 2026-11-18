@@ -37,7 +37,7 @@ MonoBehaviour:
   - kind: 0
     lineId: story.103
     speaker: "\u4E3B\u89D2"
-    text: "\u54A6\u22EF\u22EF\u5947\u602A\u22EF\u22EF"
+    text: "\u54A6\uFF1F\u5947\u602A\u22EF\u22EF"
     seconds: 1
     cue: 
     waitForCompletion: 0

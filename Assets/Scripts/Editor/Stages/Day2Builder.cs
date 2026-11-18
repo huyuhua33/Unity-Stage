@@ -209,6 +209,7 @@ namespace OverMyDeadBody.Editor
             var electric = root.GetComponent<Day2ElectricHazard>();
             Set(electric, "unpoweredSprite", SpriteAt((string)data["off_art"]));
             Set(electric, "phaseOffset", (float)data["phase"]);
+            Set(electric, "powerOnWorldRestore", data["zone"].Type != JTokenType.Null);
             root.GetComponentInChildren<SpriteRenderer>().sprite = SpriteAt((string)data["off_art"]);
             PrefabUtility.RecordPrefabInstancePropertyModifications(root.GetComponentInChildren<SpriteRenderer>());
         }

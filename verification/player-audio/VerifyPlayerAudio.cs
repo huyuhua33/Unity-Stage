@@ -154,7 +154,8 @@ public static class VerifyPlayerAudio
                     {
                         before = audio.PlayedSoundCount;
                         ((IObserver<Unit>)input.JumpPressed).OnNext(Unit.Default);
-                        await Until(() => audio.PlayedSoundCount > before && audio.LastCue == AbilityFxCues.AirJump);
+                        await Until(() => audio.PlayedSoundCount > before && audio.LastCue == AbilityFxCues.Fart);
+                        Require(audio.PlayedSoundCount == before + 1, "Air jump fart was duplicated in " + map);
                         await Audible(audio.ActionSource);
                     }
                     motor.Respawn(new Vector2(1000f, 1005f));

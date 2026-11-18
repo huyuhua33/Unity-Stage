@@ -77,7 +77,7 @@ namespace OverMyDeadBody
         {
             if (reaction != null && reaction.IsReacting) return;
             if (player.Position.y < fallLimit)
-                ReceiveHazard(CharacterHazardKind.Generic);
+                ReceiveHazard(CharacterHazardKind.Fall);
         }
 
         public void SetCheckpoint(int order, Transform spawn, string nextObjective)

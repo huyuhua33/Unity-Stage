@@ -69,10 +69,3 @@ MonoBehaviour:
     seconds: 1
     cue: 
     waitForCompletion: 0
-  - kind: 2
-    lineId: 
-    speaker: 
-    text: 
-    seconds: 1
-    cue: hint.jump
-    waitForCompletion: 0

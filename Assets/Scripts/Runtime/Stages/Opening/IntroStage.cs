@@ -27,7 +27,7 @@ namespace OverMyDeadBody
         public Phase CurrentPhase => phase.Value;
 
         // Intro timeline (seconds). Shot and dialogue line change together.
-        const float ShotTwoAt = 2.7f, ShotThreeAt = 4.8f, FinalLineAt = 6.8f, AutoTitleAt = 9.3f, BlinkEndsAt = 8.75f;
+        const float ShotTwoAt = 2.7f, ShotThreeAt = 4.8f, FinalLineAt = 6.8f, BlinkDelay = 2f, AutoTitleAt = 11.3f, BlinkEndsAt = 8.75f;
         const float CharsPerSecond = 22f, RunFramesPerSecond = 12f, TitleFramesPerSecond = 24f, TitleInputDelay = .2f;
         const float ActorTitleScale = .6f, ActorTitleZoom = 1.25f, ActorPlayScale = .30f;
         const string IntroHelp = "Enter / click: continue    Esc: skip intro    R: replay";
@@ -36,7 +36,7 @@ namespace OverMyDeadBody
         const string ExitHelp = "E / Enter / click: leave office";
         const string CompleteHelp = "Stage complete — connect On Exit to your scene flow. R: replay";
         const string WakeLine = "我怎麼睡著了？　要快點回家才行。";
-        static readonly string[] Lines = { "連假前的最後一晚⋯⋯", "真想快點回家睡覺。", "送出資料就能回家了，我一定要喝一杯慶祝", "咦⋯⋯奇怪⋯⋯" };
+        static readonly string[] Lines = { "連假前的最後一晚⋯⋯", "真想快點回家睡覺。", "送出資料就能回家了，我一定要喝一杯慶祝", "咦？奇怪⋯⋯" };
         public NarrativeSequence OpeningDialogue => openingDialogue;
 
         readonly ReactiveProperty<Phase> phase = new ReactiveProperty<Phase>(Phase.Intro);
@@ -156,7 +156,7 @@ namespace OverMyDeadBody
                 .Insert(0, DOTween.To(() => 1.65f, s => bg.localScale = Vector3.one * s, 1.05f, ShotTwoAt).SetEase(Ease.Linear))
                 .Insert(0, DOTween.To(() => new Vector2(-450, -270), p => bg.anchoredPosition = p, Vector2.zero, ShotTwoAt).SetEase(Ease.Linear)));
             if (blinkFrame != null)
-                intro.Insert(0, DOTween.To(() => 0f, blinkFrame.SetTime, BlinkEndsAt, BlinkEndsAt).SetEase(Ease.Linear));
+                intro.Insert(BlinkDelay, DOTween.To(() => 0f, blinkFrame.SetTime, BlinkEndsAt, BlinkEndsAt).SetEase(Ease.Linear));
             // Without autoplay the finished timeline must stay alive, so Elapsed() keeps reporting its end.
             intro.AppendInterval(Mathf.Max(0, AutoTitleAt - intro.Duration()))
                 .SetAutoKill(false)
