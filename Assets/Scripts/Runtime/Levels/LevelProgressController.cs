@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace OverMyDeadBody
 {
     [RequireComponent(typeof(PlatformerMotor), typeof(PlatformerInput))]
-    [RequireComponent(typeof(CapsuleCollider2D))]
+    [RequireComponent(typeof(BoxCollider2D))]
     [MovedFrom(true, "OverMyDeadBody", "Assembly-CSharp", "StageOneProgress")]
     public sealed class LevelProgressController : MonoBehaviour
     {
@@ -41,6 +41,8 @@ namespace OverMyDeadBody
 
         public bool IsDebugFlightActive => debugFlight != null && debugFlight.IsActive;
         public bool IsCompleted => completed;
+        public Transform Checkpoint => checkpoint;
+        public bool IsReacting => reaction != null && reaction.IsReacting;
         public event Action Restarted;
 
         private void Awake()

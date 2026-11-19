@@ -189,7 +189,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 2.9
+  m_GravityScale: 3.185525
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -201,8 +201,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!70 &5576558090027494792
-CapsuleCollider2D:
+--- !u!61 &5576558090027494792
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -235,9 +235,18 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.8, y: 1.48}
-  m_Direction: 0
+  m_Offset: {x: 0, y: -0.1775}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.6075, y: 1.045}
+  m_EdgeRadius: 0.04
 --- !u!114 &7977244907820455819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -292,12 +301,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 246ad61d41f2f1947b6b7f77477f9a5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.PlatformerMotor
-  moveSpeed: 6
-  acceleration: 80
-  groundJumpSpeed: 12
+  moveSpeed: 5.78125
+  acceleration: 50
+  groundJumpSpeed: 10.3125
   airJumpSpeed: 11.5
   coyoteTime: 0.1
   jumpBuffer: 0.12
+  apexHang: 0.5
+  apexSpeed: 1.71875
+  releaseGravity: 2.4
+  fallGravity: 1.5
+  maxFallSpeed: 14.84375
   groundLayers:
     serializedVersion: 2
     m_Bits: 1

@@ -10,7 +10,7 @@ namespace OverMyDeadBody
     public sealed class ShuttlePlatform2D : MonoBehaviour, IPlatformSurface
     {
         [SerializeField, Min(0f)] private float speed = 3f;
-        [SerializeField, Tooltip("Distance it can travel left of where it is placed.")]
+        [SerializeField, Tooltip("Distance it can travel left of where it is placed (negative: it may not come back that far).")]
         private float leftTravel;
         [SerializeField, Tooltip("Distance it can travel right of where it is placed.")]
         private float rightTravel;
@@ -41,11 +41,19 @@ namespace OverMyDeadBody
         {
             float step = Time.fixedDeltaTime;
             float x = body.position.x + direction * speed * step;
-            if (x > maxX || x < minX)
+            // Web cart: when the step ahead would cross the limit in its direction it turns and does not move this step.
+            // Only the limit ahead counts, so a cart placed overlapping a wall still leaves it.
+            // (the web cart's steps land exactly on the limit: arrive there first, then spend one step turning)
+            float limit = direction > 0 ? maxX : minX;
+            if (direction > 0 ? x > maxX + 1e-4f : x < minX - 1e-4f)
             {
-                x = Mathf.Clamp(x, minX, maxX);
+                x = Mathf.Abs(body.position.x - limit) > 1e-4f ? limit : body.position.x;
+            }
+            if (Mathf.Abs(body.position.x - limit) <= 1e-4f && Mathf.Abs(x - body.position.x) <= 1e-4f)
+            {
                 direction = -direction;
                 Face();
+                if (Autopilot.Trace) Debug.Log($"[AUTO] cartflip {name} {Time.fixedTimeAsDouble:F4} x{x:F4} dir{direction}");
             }
 
             Velocity = new Vector2((x - body.position.x) / step, 0f);

@@ -25,8 +25,10 @@ namespace OverMyDeadBody
         {
             Vector2 position = body.position;
             float step = Time.fixedDeltaTime;
-            Vector2 ahead = position + new Vector2(direction * 0.48f, 0.38f);
-            if (Physics2D.Raycast(ahead, Vector2.right * direction, filter, hits, 0.08f) > 0) direction = -direction;
+            // Web rule: turn when the leading edge after this step would enter a wall, leave the floor, or meet a body.
+            float edge = position.x + direction * (HalfWidth + speed * step);
+            Vector2 ahead = new Vector2(position.x + direction * (HalfWidth - 0.01f), position.y + 0.16f);
+            if (Physics2D.Raycast(ahead, Vector2.right * direction, filter, hits, speed * step + 0.01f) > 0 || BodyAhead(position, edge)) direction = -direction;
             float groundDistance = float.PositiveInfinity;
             int count = Physics2D.Raycast(position + Vector2.up * 0.05f, Vector2.down, filter, hits, 0.3f);
             for (int i = 0; i < count; i++)
@@ -34,7 +36,7 @@ namespace OverMyDeadBody
             if (groundDistance < 0.12f)
             {
                 fallingSpeed = 0f;
-                Vector2 ledge = position + Vector2.right * direction * 0.5f + Vector2.up * 0.08f;
+                Vector2 ledge = new Vector2(edge, position.y + 0.08f);
                 if (Physics2D.Raycast(ledge, Vector2.down, filter, hits, 0.25f) == 0) direction = -direction;
             }
             else fallingSpeed = Mathf.Max(-22f, fallingSpeed - 31.25f * step);
@@ -47,6 +49,21 @@ namespace OverMyDeadBody
             }
             if (position.y < home.y - 12f) gameObject.SetActive(false);
         }
+        // Web bodyAhead: a body (84 px wide) blocks from its top down to 62 px below it.
+        private bool BodyAhead(Vector2 position, float edge)
+        {
+            float left = Mathf.Min(edge, position.x) - (direction > 0 ? HalfWidth : 0f), right = Mathf.Max(edge, position.x) + (direction < 0 ? HalfWidth : 0f);
+            foreach (var plank in Day3BodyPlank.Active)
+            {
+                Bounds b = plank.GetComponent<Collider2D>() is Collider2D c ? c.bounds : new Bounds(plank.transform.position, Vector3.one);
+                if (direction * (b.center.x - position.x) <= 0f) continue;
+                float top = b.max.y, bottom = top - 62f / 64f;
+                if (b.min.x < right && b.max.x > left && bottom < position.y + Height && top > position.y) return true;
+            }
+            return false;
+        }
+        private const float HalfWidth = 22f / 64f, Height = 110f / 64f;
+
         public void ResetPatrol()
         {
             body.position = home;

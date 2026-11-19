@@ -9,7 +9,7 @@ namespace OverMyDeadBody
         private readonly PlatformerMotor motor;
         private readonly PlatformerInput input;
         private readonly Rigidbody2D body;
-        private readonly CapsuleCollider2D capsule;
+        private readonly BoxCollider2D capsule;
         private readonly ILevelBounds bounds;
         private readonly Vector2 capsuleSize;
         private readonly Collider2D[] overlaps = new Collider2D[1];
@@ -23,7 +23,7 @@ namespace OverMyDeadBody
             this.input = input;
             this.bounds = bounds;
             body = motor.GetComponent<Rigidbody2D>();
-            capsule = motor.GetComponent<CapsuleCollider2D>();
+            capsule = motor.GetComponent<BoxCollider2D>();
             Vector3 scale = motor.transform.lossyScale;
             capsuleSize = Vector2.Scale(capsule.size, new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y)));
             solidFilter.useTriggers = false;
@@ -60,8 +60,7 @@ namespace OverMyDeadBody
             Vector2 center = body.position + (Vector2)motor.transform.TransformVector(capsule.offset);
             // Leave a small tolerance so standing on a surface counts as clear.
             Vector2 size = Vector2.Max(capsuleSize - Vector2.one * 0.02f, Vector2.one * 0.01f);
-            return Physics2D.OverlapCapsule(center, size, capsule.direction, body.rotation,
-                solidFilter, overlaps) == 0;
+            return Physics2D.OverlapBox(center, size, body.rotation, solidFilter, overlaps) == 0;
         }
 
         public void Stop(Vector2 position)

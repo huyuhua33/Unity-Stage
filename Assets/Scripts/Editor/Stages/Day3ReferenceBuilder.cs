@@ -15,6 +15,7 @@ namespace OverMyDeadBody.Editor
 {
     public static class Day3ReferenceBuilder
     {
+        public const float GlassInset = 12f / 64f, GlassHeight = 24f / 64f;
         public const string DataPath = "Assets/Settings/Day3/Day3Reference.json";
         public const string ScenePath = "Assets/Scenes/Day3.unity";
         private const string Root = "Assets/Prefabs/Day3/ReferenceRooms";
@@ -68,12 +69,8 @@ namespace OverMyDeadBody.Editor
             Set(actor, "initialLoadout", loadout);
             var bodies = runner.AddComponent<Day3BodyController>();
             Set(bodies, "bodyPrefab", bodyPrefab);
+            // Movement and jump tuning live on Runner.prefab so every day shares one protagonist.
             var motor = runner.GetComponent<PlatformerMotor>();
-            // Single ground jump; J uses the same grade sequence as every other map.
-            var physics = runner.GetComponent<Rigidbody2D>();
-            physics.gravityScale = 31.25f / Mathf.Abs(Physics2D.gravity.y);
-            Set(motor, "moveSpeed", 5.78125f);
-            Set(motor, "groundJumpSpeed", 10.3125f);
 
             var cameraObject = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
             Camera camera = cameraObject.GetComponent<Camera>();
@@ -301,6 +298,8 @@ namespace OverMyDeadBody.Editor
                     Rectangle(floor.transform, "Surface", Vector2.zero, new Vector2(width * T, T), new Color(0.37f, 0.39f, 0.43f), 0);
                 }
                 var box = go.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = new Vector2(width * T - 0.04f, 0.2f);
+                // Web glass: only the lower 24 px of a tile, 6 px in from each side, against the body shrunk 6 px a side.
+                if (c == '^') { box.size = new Vector2(width * T - GlassInset * 2f, GlassHeight); box.offset = new Vector2(0f, GlassHeight * 0.5f - 0.12f); }
                 var visual = Sprite(go.transform, "Existing Glass", glass, new Vector2(0f, -0.13f), width * T);
                 visual.transform.localScale = Vector3.one;
                 visual.drawMode = SpriteDrawMode.Sliced;
@@ -375,8 +374,10 @@ namespace OverMyDeadBody.Editor
             int left = x, right = x;
             while (Free(left - 1)) left--; while (Free(right + 1)) right++;
             Set(shuttle, "speed", speed);
-            Set(shuttle, "leftTravel", Mathf.Max(0f, x - left - 0.5f) * T);
-            Set(shuttle, "rightTravel", Mathf.Max(0f, right - x - 0.5f) * T);
+            // Web: the 2-tile cart turns when its leading edge would enter a wall; a cart placed against a wall
+            // overlaps it by half a tile and never comes back that far (negative travel).
+            Set(shuttle, "leftTravel", (x - left - 0.5f) * T);
+            Set(shuttle, "rightTravel", (right - x - 0.5f) * T);
         }
         private static (Text room, Text caps, Text state, GameObject banner) BuildHud()
         {

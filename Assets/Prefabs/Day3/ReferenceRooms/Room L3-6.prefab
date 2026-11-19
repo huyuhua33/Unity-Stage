@@ -441,7 +441,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.0675}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -451,7 +451,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.585, y: 0.2}
+  m_Size: {x: 0.25, y: 0.375}
   m_EdgeRadius: 0
 --- !u!114 &1212607433510808189
 MonoBehaviour:
@@ -6017,7 +6017,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.0675}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -6027,7 +6027,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.585, y: 0.2}
+  m_Size: {x: 0.25, y: 0.375}
   m_EdgeRadius: 0
 --- !u!114 &3759323495339552597
 MonoBehaviour:
@@ -7531,7 +7531,7 @@ Transform:
   - {fileID: 6438278203101716538}
   - {fileID: 4622829157651406822}
   - {fileID: 7897123343253526302}
-  - {fileID: 4323999044943154639}
+  - {fileID: 7360002845352233301}
   - {fileID: 131435746964235750}
   - {fileID: 5110515314748574430}
   - {fileID: 1078388432718107057}
@@ -8371,7 +8371,7 @@ PlatformEffector2D:
   m_RotationalOffset: 0
   m_UseOneWay: 1
   m_UseOneWayGrouping: 0
-  m_SurfaceArc: 180
+  m_SurfaceArc: 170
   m_UseSideFriction: 0
   m_UseSideBounce: 0
   m_SideArc: 1
@@ -10745,7 +10745,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.0675}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -10755,7 +10755,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.835, y: 0.2}
+  m_Size: {x: 1.5, y: 0.375}
   m_EdgeRadius: 0
 --- !u!114 &3490839670258561301
 MonoBehaviour:
@@ -12486,7 +12486,7 @@ PlatformEffector2D:
   m_RotationalOffset: 0
   m_UseOneWay: 1
   m_UseOneWayGrouping: 0
-  m_SurfaceArc: 180
+  m_SurfaceArc: 170
   m_UseSideFriction: 0
   m_UseSideBounce: 0
   m_SideArc: 1
@@ -12815,7 +12815,7 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8136047134147391707}
   m_SourcePrefab: {fileID: 100100000, guid: 3f2b779a2fb56214587b69573ce1debb, type: 3}
---- !u!1 &325387854254570656 stripped
+--- !u!1 &6820164148529428538 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7595020834860842833, guid: 3f2b779a2fb56214587b69573ce1debb, type: 3}
   m_PrefabInstance: {fileID: 4017483671276701547}
@@ -12826,22 +12826,22 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 325387854254570656}
+  m_GameObject: {fileID: 6820164148529428538}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13766ee0a8ea07f449ac4bf64ece472c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3Patrol
-  visual: {fileID: 3067816392039010156}
+  visual: {fileID: 8120279772799011830}
   speed: 1.72
---- !u!4 &3067816392039010156 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5148176719170555037, guid: 3f2b779a2fb56214587b69573ce1debb, type: 3}
-  m_PrefabInstance: {fileID: 4017483671276701547}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &4323999044943154639 stripped
+--- !u!4 &7360002845352233301 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5900563831422504510, guid: 3f2b779a2fb56214587b69573ce1debb, type: 3}
+  m_PrefabInstance: {fileID: 4017483671276701547}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8120279772799011830 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5148176719170555037, guid: 3f2b779a2fb56214587b69573ce1debb, type: 3}
   m_PrefabInstance: {fileID: 4017483671276701547}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7918152443639350257

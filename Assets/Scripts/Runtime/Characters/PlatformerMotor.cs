@@ -9,17 +9,38 @@ namespace OverMyDeadBody
     public sealed class PlatformerMotor : MonoBehaviour
     {
         [Header("Movement")]
-        [SerializeField, Min(0f)] private float moveSpeed = 6f;
-        [SerializeField, Min(0f)] private float acceleration = 80f;
+        [SerializeField, Min(0f)] private float moveSpeed = 5.78125f; // web 370 px/s at 64 px per unit
+        [SerializeField, Min(0f)] private float acceleration = 50f; // web 3200 px/s²
+        [SerializeField, Min(0f)] private float airAcceleration = 29.6875f; // web accelAir 1900 px/s²
+        [SerializeField, Range(0f, 1f), Tooltip("Share of air acceleration that bleeds speed with no input (web airDrag).")]
+        private float airDrag = 0.35f;
+        [SerializeField, Min(0f), Tooltip("How fast speed above a run (a cart's push carried into a jump) fades in the air (web overDecel 500 px/s²).")]
+        private float airOverspeedDecel = 7.8125f;
+        [SerializeField, Tooltip("Web: standing with no input multiplies speed by 0.001 per second.")]
+        private bool groundFriction = true;
 
         [Header("Jump")]
-        [SerializeField, Min(0f)] private float groundJumpSpeed = 12f;
+        [SerializeField, Min(0f)] private float groundJumpSpeed = 10.3125f; // web 660 px/s; Rigidbody2D gravityScale 3.185525 = 2000 px/s²
         [SerializeField, Min(0f)] private float airJumpSpeed = 11.5f;
         [SerializeField, Min(0f)] private float coyoteTime = 0.1f;
         [SerializeField, Min(0f)] private float jumpBuffer = 0.12f;
+
+        // Web build (Celeste-style) jump feel; 1 / 0 would leave plain Rigidbody2D gravity untouched.
+        [Header("Jump Feel")]
+        [SerializeField, Range(0.1f, 1f), Tooltip("Gravity multiplier near the apex while jump is held (web 0.5).")]
+        private float apexHang = 0.5f;
+        [SerializeField, Min(0f), Tooltip("|vy| below which apex hang applies (web 110 px/s).")]
+        private float apexSpeed = 1.71875f;
+        [SerializeField, Min(1f), Tooltip("Gravity multiplier while a jump rises with the key released (web 2.4).")]
+        private float releaseGravity = 2.4f;
+        [SerializeField, Min(1f), Tooltip("Gravity multiplier while falling (web 1.5).")]
+        private float fallGravity = 1.5f;
+        [SerializeField, Min(0f), Tooltip("Terminal fall speed; 0 = uncapped (web 950 px/s).")]
+        private float maxFallSpeed = 14.84375f;
         [SerializeField] private LayerMask groundLayers = 1;
 
         public bool IsGrounded => grounded.Value;
+        public float Carry => carry;
         public IReadOnlyReactiveProperty<bool> Grounded => grounded;
         public Vector2 Velocity => body.linearVelocity;
         public Vector2 Position => body.position;
@@ -36,10 +57,18 @@ namespace OverMyDeadBody
         private readonly ReactiveProperty<bool> grounded = new();
         private readonly CompositeDisposable subscriptions = new();
         private Rigidbody2D body;
+        private Collider2D shape;
+        private readonly RaycastHit2D[] castHits = new RaycastHit2D[8];
+        private readonly Collider2D[] feetHits = new Collider2D[8];
         private PlatformerInput input;
         private ContactFilter2D groundFilter;
-        private Vector2 previousSurfaceVelocity;
         private bool airJumpAvailable = true;
+        // jumpRising: the current rise came from our own jump, so releasing the key may cut it.
+        // A fart, bounce or skill that pushes the body up is not a jump and keeps its full height.
+        private bool jumpRising;
+        private float carry;
+        private IBounceSurface bounceUnder;
+        private float writtenVy;
         private double groundJumpUntil = double.NegativeInfinity;
         private double jumpRequestedUntil = double.NegativeInfinity;
         private object motionOwner;
@@ -47,6 +76,7 @@ namespace OverMyDeadBody
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
+            shape = GetComponent<Collider2D>();
             input = GetComponent<PlatformerInput>();
             groundFilter.SetLayerMask(groundLayers);
             groundFilter.useTriggers = false;
@@ -61,7 +91,6 @@ namespace OverMyDeadBody
             subscriptions.Clear();
             jumpRequestedUntil = double.NegativeInfinity;
             groundJumpUntil = double.NegativeInfinity;
-            previousSurfaceVelocity = Vector2.zero;
         }
 
         private void QueueJump()
@@ -74,8 +103,22 @@ namespace OverMyDeadBody
         {
             double now = Time.fixedTimeAsDouble;
             Vector2 velocity = body.linearVelocity;
+            // Gravity only lowers vy between our writes; any rise means something else launched the body.
+            if (velocity.y > writtenVy + 0.01f) jumpRising = false;
             bool hasGround = TryGetGroundVelocity(out Vector2 surfaceVelocity);
-            bool isGrounded = hasGround && (grounded.Value || velocity.y <= surfaceVelocity.y + 0.1f);
+            // a body moving up fast (thrown by a sofa, a fart, a jump) is not standing on anything
+            bool isGrounded = hasGround && velocity.y <= surfaceVelocity.y + (grounded.Value ? 1f : 0.1f);
+            if (velocity.y <= 3f && motionOwner == null) bounceUnder = SofaUnderFeet(); // (3: a seam bump is not a bounce yet)
+            if (bounceUnder != null && velocity.y <= 3f && motionOwner == null)
+            {
+                // Web sofa: thrown up on the step of landing; sideways speed is capped at a run, no friction.
+                float gravity = Mathf.Abs(body.gravityScale * Physics2D.gravity.y);
+                velocity.y = bounceUnder.BounceSpeed(Mathf.Max(0f, -writtenVy), gravity) + LaunchCompensation;
+                velocity.x = Mathf.Clamp(velocity.x, -moveSpeed, moveSpeed);
+                bounceUnder.OnBounced();
+                isGrounded = false; jumpRising = false; carry = 0f;
+                groundJumpUntil = jumpRequestedUntil = double.NegativeInfinity;
+            }
             if (!isGrounded)
                 surfaceVelocity = Vector2.zero;
 
@@ -89,13 +132,26 @@ namespace OverMyDeadBody
             {
                 grounded.Value = isGrounded;
                 jumpRequestedUntil = double.NegativeInfinity;
-                previousSurfaceVelocity = Vector2.zero;
+                jumpRising = false; writtenVy = float.PositiveInfinity;
                 return;
             }
 
-            velocity.x = Mathf.MoveTowards(
-                velocity.x - previousSurfaceVelocity.x, input.Move * moveSpeed,
-                acceleration * Time.fixedDeltaTime) + surfaceVelocity.x;
+            // Web build horizontal model, in absolute speed: a belt or cart push carried into a jump counts as part
+            // of the run, so holding its way keeps it and the extra speed fades slowly (overDecel) in the air.
+            float dt = Time.fixedDeltaTime, move = input.Move, dir = Mathf.Sign(move) * (move != 0f ? 1f : 0f);
+            // conveyors push while grounded and keep pushing through the jump (like Celeste's lift boost)
+            if (isGrounded) carry = surfaceVelocity.x;
+            float push = carry, vx = velocity.x;
+            float top = moveSpeed + (push != 0f && Mathf.Sign(push) == dir ? Mathf.Abs(push) : 0f);
+            if (!isGrounded && dir != 0f && Mathf.Sign(vx) == dir && Mathf.Abs(vx) > top)
+                vx -= dir * Mathf.Min(Mathf.Abs(vx) - top, airOverspeedDecel * dt);
+            else
+            {
+                float accel = isGrounded ? acceleration : airAcceleration * (move != 0f || push != 0f ? 1f : airDrag);
+                vx = Mathf.MoveTowards(vx, move * moveSpeed + push, accel * dt);
+            }
+            if (isGrounded && groundFriction && move == 0f && push == 0f) vx *= Mathf.Pow(0.001f, dt);
+            velocity.x = vx;
             if (isGrounded && surfaceVelocity.y != 0f)
                 velocity.y = surfaceVelocity.y;
             bool jumpedThisStep = false, airJumpedThisStep = false;
@@ -103,26 +159,47 @@ namespace OverMyDeadBody
             {
                 if (now <= groundJumpUntil)
                 {
-                    velocity.y = groundJumpSpeed;
+                    velocity.y = groundJumpSpeed + LaunchCompensation;
                     groundJumpUntil = double.NegativeInfinity;
                     jumpRequestedUntil = double.NegativeInfinity;
                     isGrounded = false;
-                    jumpedThisStep = true;
+                    jumpedThisStep = jumpRising = true;
                 }
                 else if (AirJumpEnabled && airJumpAvailable)
                 {
                     velocity.y = airJumpSpeed;
                     airJumpAvailable = false;
                     jumpRequestedUntil = double.NegativeInfinity;
-                    airJumpedThisStep = true;
+                    airJumpedThisStep = jumpRising = true;
                 }
             }
 
+            if (!isGrounded)
+            {
+                float g = body.gravityScale * Physics2D.gravity.y * Time.fixedDeltaTime, vy = velocity.y;
+                if (vy <= 0f) jumpRising = false;
+                if (input.JumpHeld && Mathf.Abs(vy) < apexSpeed) velocity.y -= g * (1f - apexHang);
+                else if (!input.JumpHeld && vy > 0f && jumpRising) velocity.y += g * (releaseGravity - 1f);
+                if (vy < 0f) velocity.y += g * (fallGravity - 1f);
+                if (maxFallSpeed > 0f && velocity.y < -maxFallSpeed) velocity.y = -maxFallSpeed;
+            }
+            else jumpRising = false;
+
             body.linearVelocity = velocity;
-            previousSurfaceVelocity = surfaceVelocity;
+            writtenVy = velocity.y;
             grounded.Value = isGrounded;
             if (jumpedThisStep) jumped.OnNext(Unit.Default);
             if (airJumpedThisStep) airJumped.OnNext(Unit.Default);
+        }
+
+        // Web: any sofa under the feet throws him: the full width of the feet (the box's rounded corners included).
+        private IBounceSurface SofaUnderFeet()
+        {
+            Bounds b = shape.bounds;
+            int count = Physics2D.OverlapBox(new Vector2(b.center.x, b.min.y - 0.02f), new Vector2(b.size.x, 0.05f), 0f, groundFilter, feetHits);
+            for (int i = 0; i < count; i++)
+                if (feetHits[i].attachedRigidbody != body && feetHits[i].TryGetComponent(out IBounceSurface sofa)) return sofa;
+            return null;
         }
 
         private bool TryGetGroundVelocity(out Vector2 surfaceVelocity)
@@ -132,14 +209,18 @@ namespace OverMyDeadBody
             body.GetContacts(groundFilter, contacts);
             foreach (ContactPoint2D contact in contacts)
             {
-                if (contact.normal.y < 0.6f)
-                    continue;
-
-                supported = true;
-
                 Collider2D ground = contact.collider.attachedRigidbody == body
                     ? contact.otherCollider
                     : contact.collider;
+                if (contact.normal.y < 0.6f)
+                    continue;
+
+                // Web: a one-way ledge is ground only for feet at or above its top (landing from above),
+                // never for a body still passing up through it.
+                if (ground.usedByEffector && shape.bounds.min.y < ground.bounds.max.y - 0.05f)
+                    continue;
+
+                supported = true;
                 if (ground.TryGetComponent(out IPlatformSurface surface))
                 {
                     surfaceVelocity = surface.Velocity;
@@ -164,11 +245,40 @@ namespace OverMyDeadBody
             body.position = position;
             transform.position = new Vector3(position.x, position.y, transform.position.z);
             body.linearVelocity = Vector2.zero;
-            previousSurfaceVelocity = Vector2.zero;
             grounded.Value = false;
+            // Web: a spawn or wake puts the feet on the floor. Settle the small authored gap (up to 0.12) at once.
+            Physics2D.SyncTransforms();
+            int count = shape.Cast(Vector2.down, groundFilter, castHits, 0.12f);
+            float drop = float.PositiveInfinity;
+            for (int i = 0; i < count; i++)
+                if (castHits[i].normal.y >= 0.6f && !(castHits[i].collider.usedByEffector && castHits[i].distance < 0.001f)) drop = Mathf.Min(drop, castHits[i].distance);
+            if (drop > 0.001f && drop < 0.12f)
+            {
+                position.y -= drop - 0.005f;
+                body.position = position;
+                transform.position = new Vector3(position.x, position.y, transform.position.z);
+            }
             airJumpAvailable = true;
+            jumpRising = false; carry = 0f;
             groundJumpUntil = double.NegativeInfinity;
             jumpRequestedUntil = double.NegativeInfinity;
+        }
+
+        // The web build steps at 240 Hz; at Unity's 50 Hz a launch loses about v·dt/2 of height to integration.
+        // Adding half the extra step's gravity puts the apex where the web build has it.
+        private float LaunchCompensation =>
+            Mathf.Abs(body.gravityScale * Physics2D.gravity.y) * Mathf.Max(0f, Time.fixedDeltaTime - 1f / 240f) * 0.5f;
+
+        // An upward push that is not a jump (a fart): releasing the jump key never cuts it short.
+        public void Launch(float upwardSpeed)
+        {
+            Vector2 velocity = body.linearVelocity;
+            velocity.y = Mathf.Max(velocity.y, upwardSpeed + LaunchCompensation);
+            body.linearVelocity = velocity;
+            writtenVy = velocity.y;
+            jumpRising = false;
+            grounded.Value = false;
+            jumpRequestedUntil = groundJumpUntil = double.NegativeInfinity;
         }
 
         public bool TryAcquireMotion(object owner)
@@ -184,7 +294,6 @@ namespace OverMyDeadBody
         {
             if (!ReferenceEquals(motionOwner, owner)) return;
             motionOwner = null;
-            previousSurfaceVelocity = Vector2.zero;
         }
     }
 }

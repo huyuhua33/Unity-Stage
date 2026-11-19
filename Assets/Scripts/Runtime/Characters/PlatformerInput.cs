@@ -11,6 +11,7 @@ namespace OverMyDeadBody
         public Vector2 Direction { get; private set; }
         public float Move => Direction.x;
         public bool SprintHeld { get; private set; }
+        public bool JumpHeld { get; private set; }
         public IObservable<Unit> JumpPressed => jumpPressed;
         public IObservable<Unit> RestartPressed => restartPressed;
         public IObservable<Unit> GodModePressed => godModePressed;
@@ -24,6 +25,26 @@ namespace OverMyDeadBody
 
         private PlayerInput playerInput;
 
+        // Autopilot (P) drives the same signals as the keyboard; while it is on, device input is ignored.
+        public bool IsOverridden { get; private set; }
+        public void SetOverride(bool value)
+        {
+            IsOverridden = value;
+            Direction = Vector2.zero; JumpHeld = SprintHeld = false;
+        }
+        public void Feed(float move, bool jumpHeld)
+        {
+            if (!IsOverridden || !isActiveAndEnabled) return;
+            Direction = new Vector2(move, 0f); JumpHeld = jumpHeld;
+        }
+        public void Press(string action)
+        {
+            if (!IsOverridden || !isActiveAndEnabled) return;
+            actionPressed.OnNext(action);
+            if (action == "Jump") jumpPressed.OnNext(Unit.Default);
+            else if (action == "Restart") restartPressed.OnNext(Unit.Default);
+        }
+
         private void Awake() => playerInput = GetComponent<PlayerInput>();
 
         private void OnEnable() => playerInput.onActionTriggered += OnActionTriggered;
@@ -33,10 +54,12 @@ namespace OverMyDeadBody
             playerInput.onActionTriggered -= OnActionTriggered;
             Direction = Vector2.zero;
             SprintHeld = false;
+            JumpHeld = false;
         }
 
         private void OnActionTriggered(InputAction.CallbackContext context)
         {
+            if (IsOverridden) return;
             if (context.performed) actionPressed.OnNext(context.action.name);
             switch (context.action.name)
             {
@@ -46,8 +69,9 @@ namespace OverMyDeadBody
                 case "Sprint":
                     SprintHeld = context.ReadValueAsButton();
                     break;
-                case "Jump" when context.performed:
-                    jumpPressed.OnNext(Unit.Default);
+                case "Jump":
+                    JumpHeld = context.ReadValueAsButton();
+                    if (context.performed) jumpPressed.OnNext(Unit.Default);
                     break;
                 case "Restart" when context.performed:
                     restartPressed.OnNext(Unit.Default);

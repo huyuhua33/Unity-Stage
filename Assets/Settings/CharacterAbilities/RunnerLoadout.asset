@@ -17,5 +17,4 @@ MonoBehaviour:
   mechanics:
   - {fileID: 11400000, guid: 960f376cc47b2dc45b72e2456ac5e418, type: 2}
   - {fileID: 11400000, guid: 8fc8766a4434a5942995d24ba8344aaf, type: 2}
-  - {fileID: 11400000, guid: 482061be3cb29d14ebd27ee53e0f02f3, type: 2}
   manageAirJump: 1

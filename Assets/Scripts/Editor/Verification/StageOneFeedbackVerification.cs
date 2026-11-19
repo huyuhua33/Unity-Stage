@@ -16,7 +16,7 @@ namespace OverMyDeadBody.Editor
         private static PlatformerMotor motor;
         private static PlatformerInput input;
         private static Rigidbody2D body;
-        private static CapsuleCollider2D capsule;
+        private static BoxCollider2D capsule;
         private static StageBreakaway carton, stair;
         private static GameObject belt, floor;
         private static StageFallingLight lamp;
@@ -55,7 +55,7 @@ namespace OverMyDeadBody.Editor
                 motor = UnityEngine.Object.FindAnyObjectByType<LevelProgressController>().GetComponent<PlatformerMotor>();
                 input = motor.GetComponent<PlatformerInput>();
                 body = motor.GetComponent<Rigidbody2D>();
-                capsule = motor.GetComponent<CapsuleCollider2D>();
+                capsule = motor.GetComponent<BoxCollider2D>();
                 var reset = Get<UnityEngine.Events.UnityEvent>(motor.GetComponent<LevelProgressController>(), "onRespawn");
                 var resetTargets = Enumerable.Range(0, reset.GetPersistentEventCount())
                     .Where(i => reset.GetPersistentMethodName(i) == "ResetObstacle")

@@ -474,7 +474,7 @@ namespace OverMyDeadBody.Editor
                         collider.usedByEffector = true;
                         var effector = go.AddComponent<PlatformEffector2D>();
                         effector.useOneWay = true;
-                        effector.surfaceArc = 180f;
+                        effector.surfaceArc = 170f; // under 180: a body moving past a side is not stopped (web: landing only)
                         break;
                     case Kind.Conveyor:
                         var belt = new SerializedObject(go.AddComponent<PlatformSurface2D>());

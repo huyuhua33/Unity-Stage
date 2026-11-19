@@ -62,7 +62,7 @@ namespace OverMyDeadBody
         {
             int direction = grade.CompareTo(previousGrade);
             previousGrade = grade;
-            // Grade controls are separate from skills; lowering a grade never casts a fart.
+            // Lowering a grade plays nothing here; K's fart arrives as its own Fart fx cue.
             if (direction > 0) PlayAction(drink, 1);
         }
 

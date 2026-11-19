@@ -10,6 +10,9 @@ namespace OverMyDeadBody.Abilities
     public sealed class CharacterAbilityController : MonoBehaviour
     {
         [SerializeField] private CharacterLoadout initialLoadout;
+        // K is a fart: it spends one bottle (one grade) and lifts the body like a flap, also mid-air (web fartHop 560 px/s).
+        [SerializeField] private string fartAction = "Sober";
+        [SerializeField, Min(0f)] private float fartHopSpeed = 8.75f;
 
         private sealed class SkillSlot
         {
@@ -332,10 +335,12 @@ namespace OverMyDeadBody.Abilities
 
             UpdateFacing();
 
+            int before = Grade;
             foreach (MechanicSlot slot in mechanicSnapshot)
             {
-                if (IsLive(slot) && slot.runtime.HandleAction(action))
-                    return true;
+                if (!IsLive(slot) || !slot.runtime.HandleAction(action)) continue;
+                if (action == fartAction && Grade < before) Fart();
+                return true;
             }
 
             foreach (SkillSlot slot in skills.Values)
@@ -345,6 +350,13 @@ namespace OverMyDeadBody.Abilities
             }
 
             return false;
+        }
+
+        private void Fart()
+        {
+            // A skill that owns the body keeps its own motion; the bottle is still spent.
+            if (!Motor.HasMotionControl) Motor.Launch(fartHopSpeed);
+            RequestFx(AbilityFxCues.Fart, Body.position, Vector2.down);
         }
 
         private void FixedUpdate() => Tick(Time.fixedDeltaTime);

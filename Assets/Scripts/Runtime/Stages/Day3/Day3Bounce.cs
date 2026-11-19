@@ -4,7 +4,7 @@ namespace OverMyDeadBody
 {
     // Sofa: landing on top throws the runner up. Heights are in units, so the result does not depend on gravity.
     [DisallowMultipleComponent]
-    public sealed class Day3Bounce : MonoBehaviour
+    public sealed class Day3Bounce : MonoBehaviour, IBounceSurface
     {
         // Prototype: at least 900 px/s, at most 1150 px/s against 2000 px/s² gravity, i.e. 202 px and 331 px high.
         [SerializeField, Min(0f), Tooltip("Lowest bounce height, in units (202 px / 64).")]
@@ -14,10 +14,15 @@ namespace OverMyDeadBody
         [SerializeField, Min(0f), Tooltip("Share of the landing speed kept, so a long drop bounces higher.")]
         private float keep = 1.2f;
 
+        public float BounceSpeed(float landingSpeed, float gravity) =>
+            Mathf.Clamp(landingSpeed * keep, Mathf.Sqrt(2f * gravity * minHeight), Mathf.Sqrt(2f * gravity * maxHeight));
+        public void OnBounced() => Day3Sfx.Play("bounce");
+
+        // The PlatformerMotor bounces itself on landing (IBounceSurface); other bodies use the collision.
         private void OnCollisionEnter2D(Collision2D collision)
         {
             Rigidbody2D rider = collision.rigidbody;
-            if (rider == null || !rider.TryGetComponent<PlatformerMotor>(out _) || !FromAbove(collision))
+            if (rider == null || rider.TryGetComponent<PlatformerMotor>(out _) || !FromAbove(collision))
                 return;
 
             float gravity = Mathf.Abs(Physics2D.gravity.y * rider.gravityScale);

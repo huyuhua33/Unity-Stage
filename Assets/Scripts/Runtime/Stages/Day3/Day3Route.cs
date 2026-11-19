@@ -59,11 +59,10 @@ namespace OverMyDeadBody
             else if (side == "left") destination.x = origin.x + Day3Room.Size.x - inset;
             else if (side == "top") destination.y = origin.y + 0.9f;
             else destination.y = origin.y + Day3Room.Size.y - 0.9f;
-            var capsule = GetComponent<CapsuleCollider2D>();
+            var shape = GetComponent<BoxCollider2D>();
             var filter = new ContactFilter2D { useTriggers = false };
             var overlaps = new Collider2D[16];
-            int count = Physics2D.OverlapCapsule(destination + capsule.offset, capsule.size - Vector2.one * 0.04f,
-                capsule.direction, 0f, filter, overlaps);
+            int count = Physics2D.OverlapBox(destination + shape.offset, shape.size - Vector2.one * 0.04f, 0f, filter, overlaps);
             // Some video cuts join rooms at different heights. Use their authored spawn in that case.
             for (int i = 0; i < count; i++)
                 if (!overlaps[i].transform.IsChildOf(transform)) { EnterRoom(id); return; }
@@ -82,6 +81,13 @@ namespace OverMyDeadBody
             CurrentRoom = room.data.id;
             progress.SetRoomCheckpoint(room.spawn, room.data.id.Replace("L", "") + "　" + room.data.roomName);
             RefreshHud();
+        }
+        // P (autopilot) replays a room from its start, as the web build does: objects back to where they began.
+        public void RestartRoomObjects()
+        {
+            GetComponent<Day3BodyController>().ResetBodies();
+            GetComponent<Abilities.CharacterAbilityController>().ResetRuntime();
+            foreach (Room room in rooms) if (room.data.id == CurrentRoom) ResetObjects(room);
         }
         public void CollectCap()
         {

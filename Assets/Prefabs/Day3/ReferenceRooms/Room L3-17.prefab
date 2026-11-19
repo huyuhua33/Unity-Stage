@@ -8013,7 +8013,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.0675}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -8023,7 +8023,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6.835, y: 0.2}
+  m_Size: {x: 6.5, y: 0.375}
   m_EdgeRadius: 0
 --- !u!114 &3727942723168267394
 MonoBehaviour:
@@ -14669,7 +14669,7 @@ Transform:
   - {fileID: 8144051110328471023}
   - {fileID: 6378045734054346999}
   - {fileID: 7106268532690042324}
-  - {fileID: 1196353570763361607}
+  - {fileID: 5976487917446331255}
   - {fileID: 1542795433114248284}
   - {fileID: 4152114695829273256}
   - {fileID: 402981879370202518}
@@ -16053,7 +16053,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cfcbe6d7d2bd3ff45878d582356c604f, type: 3}
---- !u!4 &1196353570763361607 stripped
+--- !u!4 &5976487917446331255 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4785792737390868017, guid: cfcbe6d7d2bd3ff45878d582356c604f, type: 3}
   m_PrefabInstance: {fileID: 1196353570763361606}

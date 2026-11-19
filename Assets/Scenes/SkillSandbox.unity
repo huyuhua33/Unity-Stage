@@ -315,22 +315,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2193595141079526316, guid: ed0d963661ee1b748ae4d5bd3d05a501, type: 3}
-      propertyPath: m_GravityScale
-      value: 3.185525
-      objectReference: {fileID: 0}
-    - target: {fileID: 4627854525026792552, guid: ed0d963661ee1b748ae4d5bd3d05a501, type: 3}
-      propertyPath: moveSpeed
-      value: 5.78125
-      objectReference: {fileID: 0}
-    - target: {fileID: 4627854525026792552, guid: ed0d963661ee1b748ae4d5bd3d05a501, type: 3}
-      propertyPath: acceleration
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 4627854525026792552, guid: ed0d963661ee1b748ae4d5bd3d05a501, type: 3}
-      propertyPath: groundJumpSpeed
-      value: 10.3125
-      objectReference: {fileID: 0}
     - target: {fileID: 5540421738386967199, guid: ed0d963661ee1b748ae4d5bd3d05a501, type: 3}
       propertyPath: m_LocalPosition.x
       value: -8

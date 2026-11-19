@@ -63,8 +63,8 @@ namespace OverMyDeadBody.Editor
             var runner = Asset<CharacterLoadout>("RunnerLoadout", so =>
             {
                 References(so.FindProperty("skills"), shadow);
-                // Preserve the existing Runner's second jump; designers can revoke it at runtime.
-                References(so.FindProperty("mechanics"), grade, delay, airJump);
+                // No free second jump: K's fart (one bottle) is the only lift in the air, as in the web build.
+                References(so.FindProperty("mechanics"), grade, delay);
             });
             Material particles = FxMaterial("AbilityParticles", 1f);
             Material ribbons = FxMaterial("AbilityRibbons", 0f);
@@ -204,12 +204,7 @@ namespace OverMyDeadBody.Editor
                 var controllerSo = new SerializedObject(character);
                 controllerSo.FindProperty("initialLoadout").objectReferenceValue = loadout;
                 controllerSo.ApplyModifiedPropertiesWithoutUndo();
-                var motorSo = new SerializedObject(runner.GetComponent<PlatformerMotor>());
-                motorSo.FindProperty("moveSpeed").floatValue = 370f / 64f;
-                motorSo.FindProperty("acceleration").floatValue = 3200f / 64f;
-                motorSo.FindProperty("groundJumpSpeed").floatValue = 660f / 64f;
-                motorSo.ApplyModifiedPropertiesWithoutUndo();
-                runner.GetComponent<Rigidbody2D>().gravityScale = (2000f / 64f) / Mathf.Abs(Physics2D.gravity.y);
+                // Movement and jump tuning come from Runner.prefab (web values), shared by every day.
                 var spawn = new GameObject("Spawn").transform;
                 spawn.position = runner.transform.position;
                 var crate = Block("Breakable Crate", new Vector2(0f, 0.7f), new Vector2(1f, 1.4f), new Color(0.67f, 0.42f, 0.25f));

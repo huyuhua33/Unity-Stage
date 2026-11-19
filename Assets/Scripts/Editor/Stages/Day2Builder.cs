@@ -167,9 +167,13 @@ namespace OverMyDeadBody.Editor
             var loadout = AssetDatabase.LoadAssetAtPath<CharacterLoadout>(loadoutPath);
             var settings = new SerializedObject(loadout);
             var mechanics = settings.FindProperty("mechanics");
-            for (int i = 0; i < mechanics.arraySize; i++)
-                if (mechanics.GetArrayElementAtIndex(i).objectReferenceValue is DrunkGradeMechanicDefinition)
-                    mechanics.GetArrayElementAtIndex(i).objectReferenceValue = grade;
+            for (int i = mechanics.arraySize - 1; i >= 0; i--)
+            {
+                var item = mechanics.GetArrayElementAtIndex(i);
+                if (item.objectReferenceValue is DrunkGradeMechanicDefinition) item.objectReferenceValue = grade;
+                // No free second jump: K's fart (one bottle) is the only lift in the air.
+                else if (item.objectReferenceValue is AirJumpMechanicDefinition) mechanics.DeleteArrayElementAtIndex(i);
+            }
             settings.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(loadout);
             return loadout;
@@ -218,7 +222,7 @@ namespace OverMyDeadBody.Editor
         {
             var effector = root.AddComponent<PlatformEffector2D>();
             effector.useOneWay = true;
-            effector.surfaceArc = 180f;
+            effector.surfaceArc = 170f; // under 180: a body moving past a side is not stopped (web: landing only)
             var box = root.AddComponent<BoxCollider2D>();
             box.size = new Vector2(Mathf.Max(width - 0.03f, 0.1f), 0.14f);
             box.offset = new Vector2(width * 0.5f, top - 0.07f);
