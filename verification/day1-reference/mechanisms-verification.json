@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "startFrame": 45492,
+  "endFrame": 49139,
+  "checks": [
+    "The first-level loadout still accepts drinking.",
+    "The three-second world delay preserves the illustrated ground.",
+    "The repositioned glass still triggers its actual injury animation.",
+    "Glass death respawns and clears drunkenness.",
+    "Paired carton artwork still collapses after a real landing.",
+    "Carton reset restores the complete paired support.",
+    "The relocated moving platform continues its horizontal route.",
+    "The moving platform stays below the middle-stair collision lane.",
+    "The relocated moving platform carries the real player without sliding off.",
+    "The aligned tube still warns, falls and shatters near the player.",
+    "The stairwell checkpoint respawns the capsule safely clear of the chair and glass."
+  ],
+  "error": null,
+  "scope": "Real player physics with programmatic movement/jump events; repositioning between sections. Desktop keyboard focus and a continuous unassisted full-level run are not covered."
+}
