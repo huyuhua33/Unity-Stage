@@ -18,6 +18,8 @@ namespace OverMyDeadBody
         private float airOverspeedDecel = 7.8125f;
         [SerializeField, Tooltip("Web: standing with no input multiplies speed by 0.001 per second.")]
         private bool groundFriction = true;
+        [SerializeField, Min(0f), Tooltip("Web slick 420 px/s²: on spilt booze a held direction speeds him up this fast; nothing else changes his speed.")]
+        private float slickAcceleration = 6.5625f;
 
         [Header("Jump")]
         [SerializeField, Min(0f)] private float groundJumpSpeed = 10.3125f; // web 660 px/s; Rigidbody2D gravityScale 3.185525 = 2000 px/s²
@@ -143,14 +145,16 @@ namespace OverMyDeadBody
             if (isGrounded) carry = surfaceVelocity.x;
             float push = carry, vx = velocity.x;
             float top = moveSpeed + (push != 0f && Mathf.Sign(push) == dir ? Mathf.Abs(push) : 0f);
+            bool slick = isGrounded && OnSlick();
             if (!isGrounded && dir != 0f && Mathf.Sign(vx) == dir && Mathf.Abs(vx) > top)
                 vx -= dir * Mathf.Min(Mathf.Abs(vx) - top, airOverspeedDecel * dt);
+            else if (slick) { if (dir != 0f && dir * vx >= 0f) vx = Mathf.MoveTowards(vx, dir * moveSpeed, slickAcceleration * dt); }
             else
             {
                 float accel = isGrounded ? acceleration : airAcceleration * (move != 0f || push != 0f ? 1f : airDrag);
                 vx = Mathf.MoveTowards(vx, move * moveSpeed + push, accel * dt);
             }
-            if (isGrounded && groundFriction && move == 0f && push == 0f) vx *= Mathf.Pow(0.001f, dt);
+            if (isGrounded && groundFriction && move == 0f && push == 0f && !slick) vx *= Mathf.Pow(0.001f, dt);
             velocity.x = vx;
             if (isGrounded && surfaceVelocity.y != 0f)
                 velocity.y = surfaceVelocity.y;
@@ -190,6 +194,13 @@ namespace OverMyDeadBody
             grounded.Value = isGrounded;
             if (jumpedThisStep) jumped.OnNext(Unit.Default);
             if (airJumpedThisStep) airJumped.OnNext(Unit.Default);
+        }
+
+        // Web: spilt booze counts when it is the tile under the middle of the feet.
+        private bool OnSlick()
+        {
+            Collider2D under = Physics2D.OverlapPoint(new Vector2(body.position.x, shape.bounds.min.y - 0.05f), groundLayers);
+            return under != null && under.GetComponent<SlickSurface2D>() != null;
         }
 
         // Web: any sofa under the feet throws him: the full width of the feet (the box's rounded corners included).

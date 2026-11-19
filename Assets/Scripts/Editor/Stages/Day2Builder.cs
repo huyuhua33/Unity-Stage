@@ -166,6 +166,7 @@ namespace OverMyDeadBody.Editor
             Set(grade, "maximumGrade", 2);
             var loadout = AssetDatabase.LoadAssetAtPath<CharacterLoadout>(loadoutPath);
             var settings = new SerializedObject(loadout);
+            settings.FindProperty("skills").arraySize = 0; // web day 2: K (fart) only, J does nothing
             var mechanics = settings.FindProperty("mechanics");
             for (int i = mechanics.arraySize - 1; i >= 0; i--)
             {

@@ -26,7 +26,8 @@ namespace OverMyDeadBody
             progress = GetComponent<LevelProgressController>();
             motor = GetComponent<PlatformerMotor>();
         }
-        private void Start() => SetCurrent(rooms[0]);
+        private int totalCaps;
+        private void Start() { foreach (Room room in rooms) totalCaps += room.data.GetComponentsInChildren<Day3Collectible>(true).Length; SetCurrent(rooms[0]); }
         public void EnterRoom(string id)
         {
             if (Time.time < transitionUntil) return;
@@ -117,10 +118,12 @@ namespace OverMyDeadBody
             foreach (var patrol in room.data.GetComponentsInChildren<Day3Patrol>(true)) patrol.ResetPatrol();
             foreach (var faller in room.data.GetComponentsInChildren<Day3Faller>(true)) faller.ResetFaller();
             foreach (var cap in room.data.GetComponentsInChildren<Day3Collectible>(true)) cap.ResetPending();
+            foreach (var shutter in room.data.GetComponentsInChildren<Day3Shutter>(true)) shutter.ResetShutter();
+            foreach (var circuit in room.data.GetComponentsInChildren<Day3Circuit>(true)) circuit.ResetCircuit();
         }
         private void RefreshHud()
         {
-            if (collectibles != null) collectibles.text = $"◇ {Caps} / 15     重試 {Deaths}";
+            if (collectibles != null) collectibles.text = $"◇ {Caps} / {totalCaps}     重試 {Deaths}";
         }
     }
 }

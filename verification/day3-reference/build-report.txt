@@ -1,1 +1,1 @@
-Day3 reference built: 20 rooms, 40 bottle anchors, 15 collectibles. All visual sources already existed in Assets.
+Day3 reference built: 20 rooms, 41 bottle anchors, 15 collectibles. All visual sources already existed in Assets.

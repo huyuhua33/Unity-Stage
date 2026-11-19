@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.Day3BodySkillDefinition
   id: day3-body
   displayName: "\u7559\u8EAB\u9AD4\uFF0F\u6536\u56DE"
-  inputAction: LeaveBody
+  inputAction: Shadow
   oncePerAirborne: 0

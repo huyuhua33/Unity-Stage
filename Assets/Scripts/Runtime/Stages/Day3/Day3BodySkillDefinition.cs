@@ -9,7 +9,7 @@ namespace OverMyDeadBody.Abilities
         {
             var body = context.Character.GetComponent<Day3BodyController>();
             bool ready = body != null && (context.Grade > 0 ? body.HasAnchor : body.BodyCount > 0);
-            reason = ready ? null : "先碰到酒瓶；清醒時 B 可收回最後一具身體。";
+            reason = ready ? null : "先碰到酒瓶；清醒時 J 可收回最後一具身體。";
             return ready;
         }
         public override SkillExecution CreateExecution(SkillContext context) => new Runtime(context);

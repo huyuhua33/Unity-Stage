@@ -3,6 +3,8 @@ using UnityEngine;
 
 namespace OverMyDeadBody
 {
+    // Web sensors: a sensor holds while the character, a body or a live chair/guard is in it, and works the doors of its
+    // own group (a room's "groups"; unlisted cells are group 0). A group's doors wait while the character stands in one.
     [DisallowMultipleComponent]
     public sealed class Day3Circuit : MonoBehaviour
     {
@@ -10,41 +12,64 @@ namespace OverMyDeadBody
         {
             public GameObject content;
             public bool bridge;
+            public int group;
         }
-        [SerializeField] private BoxCollider2D[] sensors = Array.Empty<BoxCollider2D>();
+        [Serializable] public struct Sensor
+        {
+            public BoxCollider2D field;
+            public int group;
+        }
+        [SerializeField] private Sensor[] sensors = Array.Empty<Sensor>();
         [SerializeField] private Gate[] gates = Array.Empty<Gate>();
         private readonly Collider2D[] hits = new Collider2D[32];
-        private ContactFilter2D filter;
+        private ContactFilter2D filter, senseFilter;
+        private bool[] sensedBy = new bool[0];
         public bool Sensed { get; private set; }
-        private void Awake() => filter.useTriggers = false;
+        private void Awake() { filter.useTriggers = false; senseFilter.useTriggers = true; } // chairs and guards are triggers
+        private void OnEnable() => ResetCircuit();
+        public void ResetCircuit()
+        {
+            int groups = 1;
+            foreach (Sensor s in sensors) groups = Mathf.Max(groups, s.group + 1);
+            foreach (Gate g in gates) groups = Mathf.Max(groups, g.group + 1);
+            sensedBy = new bool[groups];
+            foreach (Gate g in gates) if (g.content != null) g.content.SetActive(!g.bridge);
+            Sensed = false;
+        }
         private void FixedUpdate()
         {
-            bool sensed = false;
-            foreach (BoxCollider2D sensor in sensors)
+            for (int group = 0; group < sensedBy.Length; group++)
             {
-                int count = Physics2D.OverlapBox(sensor.bounds.center, sensor.bounds.size, 0f, filter, hits);
-                for (int i = 0; i < count; i++)
-                    if (hits[i] != null && (hits[i].GetComponentInParent<PlatformerMotor>() != null ||
-                        hits[i].GetComponent<Day3BodyPlank>() != null || hits[i].GetComponentInParent<ShuttlePlatform2D>() != null)) sensed = true;
+                bool sensed = false, any = false;
+                foreach (Sensor sensor in sensors)
+                {
+                    if (sensor.group != group || sensor.field == null) continue;
+                    any = true;
+                    int count = Physics2D.OverlapBox(sensor.field.bounds.center, sensor.field.bounds.size, 0f, senseFilter, hits);
+                    for (int i = 0; i < count; i++)
+                        if (hits[i] != null && (hits[i].GetComponentInParent<PlatformerMotor>() != null || hits[i].GetComponent<Day3BodyPlank>() != null ||
+                            (hits[i].GetComponentInParent<Day3Patrol>() is Day3Patrol p && p.isActiveAndEnabled))) sensed = true;
+                }
+                if (!any || sensed == sensedBy[group]) continue;
+                bool blocked = false;
+                foreach (Gate gate in gates)
+                    if (gate.group == group && gate.content != null && (sensed == gate.bridge) && !gate.content.activeSelf && Occupied(gate.content)) blocked = true;
+                if (blocked) continue;
+                foreach (Gate gate in gates)
+                    if (gate.group == group && gate.content != null) gate.content.SetActive(sensed == gate.bridge);
+                sensedBy[group] = sensed;
             }
-            Sensed = sensed;
-            foreach (Gate gate in gates)
-            {
-                if (gate.content == null) continue;
-                bool desired = sensed == gate.bridge;
-                if (desired && !gate.content.activeSelf && Occupied(gate.content)) continue;
-                gate.content.SetActive(desired);
-            }
+            bool all = false; foreach (bool s in sensedBy) all |= s; Sensed = all;
         }
+        // Web: only the character holds a door open (bodies and chairs do not).
         private bool Occupied(GameObject content)
         {
             foreach (BoxCollider2D box in content.GetComponentsInChildren<BoxCollider2D>(true))
             {
                 Vector2 size = Vector2.Scale(box.size, box.transform.lossyScale) - Vector2.one * 0.02f;
                 int count = Physics2D.OverlapBox(box.transform.TransformPoint(box.offset), size, 0f, filter, hits);
-                if (count == hits.Length) return true;
                 for (int i = 0; i < count; i++)
-                    if (!hits[i].transform.IsChildOf(content.transform) && hits[i].attachedRigidbody != null) return true;
+                    if (!hits[i].transform.IsChildOf(content.transform) && hits[i].GetComponentInParent<PlatformerMotor>() != null) return true;
             }
             return false;
         }

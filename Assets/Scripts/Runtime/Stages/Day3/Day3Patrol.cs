@@ -28,7 +28,7 @@ namespace OverMyDeadBody
             // Web rule: turn when the leading edge after this step would enter a wall, leave the floor, or meet a body.
             float edge = position.x + direction * (HalfWidth + speed * step);
             Vector2 ahead = new Vector2(position.x + direction * (HalfWidth - 0.01f), position.y + 0.16f);
-            if (Physics2D.Raycast(ahead, Vector2.right * direction, filter, hits, speed * step + 0.01f) > 0 || BodyAhead(position, edge)) direction = -direction;
+            if (Wall(Physics2D.Raycast(ahead, Vector2.right * direction, filter, hits, speed * step + 0.01f)) || BodyAhead(position, edge)) direction = -direction;
             float groundDistance = float.PositiveInfinity;
             int count = Physics2D.Raycast(position + Vector2.up * 0.05f, Vector2.down, filter, hits, 0.3f);
             for (int i = 0; i < count; i++)
@@ -48,6 +48,12 @@ namespace OverMyDeadBody
                 visual.localScale = scale;
             }
             if (position.y < home.y - 12f) gameObject.SetActive(false);
+        }
+        // Web: a shutter is only a wall for the character.
+        private bool Wall(int count)
+        {
+            for (int i = 0; i < count; i++) if (!(hits[i].collider.GetComponentInParent<Day3Shutter>() is Day3Shutter z && z.Slab == hits[i].collider)) return true;
+            return false;
         }
         // Web bodyAhead: a body (84 px wide) blocks from its top down to 62 px below it.
         private bool BodyAhead(Vector2 position, float edge)

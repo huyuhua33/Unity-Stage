@@ -125,15 +125,15 @@ namespace OverMyDeadBody.Editor
             Set(loop, "id", "day3-bottle-loop"); Set(loop, "exclusiveChannel", "grade");
             var skill = Asset<Day3BodySkillDefinition>("LeaveBody");
             Set(skill, "id", "day3-body"); Set(skill, "displayName", "留身體／收回");
-            Set(skill, "inputAction", "LeaveBody"); Set(skill, "oncePerAirborne", false);
+            Set(skill, "inputAction", "Shadow"); // J, as in the web build (K is the fart) Set(skill, "oncePerAirborne", false);
             WebAbilityInstaller.InstallInputActions();
             var sharedSkill = AssetDatabase.LoadAssetAtPath<SequenceSkillDefinition>(WebAbilityInstaller.Root + "/DrunkShadow.asset");
             if (sharedSkill == null) throw new InvalidOperationException("Install the shared character skills before building Day3.");
             var loadout = Asset<CharacterLoadout>("Day3Loadout");
             var so = new SerializedObject(loadout);
-            var skills = so.FindProperty("skills"); skills.arraySize = 2;
-            skills.GetArrayElementAtIndex(0).objectReferenceValue = sharedSkill;
-            skills.GetArrayElementAtIndex(1).objectReferenceValue = skill;
+            // Web day 3: J leaves the body and K farts; the shared drunk-shadow chain is not part of this day.
+            var skills = so.FindProperty("skills"); skills.arraySize = 1;
+            skills.GetArrayElementAtIndex(0).objectReferenceValue = skill;
             var mechanics = so.FindProperty("mechanics"); mechanics.arraySize = 1; mechanics.GetArrayElementAtIndex(0).objectReferenceValue = loop;
             so.FindProperty("manageAirJump").boolValue = true;
             so.ApplyModifiedPropertiesWithoutUndo();
@@ -191,7 +191,7 @@ namespace OverMyDeadBody.Editor
             {
                 Rectangle(root.transform, "Backdrop", new Vector2(10f, 5.625f), Day3Room.Size, new Color(0.145f, 0.165f, 0.2f), -100);
             }
-            var sensors = new List<BoxCollider2D>(); var gates = new List<Day3Circuit.Gate>();
+            var sensors = new List<Day3Circuit.Sensor>(); var gates = new List<Day3Circuit.Gate>();
             bool hasSpawn = false;
             for (int r = 0; r < 18; r++)
             for (int x = 0; x < 32;)
@@ -201,8 +201,9 @@ namespace OverMyDeadBody.Editor
                 if (sober == drunk)
                 {
                     int width = 1;
-                    if ("#=<>S^gGFf".Contains(sober))
-                        while (x + width < 32 && rows[r][x + width] == sober && Overlay(sober, overlay, r, x + width) == sober) width++;
+                    if ("#=<>S^gGFf~".Contains(sober))
+                        while (x + width < 32 && rows[r][x + width] == sober && Overlay(sober, overlay, r, x + width) == sober &&
+                            (int?)definition["groups"]?[$"{x + width},{r}"] == (int?)definition["groups"]?[$"{x},{r}"]) width++;
                     Place(data.staticLayers.transform, sober, x, r, width, painted, rows, definition, sensors, gates);
                     x += width;
                 }
@@ -226,12 +227,17 @@ namespace OverMyDeadBody.Editor
             {
                 var circuit = root.AddComponent<Day3Circuit>(); var so = new SerializedObject(circuit);
                 var array = so.FindProperty("sensors"); array.arraySize = sensors.Count;
-                for (int i = 0; i < sensors.Count; i++) array.GetArrayElementAtIndex(i).objectReferenceValue = sensors[i];
+                for (int i = 0; i < sensors.Count; i++)
+                {
+                    array.GetArrayElementAtIndex(i).FindPropertyRelative("field").objectReferenceValue = sensors[i].field;
+                    array.GetArrayElementAtIndex(i).FindPropertyRelative("group").intValue = sensors[i].group;
+                }
                 array = so.FindProperty("gates"); array.arraySize = gates.Count;
                 for (int i = 0; i < gates.Count; i++)
                 {
                     array.GetArrayElementAtIndex(i).FindPropertyRelative("content").objectReferenceValue = gates[i].content;
                     array.GetArrayElementAtIndex(i).FindPropertyRelative("bridge").boolValue = gates[i].bridge;
+                    array.GetArrayElementAtIndex(i).FindPropertyRelative("group").intValue = gates[i].group;
                 }
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
@@ -253,7 +259,7 @@ namespace OverMyDeadBody.Editor
             return root;
         }
         private static char Overlay(char sober, string[] overlay, int r, int x) => overlay == null || overlay[r][x] == '.' ? sober : overlay[r][x] == '_' ? '.' : overlay[r][x];
-        private static void PlaceVariant(Transform parent, char c, int x, int r, bool drunk, bool painted, string[] rows, JObject definition, List<BoxCollider2D> sensors, List<Day3Circuit.Gate> gates)
+        private static void PlaceVariant(Transform parent, char c, int x, int r, bool drunk, bool painted, string[] rows, JObject definition, List<Day3Circuit.Sensor> sensors, List<Day3Circuit.Gate> gates)
         {
             if (c == '.') return;
             var observer = Child(parent, $"{(drunk ? "Drunk" : "Sober")} {c} ({x},{r})");
@@ -263,27 +269,31 @@ namespace OverMyDeadBody.Editor
             Set(state, "content", content); Set(state, "minimumGrade", drunk ? 1 : 0); Set(state, "maximumGrade", drunk ? 1 : 0);
             content.SetActive(!drunk);
         }
-        private static void Place(Transform parent, char c, int x, int r, int width, bool painted, string[] rows, JObject definition, List<BoxCollider2D> sensors, List<Day3Circuit.Gate> gates)
+        private static void Place(Transform parent, char c, int x, int r, int width, bool painted, string[] rows, JObject definition, List<Day3Circuit.Sensor> sensors, List<Day3Circuit.Gate> gates)
         {
             if (c == '.' || c == 'P') return;
             Vector2 bottom = new Vector2((x + width * 0.5f) * T, (17 - r) * T);
             Vector2 center = bottom + Vector2.up * T * 0.5f;
             string name = $"{c} ({x},{r})";
-            if ("#=<>SgG".Contains(c))
+            // Web "groups": { "x,y": n } pairs sensors with doors; anything unlisted is group 0.
+            int group = (int?)definition["groups"]?[$"{x},{r}"] ?? 0;
+            if ("#=<>SgG~Z".Contains(c))
             {
                 bool oneWay = c == '='; bool gate = c == 'G' || c == 'g';
                 var go = Child(parent, name); go.transform.localPosition = oneWay ? bottom + Vector2.up * T * 0.9f : center;
                 var box = go.AddComponent<BoxCollider2D>(); box.size = new Vector2(width * T, oneWay ? T * 0.12f : T);
                 if (oneWay) { box.usedByEffector = true; go.AddComponent<PlatformEffector2D>().useOneWay = true; }
-                Color color = c == 'G' || c == 'g' ? new Color(0.3f, 0.82f, 0.75f) : c == 'S' ? new Color(0.66f, 0.38f, 0.73f) : c == '>' || c == '<' ? new Color(0.37f, 0.48f, 0.61f) : c == '=' ? new Color(0.75f, 0.8f, 0.88f) : new Color(0.44f, 0.47f, 0.52f);
-                if (!painted || gate) Rectangle(go.transform, "Surface", Vector2.zero, box.size - Vector2.one * 0.014f, color, 0);
+                Color color = c == '~' ? new Color(0.91f, 0.66f, 0.23f) : c == 'Z' ? new Color(0.29f, 0.32f, 0.38f) : c == 'G' || c == 'g' ? new Color(0.3f, 0.82f, 0.75f) : c == 'S' ? new Color(0.66f, 0.38f, 0.73f) : c == '>' || c == '<' ? new Color(0.37f, 0.48f, 0.61f) : c == '=' ? new Color(0.75f, 0.8f, 0.88f) : new Color(0.44f, 0.47f, 0.52f);
+                if (!painted || gate || c == '~' || c == 'Z') Rectangle(go.transform, "Surface", Vector2.zero, box.size - Vector2.one * 0.014f, color, 0);
                 if (c == '>' || c == '<')
                 {
                     var surface = go.AddComponent<PlatformSurface2D>(); Set(surface, "beltSpeed", c == '>' ? 2.8125f : -2.8125f);
                     if (!painted) Rectangle(go.transform, "Belt", new Vector2(0f, T * 0.44f), new Vector2(width * T, 0.045f), new Color(0.65f, 0.76f, 0.88f), 1);
                 }
                 if (c == 'S') go.AddComponent<Day3Bounce>();
-                if (gate) gates.Add(new Day3Circuit.Gate { content = go, bridge = c == 'g' });
+                if (c == '~') go.AddComponent<SlickSurface2D>();
+                if (c == 'Z') BuildShutter(go.transform, rows, x, r, definition);
+                if (gate) gates.Add(new Day3Circuit.Gate { content = go, bridge = c == 'g', group = group });
                 return;
             }
             if (c == '^' || c == 'F' || c == 'f')
@@ -314,7 +324,7 @@ namespace OverMyDeadBody.Editor
                 var go = Child(parent, "Sensor " + name); go.transform.localPosition = center;
                 var box = go.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = Vector2.one * T;
                 Rectangle(go.transform, "Sensor Field", Vector2.zero, Vector2.one * T, new Color(0.25f, 0.83f, 0.75f, 0.28f), 3);
-                sensors.Add(box); return;
+                sensors.Add(new Day3Circuit.Sensor { field = box, group = group }); return;
             }
             if (c == 'V')
             {
@@ -368,9 +378,26 @@ namespace OverMyDeadBody.Editor
             }
             throw new InvalidDataException($"Unsupported Day3 tile '{c}' in {definition["id"]}.");
         }
+        // Web shutter: steel 6 px in from each side, hanging from the housing to the first solid tile below.
+        private static void BuildShutter(Transform housing, string[] rows, int x, int r, JObject definition)
+        {
+            int below = r + 1; while (below < 18 && Solid.IndexOf(rows[below][x]) < 0) below++;
+            var go = Child(housing, "Shutter"); go.transform.localPosition = Vector3.down * T * 0.5f;
+            var slab = go.AddComponent<BoxCollider2D>(); slab.size = new Vector2(T - 12f / 64f, 0.01f);
+            var steel = Rectangle(go.transform, "Steel", Vector2.zero, slab.size, new Color(0.6f, 0.64f, 0.7f), 6);
+            Rectangle(housing, "Lip", new Vector2(0f, -T * 0.5f + 4f / 64f), new Vector2(T - 6f / 64f, 8f / 64f), new Color(0.6f, 0.64f, 0.7f), 1);
+            var light = Rectangle(housing, "Warning Light", new Vector2(0f, T * 0.15f), Vector2.one * 0.12f, new Color(0.55f, 0.6f, 0.68f), 2);
+            var shutter = housing.gameObject.AddComponent<Day3Shutter>();
+            var config = definition["shutter"] as JObject;
+            Set(shutter, "open", (float?)config?["open"] ?? 1.4f); Set(shutter, "shut", (float?)config?["shut"] ?? 0.9f);
+            Set(shutter, "offset", (float?)config?["offsets"]?[$"{x},{r}"] ?? 0f);
+            Set(shutter, "reach", (below - r - 1) * T);
+            Set(shutter, "slab", slab); Set(shutter, "steel", steel); Set(shutter, "warnLight", light);
+        }
+        private const string Solid = "#BC<>SGV~Z";
         private static void ConfigureCart(ShuttlePlatform2D shuttle, string[] rows, int x, int r, float speed)
         {
-            bool Free(int column) => column >= 0 && column < 32 && "#CG".IndexOf(rows[r][column]) < 0;
+            bool Free(int column) => column >= 0 && column < 32 && Solid.IndexOf(rows[r][column]) < 0;
             int left = x, right = x;
             while (Free(left - 1)) left--; while (Free(right + 1)) right++;
             Set(shuttle, "speed", speed);

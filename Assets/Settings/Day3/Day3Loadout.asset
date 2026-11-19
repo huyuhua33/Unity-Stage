@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: Day3Loadout
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.CharacterLoadout
   skills:
-  - {fileID: 11400000, guid: edc71448e9ae1ac40bccdcc9aeabae0d, type: 2}
   - {fileID: 11400000, guid: 39fc5e59a462504418a78c68165e99c1, type: 2}
   mechanics:
   - {fileID: 11400000, guid: 04192c59ac9930f4cbea34ff87183a95, type: 2}
