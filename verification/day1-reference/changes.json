@@ -1,0 +1,19 @@
+{
+  "scene": "Assets/Scenes/Day1.unity",
+  "reference": "Assets/Import/第一關/第一關.png",
+  "pixelsPerUnit": 64,
+  "groundTop": 0.625,
+  "cartonGroups": 5,
+  "movingPlatformTravel": 4.5,
+  "mechanismsPreserved": [
+    "contact tunnel reveal",
+    "carton crumble",
+    "breakaway vent and stair",
+    "falling lights",
+    "conveyor animation",
+    "rolling chair",
+    "checkpoints",
+    "narrative",
+    "elevator scene transition"
+  ]
+}
