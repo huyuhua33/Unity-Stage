@@ -1,0 +1,42 @@
+{
+  "project": "D:\\Workspace\\Unity Stage",
+  "passed": true,
+  "scriptFilesChecked": 119,
+  "assetMetaFilesChecked": 1810,
+  "serializedAssetsChecked": 254,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "shared-to-stage-dependency",
+      "file": "Assets/Scripts/Runtime/Flow/Autopilot.cs",
+      "message": "Shared code names stage implementation Day3Patrol; consider a contract or document this decision."
+    },
+    {
+      "code": "shared-to-stage-dependency",
+      "file": "Assets/Scripts/Runtime/Flow/Autopilot.cs",
+      "message": "Shared code names stage implementation Day3Route; consider a contract or document this decision."
+    },
+    {
+      "code": "unresolved-script-reference",
+      "file": "Assets/TextMesh Pro/Examples & Extras/Scenes/28 - HDRP Shader Example.unity",
+      "message": "GUID 7a68c43fe1f2a47cfa234b5eeaa98012 was not resolved in Assets/Packages/PackageCache; resolve dependencies and inspect in Unity."
+    },
+    {
+      "code": "unresolved-script-reference",
+      "file": "Assets/TextMesh Pro/Examples & Extras/Scenes/28 - HDRP Shader Example.unity",
+      "message": "GUID 23c1ce4fb46143f46bc5cb5224c934f6 was not resolved in Assets/Packages/PackageCache; resolve dependencies and inspect in Unity."
+    },
+    {
+      "code": "unresolved-script-reference",
+      "file": "Assets/TextMesh Pro/Examples & Extras/Scenes/28 - HDRP Shader Example/Sky and Fog Volume Profile.asset",
+      "message": "GUID 0d7593b3a9277ac4696b20006c21dde2 was not resolved in Assets/Packages/PackageCache; resolve dependencies and inspect in Unity."
+    }
+  ],
+  "knownDependencyExceptions": [
+    {
+      "file": "Assets/Scripts/Runtime/World/Pickups/Day3Bottle.cs",
+      "dependency": "Day3Sfx"
+    }
+  ],
+  "limitations": "Static structural checks only; compilation and relevant behavior checks remain required."
+}

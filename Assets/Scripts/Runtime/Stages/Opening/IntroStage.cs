@@ -13,43 +13,57 @@ namespace OverMyDeadBody
     public class IntroStage : MonoBehaviour
     {
         public enum Phase { Intro, Title, Play, Complete }
-        public Image background, dialogueFrame, arrow, title, prompt, actor, fade, topBar, bottomBar;
+        public Image background, title, prompt, actor, fade, topBar, bottomBar;
         public ResponsiveBlinkFrame blinkFrame;
-        public Text dialogue, help;
+        public Text help;
         public Sprite[] shots, runFrames;
         public UnityEvent onTitle = new UnityEvent(), onGameplay = new UnityEvent(), onExit = new UnityEvent();
-        public bool autoplay = true, keyboardControl = true;
+        public bool keyboardControl = true;
         [SerializeField, Tooltip("Use the local runner demo after the title. Disable when On Gameplay loads a separate scene.")]
         private bool showGameplayPreview = true;
         [SerializeField] private NarrativeSequence openingDialogue;
+        [SerializeField] private NarrativeSequence previewDialogue;
+        [SerializeField] private NarrativePlayer narrativePlayer;
         public float walkSpeed = 350, jumpSpeed = 650, gravity = 1800;
         public float leftBound = -820, rightBound = 820, groundY = -200;
         public Phase CurrentPhase => phase.Value;
 
-        // Intro timeline (seconds). Shot and dialogue line change together.
-        const float ShotTwoAt = 2.7f, ShotThreeAt = 4.8f, FinalLineAt = 6.8f, BlinkDelay = 2f, AutoTitleAt = 11.3f, BlinkEndsAt = 8.75f;
-        const float CharsPerSecond = 22f, RunFramesPerSecond = 12f, TitleFramesPerSecond = 24f, TitleInputDelay = .2f;
+        const float OpeningZoomDuration = 2.7f, BlinkStartsAt = 6f, BlinkEndsAt = 8.75f;
+        const float RunFramesPerSecond = 12f, TitleFramesPerSecond = 24f, TitleInputDelay = .2f;
         const float ActorTitleScale = .6f, ActorTitleZoom = 1.25f, ActorPlayScale = .30f;
-        const string IntroHelp = "Enter / click: continue    Esc: skip intro    R: replay";
+        const string IntroHelp = "Enter / Space / click / gamepad A: continue    Esc / gamepad B: skip intro    R: replay";
         const string TitleHelp = "Press any key or click to begin";
         const string PlayHelp = "A / D or arrows: move    Space / W: jump    E at right edge: exit    R: replay";
         const string ExitHelp = "E / Enter / click: leave office";
         const string CompleteHelp = "Stage complete — connect On Exit to your scene flow. R: replay";
-        const string WakeLine = "我怎麼睡著了？　要快點回家才行。";
-        static readonly string[] Lines = { "連假前的最後一晚⋯⋯", "真想快點回家睡覺。", "送出資料就能回家了，我一定要喝一杯慶祝", "咦？奇怪⋯⋯" };
         public NarrativeSequence OpeningDialogue => openingDialogue;
+        public NarrativePlayer DialoguePlayer => narrativePlayer;
 
         readonly ReactiveProperty<Phase> phase = new ReactiveProperty<Phase>(Phase.Intro);
         readonly ReactiveProperty<bool> nearExit = new ReactiveProperty<bool>();
         readonly List<Tween> phaseTweens = new List<Tween>();
-        Sequence intro;
-        Tween typing, breathing;
+        Tween framing, breathing;
         float clock, phaseStartedAt, x, y, velocity, externalMove;
-        int shownShot = -1, shownLine = -1;
-        bool externalJump, externalAdvance, running;
+        int shownShot = -1;
+        bool externalJump, externalAdvance, running, stoppingDialogue, started;
+        NarrativeInput narrativeInput;
         private Abilities.CharacterAudioFx audioFx;
 
-        void Awake() => audioFx = GetComponent<Abilities.CharacterAudioFx>();
+        void Awake()
+        {
+            audioFx = GetComponent<Abilities.CharacterAudioFx>();
+            if (narrativePlayer != null) narrativeInput = narrativePlayer.GetComponent<NarrativeInput>();
+        }
+
+        void OnEnable()
+        {
+            if (narrativePlayer != null)
+            {
+                narrativePlayer.CueRequested += OnCue;
+                narrativePlayer.Finished += OnDialogueFinished;
+            }
+            if (started) Replay();
+        }
 
         void Start()
         {
@@ -57,14 +71,14 @@ namespace OverMyDeadBody
                 .DistinctUntilChanged()
                 .Subscribe(text => help.text = text)
                 .AddTo(this);
-            RectTransform arrowRect = arrow.rectTransform;
-            Wave(-431, -419, Mathf.PI / 5, Ease.InOutSine, v => arrowRect.anchoredPosition = new Vector2(850, v)).SetLink(gameObject);
+            started = true;
             Replay();
         }
 
         public void Replay()
         {
             audioFx?.StopAllSounds();
+            StopDialogue();
             KillPhaseTweens();
             phase.Value = Phase.Intro; phaseStartedAt = Time.time;
             x = -800; y = groundY; velocity = 0; externalMove = 0; externalJump = externalAdvance = false;
@@ -72,11 +86,14 @@ namespace OverMyDeadBody
             SetAlpha(fade, 0); SetAlpha(topBar, 1); SetAlpha(bottomBar, 1);
             if (blinkFrame != null) blinkFrame.SetClosure(0);
             title.gameObject.SetActive(false); prompt.gameObject.SetActive(false);
-            actor.gameObject.SetActive(false); dialogueFrame.gameObject.SetActive(true);
-            dialogue.gameObject.SetActive(true); arrow.gameObject.SetActive(true);
-            dialogue.text = "";
-            BuildIntro();
-            SyncShot();
+            actor.gameObject.SetActive(false);
+            if (narrativeInput != null) narrativeInput.enabled = keyboardControl;
+            ShowShot(0);
+            if (narrativePlayer == null || !narrativePlayer.TryPlay(openingDialogue, owner: this))
+            {
+                Debug.LogError("Intro requires the shared Narrative System and a valid opening sequence.", this);
+                SkipToTitle();
+            }
         }
 
         public void SetMove(float axis) { externalMove = Mathf.Clamp(axis, -1, 1); }
@@ -85,14 +102,13 @@ namespace OverMyDeadBody
 
         public void SkipToTitle()
         {
+            StopDialogue();
             KillPhaseTweens();
             phase.Value = Phase.Title; phaseStartedAt = Time.time;
             // Show the lettering with the prompt before continuing the title flicker.
             SetTitleLights(true); ResetShot(); SetAlpha(fade, 0);
             SetAlpha(topBar, 0); SetAlpha(bottomBar, 0);
             if (blinkFrame != null) blinkFrame.SetClosure(0);
-            dialogueFrame.gameObject.SetActive(false); dialogue.text = "";
-            dialogue.gameObject.SetActive(false); arrow.gameObject.SetActive(false);
             prompt.gameObject.SetActive(true); actor.gameObject.SetActive(true);
 
             RectTransform actorRect = actor.rectTransform;
@@ -118,6 +134,7 @@ namespace OverMyDeadBody
 
         public void BeginGameplay()
         {
+            StopDialogue();
             if (!showGameplayPreview)
             {
                 // Keep the title animating while the gameplay scene loads.
@@ -133,76 +150,88 @@ namespace OverMyDeadBody
             x = -800; y = groundY; velocity = 0; nearExit.Value = false;
             background.sprite = shots[0]; ResetShot();
             title.gameObject.SetActive(false); prompt.gameObject.SetActive(false);
-            dialogueFrame.gameObject.SetActive(true); actor.gameObject.SetActive(true);
-            dialogue.gameObject.SetActive(true); arrow.gameObject.SetActive(true);
+            actor.gameObject.SetActive(true);
             actor.rectTransform.localScale = Vector3.one * ActorPlayScale;
             actor.rectTransform.anchoredPosition = new Vector2(x, y);
-            ShowLine(WakeLine);
+            if (previewDialogue != null) narrativePlayer.TryPlay(previewDialogue, owner: this);
             onGameplay.Invoke();
         }
 
         public void Complete()
         {
             if (CurrentPhase != Phase.Play) return;
+            StopDialogue();
             phase.Value = Phase.Complete;
             onExit.Invoke();
         }
 
-        void BuildIntro()
+        void ShowShot(int shot)
         {
-            RectTransform bg = background.rectTransform;
-            bg.localScale = Vector3.one * 1.65f; bg.anchoredPosition = new Vector2(-450, -270);
-            intro = Track(DOTween.Sequence()
-                .Insert(0, DOTween.To(() => 1.65f, s => bg.localScale = Vector3.one * s, 1.05f, ShotTwoAt).SetEase(Ease.Linear))
-                .Insert(0, DOTween.To(() => new Vector2(-450, -270), p => bg.anchoredPosition = p, Vector2.zero, ShotTwoAt).SetEase(Ease.Linear)));
-            if (blinkFrame != null)
-                intro.Insert(BlinkDelay, DOTween.To(() => 0f, blinkFrame.SetTime, BlinkEndsAt, BlinkEndsAt).SetEase(Ease.Linear));
-            // Without autoplay the finished timeline must stay alive, so Elapsed() keeps reporting its end.
-            intro.AppendInterval(Mathf.Max(0, AutoTitleAt - intro.Duration()))
-                .SetAutoKill(false)
-                .OnUpdate(SyncShot)
-                .OnComplete(() => { if (autoplay) SkipToTitle(); });
-        }
-
-        // Derives the shot from the timeline position, so seeking with Goto stays consistent.
-        void SyncShot()
-        {
-            if (intro == null) return;
-            float t = intro.Elapsed();
-            int shot = t < ShotTwoAt ? 0 : t < ShotThreeAt ? 1 : 2;
-            int line = t < ShotTwoAt ? 0 : t < ShotThreeAt ? 1 : t < FinalLineAt ? 2 : 3;
-            if (line == shownLine) return;
-            shownLine = line;
+            if (shot == shownShot) return;
             shownShot = shot;
             background.sprite = shots[shot];
-            ShowLine(openingDialogue != null && line < openingDialogue.Count ? openingDialogue.GetStep(line).text : Lines[line]);
+            RectTransform bg = background.rectTransform;
+            if (framing.IsActive()) framing.Kill();
+            if (shot == 0)
+            {
+                bg.localScale = Vector3.one * 1.65f;
+                bg.anchoredPosition = new Vector2(-450, -270);
+                framing = Track(DOTween.Sequence()
+                    .Join(bg.DOScale(1.05f, OpeningZoomDuration).SetEase(Ease.Linear))
+                    .Join(bg.DOAnchorPos(Vector2.zero, OpeningZoomDuration).SetEase(Ease.Linear)));
+            }
             if (shot > 0 && breathing == null)
             {
-                RectTransform bg = background.rectTransform;
                 // One 2π loop covers both sin(t) and sin(2t), so the loop is seamless.
                 breathing = Track(DOTween.To(() => 0f, p =>
                 {
-                    float s = ShotTwoAt + p;
+                    float s = OpeningZoomDuration + p;
                     bg.localScale = Vector3.one * (1 + .035f * Mathf.Sin(s));
                     bg.anchoredPosition = new Vector2(Mathf.Sin(s * 2) * 3, 0);
                 }, Mathf.PI * 2, Mathf.PI * 2).SetEase(Ease.Linear).SetLoops(-1));
             }
         }
 
-        void AdvanceIntro()
+        void OnCue(string cue)
         {
-            if (typing.IsActive()) { typing.Complete(); return; }
-            float t = intro.Elapsed();
-            if (t >= FinalLineAt) { SkipToTitle(); return; }
-            intro.Goto(t < ShotTwoAt ? ShotTwoAt : t < ShotThreeAt ? ShotThreeAt : FinalLineAt, true);
-            SyncShot();
+            if (CurrentPhase != Phase.Intro || !ReferenceEquals(narrativePlayer.Owner, this)) return;
+            switch (cue)
+            {
+                case "intro.shot.1": ShowShot(0); break;
+                case "intro.shot.2": ShowShot(1); break;
+                case "intro.shot.3": ShowShot(2); break;
+                case "intro.blink":
+                    if (blinkFrame == null) { narrativePlayer.CompleteCue(cue); break; }
+                    Track(DOTween.To(() => BlinkStartsAt, blinkFrame.SetTime, BlinkEndsAt,
+                        BlinkEndsAt - BlinkStartsAt).SetEase(Ease.Linear)
+                        .OnComplete(() => narrativePlayer.CompleteCue(cue)));
+                    break;
+            }
         }
 
-        void ShowLine(string line)
+        void OnDialogueFinished(bool completed)
         {
-            if (typing.IsActive()) typing.Kill();
-            dialogue.text = "";
-            typing = Track(dialogue.DOText(line, line.Length / CharsPerSecond).SetEase(Ease.Linear));
+            if (!stoppingDialogue && isActiveAndEnabled && CurrentPhase == Phase.Intro) SkipToTitle();
+        }
+
+        void StopDialogue()
+        {
+            stoppingDialogue = true;
+            try { if (narrativePlayer != null) narrativePlayer.CancelOwned(this); }
+            finally { stoppingDialogue = false; }
+        }
+
+        void OnDisable()
+        {
+            StopDialogue();
+            KillPhaseTweens();
+            if (narrativePlayer != null)
+            {
+                narrativePlayer.CueRequested -= OnCue;
+                narrativePlayer.Finished -= OnDialogueFinished;
+            }
+            if (narrativeInput != null) narrativeInput.enabled = false;
+            if (blinkFrame != null) blinkFrame.SetClosure(0);
         }
 
         void SetTitleLights(bool lit)
@@ -216,25 +245,31 @@ namespace OverMyDeadBody
         void Update()
         {
             float dt = Time.deltaTime; clock += dt;
+            if (narrativeInput != null && narrativeInput.enabled != keyboardControl) narrativeInput.enabled = keyboardControl;
             var k = keyboardControl ? Keyboard.current : null;
             bool click = keyboardControl && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
             bool advance = externalAdvance || click || (k != null && k.enterKey.wasPressedThisFrame);
-            externalAdvance = false;
             if (CurrentPhase != Phase.Title && k != null && k.rKey.wasPressedThisFrame) { Replay(); return; }
             switch (CurrentPhase)
             {
                 case Phase.Intro:
-                    if (k != null && k.escapeKey.wasPressedThisFrame) { SkipToTitle(); return; }
-                    if (advance) AdvanceIntro();
+                    // Physical dialogue input belongs to NarrativeInput; external controls use the same player.
+                    if (externalAdvance) narrativePlayer.Advance();
                     break;
                 case Phase.Title:
-                    if (Time.time - phaseStartedAt > TitleInputDelay && (advance || (k != null && k.anyKey.wasPressedThisFrame)))
+                    if (Time.time - phaseStartedAt > TitleInputDelay && (advance || (k != null && k.anyKey.wasPressedThisFrame) ||
+                        (keyboardControl && Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame)))
                         BeginGameplay();
                     break;
                 case Phase.Play:
-                    TickRunner(dt, k, advance);
+                    if (narrativePlayer.IsPlaying)
+                    {
+                        if (externalAdvance) narrativePlayer.Advance();
+                    }
+                    else TickRunner(dt, k, advance);
                     break;
             }
+            externalAdvance = false;
             externalJump = false;
             if (runFrames.Length > 0)
                 actor.sprite = runFrames[CurrentPhase == Phase.Play && !running ? 0 : (int)(clock * RunFramesPerSecond) % runFrames.Length];
@@ -279,7 +314,7 @@ namespace OverMyDeadBody
             foreach (Tween tween in phaseTweens)
                 if (tween.IsActive()) tween.Kill();
             phaseTweens.Clear();
-            intro = null; typing = null; breathing = null; shownShot = shownLine = -1;
+            framing = breathing = null; shownShot = -1;
         }
 
         static Tweener Wave(float from, float to, float halfPeriod, Ease ease, DOSetter<float> setter) =>

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "startFrame": 5491,
+  "endFrame": 5543,
+  "reports": [
+    {
+      "loadout": "RunnerLoadout",
+      "pendingK": true,
+      "airborneRepeatK": true,
+      "emptyKDenied": true,
+      "animationRestart": true,
+      "deferredTerrainSafe": true,
+      "injuryAndReset": true,
+      "noShadow": true,
+      "passed": true
+    },
+    {
+      "loadout": "Day2Loadout",
+      "pendingK": true,
+      "airborneRepeatK": true,
+      "emptyKDenied": true,
+      "animationRestart": true,
+      "deferredTerrainSafe": true,
+      "injuryAndReset": true,
+      "noShadow": true,
+      "passed": true
+    }
+  ],
+  "errors": []
+}

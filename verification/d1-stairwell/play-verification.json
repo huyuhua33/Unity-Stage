@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Lower stairs",
+      "takeoff": "(63.00, 1.38)",
+      "landing": "(64.88, 2.71)",
+      "floor": 2.009318
+    },
+    {
+      "name": "Top of lower stairs",
+      "takeoff": "(64.88, 2.71)",
+      "landing": "(65.89, 4.43)",
+      "floor": 3.72757959
+    },
+    {
+      "name": "Moving platform",
+      "takeoff": "(66.40, 3.29)",
+      "landing": "(65.80, 4.50)",
+      "floor": 3.804994
+    },
+    {
+      "name": "Middle stairs",
+      "takeoff": "(67.40, 4.50)",
+      "landing": "(68.53, 6.01)",
+      "floor": 5.305976
+    },
+    {
+      "name": "Upper stairs",
+      "takeoff": "(68.53, 6.01)",
+      "landing": "(70.65, 7.44)",
+      "floor": 6.74249
+    },
+    {
+      "name": "Top of upper stairs",
+      "takeoff": "(70.65, 7.44)",
+      "landing": "(71.94, 8.20)",
+      "floor": 7.495144
+    },
+    {
+      "name": "Elevator approach step",
+      "takeoff": "(71.94, 8.20)",
+      "landing": "(72.94, 9.21)",
+      "floor": 8.50733
+    },
+    {
+      "name": "Elevator floor",
+      "takeoff": "(72.94, 9.21)",
+      "landing": "(74.39, 9.50)",
+      "floor": 8.80499
+    },
+    {
+      "name": "Elevator exit",
+      "completed": true
+    }
+  ],
+  "failure": null,
+  "scope": "One initial placement at the stairwell checkpoint, then continuous walking, normal jumps and a moving-platform ride to the elevator. No abilities, air jumps, debug flight or further teleports. Dialogue and the Day2 scene load are suppressed only during verification."
+}

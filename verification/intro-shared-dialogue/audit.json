@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "Intro has exactly one shared NarrativePlayer.",
+    "Intro nests the same Narrative System prefab used by the gameplay stages.",
+    "Shared input, TMP fixed-size typography and pagination are wired.",
+    "Legacy intro UI is inactive: Dialogue",
+    "Legacy intro UI is inactive: Dialogue Frame",
+    "Legacy intro UI is inactive: Continue Arrow",
+    "Shot and blink cues are authored in the shared sequence."
+  ]
+}

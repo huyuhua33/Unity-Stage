@@ -88,7 +88,13 @@ namespace OverMyDeadBody
         {
             GetComponent<Day3BodyController>().ResetBodies();
             GetComponent<Abilities.CharacterAbilityController>().ResetRuntime();
-            foreach (Room room in rooms) if (room.data.id == CurrentRoom) ResetObjects(room);
+            foreach (Room room in rooms)
+            {
+                if (room.data.id != CurrentRoom) continue;
+                ResetBottles(room);
+                ResetObjects(room);
+                break;
+            }
         }
         public void CollectCap()
         {
@@ -105,14 +111,17 @@ namespace OverMyDeadBody
             }
             foreach (Room room in rooms)
             {
-                if (room.data.id != CurrentRoom) continue;
-                ResetObjects(room);
+                ResetBottles(room);
+                if (room.data.id == CurrentRoom) ResetObjects(room);
             }
             RefreshHud();
         }
-        private static void ResetObjects(Room room)
+        private static void ResetBottles(Room room)
         {
             foreach (var bottle in room.data.GetComponentsInChildren<Day3AnchorBottle>(true)) bottle.ResetBottle();
+        }
+        private static void ResetObjects(Room room)
+        {
             foreach (var box in room.data.GetComponentsInChildren<StageBreakaway>(true)) box.ResetObstacle();
             foreach (var shuttle in room.data.GetComponentsInChildren<ShuttlePlatform2D>(true)) shuttle.ResetShuttle();
             foreach (var patrol in room.data.GetComponentsInChildren<Day3Patrol>(true)) patrol.ResetPatrol();

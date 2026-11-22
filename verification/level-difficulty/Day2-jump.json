@@ -1,0 +1,11 @@
+{
+  "scene": "Day2",
+  "loadout": "Day2Loadout",
+  "airJumpEnabled": false,
+  "apex": 1.72000122,
+  "range": 3.951355,
+  "rangeAboveGlass": 3.08398438,
+  "colliderWidth": 0.6075134,
+  "maxGlassWidth": 2.476471,
+  "fixedDeltaTime": 0.004166667
+}

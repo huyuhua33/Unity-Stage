@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "count": 40,
+  "results": [
+    {
+      "scene": "Day1",
+      "actorGrade": 2,
+      "worldGrade": 2,
+      "elapsed": 0.798954,
+      "worldChanges": [
+        2
+      ]
+    },
+    {
+      "scene": "Day2",
+      "actorGrade": 2,
+      "worldGrade": 2,
+      "elapsed": 0.7964401,
+      "worldChanges": [
+        2
+      ]
+    },
+    {
+      "scene": "JumpPractice",
+      "actorGrade": 2,
+      "worldGrade": 2,
+      "elapsed": 0.798069,
+      "worldChanges": [
+        2
+      ]
+    },
+    {
+      "scene": "SkillSandbox",
+      "actorGrade": 2,
+      "worldGrade": 2,
+      "elapsed": 0.797798157,
+      "worldChanges": [
+        2
+      ]
+    },
+    {
+      "scene": "Day3",
+      "actorGrade": 1,
+      "worldGrade": 1,
+      "elapsed": 0.8722038,
+      "worldChanges": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "checks": [
+    "Day1: repeated drinking is immediate during a pending world change.",
+    "Day1: world changes remain separate from the actor.",
+    "Day1: world commits the expected grade.",
+    "Day1: actual player-loop world changes finish within one second.",
+    "Day1: shared visual feedback is present.",
+    "Day1: visual transition fades out within the short pulse.",
+    "Day1: reset clears pending world state.",
+    "Day2: repeated drinking is immediate during a pending world change.",
+    "Day2: world changes remain separate from the actor.",
+    "Day2: world commits the expected grade.",
+    "Day2: actual player-loop world changes finish within one second.",
+    "Day2: shared visual feedback is present.",
+    "Day2: visual transition fades out within the short pulse.",
+    "Day2: reset clears pending world state.",
+    "JumpPractice: repeated drinking is immediate during a pending world change.",
+    "JumpPractice: world changes remain separate from the actor.",
+    "JumpPractice: world commits the expected grade.",
+    "JumpPractice: actual player-loop world changes finish within one second.",
+    "JumpPractice: shared visual feedback is present.",
+    "JumpPractice: visual transition fades out within the short pulse.",
+    "JumpPractice: reset clears pending world state.",
+    "SkillSandbox: repeated drinking is immediate during a pending world change.",
+    "SkillSandbox: world changes remain separate from the actor.",
+    "SkillSandbox: world commits the expected grade.",
+    "SkillSandbox: actual player-loop world changes finish within one second.",
+    "SkillSandbox: shared visual feedback is present.",
+    "SkillSandbox: visual transition fades out within the short pulse.",
+    "SkillSandbox: reset clears pending world state.",
+    "D3 has two real starting bottle anchors.",
+    "D3 real bottle pickup changes the actor immediately.",
+    "D3 body return consumes the grade without cancelling the pending world queue.",
+    "D3 immediately collects another real anchor while world changes are queued.",
+    "D3 body recall preserves the queued visual/map changes.",
+    "Day3: world changes remain separate from the actor.",
+    "Day3: world commits the expected grade.",
+    "Day3: actual player-loop world changes finish within one second.",
+    "D3 preserves the order of all three queued world changes.",
+    "Day3: shared visual feedback is present.",
+    "Day3: visual transition fades out within the short pulse.",
+    "Day3: reset clears pending world state."
+  ],
+  "limitations": "Uses all five actual gameplay scenes, controlled actions/relocation and D3 real bottle triggers. This is not continuous full-level traversal."
+}

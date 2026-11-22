@@ -58,6 +58,7 @@ Assets/Scripts/
 | 關卡劇情 | `LevelNarrative`／`Day1Narrative`／`Day2Narrative` | 共用場景請求佇列；各關觀察密道、逃跑、拾取與實際地形條件 | 完成標記由場景組合持有；關卡重玩事件重設，檢查點重生保留已完成台詞 |
 | 獨立劇情區域 | `LevelNarrativeTrigger` | 角色完整進入對話區後請求指定劇情，和機制觸發區分別調整 | 區域只保存本次接觸狀態；完成紀錄仍由 `LevelNarrative` 持有 |
 | 角色演出與短台詞 | `NarrativeCharacterCues`／`NarrativeCaption` | 走路、驚嘆號、喝酒、真實技能與縮放；不鎖操作的碰撞提示 | 演出以移動權交接協調，取消時清理自己的技能與鏡頭；短台詞只保存顯示暫態 |
+| 首次放屁教學 | `FirstDrinkTutorial` | 首次喝酒的聚焦、身體變化、用力、等待原按鍵與平台飛行引導 | 場景內演出暫態；醉度與放屁仍由角色持有，透過 `NarrativePlayer` 交接移動權；結束或中斷時還原重力、圖像及鏡頭 |
 | 除錯飛行 | `CharacterDebugFlight` | 飛行移動、安全退出、暫時物理控制 | 由關卡控制器建立的單一角色工作階段 |
 
 目前沒有獨立的全局 `GameManager` 或管理所有角色的 `CharacterManager`。現有職責由上表各自處理；新增全局系統時再依實際需求設定其生命週期。
@@ -102,13 +103,13 @@ flowchart TD
 
 | 場景 | Loadout | 主要差異 |
 | --- | --- | --- |
-| Day1 | `RunnerLoadout` | 共用醉影連段、醉度機制、延遲世界、二段跳 |
-| Day2 | `Day2Loadout` | 共用醉影與二段跳，醉度上限為 2 |
-| Day3 | `Day3Loadout` | 一階醉度、共用 J 放屁、獨立 B 留下／收回身體、排程三秒世界變化 |
+| Day1 | `RunnerLoadout` | K 消耗醉度放屁、延遲世界，沒有 J 醉影或免費二段跳 |
+| Day2 | `Day2Loadout` | K 消耗醉度放屁、醉度上限 2，沒有 J 醉影或免費二段跳 |
+| Day3 | `Day3Loadout` | 一階醉度、J 醉影／留身體與收回、排程 0.8 秒世界變化 |
 | JumpPractice | `RunnerLoadout` | 共用角色練習 |
 | SkillSandbox | `WebPuzzleLoadout` | 技能試驗配置，預設沒有二段跳機制 |
 
-所有 Loadout 的 J 都引用同一份 `DrunkShadow.asset`，一階放屁、二階衝→丟、三階升天→衝→丟；關卡上限只限制可用階數。第三關留身體是獨立 `LeaveBody`（B）操作，不能覆蓋 `Shadow`（J）。Day1／Day2 的一般醉度規則會阻擋世界切換期間的再次調整。Day3 使用變化佇列；身體返回保留倒數，死亡與房間切換重置狀態。
+D1／D2 使用 K 消耗醉度放屁，不掛載 J 醉影；正式關卡的醉影只開放於 D3。Day1／Day2 立即收集酒並增加角色醉度，世界倒數與地形防夾不阻擋收集；K 可立即消耗醉度放屁，在空中也可連續使用。共用世界僅控制視覺與地圖，在最後一次醉度變更 0.8 秒後跟隨最新值，切換脈衝 0.15 秒內淡出。Day3 維持獨立留身體與變化佇列；身體返回保留倒數，死亡與房間切換重置狀態。試驗場的分階技能配置獨立於正式關卡。
 
 ## 本次整理與後續維護
 

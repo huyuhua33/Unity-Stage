@@ -12,6 +12,8 @@ Each prefab contains a world-space Canvas, initially 0.8 world units across with
 
 `UI Key Hint.prefab` is the same animation without its own Canvas; place it under an existing HUD Canvas at 128 x 128 reference pixels and edit `Glyph`. All graphics have raycast targeting disabled.
 
+Day2's first-drink tutorial reuses this linked UI prefab under `Day2 Story > Dialogue Canvas > Safe Area > First Drink Prompt > Key Press`. The sprite loops its press/release animation while waiting for K; its glyph follows the actor's current input binding. The key row appears only at the input prompt and hides when the player presses the key or the tutorial ends.
+
 The Animator uses unscaled time and loops automatically in Play mode. `Assets/Animation/KeyHints/KeyPressLoop.anim` contains the four sprite phases and synchronized glyph positions. The loop lasts about 0.8 seconds: raised pause, half press, pressed pause, release. Adjust Animator speed for another tempo.
 
 The 128 x 128 transparent frame PNGs and 2 x 2 sheet are in `Assets/Art/UI/KeyHints/`. Source generation, exact prompt, cleanup metadata, transparent GIF, and labeled preview GIF are in `_Reference/UI/KeyPressHint/`.

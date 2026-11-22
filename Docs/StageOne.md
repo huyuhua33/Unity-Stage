@@ -6,6 +6,8 @@ The secret tunnel uses the existing `前景通道未開／前景通道開` artwo
 
 `Duct Housing > Secret Tunnel Reveal` holds a `StageSecretTunnel` component and a BoxCollider2D trigger covering the passage, extended 0.1 units beyond each entrance so contact reveals it before the concealed blocker stops the character. The closed cover is a separate child; the trigger stays active when that cover is hidden. Respawn and restart conceal the tunnel again. Reapply the saved prefab setup with `ApplyD1Tunnel.Apply` and run `VerifyD1Tunnel.Run` from `verification/d1-secret-tunnel` through Pipeline `script run`.
 
+Keep `Duct Cover (Closed) > SpriteRenderer` enabled in the saved scene: `StageSecretTunnel` controls the entire cover object's active state. The 2026-11-20 repair removed a scene override that disabled this renderer and exposed the passage before contact. Normal walking into the entrance, card-player visibility, exit concealment and checkpoint reset were checked in Play Mode; screenshots and the report are in `verification/tunnel-wall-reveal/`.
+
 ## Asset layout
 
 Tunnel visibility and conversation now use independent areas. `Secret Tunnel Reveal` retains its entrance-overlap reveal and passability behavior. `Day1 Story > Tunnel Dialogue Trigger` is a separate, inset BoxCollider2D that waits for the player's complete collider to enter before requesting the conversation. Move or resize that object to adjust dialogue timing; changing it does not move the mechanism trigger. The installer preserves an existing dialogue area's authored geometry.
@@ -69,6 +71,14 @@ Edit a Prefab asset to update every instance that inherits that property. For a 
 The original Prefab conversion preserved all 16,174 authored property values after saving and reloading, comparing object references by scene hierarchy or asset GUID rather than Unity's temporary storage IDs. Its inventory and verification results are in `verification/stage-one-prefabs/`. The later shared-world integration adds the state observer/HUD and changes the duct events and checkpoint objective as described above.
 
 ## Verification
+
+The 2026-11-20 difficulty pass sizes the opening glass for the saved loadout's normal jump (about 1.72 units high; no free air jump). The four opening damage spans are 1.70, 1.85, 2.00 and 2.10 units wide, with their artwork scaled together. The first three carton tops are 1.875, 3.125 and 4.375; the next two remain at 5.0. Their landing widths are 1.65 / 1.65 / 1.65 / 1.40 / 1.40, and they warn for 0.55 seconds before collapsing. These are scene instance overrides. The conveyor encounter and long glass routes retain their authored geometry.
+
+The later tunnel-spike adjustment reduces `Glass 3120`, between the two conveyors beneath the secret tunnel, from 2.40625 × 0.46875 to 1.20 × 0.234375 units. The whole object is scaled, keeping the artwork and damage aligned and its base at floor height 0.625. Normal held jumps pass in both directions with the real conveyors and damage active; reports and the before-scene backup are in `verification/tunnel-spikes/`. The tunnel's wall-contact reveal remains in place.
+
+The final stairwell's moving platform now sits at top height 3.75 with a 2.50-unit landing width, 3-second travel legs and 0.8-second endpoint pauses. This reduces the boarding rise from the lower stair's 2.53125-unit top to 1.21875 units, within the normal jump. The saved 4.5-unit horizontal travel and the other stairs remain in place. `verification/d1-stairwell/play-verification.json` passes a continuous ascent from the final checkpoint through the moving platform and upper stairs to the elevator using normal jumps, with no air jump or ability.
+
+`verification/level-difficulty/` contains before-scene backups, measured jump results and Play Mode checks for the four active-glass crossings plus a continuous normal-jump carton ascent to Service Landing. These targeted checks do not establish full-level completion.
 
 The repair and verification scripts live outside Unity's import tree in `verification/stage-one-repair/`. Run these through the installed Unity Pipeline CLI from the project root:
 

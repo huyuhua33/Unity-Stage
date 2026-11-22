@@ -1,0 +1,17 @@
+{
+  "playing": false,
+  "scenes": [
+    {
+      "path": "Assets/Scenes/Day1.unity",
+      "isLoaded": true,
+      "isActive": true,
+      "isSubScene": false
+    }
+  ],
+  "dirty": false,
+  "startScene": "Assets/Scenes/Opening.unity",
+  "runInBackground": true,
+  "inputBackground": "ResetAndDisableNonBackgroundDevices",
+  "inputEditor": "PointersAndKeyboardsRespectGameViewFocus",
+  "autoTick": "Already enabled before this task; left enabled."
+}

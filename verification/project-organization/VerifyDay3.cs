@@ -86,7 +86,7 @@ public static class VerifyDay3
             await Seconds(0.25f);
             Check(actor.WorldGrade == 0, "world remains sober immediately after pickup");
             await Until(() => actor.WorldGrade == 1, 8f);
-            Check(Time.time - changedAt >= 2.8f, "drunk world follows after the three-second delay");
+            Check(Time.time - changedAt >= 0.7f && Time.time - changedAt < 1f, "drunk world follows within one second");
 
             motor.Relocate(new Vector2(6.5f, 7.5f));
             Check(actor.HandleAction("Shadow"), "J starts the same grade-one fart as other maps");

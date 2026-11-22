@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "startFrame": 547,
+  "endFrame": 1861,
+  "report": [
+    {
+      "scene": "Day1",
+      "outlines": 11,
+      "outlineOffObserved": true,
+      "outlineOnObserved": true,
+      "transitions": 3,
+      "colliderCount": 64,
+      "passed": true
+    },
+    {
+      "scene": "Day2",
+      "outlines": 13,
+      "outlineOffObserved": false,
+      "outlineOnObserved": true,
+      "transitions": 0,
+      "colliderCount": 84,
+      "passed": true
+    }
+  ],
+  "errors": []
+}

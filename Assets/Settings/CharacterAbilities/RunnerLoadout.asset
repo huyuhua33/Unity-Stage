@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 673e96d92d7734c439829d4f4b36f883, type: 3}
   m_Name: RunnerLoadout
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.CharacterLoadout
-  skills:
-  - {fileID: 11400000, guid: edc71448e9ae1ac40bccdcc9aeabae0d, type: 2}
+  skills: []
   mechanics:
   - {fileID: 11400000, guid: 960f376cc47b2dc45b72e2456ac5e418, type: 2}
   - {fileID: 11400000, guid: 8fc8766a4434a5942995d24ba8344aaf, type: 2}

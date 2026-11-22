@@ -15,14 +15,14 @@ MonoBehaviour:
   steps:
   - kind: 0
     lineId: story.403
-    speaker: "\u4E3B\u89D2"
+    speaker: "\u5409\u7C73"
     text: "\u547C\uFF01\u7D42\u65BC\u96E2\u958B\u516C\u53F8\u4E86"
     seconds: 1
     cue: 
     waitForCompletion: 0
   - kind: 0
     lineId: story.415
-    speaker: "\u4E3B\u89D2"
+    speaker: "\u5409\u7C73"
     text: "\u5148\u559D\u53E3\u9152\u58D3\u58D3\u9A5A\u5427"
     seconds: 1
     cue: 

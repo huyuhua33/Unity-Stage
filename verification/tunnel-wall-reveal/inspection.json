@@ -1,0 +1,32 @@
+[
+  {
+    "source": "Assets/Prefabs/StageOne/Terrain/Duct Housing.prefab",
+    "coverBound": true,
+    "coverActive": true,
+    "coverRendererEnabled": true,
+    "blockerEnabled": true,
+    "triggerEnabled": true,
+    "triggerIsTrigger": true,
+    "cardPlayersCoverBound": null
+  },
+  {
+    "source": "Assets/Prefabs/StageOne/Assemblies/Night Office.prefab",
+    "coverBound": true,
+    "coverActive": true,
+    "coverRendererEnabled": true,
+    "blockerEnabled": true,
+    "triggerEnabled": true,
+    "triggerIsTrigger": true,
+    "cardPlayersCoverBound": true
+  },
+  {
+    "source": "Assets/Scenes/Day1.unity",
+    "coverBound": true,
+    "coverActive": true,
+    "coverRendererEnabled": false,
+    "blockerEnabled": true,
+    "triggerEnabled": true,
+    "triggerIsTrigger": true,
+    "cardPlayersCoverBound": true
+  }
+]

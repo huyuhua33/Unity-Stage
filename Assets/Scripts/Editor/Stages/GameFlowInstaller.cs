@@ -63,7 +63,6 @@ namespace OverMyDeadBody.Editor
                 if (from == GameStage.Intro)
                 {
                     var intro = roots.SelectMany(r => r.GetComponentsInChildren<IntroStage>(true)).Single();
-                    intro.autoplay = true;
                     intro.keyboardControl = true;
                     var introSettings = new SerializedObject(intro);
                     introSettings.FindProperty("showGameplayPreview").boolValue = false;

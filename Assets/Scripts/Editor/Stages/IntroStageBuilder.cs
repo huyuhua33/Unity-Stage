@@ -51,14 +51,6 @@ namespace OverMyDeadBody.Editor
             stage.title=Picture(t,"Title",Art("Title.png"),new Vector2(1250,703),new Vector2(0,100));
             stage.prompt=Picture(t,"Press Any Key",Art("Press Any Key.png"),new Vector2(600,90),new Vector2(0,-155));
             stage.actor=Picture(t,"Controllable Runner",stage.runFrames[0],new Vector2(512,512),new Vector2(-800,-285));
-            stage.dialogueFrame=Picture(t,"Dialogue Frame",Art("Dialog.png"),new Vector2(1920,1080),Vector2.zero);
-            Font font=null;
-            foreach(var p in Directory.GetFiles("Assets","NaikaiFont-SemiBold.ttf",SearchOption.AllDirectories))font=AssetDatabase.LoadAssetAtPath<Font>(p.Replace('\\','/'));
-            if(font==null)font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            stage.dialogue=Label(t,"Dialogue",font,64,new Vector2(1640,110),new Vector2(-20,-399));
-            stage.dialogue.alignment=TextAnchor.MiddleLeft;
-            stage.dialogue.alignByGeometry=true;
-            stage.arrow=Picture(t,"Continue Arrow",Art("Arrow.png"),new Vector2(70,70),new Vector2(850,-425));
             stage.help=Label(t,"Controls",Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"),22,new Vector2(1800,40),new Vector2(0,505));
             stage.help.alignment=TextAnchor.MiddleCenter;
             stage.topBar=Picture(t,"Iris Top",null,new Vector2(1920,0),new Vector2(0,540));stage.topBar.color=Color.black;stage.topBar.rectTransform.pivot=new Vector2(.5f,1);
@@ -85,17 +77,30 @@ namespace OverMyDeadBody.Editor
         }
         public static void ConfigurePresentation(IntroStage stage)
         {
-            stage.dialogue.font=AssetDatabase.LoadAssetAtPath<Font>("Assets/Import/字體/內海字體/NaikaiFont-SemiBold.ttf");
-            stage.dialogue.fontSize=64;stage.dialogue.color=Color.white;stage.dialogue.resizeTextForBestFit=false;
-            stage.dialogue.alignment=TextAnchor.MiddleLeft;
-            stage.dialogue.rectTransform.sizeDelta=new Vector2(1640,110);
-            stage.dialogue.rectTransform.anchoredPosition=new Vector2(-20,-399);
-            stage.dialogue.alignByGeometry=true;
+            // Keep a nested instance so layout, typewriter and input changes are shared with every stage.
+            var player=stage.GetComponentInChildren<NarrativePlayer>(true);
+            if(player==null)
+            {
+                var system=AssetDatabase.LoadAssetAtPath<GameObject>(NarrativeInstaller.PrefabPath);
+                if(system==null)throw new FileNotFoundException("Create the shared Narrative System first.");
+                player=((GameObject)PrefabUtility.InstantiatePrefab(system,stage.transform)).GetComponent<NarrativePlayer>();
+            }
+            var settings=new SerializedObject(stage);
+            settings.FindProperty("narrativePlayer").objectReferenceValue=player;
+            settings.FindProperty("openingDialogue").objectReferenceValue=AssetDatabase.LoadAssetAtPath<NarrativeSequence>(StoryNarrativeInstaller.SequencePath("intro"));
+            settings.FindProperty("previewDialogue").objectReferenceValue=AssetDatabase.LoadAssetAtPath<NarrativeSequence>(StoryNarrativeInstaller.SequencePath("intro.preview"));
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            // Retire the previous local UI when migrating an existing prefab.
+            foreach(string name in new[]{"Dialogue Frame","Dialogue","Continue Arrow"})
+            {
+                var legacy=stage.transform.Find("Presentation/"+name);
+                if(legacy!=null)legacy.gameObject.SetActive(false);
+            }
             var blink=stage.GetComponent<ResponsiveBlinkFrame>();
             if(blink==null)blink=stage.gameObject.AddComponent<ResponsiveBlinkFrame>();
             blink.top=stage.topBar;blink.bottom=stage.bottomBar;blink.blackout=stage.fade;
             stage.blinkFrame=blink;blink.SetClosure(0);
-            EditorUtility.SetDirty(stage);EditorUtility.SetDirty(stage.dialogue);EditorUtility.SetDirty(blink);
+            EditorUtility.SetDirty(stage);EditorUtility.SetDirty(blink);
         }
         [MenuItem("Over My Dead Body/Update Dialogue and Blink")]
         public static string UpdatePresentation()

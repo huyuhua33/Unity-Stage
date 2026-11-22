@@ -52,12 +52,8 @@ namespace OverMyDeadBody.Abilities
                     return false;
                 }
 
-                if (Character.IsWorldPending)
-                {
-                    reason = "請等待世界切換與延後出現的地形。";
-                    return false;
-                }
-
+                // Pickups and K update the actor immediately. The delayed-world
+                // mechanic follows the latest grade without blocking collection.
                 Character.SetGrade(grade, data.maximumGrade);
                 return true;
             }

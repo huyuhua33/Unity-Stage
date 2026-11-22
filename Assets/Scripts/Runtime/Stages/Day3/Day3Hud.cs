@@ -14,7 +14,7 @@ namespace OverMyDeadBody
         private void Update()
         {
             string state = actor.Grade > 0 ? "微醺 · K 放屁" : "清醒";
-            string text = $"{state}　J 留身體／收回　身體 {bodies.BodyCount}\n世界：{(actor.WorldGrade > 0 ? "微醺" : "清醒")}{(actor.IsWorldPending ? " · 三秒後切換" : "")}";
+            string text = $"{state}　J 留身體／收回　身體 {bodies.BodyCount}\n世界：{(actor.WorldGrade > 0 ? "微醺" : "清醒")}{(actor.IsWorldPending ? " · 切換中" : "")}";
             if (text == previous) return;
             previous = text;
             label.text = text;

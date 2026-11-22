@@ -228,7 +228,7 @@ public static class VerifyPlayerAudio
                     foreach (var other in scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<AudioListener>(true))) other.enabled = false;
                     var intro = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<IntroStage>()).Single();
                     var audio = intro.GetComponent<CharacterAudioFx>();
-                    intro.autoplay = false; intro.keyboardControl = false;
+                    intro.keyboardControl = false;
                     intro.onGameplay = new UnityEngine.Events.UnityEvent();
                     typeof(IntroStage).GetField("showGameplayPreview", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(intro, true);
                     intro.BeginGameplay();

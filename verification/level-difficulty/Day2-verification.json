@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "Normal held jump cleared Training Wire (width 2.00) with the live hazard active.",
+    "Normal held jump cleared Raised Short Wire (width 2.10) with the live hazard active.",
+    "Normal held jump cleared East Street Wire (width 2.15) with the live hazard active."
+  ],
+  "errors": [],
+  "failure": null,
+  "scene": "Day2",
+  "airJumpEnabled": false,
+  "usedAbilities": false,
+  "scope": "Independent crossings place the actor before each obstacle; carton ascent is continuous from the office to Service Landing. This is not a full-level completion test."
+}

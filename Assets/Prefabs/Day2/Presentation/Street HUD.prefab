@@ -233,7 +233,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "E \u559D\u9152\u3000K \u6E05\u9192\n\u5730\u5F62\u4E09\u79D2\u5F8C\u6539\u8B8A"
+  m_Text: "E \u559D\u9152\u3000K \u6E05\u9192\n\u5730\u5F62 0.8 \u79D2\u5F8C\u6539\u8B8A"
 --- !u!1001 &8861328476662148240
 PrefabInstance:
   m_ObjectHideFlags: 0

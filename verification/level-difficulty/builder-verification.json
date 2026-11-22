@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Training Wire",
+      "width": 2.0
+    },
+    {
+      "name": "Raised Short Wire",
+      "width": 2.1
+    },
+    {
+      "name": "East Street Wire",
+      "width": 2.15
+    }
+  ]
+}

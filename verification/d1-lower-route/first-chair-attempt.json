@@ -1,0 +1,31 @@
+{
+  "passed": false,
+  "initialPosition": "(42.06, 1.38)",
+  "finalPosition": "(50.30, 5.13)",
+  "checks": [
+    {
+      "obstacle": "West conveyor raised edge",
+      "takeoff": "(42.06, 1.38)",
+      "landing": "(43.08, 1.85)",
+      "result": "Boarded the conveyor with one normal jump."
+    },
+    {
+      "obstacle": "West Tube",
+      "result": "Triggered the warning, stepped back, and waited for the tube to fall and shatter."
+    },
+    {
+      "obstacle": "Glass 3120",
+      "takeoff": "(48.29, 1.38)",
+      "landing": "(51.77, 1.85)",
+      "result": "Cleared the active glass with one normal held jump."
+    },
+    {
+      "obstacle": "East Tube",
+      "result": "Triggered the warning, stepped back, and waited for the tube to fall and shatter."
+    }
+  ],
+  "errors": [],
+  "failure": "System.Exception: Could not land beyond the chair; position=(50.30, 5.13); velocity=(5.78, 0.00); carry=0\r\n  at TryLowerRoute.Require (System.Boolean value, System.String message) [0x00009] in D:\\Workspace\\Unity Stage\\verification\\d1-lower-route\\TryLowerRoute.cs:25 \r\n  at TryLowerRoute.Until (System.Func`1[TResult] condition, System.Action drive, System.Single seconds, System.String message) [0x000f7] in D:\\Workspace\\Unity Stage\\verification\\d1-lower-route\\TryLowerRoute.cs:49 \r\n  at TryLowerRoute.Run () [0x00b76] in D:\\Workspace\\Unity Stage\\verification\\d1-lower-route\\TryLowerRoute.cs:166 ",
+  "playModeLeftRunning": true,
+  "scope": "Existing D1 session, natural vent drop, both falling lamps, opposing conveyors, active glass, moving chair and stairwell checkpoint. No teleport, debug flight, ability, disabled hazard or scene edit. Story components remain enabled."
+}

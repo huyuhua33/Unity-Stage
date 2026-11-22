@@ -15,21 +15,21 @@ MonoBehaviour:
   steps:
   - kind: 0
     lineId: story.347
-    speaker: "\u4E3B\u89D2"
+    speaker: "\u5409\u7C73"
     text: "\u6B38\uFF01\u5225\u8DD1\u554A\uFF01"
     seconds: 1
     cue: 
     waitForCompletion: 0
   - kind: 0
     lineId: story.356
-    speaker: "\u4E3B\u89D2"
+    speaker: "\u5409\u7C73"
     text: "\u9019\u4E9B\u4EBA\u662F\u8AB0\u554A\uFF1F"
     seconds: 1
     cue: 
     waitForCompletion: 0
   - kind: 0
     lineId: story.366
-    speaker: "\u4E3B\u89D2"
+    speaker: "\u5409\u7C73"
     text: "\u4E0D\u7BA1\u4E86\uFF0C\u9084\u662F\u5FEB\u9EDE\u642D\u96FB\u68AF\u96E2\u958B\u5427"
     seconds: 1
     cue: 

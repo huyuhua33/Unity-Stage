@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "scene": "Day1",
+      "loadout": "RunnerLoadout",
+      "mechanic": "DelayedWorldMechanicDefinition",
+      "seconds": 0.8
+    },
+    {
+      "scene": "Day2",
+      "loadout": "Day2Loadout",
+      "mechanic": "DelayedWorldMechanicDefinition",
+      "seconds": 0.8
+    },
+    {
+      "scene": "Day3",
+      "loadout": "Day3Loadout",
+      "mechanic": "Day3LoopMechanicDefinition",
+      "seconds": 0.8
+    },
+    {
+      "scene": "JumpPractice",
+      "loadout": "RunnerLoadout",
+      "mechanic": "DelayedWorldMechanicDefinition",
+      "seconds": 0.8
+    },
+    {
+      "scene": "SkillSandbox",
+      "loadout": "WebPuzzleLoadout",
+      "mechanic": "DelayedWorldMechanicDefinition",
+      "seconds": 0.8
+    }
+  ],
+  "stale": []
+}

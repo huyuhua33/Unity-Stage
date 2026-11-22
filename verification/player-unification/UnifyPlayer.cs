@@ -208,14 +208,14 @@ public static class UnifyPlayer
                 : "Assets/Animation/Runner" + (family == "Jump" ? "Air" : family) + ".anim";
             var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
             if (clip == null) { clip = new AnimationClip(); AssetDatabase.CreateAsset(clip, path); }
-            clip.name = "Runner" + family; clip.frameRate = 100f;
+            clip.name = "Runner" + family; clip.frameRate = family == "Fart" ? 150f : 100f;
             int count = family == "Idle" ? 3 : family == "Drink" ? 7 : 8;
             float[] durations = family == "Electrocute" ? new[] { .14f,.09f,.08f,.08f,.08f,.08f,.08f,.25f }
                 : family == "GlassDeath" ? new[] { .08f,.06f,.07f,.08f,.1f,.1f,.1f,.9f }
-                : Enumerable.Repeat(family == "Idle" ? .2f : family == "Fart" ? .13f : .14f, count).ToArray();
+                : Enumerable.Repeat(family == "Idle" ? .2f : family == "Fart" ? .13f / 1.5f : .14f, count).ToArray();
             var keys = new List<ObjectReferenceKeyframe>(); float time = 0f;
             for (int i = 0; i < count; i++) { keys.Add(new ObjectReferenceKeyframe { time = time, value = Frame(family, i + 1) }); time += durations[i]; }
-            keys.Add(new ObjectReferenceKeyframe { time = time - .01f, value = keys.Last().value });
+            keys.Add(new ObjectReferenceKeyframe { time = time - 1f / clip.frameRate, value = keys.Last().value });
             AnimationUtility.SetObjectReferenceCurve(clip, EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite"), keys.ToArray());
             var clipSettings = AnimationUtility.GetAnimationClipSettings(clip);
             clipSettings.loopTime = family == "Idle" || family == "Run" || family == "Fall";

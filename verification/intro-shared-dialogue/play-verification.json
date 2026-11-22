@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "startFrame": 10152,
+  "endFrame": 18023,
+  "checks": [
+    "Opening plays the real shared sequence with intro ownership.",
+    "Waiting beyond the old automatic title deadline does not advance dialogue or shots.",
+    "Enter reveals the current page without advancing twice.",
+    "Second Enter advances once and runs the next shot cue.",
+    "Space uses shared reveal behavior.",
+    "Second Space advances to the third shot.",
+    "Mouse click reveals without double advancement.",
+    "Mouse advances to the final line with eyes still open.",
+    "Gamepad south reveals the final line before the blink.",
+    "Acknowledging the final line starts the waiting blink cue.",
+    "Advance cannot skip the waiting animation cue.",
+    "Completed blink reaches the lit title and clears dialogue and iris state.",
+    "Escape cancels through shared input and skips to title.",
+    "Gamepad east cancels through the same input system.",
+    "Long intro lines paginate in the shared fixed-size TMP view.",
+    "A complete page advances to its next page before the next sequence step.",
+    "R replays from the first line and resets pagination and shot state.",
+    "External Advance uses the same reveal action.",
+    "External Advance continues through the shared player.",
+    "Disabling intro cancels owned dialogue and resets transient effects.",
+    "Re-enabling intro cleanly replays the sequence.",
+    "Runtime playback leaves authored sequence data unchanged.",
+    "IntroDemo wake-up dialogue also uses the shared player.",
+    "Demo wake-up dialogue completes normally.",
+    "Opening title continues into Day1 and its existing shared arrival dialogue."
+  ],
+  "limitations": "Synthetic keyboard, mouse and gamepad input; desktop hardware focus and a full level playthrough are not covered."
+}

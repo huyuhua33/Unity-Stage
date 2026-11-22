@@ -505,7 +505,8 @@
       "base": 80,
       "top": 360,
       "width": 480,
-      "art": "Assets/Art/Day2/Props/West_Cabinet.png"
+      "art": "Assets/Art/Day2/Props/West_Cabinet.png",
+      "collision_width": 440
     },
     {
       "name": "Narrow Cabinet",
@@ -750,44 +751,44 @@
     },
     {
       "name": "Beer 02",
-      "x": 419,
-      "y": 233,
+      "x": 592,
+      "y": 240,
       "scale": 0.90625
     },
     {
       "name": "Beer 03",
-      "x": 1412,
-      "y": 70,
+      "x": 1352,
+      "y": 80,
       "scale": 0.90625
     },
     {
       "name": "Beer 04",
-      "x": 1702,
-      "y": 278,
+      "x": 1408,
+      "y": 80,
       "scale": 0.90625
     },
     {
       "name": "Beer 05",
-      "x": 1820,
-      "y": 356,
+      "x": 2700,
+      "y": 80,
       "scale": 0.90625
     },
     {
       "name": "Beer 06",
-      "x": 2704,
-      "y": 77,
+      "x": 2624,
+      "y": 80,
       "scale": 0.90625
     },
     {
       "name": "Beer 07",
-      "x": 3582,
-      "y": 197,
+      "x": 3572,
+      "y": 80,
       "scale": 0.90625
     },
     {
       "name": "Beer 08",
-      "x": 4225,
-      "y": 77,
+      "x": 3928,
+      "y": 80,
       "scale": 0.90625
     },
     {
@@ -798,8 +799,56 @@
     },
     {
       "name": "Beer 10",
-      "x": 10053,
-      "y": 277,
+      "x": 9704,
+      "y": 76,
+      "scale": 0.90625
+    },
+    {
+      "name": "Beer 11",
+      "x": 9768,
+      "y": 76,
+      "scale": 0.90625
+    },
+    {
+      "name": "Beer 12",
+      "x": 10044,
+      "y": 232,
+      "scale": 0.90625
+    },
+    {
+      "name": "Beer 13",
+      "x": 5808,
+      "y": 76,
+      "scale": 0.90625
+    },
+    {
+      "name": "Beer 14",
+      "x": 5728,
+      "y": 76,
+      "scale": 0.90625
+    },
+    {
+      "name": "Beer 15",
+      "x": 7352,
+      "y": 80,
+      "scale": 0.90625
+    },
+    {
+      "name": "Beer 16",
+      "x": 7752,
+      "y": 80,
+      "scale": 0.90625
+    },
+    {
+      "name": "Beer 17",
+      "x": 7808,
+      "y": 80,
+      "scale": 0.90625
+    },
+    {
+      "name": "Beer 18",
+      "x": 9048,
+      "y": 80,
       "scale": 0.90625
     }
   ],
@@ -815,6 +864,72 @@
       "prefab": "Assets/Prefabs/NPCs/Amitabha Sister.prefab",
       "x": 9902.5,
       "y": 80
+    }
+  ],
+  "ceiling_walls": [
+    {
+      "name": "Upper Boundary 01",
+      "room": 0,
+      "x": 1240,
+      "bottom": 240,
+      "top": 720,
+      "width": 80
+    },
+    {
+      "name": "Upper Boundary 02",
+      "room": 1,
+      "x": 2520,
+      "bottom": 240,
+      "top": 720,
+      "width": 80
+    },
+    {
+      "name": "Upper Boundary 03",
+      "room": 2,
+      "x": 3800,
+      "bottom": 400,
+      "top": 720,
+      "width": 80
+    },
+    {
+      "name": "Upper Boundary 04",
+      "room": 3,
+      "x": 5080,
+      "bottom": 480,
+      "top": 720,
+      "width": 80
+    },
+    {
+      "name": "Upper Boundary 05",
+      "room": 4,
+      "x": 6360,
+      "bottom": 320,
+      "top": 720,
+      "width": 80
+    },
+    {
+      "name": "Upper Boundary 06",
+      "room": 5,
+      "x": 7640,
+      "bottom": 240,
+      "top": 720,
+      "width": 80
+    },
+    {
+      "name": "Upper Boundary 07",
+      "room": 6,
+      "x": 8920,
+      "bottom": 240,
+      "top": 720,
+      "width": 80
+    },
+    {
+      "name": "Upper Boundary 08",
+      "room": 7,
+      "x": 10200,
+      "bottom": 480,
+      "top": 720,
+      "width": 40
     }
   ]
 }

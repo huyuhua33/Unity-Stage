@@ -33,6 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6587783631629437312}
+  - {fileID: 1126473103793165398}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7737711937479509014
@@ -48,8 +49,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.IntroStage
   background: {fileID: 4268941254934155288}
-  dialogueFrame: {fileID: 3187802871254966324}
-  arrow: {fileID: 5299299639230866867}
   title: {fileID: 632401397022571777}
   prompt: {fileID: 6676039377664972343}
   actor: {fileID: 6699027657736185674}
@@ -57,7 +56,6 @@ MonoBehaviour:
   topBar: {fileID: 8844164967120309779}
   bottomBar: {fileID: 5087246887633763636}
   blinkFrame: {fileID: 4044705438003612239}
-  dialogue: {fileID: 1196984210075535967}
   help: {fileID: 6765306569334927753}
   shots:
   - {fileID: 21300000, guid: 2564b7189bd8d144fb6b80b77372179f, type: 3}
@@ -82,10 +80,11 @@ MonoBehaviour:
   onExit:
     m_PersistentCalls:
       m_Calls: []
-  autoplay: 1
   keyboardControl: 1
   showGameplayPreview: 1
   openingDialogue: {fileID: 11400000, guid: c8da8fc5afd884a47a321b298f8b6eaa, type: 2}
+  previewDialogue: {fileID: 11400000, guid: 8282f3d61a331444fae0382190355dbd, type: 2}
+  narrativePlayer: {fileID: 3965081956432965727}
   walkSpeed: 350
   jumpSpeed: 650
   gravity: 1800
@@ -362,7 +361,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1434620821205549184
 RectTransform:
   m_ObjectHideFlags: 0
@@ -758,8 +757,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.38946533, y: 499.6109}
-  m_SizeDelta: {x: 1597.5092, y: 0}
+  m_AnchoredPosition: {x: 1000.0001, y: 1126.2129}
+  m_SizeDelta: {x: 1999.1923, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &1901541486248570534
 CanvasRenderer:
@@ -816,7 +815,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6244909043863337368
 RectTransform:
   m_ObjectHideFlags: 0
@@ -908,8 +907,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.38946533, y: -500}
-  m_SizeDelta: {x: 1597.5092, y: 0}
+  m_AnchoredPosition: {x: 1000.0001, y: 0}
+  m_SizeDelta: {x: 1999.1923, y: 0}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &1212913403257944470
 CanvasRenderer:
@@ -1116,7 +1115,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5566523292847859636
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1208,8 +1207,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.38946533, y: -0.19454956}
-  m_SizeDelta: {x: 1597.5092, y: 999.6109}
+  m_AnchoredPosition: {x: 1000.0001, y: 563.10645}
+  m_SizeDelta: {x: 1999.1923, y: 1126.2129}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2360929800948437006
 CanvasRenderer:
@@ -1249,3 +1248,76 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1001 &741166401132358162
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2891797123151780620}
+    m_Modifications:
+    - target: {fileID: 426487073855077956, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 426487073855077956, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 426487073855077956, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 426487073855077956, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 426487073855077956, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 426487073855077956, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 426487073855077956, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 426487073855077956, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 426487073855077956, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 426487073855077956, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403760770121364779, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+      propertyPath: m_Name
+      value: Narrative System
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+--- !u!4 &1126473103793165398 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 426487073855077956, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+  m_PrefabInstance: {fileID: 741166401132358162}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3965081956432965727 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4418009116250577485, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
+  m_PrefabInstance: {fileID: 741166401132358162}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73ced3cfce2e98f48b9f08241b4f274e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.NarrativePlayer

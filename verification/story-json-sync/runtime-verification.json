@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "Day1 runs in Play Mode.",
+    "Entering Play Mode synchronizes stale dialogue data.",
+    "The actual Day1 dialogue UI displays the JSON speaker: 吉米",
+    "The actual Day1 dialogue UI displays the matching JSON line.",
+    "Opening dialogue retains its existing actor-control policy."
+  ]
+}

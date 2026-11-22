@@ -1,0 +1,19 @@
+{
+  "Assets/Settings/Narrative/Story/story-script.json": "2c5fe91f6f1044431882ceea2fd235adfe8f178db7bf4a8b049d5692577f195b",
+  "Assets/Scenes/Day1.unity": "c066648eaafe5aac3d28df700fa2b3f1b39a1cad8439eb3cd9e5737f9b896c29",
+  "Assets/Scenes/Day2.unity": "738f2f2ec0f9f9e14d37c41557e8e900e5add64821df108b35457ab19fab59f2",
+  "Assets/Prefabs/Presentation/Narrative System.prefab": "2536922d38bdbe647f21c3d62d48236f5f9b799fffdb75ca4975393e3a93cca6",
+  "Assets/Fonts/Naikai/Naikai SemiBold SDF.asset": "f3cfb12a9be5191de606b6a5f50d8f49c29d103df871c1f9f9ae4e6ccef491d0",
+  "Assets/Settings/Narrative/Story/day1.arrival.asset.meta": "e9f03c46925dea1e8f9443edcc1a9f8cc291b8c59db788e0ec80c103e3012bed",
+  "Assets/Settings/Narrative/Story/day1.cards.asset.meta": "84492c74bc36c1350d345aaa4fb19682d4bfeddfa61dd3dabe706017e62c1656",
+  "Assets/Settings/Narrative/Story/day1.tunnel.asset.meta": "d1cb2099e721f804d89ac50bf92e5c05a4344469071e9835b25833d8faa7a549",
+  "Assets/Settings/Narrative/Story/day2.arrival.asset.meta": "425fdc97aa4853855d5f9a25800aa8a1b1fd91120909bbfeb4b8c33906f62637",
+  "Assets/Settings/Narrative/Story/day2.drunk-contact.asset.meta": "b6d276935a4bcdf3b70c01c88eb6f294724026e14dbeb94b0cec9ee5bc962320",
+  "Assets/Settings/Narrative/Story/day2.first-bottle.asset.meta": "84ec3c592a1e3e282447f80693e2c6d90d143b7d84cdcf9637ffc2ddf7bb2df9",
+  "Assets/Settings/Narrative/Story/day2.sister-bubble.asset.meta": "3bd4fffc007017ab3a7e6bb40ddf6bd12372c3b1c9f84b5caf90ddac45f9db3a",
+  "Assets/Settings/Narrative/Story/day2.sister-contact.asset.meta": "b8df38870d8c20ccfb75a8a470d16aed155ede4ad6d397967e5d8981698f8d3e",
+  "Assets/Settings/Narrative/Story/day2.world-change.asset.meta": "88cacbb19e0fc464efb756c777558c3b75bc362ed034040f05940f29603e56ce",
+  "Assets/Settings/Narrative/Story/hint.jump.asset.meta": "951ea79aee55731225a287e9e7968f98be951ddf38a56c5b51e38b2f111c4409",
+  "Assets/Settings/Narrative/Story/hint.skill.asset.meta": "4fd1f70716429846582fc2b7a79e794d8148bba9f26292280f89b3f4d3d6f557",
+  "Assets/Settings/Narrative/Story/intro.asset.meta": "f27dd8dec883359a52a56fe3d8fc6cfb477debcf8b0a869141846de10e9973ee"
+}

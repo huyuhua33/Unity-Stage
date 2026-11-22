@@ -89,20 +89,20 @@ public static class VerifyIntro
             {
                 Check(stage.title.gameObject.activeInHierarchy && stage.prompt.gameObject.activeInHierarchy,
                     "Title and press-any-key prompt are visible together on the first title frame.");
-                Check(stage.background.sprite == stage.shots[4] && !stage.dialogue.gameObject.activeSelf &&
+                Check(stage.background.sprite == stage.shots[4] && !stage.DialoguePlayer.IsPlaying &&
                     stage.blinkFrame.Amount == 0, "The title starts lit with no dialogue or blackout.");
                 SaveFrame(stage, "01-title-at-start");
                 titleEvents++;
             });
             stage.Replay();
             Check(stage.CurrentPhase == IntroStage.Phase.Intro && !stage.title.gameObject.activeSelf && !stage.prompt.gameObject.activeSelf &&
-                stage.dialogueFrame.gameObject.activeSelf && stage.background.sprite == stage.shots[0],
+                stage.DialoguePlayer.IsPlaying && stage.background.sprite == stage.shots[0],
                 "Startup and replay keep the office intro first.");
             SaveFrame(stage, "02-office-intro");
             int firstIntroFrame = Time.frameCount;
-            await Until(() => stage.CurrentPhase == IntroStage.Phase.Title);
+            await Until(() => { stage.Advance(); return stage.CurrentPhase == IntroStage.Phase.Title; });
             Check(titleEvents == 1 && gameplayEvents == 0 && Time.frameCount > firstIntroFrame + 2,
-                "The intro animates naturally into the title without starting gameplay.");
+                "The shared dialogue and blink complete into the title without starting gameplay.");
             float titleStarted = Time.time;
             stage.Advance();
             await Frames();
@@ -126,17 +126,12 @@ public static class VerifyIntro
                 "Demo gameplay has a visible runner and clears the intro blackout.");
 
             stage.Replay();
-            stage.autoplay = false;
             await Frames();
             Check(stage.CurrentPhase == IntroStage.Phase.Intro && !stage.title.gameObject.activeSelf && !stage.prompt.gameObject.activeSelf,
                 "Replay returns to the office intro and hides the title and prompt.");
-            for (int i = 0; i < 8 && stage.CurrentPhase == IntroStage.Phase.Intro; i++)
-            {
-                stage.Advance();
-                await Frames();
-            }
+            await Until(() => { stage.Advance(); return stage.CurrentPhase == IntroStage.Phase.Title; });
             Check(stage.CurrentPhase == IntroStage.Phase.Title && gameplayEvents == 1,
-                "Manual dialogue advance finishes the intro at the title with autoplay disabled.");
+                "Manual dialogue advance finishes the shared sequence and blink at the title.");
 
             stage = await Load(GameStages.Path(GameStage.Intro));
             Check(stage.CurrentPhase == IntroStage.Phase.Intro, "The full Opening scene plays the intro first.");

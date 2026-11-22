@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.DelayedWorldMechanicDefinition
   id: delayed-world
   exclusiveChannel: world-stage
-  delaySeconds: 3
+  delaySeconds: 0.8

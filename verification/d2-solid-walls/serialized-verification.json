@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "count": 13,
+  "checks": [
+    {
+      "prefab": "Assets\\Prefabs\\Day2\\Props\\Bridge_Approach_Stand.prefab",
+      "only_expected_collision_fields_changed": true
+    },
+    {
+      "prefab": "Assets\\Prefabs\\Day2\\Props\\Canopy_Exit_Post.prefab",
+      "only_expected_collision_fields_changed": true
+    },
+    {
+      "prefab": "Assets\\Prefabs\\Day2\\Props\\East_Cabinet.prefab",
+      "only_expected_collision_fields_changed": true
+    },
+    {
+      "prefab": "Assets\\Prefabs\\Day2\\Props\\Final_Cabinet.prefab",
+      "only_expected_collision_fields_changed": true
+    },
+    {
+      "prefab": "Assets\\Prefabs\\Day2\\Props\\Narrow_Cabinet.prefab",
+      "only_expected_collision_fields_changed": true
+    },
+    {
+      "prefab": "Assets\\Prefabs\\Day2\\Props\\Shop_Exit_Stand.prefab",
+      "only_expected_collision_fields_changed": true
+    },
+    {
+      "prefab": "Assets\\Prefabs\\Day2\\Props\\Shop_Small_Stand.prefab",
+      "only_expected_collision_fields_changed": true
+    },
+    {
+      "prefab": "Assets\\Prefabs\\Day2\\Props\\Sign_Exit_Post.prefab",
+      "only_expected_collision_fields_changed": true
+    },
+    {
+      "prefab": "Assets\\Prefabs\\Day2\\Props\\Training_Left.prefab",
+      "only_expected_collision_fields_changed": true
+    },
+    {
+      "prefab": "Assets\\Prefabs\\Day2\\Props\\Training_Right.prefab",
+      "only_expected_collision_fields_changed": true
+    },
+    {
+      "prefab": "Assets\\Prefabs\\Day2\\Props\\Training_Wire_Stand.prefab",
+      "only_expected_collision_fields_changed": true
+    },
+    {
+      "prefab": "Assets\\Prefabs\\Day2\\Props\\West_Cabinet.prefab",
+      "only_expected_collision_fields_changed": true
+    },
+    {
+      "prefab": "Assets\\Prefabs\\Day2\\Props\\Wire_Alley_Stand.prefab",
+      "only_expected_collision_fields_changed": true
+    }
+  ]
+}

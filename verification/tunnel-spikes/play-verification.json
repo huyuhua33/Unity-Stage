@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "width": 1.199997,
+  "height": 0.234375,
+  "checks": [
+    {
+      "direction": "left to right",
+      "takeoff": "(48.28, 1.38)",
+      "landing": "(51.71, 1.85)",
+      "activeHazard": true,
+      "normalJump": true,
+      "conveyorCarry": -4.25
+    },
+    {
+      "direction": "right to left",
+      "takeoff": "(51.79, 1.85)",
+      "landing": "(46.69, 1.85)",
+      "activeHazard": true,
+      "normalJump": true,
+      "conveyorCarry": -4.25
+    }
+  ],
+  "failure": null,
+  "scope": "Independent crossings begin on each real conveyor. Damage and conveyor motion stay active; no ability, air jump, or teleport is used during a crossing."
+}

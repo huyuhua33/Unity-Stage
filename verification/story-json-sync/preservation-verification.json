@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "unchanged": {
+    "Assets/Settings/Narrative/Story/story-script.json": true,
+    "Assets/Scenes/Day1.unity": true,
+    "Assets/Scenes/Day2.unity": true,
+    "Assets/Prefabs/Presentation/Narrative System.prefab": true,
+    "Assets/Fonts/Naikai/Naikai SemiBold SDF.asset": true,
+    "Assets/Settings/Narrative/Story/day1.arrival.asset.meta": true,
+    "Assets/Settings/Narrative/Story/day1.cards.asset.meta": true,
+    "Assets/Settings/Narrative/Story/day1.tunnel.asset.meta": true,
+    "Assets/Settings/Narrative/Story/day2.arrival.asset.meta": true,
+    "Assets/Settings/Narrative/Story/day2.drunk-contact.asset.meta": true,
+    "Assets/Settings/Narrative/Story/day2.first-bottle.asset.meta": true,
+    "Assets/Settings/Narrative/Story/day2.sister-bubble.asset.meta": true,
+    "Assets/Settings/Narrative/Story/day2.sister-contact.asset.meta": true,
+    "Assets/Settings/Narrative/Story/day2.world-change.asset.meta": true,
+    "Assets/Settings/Narrative/Story/hint.jump.asset.meta": true,
+    "Assets/Settings/Narrative/Story/hint.skill.asset.meta": true,
+    "Assets/Settings/Narrative/Story/intro.asset.meta": true
+  }
+}

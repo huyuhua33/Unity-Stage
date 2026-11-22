@@ -5,7 +5,7 @@ namespace OverMyDeadBody.Abilities
     [CreateAssetMenu(menuName = "Over My Dead Body/Abilities/Mechanics/Delayed World Stage")]
     public sealed class DelayedWorldMechanicDefinition : MechanicDefinition
     {
-        [SerializeField, Min(0f)] private float delaySeconds = 3f;
+        [SerializeField, Min(0f)] private float delaySeconds = 0.8f;
 
         public override CharacterMechanic CreateRuntime(CharacterAbilityController character) =>
             new Runtime(character, delaySeconds);

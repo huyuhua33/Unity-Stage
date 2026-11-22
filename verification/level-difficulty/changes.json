@@ -1,0 +1,72 @@
+[
+  {
+    "day": "Day1",
+    "name": "Glass 0200",
+    "width": 1.7
+  },
+  {
+    "day": "Day1",
+    "name": "Glass 0440",
+    "width": 1.85
+  },
+  {
+    "day": "Day1",
+    "name": "Glass 0720",
+    "width": 2.0
+  },
+  {
+    "day": "Day1",
+    "name": "Glass 0960",
+    "width": 2.1
+  },
+  {
+    "day": "Day1",
+    "name": "Carton 01",
+    "width": 1.65,
+    "top": 1.875,
+    "warningSeconds": 0.55
+  },
+  {
+    "day": "Day1",
+    "name": "Carton 03",
+    "width": 1.65,
+    "top": 3.125,
+    "warningSeconds": 0.55
+  },
+  {
+    "day": "Day1",
+    "name": "Carton 05",
+    "width": 1.65,
+    "top": 4.375,
+    "warningSeconds": 0.55
+  },
+  {
+    "day": "Day1",
+    "name": "Carton 07",
+    "width": 1.4,
+    "top": 5.0,
+    "warningSeconds": 0.55
+  },
+  {
+    "day": "Day1",
+    "name": "Carton 08",
+    "width": 1.4,
+    "top": 5.0,
+    "warningSeconds": 0.55
+  },
+  {
+    "day": "Day2",
+    "name": "Training Wire",
+    "width": 2.0
+  },
+  {
+    "day": "Day2",
+    "name": "Raised Short Wire",
+    "width": 2.1
+  },
+  {
+    "day": "Day2",
+    "name": "East Street Wire",
+    "width": 2.15
+  }
+]

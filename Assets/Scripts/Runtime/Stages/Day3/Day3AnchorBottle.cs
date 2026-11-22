@@ -9,17 +9,14 @@ namespace OverMyDeadBody
         [SerializeField] private SpriteRenderer visual;
         [SerializeField] private Sprite fullSprite;
         [SerializeField] private Sprite emptySprite;
-        [SerializeField, Min(0f)] private float respawnSeconds = 3f;
         private Day3BodyController owner;
-        private bool taken, inside, armed;
-        private float readyAt;
+        private bool taken, armed;
         public bool HoldsBody => owner != null;
         public Vector2 WakePosition => (Vector2)transform.position + Vector2.up * 0.82f;
 
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.attachedRigidbody == null || !other.attachedRigidbody.TryGetComponent<Day3BodyController>(out var body)) return;
-            inside = true;
             if (HoldsBody)
             {
                 if (armed && owner == body) body.Recall(this);
@@ -28,22 +25,16 @@ namespace OverMyDeadBody
             if (taken) return;
             var actor = body.GetComponent<CharacterAbilityController>();
             if (actor.Grade >= actor.MaximumGrade) return;
-            body.SetAnchor(this);
             if (!actor.TrySetGrade(1)) return;
+            body.SetAnchor(this);
             taken = true;
-            readyAt = Time.time + respawnSeconds;
             Refresh();
             Day3Sfx.Play("drink");
         }
         private void OnTriggerExit2D(Collider2D other)
         {
             if (other.attachedRigidbody == null || !other.attachedRigidbody.TryGetComponent<Day3BodyController>(out _)) return;
-            inside = false;
             if (HoldsBody) armed = true;
-        }
-        private void Update()
-        {
-            if (!HoldsBody && taken && !inside && Time.time >= readyAt) ResetBottle();
         }
         public void HoldBody(Day3BodyController body)
         {
@@ -55,11 +46,14 @@ namespace OverMyDeadBody
         public void ReleaseBody()
         {
             owner = null;
-            taken = false;
             armed = false;
+        }
+        public void ResetBottle()
+        {
+            ReleaseBody();
+            taken = false;
             Refresh();
         }
-        public void ResetBottle() => ReleaseBody();
         private void Refresh()
         {
             if (visual == null) return;

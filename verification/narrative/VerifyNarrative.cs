@@ -76,8 +76,9 @@ public static class VerifyNarrative
         }
         Check(File.Exists(NarrativeInstaller.DemoPath), "Playable demo scene exists.");
         var intro = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/OMDB_InteractiveIntro.prefab").GetComponent<IntroStage>();
-        Check(intro.dialogue.fontSize == 64 && intro.dialogue.color == Color.white &&
-              AssetDatabase.GetAssetPath(intro.dialogue.font) == NarrativeInstaller.FontSource,
+        var introBody = intro.DialoguePlayer.View.Body;
+        Check(introBody.fontSize == 64 && introBody.color == Color.white &&
+              AssetDatabase.GetAssetPath(introBody.font.sourceFontFile) == NarrativeInstaller.FontSource,
             "Existing opening Prefab uses the requested typography.");
         Write("audit.json", new { passed = true, checks });
         return JsonConvert.SerializeObject(new { passed = true, checks });

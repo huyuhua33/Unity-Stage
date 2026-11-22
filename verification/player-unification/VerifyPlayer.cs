@@ -36,7 +36,7 @@ public static class VerifyPlayer
         var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/Animation/Runner.controller");
         var machine = controller.layers[0].stateMachine;
         var families = new[] { ("Idle", 3, .6f), ("Run", 8, 1.12f), ("Air", 8, 1.12f), ("Fall", 8, 1.12f),
-            ("Drink", 7, .98f), ("Fart", 8, 1.04f), ("Electrocuted", 8, .88f), ("Glass Death", 8, 1.49f) };
+            ("Drink", 7, .98f), ("Fart", 8, 1.04f / 1.5f), ("Electrocuted", 8, .88f), ("Glass Death", 8, 1.49f) };
         foreach (var family in families)
         {
             var state = machine.states.Single(s => s.state.name == family.Item1).state;
@@ -44,7 +44,7 @@ public static class VerifyPlayer
             var keys = AnimationUtility.GetObjectReferenceCurve(clip, AnimationUtility.GetObjectReferenceCurveBindings(clip).Single());
             Require(keys.All(k => k.value != null && AssetDatabase.GetAssetPath(k.value).StartsWith("Assets/Art/Characters/Protagonist/")), "Wrong sprite source: " + state.name);
             Require(keys.Select(k => k.value).Distinct().Count() == family.Item2, "Wrong frame count: " + state.name);
-            Require(Mathf.Abs(clip.length - family.Item3) < .015f, "Wrong GIF timing: " + state.name);
+            Require(Mathf.Abs(clip.length - family.Item3) < .015f, "Wrong animation timing: " + state.name);
             Require(machine.anyStateTransitions.Count(t => t.destinationState == state) == 1, "Missing or duplicated transition: " + state.name);
             messages.Add(state.name + ": " + family.Item2 + " source frames, " + clip.length.ToString("F2") + " seconds.");
         }

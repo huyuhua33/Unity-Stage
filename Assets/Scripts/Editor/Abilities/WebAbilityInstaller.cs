@@ -62,7 +62,7 @@ namespace OverMyDeadBody.Editor
             });
             var runner = Asset<CharacterLoadout>("RunnerLoadout", so =>
             {
-                References(so.FindProperty("skills"), shadow);
+                so.FindProperty("skills").arraySize = 0; // Formal Day1 uses K; shadow is reserved for Day3.
                 // No free second jump: K's fart (one bottle) is the only lift in the air, as in the web build.
                 References(so.FindProperty("mechanics"), grade, delay);
             });

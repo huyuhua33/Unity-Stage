@@ -144,9 +144,14 @@ settings=Path('Assets/Settings/Day2');settings.mkdir(parents=True,exist_ok=True)
 layout_path = settings / 'Layout.json'
 if layout_path.exists():
     authored = json.loads(layout_path.read_text(encoding='utf-8-sig'))
-    for key in ('beers', 'npcs'):
+    for key in ('beers', 'npcs', 'ceiling_walls'):
         if key in authored:
             data[key] = authored[key]
+    authored_props = {prop['name']: prop for prop in authored.get('props', [])}
+    for prop in data['props']:
+        previous = authored_props.get(prop['name'], {})
+        if 'collision_width' in previous:
+            prop['collision_width'] = previous['collision_width']
 (OUTPUT/'layout.json').write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
 (settings/'Layout.json').write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
 (OUTPUT/'asset-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')

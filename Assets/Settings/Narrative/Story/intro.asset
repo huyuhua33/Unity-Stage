@@ -13,31 +13,59 @@ MonoBehaviour:
   m_Name: intro
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.NarrativeSequence
   steps:
+  - kind: 2
+    lineId: 
+    speaker: 
+    text: 
+    seconds: 1
+    cue: intro.shot.1
+    waitForCompletion: 0
   - kind: 0
     lineId: story.30
-    speaker: "\u4E3B\u89D2"
+    speaker: "\u5409\u7C73"
     text: "\u9023\u5047\u524D\u7684\u6700\u5F8C\u4E00\u665A\u22EF\u22EF"
     seconds: 1
     cue: 
     waitForCompletion: 0
+  - kind: 2
+    lineId: 
+    speaker: 
+    text: 
+    seconds: 1
+    cue: intro.shot.2
+    waitForCompletion: 0
   - kind: 0
     lineId: story.53
-    speaker: "\u4E3B\u89D2"
+    speaker: "\u5409\u7C73"
     text: "\u771F\u60F3\u5FEB\u9EDE\u56DE\u5BB6\u7761\u89BA\u3002"
     seconds: 1
     cue: 
     waitForCompletion: 0
+  - kind: 2
+    lineId: 
+    speaker: 
+    text: 
+    seconds: 1
+    cue: intro.shot.3
+    waitForCompletion: 0
   - kind: 0
     lineId: story.81
-    speaker: "\u4E3B\u89D2"
+    speaker: "\u5409\u7C73"
     text: "\u9001\u51FA\u8CC7\u6599\u5C31\u80FD\u56DE\u5BB6\u4E86\uFF0C\u6211\u4E00\u5B9A\u8981\u559D\u4E00\u676F\u6176\u795D"
     seconds: 1
     cue: 
     waitForCompletion: 0
   - kind: 0
     lineId: story.103
-    speaker: "\u4E3B\u89D2"
+    speaker: "\u5409\u7C73"
     text: "\u54A6\uFF1F\u5947\u602A\u22EF\u22EF"
     seconds: 1
     cue: 
     waitForCompletion: 0
+  - kind: 2
+    lineId: 
+    speaker: 
+    text: 
+    seconds: 1
+    cue: intro.blink
+    waitForCompletion: 1

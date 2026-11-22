@@ -18,12 +18,7 @@ namespace OverMyDeadBody.Editor
             foreach (var setup in EditorSceneManager.GetSceneManagerSetup())
                 if (SceneManager.GetSceneByPath(setup.path).isDirty) throw new InvalidOperationException("Save scene changes first: " + setup.path);
             EditPrefab(NarrativeInstaller.PrefabPath, root => Layout(root.GetComponentInChildren<DialogueView>(true)));
-            EditPrefab("Assets/Prefabs/OMDB_InteractiveIntro.prefab", root =>
-            {
-                var text = root.GetComponent<IntroStage>().dialogue;
-                text.alignByGeometry = true;
-                text.rectTransform.anchoredPosition = new Vector2(-20, -399);
-            });
+            EditPrefab("Assets/Prefabs/OMDB_InteractiveIntro.prefab", root => IntroStageBuilder.ConfigurePresentation(root.GetComponent<IntroStage>()));
             StoryNarrativeInstaller.Install();
         }
 

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ae9d7e07fe346d40b41e022c556870b, type: 3}
+  m_Name: intro.preview
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.NarrativeSequence
+  steps:
+  - kind: 0
+    lineId: intro.wake
+    speaker: "\u5409\u7C73"
+    text: "\u6211\u600E\u9EBC\u7761\u8457\u4E86\uFF1F\u3000\u8981\u5FEB\u9EDE\u56DE\u5BB6\u624D\u884C\u3002"
+    seconds: 1
+    cue: 
+    waitForCompletion: 0

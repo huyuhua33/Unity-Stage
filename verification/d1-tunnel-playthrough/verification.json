@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "initialPosition": "(43.82, 5.13)",
+  "finalPosition": "(44.43, 5.13)",
+  "checks": [
+    "The active D1 player uses normal physics without debug flight.",
+    "The existing session starts at the revealed left tunnel entrance.",
+    "Narrative components remain enabled throughout the test.",
+    "Walking inside keeps the passage and card players visible before their encounter.",
+    "Approaching the card players triggers and completes their escape animation.",
+    "The live card-player dialogue completes without suppressing narrative.",
+    "Walking out through the right entrance conceals the passage again.",
+    "Checkpoint respawn restores the concealed wall and resets the card-player encounter.",
+    "Normal walking from the service checkpoint touches the wall and reopens the tunnel while sober.",
+    "No new runtime errors occurred during the play-through."
+  ],
+  "errors": [],
+  "failure": null,
+  "playModeLeftRunning": true,
+  "scope": "Used the user's existing D1 Play session. Continuous normal walking through the tunnel, real dialogue advancement, card-player escape, right exit, checkpoint respawn, and walking back through the left entrance. No initial or traversal teleports, abilities, flight, scene reload, or saved scene edits."
+}

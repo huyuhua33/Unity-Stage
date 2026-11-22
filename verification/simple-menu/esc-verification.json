@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checks": [
+    "Menu starts closed.",
+    "No visible menu trigger button.",
+    "Empty controls strip is hidden.",
+    "Esc opens the menu and blocks gameplay input.",
+    "Opening focuses Continue.",
+    "Controls focuses Back.",
+    "Esc returns from Controls to the main menu.",
+    "Esc closes the menu and restores gameplay input.",
+    "Closing clears menu focus.",
+    "Enter activates Continue and restores gameplay input.",
+    "Closing preserves an existing gameplay input lock.",
+    "Disabling the menu releases its input lock.",
+    "Esc works after re-enabling the menu.",
+    "Continue Button has a valid event target.",
+    "Restart Button has a valid event target.",
+    "Controls Button has a valid event target.",
+    "Return To Title Button has a valid event target.",
+    "Back Button has a valid event target."
+  ]
+}

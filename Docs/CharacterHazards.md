@@ -23,6 +23,10 @@
 
 目前已接上第一關七個碎玻璃區與 Day2 十一個電流區；Day3 的碎玻璃與光束也經由同一受傷入口觸發對應狀態。電流只有通電時觸發。醉漢、轉椅與掉落燈管維持 Generic 的既有障礙物反應。
 
+D1／D2 的危險物件啟用 `LevelTrigger` 的 `Show Hazard Outline`，由共用呈現元件 `HazardOutline` 加上藍紫色碎玻璃描邊、金黃色電線描邊及深色外緣。描邊貼合原圖透明輪廓，跟隨移動、翻面及動畫；電線只在通電時顯示，斷電時收起。描邊不新增碰撞、不改變受傷或重生。其他關卡預設不啟用；D1／D2 接線、前後畫面及 Play 驗證位於 `verification/hazard-outline/`。
+
+D1 另啟用 `Pulse Hazard Outline`：整圈描邊顯示 0.6 秒、完全隱藏 0.6 秒，反覆交替；原圖及碰撞持續存在。各障礙物略微錯開節奏，避免整排同時閃動。此選項預設關閉，D2 保留原本常駐描邊；驗證位於 `verification/d1-hazard-pulse/`。
+
 新增障礙物時，在 `Stage One Zone > Hazard` 下選擇 Electricity 或 Broken Glass；Kind 維持 Hazard。使用共用 Runner 即可。其他關卡管理器也能呼叫 `response.TryReact(kind, respawnCallback)`，由自己的重生流程收尾。不要另外改寫技能或醉態鎖定。
 
 **Over My Dead Body > Character > Install Hazard Reactions** 可重新建立動畫與既有場景接線。執行前儲存場景並停止 Play。Day2 與 Day3 建立工具也保留了對應障礙物類型，重建關卡後不會失去分類。

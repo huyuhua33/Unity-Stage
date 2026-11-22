@@ -94,7 +94,9 @@ public static class VerifyStoryDialogue
         string[] quoted = document["paragraphs"].SelectMany(p => Regex.Matches((string)p["text"], "「([^」]*)」").Cast<Match>().Select(m => m.Groups[1].Value)).ToArray();
         Check(quoted.Length == 26 && quoted.Select(s => s == "咦⋯⋯奇怪⋯⋯" ? "咦？奇怪⋯⋯" : s).OrderBy(s => s).SequenceEqual(imported.OrderBy(s => s)), "All 26 source lines are represented, with the user-revised final intro line and the complete repeated chant.");
         var intro = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/OMDB_InteractiveIntro.prefab").GetComponent<IntroStage>();
-        Check(intro.OpeningDialogue != null && intro.OpeningDialogue.Count == 4, "Opening is bound to all four source lines.");
+        Check(intro.OpeningDialogue != null && Enumerable.Range(0, intro.OpeningDialogue.Count)
+            .Count(i => intro.OpeningDialogue.GetStep(i).kind == NarrativeSequence.StepKind.Dialogue) == 4,
+            "Opening is bound to all four source lines and shared presentation cues.");
         var setup = EditorSceneManager.GetSceneManagerSetup();
         try
         {
@@ -266,17 +268,18 @@ public static class VerifyStoryDialogue
 
             await Load("Opening");
             var intro = Object.FindAnyObjectByType<IntroStage>();
-            intro.autoplay = false; intro.keyboardControl = false; intro.Replay();
-            var timeline = (Sequence)typeof(IntroStage).GetField("intro", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(intro);
-            timeline.Goto(4.9f, false);
-            await Wait(1.25f);
-            Check(intro.dialogue.text == intro.OpeningDialogue.GetStep(2).text && intro.background.sprite == intro.shots[2],
+            intro.keyboardControl = false; intro.Replay();
+            var opening = intro.DialoguePlayer;
+            await Until(() => { if (opening.StepIndex < 5) opening.Advance(); return opening.StepIndex == 5; });
+            opening.Advance();
+            var openingBody = opening.View.Body;
+            Check(openingBody.text == intro.OpeningDialogue.GetStep(5).text && intro.background.sprite == intro.shots[2],
                 "Opening shows the previously missing send-data line on the computer shot.");
-            Check(intro.dialogue.preferredHeight <= intro.dialogue.rectTransform.rect.height, "The long opening line fits at fixed 64px.");
+            Check(openingBody.fontSize == 64 && openingBody.overflowMode == TextOverflowModes.Page,
+                "The long opening line uses shared fixed-size pagination.");
             Preview("intro-send-data.png");
-            intro.Advance();
-            await Wait(0.6f);
-            Check(intro.dialogue.text == "咦？奇怪⋯⋯", "Continue advances to the revised fourth line before the title.");
+            await Until(() => { if (opening.StepIndex == 5) opening.Advance(); return opening.StepIndex == 6; });
+            Check(opening.View.Body.text == "咦？奇怪⋯⋯", "Continue advances to the revised fourth line before the title.");
             intro.SkipToTitle();
             Check(intro.CurrentPhase == IntroStage.Phase.Title && intro.title.gameObject.activeSelf, "Opening keeps its blink/title handoff.");
             Write("play-verification.json", new { passed = true, startFrame, endFrame = Time.frameCount, checks,

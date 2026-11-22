@@ -18,6 +18,7 @@ namespace OverMyDeadBody.Abilities
         private static readonly Color Sober = new(0.32f, 0.91f, 1f);
         private static readonly Color Drunk = new(0.94f, 0.38f, 1f);
         private static readonly Color Waiting = new(1f, 0.77f, 0.28f);
+        private const float TransitionSeconds = 0.15f;
         private readonly List<TerrainOutline> terrain = new();
         private CharacterAbilityController character;
         private RectTransform screen;
@@ -80,7 +81,7 @@ namespace OverMyDeadBody.Abilities
         {
             if (lastWorld == grade) return;
             lastWorld = grade;
-            transitionRemaining = 1.6f;
+            transitionRemaining = TransitionSeconds;
         }
 
         private void Clear()
@@ -101,11 +102,11 @@ namespace OverMyDeadBody.Abilities
             transitionRemaining = Mathf.Max(0f, transitionRemaining - dt);
             bool pending = character.IsWorldPending;
             // Safe materialisation may finish after the world grade has already committed.
-            if (hadPending && !pending) transitionRemaining = 1.6f;
+            if (hadPending && !pending) transitionRemaining = TransitionSeconds;
             hadPending = pending;
             Color worldColor = character.WorldGrade == 0 ? Sober : Drunk;
             Color cueColor = pending ? Waiting : worldColor;
-            float pulse = reducedMotion ? 0f : Mathf.Clamp01((transitionRemaining - 0.9f) / 0.7f);
+            float pulse = reducedMotion ? 0f : Mathf.Clamp01(transitionRemaining / TransitionSeconds);
             float breathing = reducedMotion ? 1f : 0.8f + 0.2f * Mathf.Sin(Time.time * 4f);
             wash.color = Alpha(worldColor, ((character.WorldGrade > 0 ? 0.065f + 0.012f * (character.WorldGrade - 1) : 0f) + pulse * 0.13f) * intensity);
             foreach (Image edge in edges) edge.color = Alpha(cueColor, (pending ? 0.65f * breathing : 0.35f + pulse * 0.45f) * intensity);

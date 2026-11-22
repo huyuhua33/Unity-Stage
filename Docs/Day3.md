@@ -12,13 +12,12 @@
 | B，微醺時 | 在腳下留下可站立的身體，返回最後喝到的酒瓶；消耗一階醉度 |
 | B，清醒時 | 收回最後一具身體並返回它的酒瓶 |
 | K | 降低一階醉度；屬於醉度控制，不施展技能或產生小跳 |
-| E | 有可用酒瓶錨點時補充醉度 |
 | R | 從第三關起點重來 |
 | G、Shift | 無敵飛行與加速，供編輯檢查地圖 |
 
-角色與世界共用現有 `CharacterAbilityController`／`DrunkStatusManager`。所有地圖的 J 都引用同一份 `DrunkShadow.asset`：一階放屁、二階衝→丟、三階升天→衝→丟。第三關的 `Day3Loadout` 保留一階醉度上限，因此 J 使用一階放屁；留身體／收回改成獨立 B 操作（手把西側按鈕），不佔用 J 的技能階序。每次醉度變更各自排入三秒延遲佇列；身體返回不會清掉世界倒數，死亡與進入下一間房則會重置。
+角色與世界共用現有 `CharacterAbilityController`／`DrunkStatusManager`。所有地圖的 J 都引用同一份 `DrunkShadow.asset`：一階放屁、二階衝→丟、三階升天→衝→丟。第三關的 `Day3Loadout` 保留一階醉度上限，因此 J 使用一階放屁；留身體／收回改成獨立 B 操作（手把西側按鈕），不佔用 J 的技能階序。每次醉度變更各自排入 0.8 秒延遲佇列；身體返回不會清掉世界倒數，死亡與進入下一間房則會重置。
 
-身體是單向平台，也能壓住感應區、擋住光束，以及擋住巡邏者。感應區有人、身體或巡邏者時，青色橋出現、門打開；門重新關閉前會等待角色離開。空瓶在身體存在時保持空著；離開後走回空瓶可收回對應身體。雞尾酒先跟隨角色，安全落地後才計入收集數。
+身體是單向平台，也能壓住感應區、擋住光束，以及擋住巡邏者。感應區有人、身體或巡邏者時，青色橋出現、門打開；門重新關閉前會等待角色離開。離開後走回空瓶可收回對應身體。收回身體或切換房間後，喝過的酒瓶仍然是空的。死亡重生或按 R 重來會恢復所有酒瓶。雞尾酒先跟隨角色，安全落地後才計入收集數。
 
 前五間使用既有完整場景圖；後續房間保留影片的格線構圖，物件使用現有美術。第 1～10 間以專案歷史資料 `d6dcd0417:prototype/chill-loop.json` 的第三天為基礎；第 11～20 間依影片畫面重建，是近似配置，不是原始關卡資料。影片後半段的精確時序與完整無傳送通關路線尚未驗證。
 
@@ -39,7 +38,7 @@
 
 ## 驗證與還原
 
-`verification/day3-reference/play-verification.json` 保留先前版本的 66 項檢查。現行 `verification/project-organization/VerifyDay3.cs` 與 `verification/day3-reference/VerifyDay3.cs` 會驗證共用 J 放屁、獨立 B 留身體／收回，以及身體支撐、三秒時差、感應門防夾、光束遮擋、二十間房切換與出生點、相鄰相機平移、玻璃死亡、完成與重新開始。可由 Unity Pipeline 的 `script run` 在第三關 Play 模式執行；它會暫時操作角色。這些檢查不等於完整的連續通關。
+`verification/day3-reference/play-verification.json` 保留先前版本的 66 項檢查。現行 `verification/project-organization/VerifyDay3.cs` 與 `verification/day3-reference/VerifyDay3.cs` 會驗證共用 J 放屁、獨立 B 留身體／收回，以及身體支撐、0.8 秒時差、感應門防夾、光束遮擋、二十間房切換與出生點、相鄰相機平移、玻璃死亡、完成與重新開始。可由 Unity Pipeline 的 `script run` 在第三關 Play 模式執行；它會暫時操作角色。這些檢查不等於完整的連續通關。
 
 鍵盤測試另保留舊版 `ProbeInput.cs`／`input-probe.json`，其中 J 產生身體的紀錄屬於改鍵前版本。現行主驗證使用與鍵盤相同的 `HandleAction("Shadow")` 驗證 J 放屁、`HandleAction("LeaveBody")` 驗證 B 留身體／收回，不將它宣稱為全程鍵盤試玩。手動試玩請先點 Game 視窗。
 

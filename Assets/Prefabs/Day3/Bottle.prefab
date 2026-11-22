@@ -93,7 +93,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3Bottle
   visual: {fileID: 5607657751862321356}
-  respawnSeconds: 3
 --- !u!1 &7120686088244711501
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,7 +6,7 @@ namespace OverMyDeadBody.Abilities
     [CreateAssetMenu(menuName = "Over My Dead Body/Day3/Bottle Loop")]
     public sealed class Day3LoopMechanicDefinition : MechanicDefinition
     {
-        [SerializeField, Min(0f)] private float worldDelay = 3f;
+        [SerializeField, Min(0f)] private float worldDelay = 0.8f;
 
         public override CharacterMechanic CreateRuntime(CharacterAbilityController character) => new Runtime(character, worldDelay);
 
@@ -15,14 +15,8 @@ namespace OverMyDeadBody.Abilities
             private readonly Queue<(float at, int grade)> changes = new();
             private readonly float delay;
             private float clock;
-            private Day3BodyController body;
-
             public Runtime(CharacterAbilityController character, float delay) : base(character) => this.delay = delay;
-            public override void OnAdded()
-            {
-                body = Character.GetComponent<Day3BodyController>();
-                Reset();
-            }
+            public override void OnAdded() => Reset();
             public override void Reset()
             {
                 changes.Clear();
@@ -43,12 +37,6 @@ namespace OverMyDeadBody.Abilities
             }
             public override bool HandleAction(string action)
             {
-                if (action == "Drink")
-                {
-                    // The bottle supplies the anchor; E can refill only while that anchor still exists.
-                    if (body != null && body.HasAnchor) TrySetGrade(1, out _);
-                    return true;
-                }
                 if (action != "Sober") return false;
                 if (Character.Grade > 0) TrySetGrade(0, out _);
                 return true;

@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "initialPosition": "(50.51, 5.13)",
+  "finalPosition": "(62.78, 1.38)",
+  "checks": [
+    {
+      "obstacle": "Breakaway vent",
+      "result": "Stepped on the vent and fell naturally onto the lower conveyor route."
+    },
+    {
+      "obstacle": "West Tube",
+      "result": "Triggered the warning, stepped back, and waited for the tube to fall and shatter."
+    },
+    {
+      "obstacle": "Glass 3120",
+      "takeoff": "(48.30, 1.38)",
+      "landing": "(51.78, 1.85)",
+      "result": "Cleared the active glass with one normal held jump."
+    },
+    {
+      "obstacle": "East Tube",
+      "result": "Triggered the warning, stepped back, and waited for the tube to fall and shatter."
+    },
+    {
+      "obstacle": "Rolling Swivel Chair",
+      "takeoff": "(57.22, 1.38)",
+      "landing": "(60.13, 1.38)",
+      "result": "Waited for the chair to move away, then jumped from the ground over its active damage area."
+    },
+    {
+      "obstacle": "Stairwell checkpoint",
+      "result": "Reached the checkpoint continuously through the complete lower route."
+    }
+  ],
+  "errors": [],
+  "failure": null,
+  "playModeLeftRunning": true,
+  "scope": "Existing D1 session, natural vent drop, both falling lamps, opposing conveyors, active glass, moving chair and stairwell checkpoint. No teleport, debug flight, ability, disabled hazard or scene edit. Story components remain enabled."
+}

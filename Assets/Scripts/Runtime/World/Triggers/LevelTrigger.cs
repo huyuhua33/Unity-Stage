@@ -11,9 +11,22 @@ namespace OverMyDeadBody
 
         [SerializeField] private Kind kind;
         [SerializeField] private CharacterHazardKind hazard;
+        [SerializeField, Tooltip("Highlight this obstacle with a matching danger outline.")]
+        private bool showHazardOutline;
+        [SerializeField, Tooltip("Blink the danger outline on and off; the obstacle stays visible.")]
+        private bool pulseHazardOutline;
         [SerializeField] private Transform spawn;
         [SerializeField, Min(1)] private int checkpointOrder = 1;
         [SerializeField] private string nextObjective;
+
+        private void Start()
+        {
+            if (kind != Kind.Hazard || !showHazardOutline) return;
+            Color family = hazard == CharacterHazardKind.Electricity
+                ? new Color(1f, 0.76f, 0.25f) : new Color(0.52f, 0.65f, 1f);
+            HazardOutline.Attach(this, GetComponent<Collider2D>(), family,
+                followHitbox: hazard == CharacterHazardKind.Electricity, pulse: pulseHazardOutline);
+        }
 
         private void OnTriggerEnter2D(Collider2D other)
         {

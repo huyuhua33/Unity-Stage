@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Training Wire",
+    "oldScale": 0.40816325,
+    "newScale": 1,
+    "oldLocalX": 10.854591,
+    "newLocalX": 9.375
+  },
+  {
+    "name": "Raised Short Wire",
+    "oldScale": 0.6942148,
+    "newScale": 1,
+    "oldLocalX": 2.3527908,
+    "newLocalX": 1.875
+  },
+  {
+    "name": "East Street Wire",
+    "oldScale": 0.4387755,
+    "newScale": 1,
+    "oldLocalX": 10.153061,
+    "newLocalX": 8.75
+  }
+]

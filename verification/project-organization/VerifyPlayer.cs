@@ -36,7 +36,7 @@ public static class VerifyPlayer
         var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/Animation/Runner.controller");
         var machine = controller.layers[0].stateMachine;
         var families = new[] { ("Idle", 3, .6f), ("Run", 8, 1.12f), ("Air", 8, 1.12f), ("Fall", 8, 1.12f),
-            ("Drink", 7, .98f), ("Fart", 8, 1.04f), ("Electrocuted", 8, .88f), ("Glass Death", 8, 1.49f) };
+            ("Drink", 7, .98f), ("Fart", 8, 1.04f / 1.5f), ("Electrocuted", 8, .88f), ("Glass Death", 8, 1.49f) };
         foreach (var family in families)
         {
             var state = machine.states.Single(s => s.state.name == family.Item1).state;
@@ -44,7 +44,7 @@ public static class VerifyPlayer
             var keys = AnimationUtility.GetObjectReferenceCurve(clip, AnimationUtility.GetObjectReferenceCurveBindings(clip).Single());
             Require(keys.All(k => k.value != null && AssetDatabase.GetAssetPath(k.value).StartsWith("Assets/Art/Characters/Protagonist/")), "Wrong sprite source: " + state.name);
             Require(keys.Select(k => k.value).Distinct().Count() == family.Item2, "Wrong frame count: " + state.name);
-            Require(Mathf.Abs(clip.length - family.Item3) < .015f, "Wrong GIF timing: " + state.name);
+            Require(Mathf.Abs(clip.length - family.Item3) < .015f, "Wrong animation timing: " + state.name);
             Require(machine.anyStateTransitions.Count(t => t.destinationState == state) == 1, "Missing or duplicated transition: " + state.name);
             messages.Add(state.name + ": " + family.Item2 + " source frames, " + clip.length.ToString("F2") + " seconds.");
         }
@@ -170,20 +170,20 @@ public static class VerifyPlayer
             actor.Tick(3.1f);
             await Wait(1.05f);
             Require(actor.HandleAction("Sober") && actor.Grade == 0, "Sober action denied.");
-            await Wait(.12f); Require(animator.GetInteger("Action") == 0 && motor.IsGrounded, "Grade reduction cast an animation or launched the player.");
+            await Wait(.12f); State(animator, "Fart"); Require(motor.Velocity.y > 0f, "K did not play the fart and launch the player.");
             actor.Tick(3.1f);
-            Require(actor.HandleAction("Drink") && actor.Grade == 1, "Fart setup drink denied.");
-            Require(actor.HandleAction("Shadow"), "Grade-one J fart denied.");
-            await Wait(.04f); Require(actor.Grade == 1 && motor.Velocity.y > 0f && !actor.HandleAction("Shadow"), "Fart changed grade, failed to propel, or allowed reuse before landing.");
+            Require(actor.TrySetGrade(2), "Fart setup grade denied.");
+            Require(actor.HandleAction("Sober") && actor.Grade == 1, "First airborne K fart denied.");
             await Wait(.12f); State(animator, "Fart"); first = renderer.sprite;
+            Require(actor.HandleAction("Sober") && actor.Grade == 0 && motor.Velocity.y > 0f, "Second airborne K fart denied.");
             await Wait(.16f); Require(renderer.sprite != first, "Fart sprites did not advance.");
-            Require(!actor.CanUseSkill("drunk-shadow", out _) && !motor.HasMotionControl, "Completed fart allowed reuse while airborne or retained movement control.");
-            await Wait(.4f); Require(motor.IsGrounded && actor.CanUseSkill("drunk-shadow", out _), "Landing did not restore the fart skill.");
+            Require(!actor.IsSkillEnabled("drunk-shadow") && !motor.HasMotionControl, "Day1 unexpectedly acquired shadow or retained movement control.");
+            await Wait(.5f); Require(motor.IsGrounded, "Repeated fart did not land normally.");
             finished = false;
             Require(response.TryReact(CharacterHazardKind.BrokenGlass, () => { finished = true; motor.Respawn(new Vector2(0f, 199.25f)); }), "Glass reaction denied.");
             await Wait(.12f); State(animator, "Glass Death");
             await Wait(1.46f); Require(finished && !response.IsReacting && animator.GetInteger("Action") == 0 && animator.GetInteger("Hazard") == 0, "Glass respawn left a stale animation.");
-            messages.Add("Grade reduction has no skill animation or launch; grade-one J fart propels without spending grade, rejects airborne reuse and advances sprites; hazards interrupt and recover cleanly.");
+            messages.Add("K spends grade and can repeat in the air during the world delay; hazards interrupt and recover cleanly.");
             Require(actor.HandleAction("Drink"), "Respawn drink denied.");
             await Wait(1.05f); State(animator, "Idle");
             messages.Add("One-shot drink completes and returns to locomotion automatically.");
@@ -209,6 +209,14 @@ public static class VerifyPlayer
                 actor.FxRequested += observeSkill;
                 try
                 {
+                    if (name == "Day1" || name == "Day2" || name == "JumpPractice")
+                    {
+                        Require(!actor.IsSkillEnabled("drunk-shadow") && actor.HandleAction("Sober") && actor.Grade == 0 && skillCue == AbilityFxCues.Fart,
+                            "Scene K did not spend grade and fart without granting shadow: " + name);
+                        actor.ResetRuntime();
+                        messages.Add(name + ": K spends grade and plays the shared fart; shadow is reserved for Day3.");
+                        continue;
+                    }
                     Require(actor.HandleAction("Shadow"), "Scene J skill denied: " + name);
                     actor.Tick(.02f);
                     Require(skillCue == AbilityFxCues.Fart && actor.Grade == 1 && actor.ActiveSkillId == "drunk-shadow",

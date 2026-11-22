@@ -1,0 +1,98 @@
+{
+  "count": 13,
+  "unchangedSceneComponents": 493,
+  "sceneDirty": false,
+  "changes": [
+    {
+      "name": "Training Left",
+      "path": "Assets/Prefabs/Day2/Props/Training_Left.prefab",
+      "before": "{\"BoxCollider2D\":{\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Density\":1.0,\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_ForceSendLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ForceReceiveLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ContactCaptureLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_CallbackLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_IsTrigger\":false,\"m_UsedByEffector\":true,\"m_CompositeOperation\":0,\"m_CompositeOrder\":0,\"m_Offset\":{\"x\":1.875,\"y\":2.430000066757202},\"m_SpriteTilingProperty\":{\"border\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"pivot\":{\"x\":0.0,\"y\":0.0},\"oldSize\":{\"x\":0.0,\"y\":0.0},\"newSize\":{\"x\":0.0,\"y\":0.0},\"adaptiveTilingThreshold\":0.0,\"drawMode\":0,\"adaptiveTiling\":false},\"m_AutoTiling\":false,\"m_Size\":{\"x\":3.7200000286102297,\"y\":0.14000000059604646},\"m_EdgeRadius\":0.0}}",
+      "width": 3.75,
+      "height": 2.5
+    },
+    {
+      "name": "Training Wire Stand",
+      "path": "Assets/Prefabs/Day2/Props/Training_Wire_Stand.prefab",
+      "before": "{\"BoxCollider2D\":{\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Density\":1.0,\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_ForceSendLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ForceReceiveLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ContactCaptureLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_CallbackLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_IsTrigger\":false,\"m_UsedByEffector\":true,\"m_CompositeOperation\":0,\"m_CompositeOrder\":0,\"m_Offset\":{\"x\":2.5,\"y\":1.8049999475479127},\"m_SpriteTilingProperty\":{\"border\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"pivot\":{\"x\":0.0,\"y\":0.0},\"oldSize\":{\"x\":0.0,\"y\":0.0},\"newSize\":{\"x\":0.0,\"y\":0.0},\"adaptiveTilingThreshold\":0.0,\"drawMode\":0,\"adaptiveTiling\":false},\"m_AutoTiling\":false,\"m_Size\":{\"x\":4.96999979019165,\"y\":0.14000000059604646},\"m_EdgeRadius\":0.0}}",
+      "width": 5.0,
+      "height": 1.875
+    },
+    {
+      "name": "Training Right",
+      "path": "Assets/Prefabs/Day2/Props/Training_Right.prefab",
+      "before": "{\"BoxCollider2D\":{\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Density\":1.0,\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_ForceSendLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ForceReceiveLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ContactCaptureLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_CallbackLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_IsTrigger\":false,\"m_UsedByEffector\":true,\"m_CompositeOperation\":0,\"m_CompositeOrder\":0,\"m_Offset\":{\"x\":1.875,\"y\":2.430000066757202},\"m_SpriteTilingProperty\":{\"border\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"pivot\":{\"x\":0.0,\"y\":0.0},\"oldSize\":{\"x\":0.0,\"y\":0.0},\"newSize\":{\"x\":0.0,\"y\":0.0},\"adaptiveTilingThreshold\":0.0,\"drawMode\":0,\"adaptiveTiling\":false},\"m_AutoTiling\":false,\"m_Size\":{\"x\":3.7200000286102297,\"y\":0.14000000059604646},\"m_EdgeRadius\":0.0}}",
+      "width": 3.75,
+      "height": 2.5
+    },
+    {
+      "name": "West Cabinet",
+      "path": "Assets/Prefabs/Day2/Props/West_Cabinet.prefab",
+      "before": "{\"BoxCollider2D\":{\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Density\":1.0,\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_ForceSendLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ForceReceiveLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ContactCaptureLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_CallbackLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_IsTrigger\":false,\"m_UsedByEffector\":true,\"m_CompositeOperation\":0,\"m_CompositeOrder\":0,\"m_Offset\":{\"x\":3.75,\"y\":4.304999828338623},\"m_SpriteTilingProperty\":{\"border\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"pivot\":{\"x\":0.0,\"y\":0.0},\"oldSize\":{\"x\":0.0,\"y\":0.0},\"newSize\":{\"x\":0.0,\"y\":0.0},\"adaptiveTilingThreshold\":0.0,\"drawMode\":0,\"adaptiveTiling\":false},\"m_AutoTiling\":false,\"m_Size\":{\"x\":7.46999979019165,\"y\":0.14000000059604646},\"m_EdgeRadius\":0.0}}",
+      "width": 7.5,
+      "height": 4.375
+    },
+    {
+      "name": "Narrow Cabinet",
+      "path": "Assets/Prefabs/Day2/Props/Narrow_Cabinet.prefab",
+      "before": "{\"BoxCollider2D\":{\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Density\":1.0,\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_ForceSendLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ForceReceiveLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ContactCaptureLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_CallbackLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_IsTrigger\":false,\"m_UsedByEffector\":true,\"m_CompositeOperation\":0,\"m_CompositeOrder\":0,\"m_Offset\":{\"x\":0.625,\"y\":2.430000066757202},\"m_SpriteTilingProperty\":{\"border\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"pivot\":{\"x\":0.0,\"y\":0.0},\"oldSize\":{\"x\":0.0,\"y\":0.0},\"newSize\":{\"x\":0.0,\"y\":0.0},\"adaptiveTilingThreshold\":0.0,\"drawMode\":0,\"adaptiveTiling\":false},\"m_AutoTiling\":false,\"m_Size\":{\"x\":1.2200000286102296,\"y\":0.14000000059604646},\"m_EdgeRadius\":0.0}}",
+      "width": 1.25,
+      "height": 2.5
+    },
+    {
+      "name": "Bridge Approach Stand",
+      "path": "Assets/Prefabs/Day2/Props/Bridge_Approach_Stand.prefab",
+      "before": "{\"BoxCollider2D\":{\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Density\":1.0,\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_ForceSendLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ForceReceiveLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ContactCaptureLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_CallbackLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_IsTrigger\":false,\"m_UsedByEffector\":true,\"m_CompositeOperation\":0,\"m_CompositeOrder\":0,\"m_Offset\":{\"x\":1.875,\"y\":2.430000066757202},\"m_SpriteTilingProperty\":{\"border\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"pivot\":{\"x\":0.0,\"y\":0.0},\"oldSize\":{\"x\":0.0,\"y\":0.0},\"newSize\":{\"x\":0.0,\"y\":0.0},\"adaptiveTilingThreshold\":0.0,\"drawMode\":0,\"adaptiveTiling\":false},\"m_AutoTiling\":false,\"m_Size\":{\"x\":3.7200000286102297,\"y\":0.14000000059604646},\"m_EdgeRadius\":0.0}}",
+      "width": 3.75,
+      "height": 2.5
+    },
+    {
+      "name": "East Cabinet",
+      "path": "Assets/Prefabs/Day2/Props/East_Cabinet.prefab",
+      "before": "{\"BoxCollider2D\":{\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Density\":1.0,\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_ForceSendLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ForceReceiveLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ContactCaptureLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_CallbackLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_IsTrigger\":false,\"m_UsedByEffector\":true,\"m_CompositeOperation\":0,\"m_CompositeOrder\":0,\"m_Offset\":{\"x\":1.875,\"y\":3.680000066757202},\"m_SpriteTilingProperty\":{\"border\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"pivot\":{\"x\":0.0,\"y\":0.0},\"oldSize\":{\"x\":0.0,\"y\":0.0},\"newSize\":{\"x\":0.0,\"y\":0.0},\"adaptiveTilingThreshold\":0.0,\"drawMode\":0,\"adaptiveTiling\":false},\"m_AutoTiling\":false,\"m_Size\":{\"x\":3.7200000286102297,\"y\":0.14000000059604646},\"m_EdgeRadius\":0.0}}",
+      "width": 3.75,
+      "height": 3.75
+    },
+    {
+      "name": "Shop Small Stand",
+      "path": "Assets/Prefabs/Day2/Props/Shop_Small_Stand.prefab",
+      "before": "{\"BoxCollider2D\":{\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Density\":1.0,\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_ForceSendLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ForceReceiveLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ContactCaptureLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_CallbackLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_IsTrigger\":false,\"m_UsedByEffector\":true,\"m_CompositeOperation\":0,\"m_CompositeOrder\":0,\"m_Offset\":{\"x\":0.9375,\"y\":1.1799999475479127},\"m_SpriteTilingProperty\":{\"border\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"pivot\":{\"x\":0.0,\"y\":0.0},\"oldSize\":{\"x\":0.0,\"y\":0.0},\"newSize\":{\"x\":0.0,\"y\":0.0},\"adaptiveTilingThreshold\":0.0,\"drawMode\":0,\"adaptiveTiling\":false},\"m_AutoTiling\":false,\"m_Size\":{\"x\":1.8450000286102296,\"y\":0.14000000059604646},\"m_EdgeRadius\":0.0}}",
+      "width": 1.875,
+      "height": 1.25
+    },
+    {
+      "name": "Shop Exit Stand",
+      "path": "Assets/Prefabs/Day2/Props/Shop_Exit_Stand.prefab",
+      "before": "{\"BoxCollider2D\":{\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Density\":1.0,\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_ForceSendLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ForceReceiveLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ContactCaptureLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_CallbackLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_IsTrigger\":false,\"m_UsedByEffector\":true,\"m_CompositeOperation\":0,\"m_CompositeOrder\":0,\"m_Offset\":{\"x\":1.25,\"y\":1.1799999475479127},\"m_SpriteTilingProperty\":{\"border\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"pivot\":{\"x\":0.0,\"y\":0.0},\"oldSize\":{\"x\":0.0,\"y\":0.0},\"newSize\":{\"x\":0.0,\"y\":0.0},\"adaptiveTilingThreshold\":0.0,\"drawMode\":0,\"adaptiveTiling\":false},\"m_AutoTiling\":false,\"m_Size\":{\"x\":2.4700000286102297,\"y\":0.14000000059604646},\"m_EdgeRadius\":0.0}}",
+      "width": 2.5,
+      "height": 1.25
+    },
+    {
+      "name": "Wire Alley Stand",
+      "path": "Assets/Prefabs/Day2/Props/Wire_Alley_Stand.prefab",
+      "before": "{\"BoxCollider2D\":{\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Density\":1.0,\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_ForceSendLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ForceReceiveLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ContactCaptureLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_CallbackLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_IsTrigger\":false,\"m_UsedByEffector\":true,\"m_CompositeOperation\":0,\"m_CompositeOrder\":0,\"m_Offset\":{\"x\":0.625,\"y\":2.430000066757202},\"m_SpriteTilingProperty\":{\"border\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"pivot\":{\"x\":0.0,\"y\":0.0},\"oldSize\":{\"x\":0.0,\"y\":0.0},\"newSize\":{\"x\":0.0,\"y\":0.0},\"adaptiveTilingThreshold\":0.0,\"drawMode\":0,\"adaptiveTiling\":false},\"m_AutoTiling\":false,\"m_Size\":{\"x\":1.2200000286102296,\"y\":0.14000000059604646},\"m_EdgeRadius\":0.0}}",
+      "width": 1.25,
+      "height": 2.5
+    },
+    {
+      "name": "Sign Exit Post",
+      "path": "Assets/Prefabs/Day2/Props/Sign_Exit_Post.prefab",
+      "before": "{\"BoxCollider2D\":{\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Density\":1.0,\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_ForceSendLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ForceReceiveLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ContactCaptureLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_CallbackLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_IsTrigger\":false,\"m_UsedByEffector\":true,\"m_CompositeOperation\":0,\"m_CompositeOrder\":0,\"m_Offset\":{\"x\":0.3125,\"y\":1.8049999475479127},\"m_SpriteTilingProperty\":{\"border\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"pivot\":{\"x\":0.0,\"y\":0.0},\"oldSize\":{\"x\":0.0,\"y\":0.0},\"newSize\":{\"x\":0.0,\"y\":0.0},\"adaptiveTilingThreshold\":0.0,\"drawMode\":0,\"adaptiveTiling\":false},\"m_AutoTiling\":false,\"m_Size\":{\"x\":0.5950000286102295,\"y\":0.14000000059604646},\"m_EdgeRadius\":0.0}}",
+      "width": 0.625,
+      "height": 1.875
+    },
+    {
+      "name": "Canopy Exit Post",
+      "path": "Assets/Prefabs/Day2/Props/Canopy_Exit_Post.prefab",
+      "before": "{\"BoxCollider2D\":{\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Density\":1.0,\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_ForceSendLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ForceReceiveLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ContactCaptureLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_CallbackLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_IsTrigger\":false,\"m_UsedByEffector\":true,\"m_CompositeOperation\":0,\"m_CompositeOrder\":0,\"m_Offset\":{\"x\":0.3125,\"y\":1.8049999475479127},\"m_SpriteTilingProperty\":{\"border\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"pivot\":{\"x\":0.0,\"y\":0.0},\"oldSize\":{\"x\":0.0,\"y\":0.0},\"newSize\":{\"x\":0.0,\"y\":0.0},\"adaptiveTilingThreshold\":0.0,\"drawMode\":0,\"adaptiveTiling\":false},\"m_AutoTiling\":false,\"m_Size\":{\"x\":0.5950000286102295,\"y\":0.14000000059604646},\"m_EdgeRadius\":0.0}}",
+      "width": 0.625,
+      "height": 1.875
+    },
+    {
+      "name": "Final Cabinet",
+      "path": "Assets/Prefabs/Day2/Props/Final_Cabinet.prefab",
+      "before": "{\"BoxCollider2D\":{\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Density\":1.0,\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_ForceSendLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ForceReceiveLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_ContactCaptureLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_CallbackLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"m_IsTrigger\":false,\"m_UsedByEffector\":true,\"m_CompositeOperation\":0,\"m_CompositeOrder\":0,\"m_Offset\":{\"x\":1.25,\"y\":3.680000066757202},\"m_SpriteTilingProperty\":{\"border\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"pivot\":{\"x\":0.0,\"y\":0.0},\"oldSize\":{\"x\":0.0,\"y\":0.0},\"newSize\":{\"x\":0.0,\"y\":0.0},\"adaptiveTilingThreshold\":0.0,\"drawMode\":0,\"adaptiveTiling\":false},\"m_AutoTiling\":false,\"m_Size\":{\"x\":2.4700000286102297,\"y\":0.14000000059604646},\"m_EdgeRadius\":0.0}}",
+      "width": 2.5,
+      "height": 3.75
+    }
+  ]
+}

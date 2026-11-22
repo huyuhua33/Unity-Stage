@@ -1,0 +1,14 @@
+{
+  "before": {
+    "top": 3.75,
+    "width": 2.5,
+    "secondsPerLeg": 2.0,
+    "dwell": 0.8
+  },
+  "after": {
+    "top": 3.75,
+    "width": 2.5,
+    "secondsPerLeg": 3.0,
+    "dwell": 0.8
+  }
+}

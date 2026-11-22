@@ -1,0 +1,4212 @@
+{
+  "rows": [
+    {
+      "path": "02 - Night Street/Street 01/Terrain/Room 01 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "min": [
+        0.0,
+        0.0
+      ],
+      "max": [
+        20.0,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 01/Platforms and Props/Training Left",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        5.625,
+        1.25
+      ],
+      "min": [
+        5.625,
+        1.25
+      ],
+      "max": [
+        9.375,
+        3.75
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 01/Platforms and Props/Training Wire Stand",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        9.375,
+        1.25
+      ],
+      "min": [
+        9.375,
+        1.25
+      ],
+      "max": [
+        14.375,
+        3.125
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 01/Platforms and Props/Training Right",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        14.375,
+        1.25
+      ],
+      "min": [
+        14.375,
+        1.25
+      ],
+      "max": [
+        18.125,
+        3.75
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 02/Terrain/Room 02 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        20.0,
+        0.0
+      ],
+      "min": [
+        20.0,
+        0.0
+      ],
+      "max": [
+        22.5,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 02/Terrain/Room 02 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        20.0,
+        0.0
+      ],
+      "min": [
+        22.5,
+        0.0
+      ],
+      "max": [
+        31.25,
+        0.625
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 02/Terrain/Room 02 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        20.0,
+        0.0
+      ],
+      "min": [
+        31.25,
+        0.0
+      ],
+      "max": [
+        40.0,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 02/Platforms and Props/West Cabinet",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        31.25,
+        1.25
+      ],
+      "min": [
+        31.25,
+        1.25
+      ],
+      "max": [
+        38.75,
+        5.625
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 02/Platforms and Props/West Ferry",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        22.0,
+        1.875
+      ],
+      "min": [
+        21.0775,
+        1.73500013
+      ],
+      "max": [
+        22.9225,
+        1.875
+      ],
+      "usedByEffector": true
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Room 03 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        40.0,
+        0.0
+      ],
+      "min": [
+        40.0,
+        0.0
+      ],
+      "max": [
+        41.25,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Permanent Lower Road",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        41.25,
+        0.0
+      ],
+      "min": [
+        41.25,
+        0.0
+      ],
+      "max": [
+        43.125,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Permanent Lower Road",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        41.25,
+        0.0
+      ],
+      "min": [
+        43.125,
+        0.0
+      ],
+      "max": [
+        56.875,
+        0.625
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Permanent Lower Road",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        41.25,
+        0.0
+      ],
+      "min": [
+        56.875,
+        0.0
+      ],
+      "max": [
+        57.5,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Drunk/Content",
+      "enabled": true,
+      "active": false,
+      "type": "BoxCollider2D",
+      "position": [
+        41.25,
+        0.0
+      ],
+      "min": [
+        41.25,
+        0.0
+      ],
+      "max": [
+        41.25,
+        0.0
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Drunk/Content",
+      "enabled": true,
+      "active": false,
+      "type": "BoxCollider2D",
+      "position": [
+        41.25,
+        0.0
+      ],
+      "min": [
+        41.25,
+        0.0
+      ],
+      "max": [
+        41.25,
+        0.0
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Room 03 Ground 3",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        57.5,
+        0.0
+      ],
+      "min": [
+        57.5,
+        0.0
+      ],
+      "max": [
+        60.0,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 03/Platforms and Props/Narrow Cabinet",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        46.25,
+        0.625
+      ],
+      "min": [
+        46.25,
+        0.625
+      ],
+      "max": [
+        47.5,
+        3.125
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 03/Platforms and Props/Bridge Approach Stand",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        56.875,
+        1.25
+      ],
+      "min": [
+        56.875,
+        1.25
+      ],
+      "max": [
+        60.625,
+        3.75
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Room 04 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        60.0,
+        0.0
+      ],
+      "min": [
+        60.0,
+        0.0
+      ],
+      "max": [
+        62.5,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Room 04 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        60.0,
+        0.0
+      ],
+      "min": [
+        67.5,
+        0.0
+      ],
+      "max": [
+        76.875,
+        0.625
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Room 04 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        60.0,
+        0.0
+      ],
+      "min": [
+        76.875,
+        0.0
+      ],
+      "max": [
+        80.0,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Sober/Content/Bridge",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        61.875,
+        0.5
+      ],
+      "min": [
+        61.89,
+        1.11000013
+      ],
+      "max": [
+        67.6725,
+        1.25
+      ],
+      "usedByEffector": true
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Drunk/Content/Bridge",
+      "enabled": true,
+      "active": false,
+      "type": "BoxCollider2D",
+      "position": [
+        70.0,
+        1.75
+      ],
+      "min": [
+        70.0,
+        1.75
+      ],
+      "max": [
+        70.0,
+        1.75
+      ],
+      "usedByEffector": true
+    },
+    {
+      "path": "02 - Night Street/Street 04/Platforms and Props/East Cabinet",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        76.875,
+        1.25
+      ],
+      "min": [
+        76.875,
+        1.25
+      ],
+      "max": [
+        80.625,
+        5.0
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 04/Platforms and Props/Bridge Ferry",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        62.0,
+        2.5
+      ],
+      "min": [
+        61.0775,
+        2.35999966
+      ],
+      "max": [
+        62.9225,
+        2.5
+      ],
+      "usedByEffector": true
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Room 05 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        80.0,
+        0.0
+      ],
+      "min": [
+        80.0,
+        0.0
+      ],
+      "max": [
+        82.5,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Permanent Lower Road",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        82.5,
+        0.0
+      ],
+      "min": [
+        82.5,
+        0.0
+      ],
+      "max": [
+        98.125,
+        0.625
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Permanent Lower Road",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        82.5,
+        0.0
+      ],
+      "min": [
+        98.125,
+        0.0
+      ],
+      "max": [
+        98.75,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Sober/Content",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        82.5,
+        0.0
+      ],
+      "min": [
+        82.5,
+        0.625
+      ],
+      "max": [
+        98.125,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Room 05 Ground 3",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        98.75,
+        0.0
+      ],
+      "min": [
+        98.75,
+        0.0
+      ],
+      "max": [
+        100.0,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 05/Platforms and Props/Shop Small Stand",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        80.625,
+        1.25
+      ],
+      "min": [
+        80.625,
+        1.25
+      ],
+      "max": [
+        82.5,
+        2.5
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 05/Platforms and Props/Shop Exit Stand",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        98.125,
+        1.25
+      ],
+      "min": [
+        98.125,
+        1.25
+      ],
+      "max": [
+        100.625,
+        2.5
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 06/Terrain/Room 06 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        100.0,
+        0.0
+      ],
+      "min": [
+        100.0,
+        0.0
+      ],
+      "max": [
+        108.75,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 06/Terrain/Room 06 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        100.0,
+        0.0
+      ],
+      "min": [
+        108.75,
+        0.0
+      ],
+      "max": [
+        113.75,
+        0.625
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 06/Terrain/Room 06 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        100.0,
+        0.0
+      ],
+      "min": [
+        113.75,
+        0.0
+      ],
+      "max": [
+        120.0,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 06/Platforms and Props/Wire Alley Stand",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        116.875,
+        1.25
+      ],
+      "min": [
+        116.875,
+        1.25
+      ],
+      "max": [
+        118.125,
+        3.75
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 07/Terrain/Room 07 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        120.0,
+        0.0
+      ],
+      "min": [
+        120.0,
+        0.0
+      ],
+      "max": [
+        122.5,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 07/Terrain/Room 07 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        120.0,
+        0.0
+      ],
+      "min": [
+        122.5,
+        0.0
+      ],
+      "max": [
+        137.5,
+        0.625
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 07/Terrain/Room 07 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        120.0,
+        0.0
+      ],
+      "min": [
+        137.5,
+        0.0
+      ],
+      "max": [
+        140.0,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 07/Platforms and Props/Sign Exit Post",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        137.5,
+        1.25
+      ],
+      "min": [
+        137.5,
+        1.25
+      ],
+      "max": [
+        138.125,
+        3.125
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 07/Platforms and Props/Sign Ferry",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        122.0,
+        1.875
+      ],
+      "min": [
+        121.0775,
+        1.73500013
+      ],
+      "max": [
+        122.9225,
+        1.875
+      ],
+      "usedByEffector": true
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Room 08 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        140.0,
+        0.0
+      ],
+      "min": [
+        140.0,
+        0.0
+      ],
+      "max": [
+        142.5,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Room 08 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        140.0,
+        0.0
+      ],
+      "min": [
+        142.5,
+        0.0
+      ],
+      "max": [
+        150.0,
+        0.625
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Room 08 Ground 1",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        140.0,
+        0.0
+      ],
+      "min": [
+        150.0,
+        0.0
+      ],
+      "max": [
+        150.625,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Permanent Lower Road",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        150.625,
+        0.0
+      ],
+      "min": [
+        150.625,
+        0.0
+      ],
+      "max": [
+        157.5,
+        0.625
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Sober/Content",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        150.625,
+        0.0
+      ],
+      "min": [
+        150.625,
+        0.625
+      ],
+      "max": [
+        157.5,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Room 08 Ground 3",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        157.5,
+        0.0
+      ],
+      "min": [
+        157.5,
+        0.0
+      ],
+      "max": [
+        160.0,
+        1.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 08/Platforms and Props/Canopy Exit Post",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        150.0,
+        1.25
+      ],
+      "min": [
+        150.0,
+        1.25
+      ],
+      "max": [
+        150.625,
+        3.125
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 08/Platforms and Props/Final Cabinet",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        157.5,
+        1.25
+      ],
+      "min": [
+        157.5,
+        1.25
+      ],
+      "max": [
+        160.0,
+        5.0
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Street 08/Platforms and Props/Canopy Ferry",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        142.0,
+        1.875
+      ],
+      "min": [
+        141.0775,
+        1.73500013
+      ],
+      "max": [
+        142.9225,
+        1.875
+      ],
+      "usedByEffector": true
+    },
+    {
+      "path": "02 - Night Street/Stage Flow/West Boundary",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        -0.25,
+        5.625
+      ],
+      "min": [
+        -0.5,
+        0.0
+      ],
+      "max": [
+        0.0,
+        11.25
+      ],
+      "usedByEffector": false
+    },
+    {
+      "path": "02 - Night Street/Stage Flow/East Boundary",
+      "enabled": true,
+      "active": true,
+      "type": "BoxCollider2D",
+      "position": [
+        160.25,
+        5.625
+      ],
+      "min": [
+        160.0,
+        0.0
+      ],
+      "max": [
+        160.5,
+        11.25
+      ],
+      "usedByEffector": false
+    }
+  ],
+  "solidRows": [
+    "................................................................................................................................................................................................................................................................",
+    "................................................................................................................................................................................................................................................................",
+    "................................................................................................................................................................................................................................................................",
+    "................................................................................................................................................................................................................................................................",
+    "................................................................................................................................................................................................................................................................",
+    "................................................................................................................................................................................................................................................................",
+    "................................................................................................................................................................................................................................................................",
+    "................................................................................................................................................................................................................................................................",
+    "................................................................................................................................................................................................................................................................",
+    "..................................................############..................................................................................................................................................................................................",
+    "..................................................############.............................................................######...........................................................................................................................####",
+    "..................................................############.............................................................######...........................................................................................................................####",
+    ".........######........######.....................############.............................######..........................######..........................................................##...............................................................####",
+    ".........####################.....................############............##...............######..........................######..........................................................##...............................#...................#...........####",
+    ".........####################.....................############............##...............######..........................#########.........................####..........................##...............................#...................#...........####",
+    ".........####################.....................############............##...............######..........................#########.........................####..........................##...............................#...................#...........####",
+    "####################################..............###################.....##...............#########.......................###################################################........##############........................########............################",
+    "####################################################################################################........####################################################################################################################################################"
+  ],
+  "placements": [
+    {
+      "path": "02 - Night Street",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Skyline",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Shops",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Terrain",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Terrain/Room 01 Ground 1",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Terrain/Room 01 Ground 1/Terrain Art",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Platforms and Props",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Platforms and Props/Training Left",
+      "position": [
+        5.625,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Platforms and Props/Training Left/Platform Art",
+      "position": [
+        5.625,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Platforms and Props/Training Wire Stand",
+      "position": [
+        9.375,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Platforms and Props/Training Wire Stand/Platform Art",
+      "position": [
+        9.375,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Platforms and Props/Training Right",
+      "position": [
+        14.375,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Platforms and Props/Training Right/Platform Art",
+      "position": [
+        14.375,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Platforms and Props/Beer 01",
+      "position": [
+        2.859375,
+        1.109375,
+        0.0
+      ],
+      "scale": [
+        0.90625,
+        0.90625,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Platforms and Props/Beer 01/Beer Can",
+      "position": [
+        2.859375,
+        1.109375,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Platforms and Props/Beer 02",
+      "position": [
+        6.546875,
+        3.640625,
+        0.0
+      ],
+      "scale": [
+        0.90625,
+        0.90625,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Platforms and Props/Beer 02/Beer Can",
+      "position": [
+        6.546875,
+        3.640625,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Electric Obstacles",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Electric Obstacles/Training Wire",
+      "position": [
+        10.8545914,
+        3.1875,
+        0.0
+      ],
+      "scale": [
+        0.408163249,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Electric Obstacles/Training Wire/Electric Animation",
+      "position": [
+        10.8545914,
+        3.1875,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 01/Street NPCs",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02",
+      "position": [
+        20.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Skyline",
+      "position": [
+        20.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Shops",
+      "position": [
+        20.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Terrain",
+      "position": [
+        20.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Terrain/Room 02 Ground 1",
+      "position": [
+        20.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Terrain/Room 02 Ground 1/Terrain Art",
+      "position": [
+        20.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Platforms and Props",
+      "position": [
+        20.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Platforms and Props/West Cabinet",
+      "position": [
+        31.25,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Platforms and Props/West Cabinet/Platform Art",
+      "position": [
+        31.25,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Platforms and Props/West Ferry",
+      "position": [
+        22.0,
+        1.875,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Platforms and Props/West Ferry/Cart Art",
+      "position": [
+        22.0,
+        1.125,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Platforms and Props/Beer 03",
+      "position": [
+        22.0625,
+        1.09375,
+        0.0
+      ],
+      "scale": [
+        0.90625,
+        0.90625,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Platforms and Props/Beer 03/Beer Can",
+      "position": [
+        22.0625,
+        1.09375,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Platforms and Props/Beer 04",
+      "position": [
+        26.59375,
+        4.34375,
+        0.0
+      ],
+      "scale": [
+        0.90625,
+        0.90625,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Platforms and Props/Beer 04/Beer Can",
+      "position": [
+        26.59375,
+        4.34375,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Platforms and Props/Beer 05",
+      "position": [
+        28.4375,
+        5.5625,
+        0.0
+      ],
+      "scale": [
+        0.90625,
+        0.90625,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Platforms and Props/Beer 05/Beer Can",
+      "position": [
+        28.4375,
+        5.5625,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Electric Obstacles",
+      "position": [
+        20.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Electric Obstacles/West Long Wire",
+      "position": [
+        22.5,
+        0.6875,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Electric Obstacles/West Long Wire/Electric Animation",
+      "position": [
+        22.5,
+        0.6875,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 02/Checkpoint 2",
+      "position": [
+        20.5,
+        2.02,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03",
+      "position": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Skyline",
+      "position": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Shops",
+      "position": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain",
+      "position": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Room 03 Ground 1",
+      "position": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Room 03 Ground 1/Terrain Art",
+      "position": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road",
+      "position": [
+        41.25,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Permanent Lower Road",
+      "position": [
+        41.25,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Permanent Lower Road/Lower Road Art",
+      "position": [
+        41.25,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Sober",
+      "position": [
+        41.25,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Sober/Content",
+      "position": [
+        41.25,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Sober/Content/Terrain Art",
+      "position": [
+        41.25,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Sober/Content/Raised Short Wire",
+      "position": [
+        43.60279,
+        0.6875,
+        0.0
+      ],
+      "scale": [
+        0.6942148,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Sober/Content/Raised Short Wire/Electric Animation",
+      "position": [
+        43.60279,
+        0.6875,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Sober/Content/Raised Long Wire",
+      "position": [
+        47.5,
+        0.6875,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Sober/Content/Raised Long Wire/Electric Animation",
+      "position": [
+        47.5,
+        0.6875,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Drunk",
+      "position": [
+        41.25,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Drunk/Content",
+      "position": [
+        41.25,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Raised Wire Road/Drunk/Content/Terrain Art",
+      "position": [
+        41.25,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Room 03 Ground 3",
+      "position": [
+        57.5,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Terrain/Room 03 Ground 3/Terrain Art",
+      "position": [
+        57.5,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Platforms and Props",
+      "position": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Platforms and Props/Narrow Cabinet",
+      "position": [
+        46.25,
+        0.625,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Platforms and Props/Narrow Cabinet/Platform Art",
+      "position": [
+        46.25,
+        0.625,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Platforms and Props/Bridge Approach Stand",
+      "position": [
+        56.875,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Platforms and Props/Bridge Approach Stand/Platform Art",
+      "position": [
+        56.875,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Platforms and Props/Beer 06",
+      "position": [
+        42.25,
+        1.203125,
+        0.0
+      ],
+      "scale": [
+        0.90625,
+        0.90625,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Platforms and Props/Beer 06/Beer Can",
+      "position": [
+        42.25,
+        1.203125,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Platforms and Props/Beer 07",
+      "position": [
+        55.96875,
+        3.078125,
+        0.0
+      ],
+      "scale": [
+        0.90625,
+        0.90625,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Platforms and Props/Beer 07/Beer Can",
+      "position": [
+        55.96875,
+        3.078125,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Electric Obstacles",
+      "position": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 03/Checkpoint 3",
+      "position": [
+        40.5,
+        2.02,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04",
+      "position": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Skyline",
+      "position": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Shops",
+      "position": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain",
+      "position": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Room 04 Ground 1",
+      "position": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Room 04 Ground 1/Terrain Art",
+      "position": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Changing Bridge",
+      "position": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Sober",
+      "position": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Sober/Content",
+      "position": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Sober/Content/Bridge",
+      "position": [
+        61.875,
+        0.5,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Sober/Content/Bridge/Bridge Art",
+      "position": [
+        61.875,
+        0.5,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Drunk",
+      "position": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Drunk/Content",
+      "position": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Drunk/Content/Bridge",
+      "position": [
+        70.0,
+        1.75,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Terrain/Changing Bridge/Drunk/Content/Bridge/Bridge Art",
+      "position": [
+        70.0,
+        1.75,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Platforms and Props",
+      "position": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Platforms and Props/East Cabinet",
+      "position": [
+        76.875,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Platforms and Props/East Cabinet/Platform Art",
+      "position": [
+        76.875,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Platforms and Props/Bridge Ferry",
+      "position": [
+        62.0,
+        2.5,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Platforms and Props/Bridge Ferry/Cart Art",
+      "position": [
+        62.0,
+        1.75,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Platforms and Props/Beer 08",
+      "position": [
+        66.015625,
+        1.203125,
+        0.0
+      ],
+      "scale": [
+        0.90625,
+        0.90625,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Platforms and Props/Beer 08/Beer Can",
+      "position": [
+        66.015625,
+        1.203125,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Electric Obstacles",
+      "position": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Electric Obstacles/Bridge Exit Wire",
+      "position": [
+        67.5,
+        0.6875,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Electric Obstacles/Bridge Exit Wire/Electric Animation",
+      "position": [
+        67.5,
+        0.6875,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 04/Checkpoint 4",
+      "position": [
+        60.5,
+        2.02,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05",
+      "position": [
+        80.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Skyline",
+      "position": [
+        80.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Shops",
+      "position": [
+        80.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain",
+      "position": [
+        80.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Room 05 Ground 1",
+      "position": [
+        80.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Room 05 Ground 1/Terrain Art",
+      "position": [
+        80.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road",
+      "position": [
+        82.5,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Permanent Lower Road",
+      "position": [
+        82.5,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Permanent Lower Road/Lower Road Art",
+      "position": [
+        82.5,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Sober",
+      "position": [
+        82.5,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Sober/Content",
+      "position": [
+        82.5,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Sober/Content/Terrain Art",
+      "position": [
+        82.5,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Drunk",
+      "position": [
+        82.5,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Drunk/Content",
+      "position": [
+        82.5,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Shop Lowered Road/Drunk/Content/Terrain Art",
+      "position": [
+        82.5,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Room 05 Ground 3",
+      "position": [
+        98.75,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Terrain/Room 05 Ground 3/Terrain Art",
+      "position": [
+        98.75,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Platforms and Props",
+      "position": [
+        80.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Platforms and Props/Shop Small Stand",
+      "position": [
+        80.625,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Platforms and Props/Shop Small Stand/Platform Art",
+      "position": [
+        80.625,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Platforms and Props/Shop Exit Stand",
+      "position": [
+        98.125,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Platforms and Props/Shop Exit Stand/Platform Art",
+      "position": [
+        98.125,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Electric Obstacles",
+      "position": [
+        80.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Checkpoint 5",
+      "position": [
+        80.5,
+        2.02,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Street NPCs",
+      "position": [
+        80.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Street NPCs/Drunk",
+      "position": [
+        95.21094,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 05/Street NPCs/Drunk/Visual",
+      "position": [
+        95.21094,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06",
+      "position": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Skyline",
+      "position": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Shops",
+      "position": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Terrain",
+      "position": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Terrain/Room 06 Ground 1",
+      "position": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Terrain/Room 06 Ground 1/Terrain Art",
+      "position": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Platforms and Props",
+      "position": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Platforms and Props/Wire Alley Stand",
+      "position": [
+        116.875,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Platforms and Props/Wire Alley Stand/Platform Art",
+      "position": [
+        116.875,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Platforms and Props/Beer 09",
+      "position": [
+        102.25,
+        1.1875,
+        0.0
+      ],
+      "scale": [
+        0.90625,
+        0.90625,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Platforms and Props/Beer 09/Beer Can",
+      "position": [
+        102.25,
+        1.1875,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Electric Obstacles",
+      "position": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Electric Obstacles/East Street Wire",
+      "position": [
+        110.153061,
+        0.6875,
+        0.0
+      ],
+      "scale": [
+        0.4387755,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Electric Obstacles/East Street Wire/Electric Animation",
+      "position": [
+        110.153061,
+        0.6875,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Checkpoint 6",
+      "position": [
+        100.5,
+        2.02,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 06/Street NPCs",
+      "position": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07",
+      "position": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Skyline",
+      "position": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Shops",
+      "position": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Terrain",
+      "position": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Terrain/Room 07 Ground 1",
+      "position": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Terrain/Room 07 Ground 1/Terrain Art",
+      "position": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Platforms and Props",
+      "position": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Platforms and Props/Sign Exit Post",
+      "position": [
+        137.5,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Platforms and Props/Sign Exit Post/Platform Art",
+      "position": [
+        137.5,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Platforms and Props/Sign Ferry",
+      "position": [
+        122.0,
+        1.875,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Platforms and Props/Sign Ferry/Cart Art",
+      "position": [
+        122.0,
+        1.125,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Electric Obstacles",
+      "position": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Electric Obstacles/Fallen Street Sign",
+      "position": [
+        122.5,
+        0.34375,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Electric Obstacles/Fallen Street Sign/Electric Animation",
+      "position": [
+        122.5,
+        0.34375,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Electric Obstacles/Alley Small Wire A",
+      "position": [
+        126.25,
+        2.5,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Electric Obstacles/Alley Small Wire A/Electric Animation",
+      "position": [
+        126.25,
+        2.5,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Electric Obstacles/Alley Small Wire B",
+      "position": [
+        130.625,
+        2.5,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Electric Obstacles/Alley Small Wire B/Electric Animation",
+      "position": [
+        130.625,
+        2.5,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 07/Checkpoint 7",
+      "position": [
+        120.5,
+        2.02,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08",
+      "position": [
+        140.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Skyline",
+      "position": [
+        140.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Shops",
+      "position": [
+        140.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain",
+      "position": [
+        140.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Room 08 Ground 1",
+      "position": [
+        140.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Room 08 Ground 1/Terrain Art",
+      "position": [
+        140.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road",
+      "position": [
+        150.625,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Permanent Lower Road",
+      "position": [
+        150.625,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Permanent Lower Road/Lower Road Art",
+      "position": [
+        150.625,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Sober",
+      "position": [
+        150.625,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Sober/Content",
+      "position": [
+        150.625,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Sober/Content/Terrain Art",
+      "position": [
+        150.625,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Drunk",
+      "position": [
+        150.625,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Drunk/Content",
+      "position": [
+        150.625,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Last Lowered Road/Drunk/Content/Terrain Art",
+      "position": [
+        150.625,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Room 08 Ground 3",
+      "position": [
+        157.5,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Terrain/Room 08 Ground 3/Terrain Art",
+      "position": [
+        157.5,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Platforms and Props",
+      "position": [
+        140.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Platforms and Props/Canopy Exit Post",
+      "position": [
+        150.0,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Platforms and Props/Canopy Exit Post/Platform Art",
+      "position": [
+        150.0,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Platforms and Props/Final Cabinet",
+      "position": [
+        157.5,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Platforms and Props/Final Cabinet/Platform Art",
+      "position": [
+        157.5,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Platforms and Props/Canopy Ferry",
+      "position": [
+        142.0,
+        1.875,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Platforms and Props/Canopy Ferry/Cart Art",
+      "position": [
+        142.0,
+        1.125,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Platforms and Props/Beer 10",
+      "position": [
+        157.078125,
+        4.328125,
+        0.0
+      ],
+      "scale": [
+        0.90625,
+        0.90625,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Platforms and Props/Beer 10/Beer Can",
+      "position": [
+        157.078125,
+        4.328125,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Electric Obstacles",
+      "position": [
+        140.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Electric Obstacles/Fallen Shop Canopy",
+      "position": [
+        142.5,
+        0.5,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Electric Obstacles/Fallen Shop Canopy/Electric Animation",
+      "position": [
+        142.5,
+        0.5,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Electric Obstacles/Last Small Wire",
+      "position": [
+        146.25,
+        2.5,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Electric Obstacles/Last Small Wire/Electric Animation",
+      "position": [
+        146.25,
+        2.5,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Checkpoint 8",
+      "position": [
+        140.5,
+        2.02,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Street NPCs",
+      "position": [
+        140.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Street NPCs/Amitabha Sister",
+      "position": [
+        154.726563,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Street NPCs/Amitabha Sister/Visual",
+      "position": [
+        154.726563,
+        1.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Street NPCs/Amitabha Sister/Visual/Speech Bubble",
+      "position": [
+        154.726563,
+        3.95,
+        0.0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Street NPCs/Amitabha Sister/Visual/Speech Bubble/Bubble Art",
+      "position": [
+        154.726563,
+        3.95,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street 08/Street NPCs/Amitabha Sister/Visual/Speech Bubble/Speech Text",
+      "position": [
+        154.726563,
+        4.05,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Stage Flow",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Stage Flow/Start",
+      "position": [
+        1.25,
+        2.02,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Stage Flow/Street Exit",
+      "position": [
+        159.0,
+        2.2,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Stage Flow/West Boundary",
+      "position": [
+        -0.25,
+        5.625,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Stage Flow/East Boundary",
+      "position": [
+        160.25,
+        5.625,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "02 - Night Street/Street Music",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Runner",
+      "position": [
+        0.92,
+        2.45,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Runner/Visual",
+      "position": [
+        0.92,
+        2.517,
+        0.0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    {
+      "path": "Day2 Camera",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Camera/Main Camera",
+      "position": [
+        10.0,
+        5.625,
+        -10.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Stage HUD",
+      "position": [
+        330.0,
+        185.7,
+        0.0
+      ],
+      "scale": [
+        0.34375,
+        0.34375,
+        0.34375
+      ]
+    },
+    {
+      "path": "Stage HUD/Objective Card",
+      "position": [
+        10.3125,
+        361.775024,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Stage HUD/Objective Card/Stage Title",
+      "position": [
+        18.5625,
+        357.650024,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Stage HUD/Objective Card/Objective",
+      "position": [
+        18.5625,
+        341.150024,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Stage HUD/Objective Card/World State",
+      "position": [
+        18.5625,
+        315.368774,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Stage HUD/Controls Card",
+      "position": [
+        10.3125,
+        3.09373474,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Stage HUD/Controls Card/Controls",
+      "position": [
+        18.21875,
+        23.3749847,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Stage HUD/Completion Banner",
+      "position": [
+        330.0,
+        185.7,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Stage HUD/Completion Banner/Stage Clear",
+      "position": [
+        194.21875,
+        210.106247,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Stage HUD/Completion Banner/Restart Hint",
+      "position": [
+        194.21875,
+        179.856247,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Stage HUD/World Hint",
+      "position": [
+        649.0,
+        362.462524,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Stage HUD/World Hint/Hint Text",
+      "position": [
+        587.125,
+        340.978149,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Character State HUD",
+      "position": [
+        330.0,
+        185.7,
+        0.0
+      ],
+      "scale": [
+        0.343819439,
+        0.343819439,
+        0.343819439
+      ]
+    },
+    {
+      "path": "Character State HUD/State Card",
+      "position": [
+        8.251678,
+        292.321533,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Character State HUD/State Card/Character and World State",
+      "position": [
+        154.374939,
+        272.5519,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Scene Flow Manager",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Background Music",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Dialogue Canvas",
+      "position": [
+        330.0,
+        185.7,
+        0.0
+      ],
+      "scale": [
+        0.343819439,
+        0.343819439,
+        0.343819439
+      ]
+    },
+    {
+      "path": "Day2 Story/Dialogue Canvas/Safe Area",
+      "position": [
+        330.0,
+        185.7,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Dialogue Canvas/Safe Area/Dialogue Panel",
+      "position": [
+        330.3438,
+        13.7527771,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Dialogue Canvas/Safe Area/Dialogue Panel/Speaker",
+      "position": [
+        329.94696,
+        62.63983,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Dialogue Canvas/Safe Area/Dialogue Panel/Dialogue",
+      "position": [
+        322.7798,
+        42.633606,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Dialogue Canvas/Safe Area/Dialogue Panel/Continue Arrow",
+      "position": [
+        633.869751,
+        24.7550049,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Dialogue Canvas/Safe Area/First Drink Prompt",
+      "position": [
+        330.0,
+        92.85,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Dialogue Canvas/Safe Area/First Drink Prompt/Instruction",
+      "position": [
+        330.0,
+        114.854439,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Dialogue Canvas/Safe Area/First Drink Prompt/Key Press",
+      "position": [
+        330.0,
+        114.854439,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Dialogue Canvas/Safe Area/First Drink Prompt/Key Press/Press",
+      "position": [
+        330.0,
+        114.854439,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Dialogue Canvas/Safe Area/First Drink Prompt/Key Press/Animated Key",
+      "position": [
+        330.0,
+        114.854439,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Dialogue Canvas/Safe Area/First Drink Prompt/Key Press/Animated Key/Keycap",
+      "position": [
+        330.0,
+        114.854439,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Dialogue Canvas/Safe Area/First Drink Prompt/Key Press/Animated Key/Glyph",
+      "position": [
+        330.0,
+        118.980278,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Dialogue Canvas/Safe Area/First Drink Prompt/Key Press/Action",
+      "position": [
+        330.0,
+        114.854439,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Story Captions",
+      "position": [
+        330.0,
+        185.7,
+        0.0
+      ],
+      "scale": [
+        0.343819439,
+        0.343819439,
+        0.343819439
+      ]
+    },
+    {
+      "path": "Day2 Story/Story Captions/Caption Panel",
+      "position": [
+        330.0,
+        343.89444,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "Day2 Story/Story Captions/Caption Panel/Caption",
+      "position": [
+        330.0,
+        292.321533,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ]
+}

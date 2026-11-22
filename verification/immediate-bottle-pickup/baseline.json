@@ -1,0 +1,16 @@
+{
+  "passed": false,
+  "startFrame": 4138,
+  "endFrame": 4163,
+  "checks": [
+    "Runs in real D2 Play Mode.",
+    "Uses the ten authored D2 bottles and the two-grade cap.",
+    "First real trigger contact immediately consumes the bottle and raises actor grade.",
+    "World remains sober while its three-second delay runs.",
+    "Second bottle is touched well before the world can change."
+  ],
+  "grade": 1,
+  "world": 0,
+  "pending": true,
+  "error": "System.Exception: Second real trigger contact immediately collects during pending world change.\r\n  at VerifyImmediateBottles+<>c__DisplayClass4_0.<Verify>b__0 (System.Boolean value, System.String message) [0x0001d] in D:\\Workspace\\Unity Stage\\verification\\immediate-bottle-pickup\\VerifyImmediateBottles.cs:31 \r\n  at VerifyImmediateBottles.Verify (System.String reportName) [0x0049f] in D:\\Workspace\\Unity Stage\\verification\\immediate-bottle-pickup\\VerifyImmediateBottles.cs:69 "
+}

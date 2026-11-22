@@ -28,13 +28,13 @@ namespace OverMyDeadBody.Editor
         private static readonly string[] Objectives =
         {
             "跳上平台收集啤酒，觀察電線通電週期。",
-            "搭車過街；喝酒後，世界三秒才會改變。",
+            "搭車過街；碰到酒立即收集，地形稍後改變。",
             "醉態會填平長電線道路，清醒則恢復。",
             "橋會隨醉態移位；搭車接上新橋。",
             "商店前留意醉漢，跳過他並觀察醉態降低的地面。",
-            "二段跳跨過短電線，前往招牌長街。",
-            "搭車越過招牌，二段跳避開高處電線。",
-            "最後搭車穿過棚架，抵達右側巷口。"
+            "用酒跨過短電線，補酒後跳上街尾高台。",
+            "上推車前先補酒，跳過兩條高處電線。",
+            "搭車穿過棚架，在騎車阿姨前補酒，再跳上終點高櫃。"
         };
 
         [MenuItem("Over My Dead Body/Day 2/Build Day2 Scene")]
@@ -61,7 +61,7 @@ namespace OverMyDeadBody.Editor
             for (int i = 0; i < 8; i++) BuildRoom(i);
             BuildScene(loadout);
             AssetDatabase.SaveAssets();
-            return "Built Assets/Scenes/Day2.unity: 8 street rooms, 10 reference-positioned beers, 2 NPCs, 11 electric hazards, 4 cart ferries, 3 changing roads, moving bridge, checkpoints and exit.";
+            return $"Built Assets/Scenes/Day2.unity: 8 street rooms, {layout["beers"].Count()} beers, 2 NPCs, 11 electric hazards, 4 cart ferries, 3 changing roads, moving bridge, checkpoints and exit.";
         }
 
         private static void Folder(string path)
@@ -195,6 +195,7 @@ namespace OverMyDeadBody.Editor
                 var zone = root.AddComponent<LevelTrigger>();
                 Set(zone, "kind", (int)LevelTrigger.Kind.Hazard);
                 Set(zone, "hazard", (int)CharacterHazardKind.Electricity);
+                Set(zone, "showHazardOutline", true);
                 var electric = root.AddComponent<Day2ElectricHazard>();
                 Set(electric, "visual", visual);
                 Set(electric, "hitbox", hitbox);
@@ -217,6 +218,9 @@ namespace OverMyDeadBody.Editor
             Set(electric, "powerOnWorldRestore", data["zone"].Type != JTokenType.Null);
             root.GetComponentInChildren<SpriteRenderer>().sprite = SpriteAt((string)data["off_art"]);
             PrefabUtility.RecordPrefabInstancePropertyModifications(root.GetComponentInChildren<SpriteRenderer>());
+
+            // Keep the authored full-width cables across their platform/road gaps.
+            // Sprite frames and their damage collider share the same root scale.
         }
 
         private static void OneWay(GameObject root, float width, float top)
@@ -233,7 +237,13 @@ namespace OverMyDeadBody.Editor
         private static void BuildProp(JObject data) => Prefab(Prefabs + "Props/" + Key((string)data["name"]) + ".prefab", root =>
         {
             Picture("Platform Art", root.transform, (string)data["art"], 12);
-            OneWay(root, (float)data["width"] / Ppu, ((float)data["top"] - (float)data["base"]) / Ppu);
+            // These are the filled walls/obstacles in the D2 blockout. Their
+            // whole footprint blocks the player, including the sides and bottom.
+            float width = ((float?)data["collision_width"] ?? (float)data["width"]) / Ppu;
+            float height = ((float)data["top"] - (float)data["base"]) / Ppu;
+            var box = root.AddComponent<BoxCollider2D>();
+            box.size = new Vector2(width, height);
+            box.offset = new Vector2(width * 0.5f, height * 0.5f);
         });
 
         private static void BuildBridge() => Prefab(Prefabs + "Props/Bridge.prefab", root =>
@@ -354,6 +364,18 @@ namespace OverMyDeadBody.Editor
             var terrain = Child("Terrain", root.transform).transform;
             foreach (JObject data in layout["segments"].OfType<JObject>().Where(s => (int)s["room"] == room))
                 Instance(TerrainPath(data), terrain, new Vector2(((float)data["x"] - origin) / Ppu, 0f), (string)data["name"]);
+            // Upper partitions are authored in the same grid as the reference.
+            // Their collision leaves the lower inter-room passage open.
+            foreach (JObject data in (layout["ceiling_walls"] as JArray ?? new JArray()).OfType<JObject>().Where(w => (int)w["room"] == room))
+            {
+                var wall = Child((string)data["name"], terrain, typeof(BoxCollider2D));
+                float width = (float)data["width"] / Ppu;
+                float height = ((float)data["top"] - (float)data["bottom"]) / Ppu;
+                wall.transform.localPosition = new Vector2(((float)data["x"] - origin) / Ppu, (float)data["bottom"] / Ppu);
+                var box = wall.GetComponent<BoxCollider2D>();
+                box.size = new Vector2(width, height);
+                box.offset = new Vector2(width * 0.5f, height * 0.5f);
+            }
             var props = Child("Platforms and Props", root.transform).transform;
             foreach (JObject data in layout["props"].OfType<JObject>().Where(p => (float)p["x"] >= origin && (float)p["x"] < origin + 1280f))
                 Instance(Prefabs + "Props/" + Key((string)data["name"]) + ".prefab", props,
@@ -395,7 +417,7 @@ namespace OverMyDeadBody.Editor
             var start = Child("Start", flow).transform;
             start.position = new Vector3(1.25f, 2.02f, 0f);
             var exit = Child("Street Exit", flow, typeof(BoxCollider2D), typeof(LevelTrigger));
-            exit.transform.position = new Vector3(159f, 2.2f, 0f);
+            exit.transform.position = new Vector3(159f, 6.5f, 0f);
             exit.GetComponent<BoxCollider2D>().isTrigger = true;
             exit.GetComponent<BoxCollider2D>().size = new Vector2(1.2f, 3f);
             Set(exit.GetComponent<LevelTrigger>(), "kind", (int)LevelTrigger.Kind.Exit);
@@ -496,7 +518,7 @@ namespace OverMyDeadBody.Editor
             hintText.fontSize = 25;
             hintText.color = new Color(0.13f, 0.11f, 0.2f);
             hintText.alignment = TextAnchor.MiddleCenter;
-            hintText.text = "E 喝酒　K 清醒\n地形三秒後改變";
+            hintText.text = "E 喝酒　K 清醒\n地形 0.8 秒後改變";
             hintText.rectTransform.anchorMin = Vector2.zero;
             hintText.rectTransform.anchorMax = Vector2.one;
             hintText.rectTransform.offsetMin = new Vector2(25f, 35f);

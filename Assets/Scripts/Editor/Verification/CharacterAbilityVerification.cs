@@ -66,6 +66,7 @@ namespace OverMyDeadBody.Editor
                 var shadow = Load<SequenceSkillDefinition>("DrunkShadow");
                 var grade = Load<DrunkGradeMechanicDefinition>("DrunkGrade");
                 var delay = Load<DelayedWorldMechanicDefinition>("DelayedWorld");
+                float worldDelay = new SerializedObject(delay).FindProperty("delaySeconds").floatValue;
                 var air = Load<AirJumpMechanicDefinition>("AirJump");
                 var character = MakeCharacter("Verification Character", new Vector2(1000f, 1000f));
                 character.ApplyLoadout(Load<CharacterLoadout>("WebPuzzleLoadout"));
@@ -77,11 +78,14 @@ namespace OverMyDeadBody.Editor
                 character.HandleAction("Drink");
                 Check(character.Grade == 1 && character.WorldGrade == 0 && character.IsWorldPending, "grade changes immediately while world remains old", checks);
                 character.HandleAction("Sober");
-                Check(character.Grade == 1, "pending world change cannot be redirected", checks);
-                for (int i = 0; i < 29; i++) character.Tick(0.1f);
-                Check(character.WorldGrade == 0, "world stays unchanged before three seconds", checks);
+                Check(character.Grade == 0 && character.IsWorldPending, "K can spend grade while the world is still changing", checks);
+                character.Tick(worldDelay);
+                Check(character.WorldGrade == 0 && !character.IsWorldPending, "world delay follows the latest lower grade", checks);
+                character.HandleAction("Drink");
+                character.Tick(worldDelay - 0.1f);
+                Check(character.WorldGrade == 0, "world stays unchanged before its configured delay", checks);
                 character.Tick(0.1f);
-                Check(character.WorldGrade == 1 && !character.IsWorldPending, "world follows after exactly three seconds", checks);
+                Check(character.WorldGrade == 1 && !character.IsWorldPending, "world follows after its configured delay", checks);
                 float gravity = character.Body.gravityScale;
                 Check(character.TryUseSkill(shadow.Id) && character.Grade == 1 && character.Motor.HasMotionControl, "shadow preserves grade and acquires exclusive movement", checks);
                 character.Tick(0.02f);
@@ -185,17 +189,24 @@ namespace OverMyDeadBody.Editor
         {
             character.ResetRuntime();
             other.ResetRuntime();
+            float worldDelay = new SerializedObject(Load<DelayedWorldMechanicDefinition>("DelayedWorld")).FindProperty("delaySeconds").floatValue;
             var manager = character.gameObject.AddComponent<DrunkStatusManager>();
             Invoke(manager, "Awake");
             Invoke(manager, "OnEnable");
             Check(manager.Target == character && manager.CurrentState == DrunkState.Sober, "status manager binds its own actor and reads Sober", checks);
             Check(manager.TrySetState(DrunkState.Drunk2) && character.Grade == 2 && character.WorldGrade == 0,
                 "manager can select Drunk2 directly while the world remains Sober", checks);
-            character.Tick(2.9f);
-            Check(manager.TrySetState(DrunkState.Drunk2) && !manager.TrySetState(DrunkState.Drunk3),
-                "same-state selection is idempotent and pending transition rejects redirection", checks);
+            character.Tick(worldDelay - 0.1f);
+            Check(manager.TrySetState(DrunkState.Drunk2), "same-state selection is idempotent during a pending transition", checks);
             character.Tick(0.1f);
-            Check(manager.WorldState == DrunkState.Drunk2 && !manager.IsTransitioning, "idempotent status selection does not extend the three-second delay", checks);
+            Check(manager.WorldState == DrunkState.Drunk2 && !manager.IsTransitioning, "idempotent status selection does not extend the configured delay", checks);
+            manager.SetSober();
+            Check(manager.TrySetState(DrunkState.Drunk3) && character.Grade == 3 && character.WorldGrade == 2,
+                "increasing grade is immediate while a world transition is pending", checks);
+            character.Tick(worldDelay - 0.1f);
+            Check(character.WorldGrade == 2 && manager.IsTransitioning, "rapid grade changes preserve the world delay", checks);
+            character.Tick(0.1f);
+            Check(manager.WorldState == DrunkState.Drunk3 && !manager.IsTransitioning, "world follows the latest increased grade after the configured delay", checks);
             manager.SetSober(); character.Tick(3f);
             manager.SetDrunk1(); character.Tick(3f);
             Check(manager.CurrentState == DrunkState.Drunk1 && manager.WorldState == DrunkState.Drunk1, "named UnityEvent methods select Drunk1", checks);

@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "startFrame": 27374,
+  "endFrame": 33580,
+  "count": 22,
+  "checks": [
+    "Starts in real Day2 Play Mode.",
+    "Tutorial targets the existing first raised platform.",
+    "Walking into Beer 01 starts the tutorial through real pickup contact.",
+    "Tutorial holds normal gameplay input and movement.",
+    "A K press during drinking does not launch or buffer a fart.",
+    "Body-change and sustained strain phases both play before the prompt.",
+    "Camera smoothly focuses on the character during teaching.",
+    "Prompt keeps waiting without auto-farting or moving the player.",
+    "Space and J cannot satisfy the real K teaching gate.",
+    "One fresh bound K press performs exactly one real fart action.",
+    "Focused camera follows the real airborne character toward the platform.",
+    "Real 2D physics lands on top of Training Left.",
+    "Landing restores gravity and the normal K action spends one bottle.",
+    "Completed tutorial restores input, movement and the normal room camera.",
+    "Visual scale and normal framing are restored.",
+    "The completed first-bottle tutorial does not repeat on another request.",
+    "Full-stage restart makes the first-bottle lesson available again.",
+    "Cancelling while waiting cleans up camera, prompt, strain and movement ownership.",
+    "Cancellation restores original physics and visual transforms.",
+    "An unfinished teaching sequence can be retried.",
+    "Respawn during guided flight cancels the sequence and releases its skill and movement.",
+    "Respawn restores original gravity and visual scale even in midflight."
+  ],
+  "limitations": "Synthetic Input System keyboard events and real pickup/platform collisions; physical desktop keyboard focus and a full level playthrough are not covered."
+}

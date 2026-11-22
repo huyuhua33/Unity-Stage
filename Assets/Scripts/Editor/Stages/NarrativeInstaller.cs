@@ -334,13 +334,13 @@ namespace OverMyDeadBody.Editor
 
         private static void ApplyOpeningFont(IntroStage stage)
         {
-            if (stage == null || stage.dialogue == null) return;
-            var text = stage.dialogue;
-            text.font = AssetDatabase.LoadAssetAtPath<Font>(FontSource);
-            text.fontStyle = FontStyle.Normal;
+            if (stage == null || stage.DialoguePlayer == null) return;
+            var text = stage.DialoguePlayer.View.Body;
+            text.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
+            text.fontStyle = FontStyles.Normal;
             text.fontSize = 64;
             text.color = Color.white;
-            text.resizeTextForBestFit = false;
+            text.enableAutoSizing = false;
             EditorUtility.SetDirty(text);
             if (PrefabUtility.IsPartOfPrefabInstance(text)) PrefabUtility.RecordPrefabInstancePropertyModifications(text);
         }

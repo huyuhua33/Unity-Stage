@@ -7,17 +7,19 @@
 開啟 `Assets/Scenes/SkillSandbox.unity`，按 Play。
 
 - A／D 移動、Space 跳、E 升醉階、K 降醉階、J 使用當階技能。
-- E／K 是醉度控制元素，降低醉度不是技能，不觸發放屁動畫或推力。
-- 0 階無法使用；1 階「放屁」向上推進、2 階「衝 → 丟」、3 階「升天 → 衝 → 丟」。
-- 醉階立即改變，紫色地形三秒後改變。切換期間不能再調整醉階。
-- 技能不消耗醉階；每次離地限用一次，落地恢復。放屁推進、舉起、衝刺、升天期間鎖住醉階；放屁推進結束或丟出後可以換階。
+- E 增加醉度；K 每次消耗一階醉度並放屁向上推進，人在空中或世界變換倒數中也可使用。
+- 正式關卡 D1／D2 只使用 K 放屁，醉影僅在 D3 開放；試驗場保留 J 的分階技能測試配置。
+- 醉階立即改變，紫色地形 0.8 秒後改變。世界切換期間也可立即收集酒、增加醉度或用 K 降低醉度；共用延遲世界會在最後一次醉度變更 0.8 秒後跟隨最新值。
+- K 在空中可再次使用，每次消耗一階醉度；清醒時不產生放屁。受傷或移動權被其他動作持有時，仍遵守原本的操作限制。
 - 畫面上的按鈕可以直接新增／移除醉影、二段跳，包括在動作執行中移除。
 - 紙箱可被衝刺或升天破壞。「重來」會重置角色與紙箱。
 - Play 時選取 Runner，`CharacterAbilityController` Inspector 可新增、移除、啟停技能／機制，或直接執行指定技能。
 
-共用 `Assets/Prefabs/Runner.prefab` 已接入初始技能清單，因此現有使用 Runner 的場景也能接收 E／K／J。`RunnerLoadout` 保留原先的二段跳；試驗場使用 `WebPuzzleLoadout`，預設不提供二段跳。
+共用 `Assets/Prefabs/Runner.prefab` 透過各關 Loadout 決定技能：D1／D2 接收 E 喝酒與 K 放屁，正式關卡的 J 醉影只在 D3 開放。D1／D2 不提供免費二段跳，空中推進需消耗醉度；試驗場的 `WebPuzzleLoadout` 保留獨立技能測試配置。
 
-所有地圖的 `Shadow`（J）都引用同一份 `DrunkShadow.asset`，保持相同的技能階序。Day2 最高二階、Day3 最高一階；醉度上限不重新定義技能。第三關留身體／收回使用獨立 `LeaveBody`（B）操作。`verification/skill-order/VerifySkillOrder.cs` 的 `Audit` 會掃描所有 Loadout 與場景中的角色，檢查共用資產、J 綁定與 B 分流，避免後續改圖或重建造成差異。
+D1 的 `RunnerLoadout` 與 D2 的 `Day2Loadout` 不掛載 J 醉影；其建立器也保留這項分工。D3 的醉影／留身體與世界變化佇列維持獨立配置。試驗場的 `WebPuzzleLoadout` 仍可測試共用分階技能，不改變正式關卡的開放範圍。
+
+世界倒數與空中施放的驗證入口為 `verification/skill-availability/VerifyFartAvailability.cs`，涵蓋 K 在空中連續消耗醉度、最新醉度的 0.8 秒倒數、動畫重新播放、地形防夾、受傷與重置，並確認 D1／D2 未開放醉影。早期驗證報告中的「K 不產生推力」屬於調整前行為。
 
 技能階序一致性檢查已通過 4 份 Loadout 與全部 5 張遊玩地圖；報告位於 `verification/skill-order/audit.json`。`verification/project-organization/VerifyPlayer.cs` 的 Play Mode 驗證也會逐張確認 J 施展同一個一階放屁、保留醉度且不產生身體；結果寫入同目錄的 `play-verification.json`。開場、示範與場景模板沒有模組化角色，會在報告中另列。
 
@@ -36,7 +38,7 @@
 
 `DrunkStatusManager` 提供 `Sober / Drunk1 / Drunk2 / Drunk3` 命名狀態。它直接讀取同一個角色的醉階機制，不另外儲存一份醉階，也不是全域 singleton，因此可以同時管理多個角色。角色自身已附管理器；獨立管理器 Prefab 適合關卡機關或場景 UI 控制同一個角色。
 
-Play mode 可在管理器 Inspector 選狀態、按套用，或使用試驗場的四個狀態按鈕。角色與世界狀態分別顯示，仍保留三秒時間差；世界切換、防夾地形或技能動作造成的鎖定會回傳 `false`，不會跳過規則。重複選擇目前狀態不會重啟倒數。起始醉階與最高開放階仍由 `DrunkGrade` 機制資產設定。
+Play mode 可在管理器 Inspector 選狀態、按套用，或使用試驗場的四個狀態按鈕。角色與世界狀態分別顯示，共用延遲世界保留 0.8 秒時間差；世界切換及地形防夾不阻擋角色增減醉度，技能動作的醉階鎖定仍會回傳 `false`。重複選擇目前狀態不會重啟倒數。起始醉階與最高開放階仍由 `DrunkGrade` 機制資產設定。
 
 ```csharp
 using OverMyDeadBody.Abilities;
@@ -122,7 +124,7 @@ actor.HandleAction("Sober");
 
 - `Over My Dead Body > Abilities > Install Web Prototype Skills`：建立缺少的預設資產、接線 Runner 與 Input Actions。重複執行保留已編輯的技能參數，不覆蓋試驗場。
 - `Over My Dead Body > Abilities > Verify Runtime Architecture`：在獨立暫存場景驗證動態增減、清理、角色狀態隔離、醉階時差與地形防夾。保留原本開啟的場景。
-- 在試驗場 Play mode 使用 `Over My Dead Body > Abilities > Verify Input In Play Mode`：透過 Input System 的鍵盤事件驗證真正的 PlayerInput E／J 接線、三秒延遲、一階放屁推進與技能清理。這會暫時操作試驗場角色。
+- 在試驗場 Play mode 使用 `Over My Dead Body > Abilities > Verify Input In Play Mode`：透過 Input System 的鍵盤事件驗證真正的 PlayerInput E／J 接線、設定的世界延遲、一階放屁推進與技能清理。這會暫時操作試驗場角色。
 - 自動化可先建立 `Temp/CharacterAbilities.request`，待腳本匯入後執行同一個安裝與驗證流程，結果寫入 `Temp/CharacterAbilities.result.json`。
 - Play mode 自動化可在進入 Play 前建立 `Temp/CharacterAbilities.play.request`，結果寫入 `Temp/CharacterAbilities.play.result.json`。
 

@@ -6,7 +6,7 @@
 
 Day1、Day2、Day3、JumpPractice、SkillSandbox 都連到同一個來源。原本的 Runner Day2 與 RunnerAbilities 版本已合併；各關的出生點、移動數值、技能清單和顯示層級保留於場景實例。新增關卡時，設定 `CharacterAbilityController > Initial Loadout`，不必複製另一份角色 Prefab。Day2Builder 與技能建立工具也沿用共用來源。
 
-動畫使用 `Assets/Art/Characters/Protagonist` 的現有圖片，保留 512 × 512 畫布、100 PPU、中央 pivot 與參考 GIF 的逐格時間。
+動畫使用 `Assets/Art/Characters/Protagonist` 的現有圖片，保留 512 × 512 畫布、100 PPU、中央 pivot 與原始影格順序。放屁動畫以原本的 1.5 倍速度播放，八格由 1.04 秒縮短至約 0.69 秒；其餘動畫保留參考 GIF 的逐格時間。
 
 | 動畫 | 影格 | 觸發 |
 |---|---:|---|
@@ -15,10 +15,10 @@ Day1、Day2、Day3、JumpPractice、SkillSandbox 都連到同一個來源。原�
 | Jump（Air 狀態） | 8 | 離地上升 |
 | Fall | 8 | 離地下落 |
 | Drink | 7 | 醉度增加 |
-| Fart | 8 | 二段跳，或一階醉度按 J 施展放屁技能 |
+| Fart | 8 | K 消耗一階醉度放屁 |
 | Electrocute | 8 | 觸電 |
 | GlassDeath | 8 | 踩碎玻璃死亡 |
 
-E／K 是可控制的醉度元素：E 增加、K 降低醉度；降低醉度不施展技能、不播放放屁動畫，也不產生推力。所有地圖的 J 共用同一技能階序：一階放屁向上推進、二階衝→丟、三階升天→衝→丟，不消耗醉度。第三關留身體／收回改用獨立 B 操作。動畫播完後回到當前移動狀態；受傷立即中斷動作。重生與狀態重設會清除尚未播放完的動作。開場演出的 UI 圖像與流程保留。
+E 增加醉度，K 消耗一階醉度並放屁向上推進；K 在世界變換倒數與空中皆可使用，仍有醉度時能再次放屁。D1／D2 不掛載醉影，醉影只保留於第三關，維持該關獨立留身體／收回與世界佇列。連續施放放屁會重新播放動畫，播完後回到當前移動狀態；受傷立即中斷動作。重生與狀態重設會清除尚未播放完的動作。開場演出的 UI 圖像與流程保留。
 
 `verification/player-unification/before` 保留整合前的資產快照。`verify_files.py` 比對五個場景的有效參數、根物件元件與舊 Prefab 引用；`VerifyPlayer.cs` 提供 Unity 資產檢查及 Play Mode 驗證。執行後的 JSON 報告放在同一目錄。

@@ -1,0 +1,14 @@
+{
+  "scenes": [
+    {
+      "path": "Assets/Scenes/Day1.unity",
+      "isLoaded": true,
+      "isActive": true,
+      "isSubScene": false
+    }
+  ],
+  "startScene": "Assets/Scenes/Opening.unity",
+  "background": true,
+  "inputBackground": "ResetAndDisableNonBackgroundDevices",
+  "inputEditor": "PointersAndKeyboardsRespectGameViewFocus"
+}

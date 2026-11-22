@@ -70,14 +70,14 @@ public static class VerifyFeedback
         {
             await Load("Opening");
             var intro = Object.FindAnyObjectByType<IntroStage>();
-            intro.autoplay = false; intro.keyboardControl = false; intro.Replay();
-            var timeline = Read<Sequence>(intro, "intro");
-            timeline.Goto(7.4f, false); await Wait(0.6f);
-            Check(intro.dialogue.text == "咦？奇怪⋯⋯" && intro.blinkFrame.Amount == 0, "Last intro line is completely readable before the first blink.");
-            Check(intro.dialogue.alignByGeometry && intro.dialogue.rectTransform.anchoredPosition.y == -399, "Intro text uses glyph centering in the painted frame.");
+            intro.keyboardControl = false; intro.Replay();
+            var opening = intro.DialoguePlayer;
+            await Until(() => { if (opening.StepIndex < 6) opening.Advance(); return opening.StepIndex == 6; });
+            opening.Advance();
+            Check(opening.View.Body.text == "咦？奇怪⋯⋯" && intro.blinkFrame.Amount == 0, "Last intro line is completely readable before the first blink.");
+            Check(opening.View.Body.alignment == TMPro.TextAlignmentOptions.MidlineLeft, "Intro text uses the shared glyph-centered dialogue view.");
             Preview("intro-final-line.png");
-            intro.autoplay = true;
-            timeline.Play(); await Until(() => intro.blinkFrame.Amount > 0.4f);
+            opening.Advance(); await Until(() => intro.blinkFrame.Amount > 0.4f);
             Check(intro.CurrentPhase == IntroStage.Phase.Intro, "Blink starts after the final line.");
             await Until(() => intro.blinkFrame.Amount > 0.99f);
             await Until(() => intro.CurrentPhase == IntroStage.Phase.Title);

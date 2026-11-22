@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "playing": true,
+  "scene": "Assets/Scenes/Day2.unity",
+  "savedSceneMatchesLive": true,
+  "checkedAnimationFrames": 24,
+  "otherHazardPlacementsUnchanged": 8,
+  "changes": [
+    {
+      "name": "Training Wire",
+      "beforeDamageWidth": 2.0,
+      "afterDamageWidth": 4.9,
+      "artWidth": 5.0,
+      "centerX": 11.875
+    },
+    {
+      "name": "Raised Short Wire",
+      "beforeDamageWidth": 2.1,
+      "afterDamageWidth": 3.025,
+      "artWidth": 3.125,
+      "centerX": 44.6875
+    },
+    {
+      "name": "East Street Wire",
+      "beforeDamageWidth": 2.15,
+      "afterDamageWidth": 4.9,
+      "artWidth": 5.0,
+      "centerX": 111.25
+    }
+  ]
+}

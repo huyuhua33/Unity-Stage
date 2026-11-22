@@ -1,0 +1,12 @@
+{
+  "before": {
+    "width": 1.5,
+    "height": 0.234375,
+    "bottom": 0.625
+  },
+  "after": {
+    "width": 1.199997,
+    "height": 0.234375,
+    "bottom": 0.625
+  }
+}

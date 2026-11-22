@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "The closed wall visibly conceals the tunnel before the player touches its entrance.",
+    "The card players stay hidden behind the wall.",
+    "Normal walking into the entrance reveals the tunnel and removes its wall collision.",
+    "The card players appear only after the tunnel is revealed.",
+    "Leaving the passage conceals it and its card players again.",
+    "Entering the passage reveals it again.",
+    "Checkpoint respawn restores the concealed wall."
+  ],
+  "failure": null
+}

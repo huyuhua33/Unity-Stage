@@ -1,0 +1,12 @@
+[
+  {
+    "source": "Assets/Scenes/Day1.unity",
+    "coverBound": true,
+    "coverActive": true,
+    "coverRendererEnabled": true,
+    "blockerEnabled": true,
+    "triggerEnabled": true,
+    "triggerIsTrigger": true,
+    "cardPlayersCoverBound": true
+  }
+]

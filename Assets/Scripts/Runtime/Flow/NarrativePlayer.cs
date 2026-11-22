@@ -120,9 +120,7 @@ namespace OverMyDeadBody
             if (!IsPlaying || string.IsNullOrEmpty(WaitingCue) || WaitingCue != cue) return;
             if (yieldedMotion)
             {
-                if (actor == null || !actor.TryAcquireMotion(this)) { cueCompletionPending = true; return; }
-                acquiredMotion = true;
-                yieldedMotion = false;
+                if (!TryResumeMotion(cue)) { cueCompletionPending = true; return; }
             }
             cueCompletionPending = false;
             WaitingCue = null;
@@ -136,6 +134,17 @@ namespace OverMyDeadBody
             actor.ReleaseMotion(this);
             acquiredMotion = false;
             yieldedMotion = true;
+            return true;
+        }
+
+        // A cue may guide the remainder of an action without advancing the sequence yet.
+        public bool TryResumeMotion(string cue)
+        {
+            if (!IsPlaying || WaitingCue != cue || actor == null) return false;
+            if (acquiredMotion) return true;
+            if (!yieldedMotion || !actor.TryAcquireMotion(this)) return false;
+            acquiredMotion = true;
+            yieldedMotion = false;
             return true;
         }
 

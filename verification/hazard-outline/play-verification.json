@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "startFrame": 478,
+  "endFrame": 3108,
+  "report": [
+    {
+      "scene": "Day1",
+      "outlines": 11,
+      "colliders": 64,
+      "passed": true
+    },
+    {
+      "scene": "Day2",
+      "outlines": 13,
+      "colliders": 84,
+      "passed": true
+    }
+  ],
+  "errors": []
+}

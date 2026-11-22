@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "count": 17,
+  "startFrame": 4833,
+  "endFrame": 5277,
+  "checks": [
+    "Runs in real D2 Play Mode.",
+    "Uses the ten authored D2 bottles and the two-grade cap.",
+    "First real trigger contact immediately consumes the bottle and raises actor grade.",
+    "World remains sober while its visual/map delay runs.",
+    "Second bottle is touched well before the world can change.",
+    "Second real trigger contact immediately collects during pending world change.",
+    "Second pickup does not commit terrain early.",
+    "Existing full-capacity rule retains the unneeded bottle without restarting the timer.",
+    "World still waits for the latest pickup delay.",
+    "Real player-loop world change commits the latest grade within one second.",
+    "Real D2 drunk road changes with the committed world state.",
+    "World-change screen pulse finishes within its shortened fade.",
+    "Existing bottle reset restores the pickup and its visual.",
+    "K still consumes a grade immediately and delays terrain.",
+    "A new pickup immediately refills the spent grade while K's world change is pending.",
+    "Reset clears grade and pending world state.",
+    "Terrain safety deferral does not block real bottle pickup."
+  ],
+  "limitations": "Uses real authored pickup trigger contacts and controlled actor relocations; does not test continuous full-level traversal."
+}

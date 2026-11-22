@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    "Normal held jump cleared Glass 0200 (width 1.70) with the live hazard active.",
+    "Normal held jump cleared Glass 0440 (width 1.85) with the live hazard active.",
+    "Normal held jump cleared Glass 0720 (width 2.00) with the live hazard active.",
+    "Normal held jump cleared Glass 0960 (width 2.10) with the live hazard active.",
+    "Normal jump reaches the first carton from the office floor.",
+    "Continuous carton ascent reaches Service Landing with normal jumps, no abilities or air jump, while collapse is enabled."
+  ],
+  "errors": [],
+  "failure": null,
+  "scene": "Day1",
+  "airJumpEnabled": false,
+  "usedAbilities": false,
+  "scope": "Independent crossings place the actor before each obstacle; carton ascent is continuous from the office to Service Landing. This is not a full-level completion test."
+}
