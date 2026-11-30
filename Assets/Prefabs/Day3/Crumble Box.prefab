@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 257477565700209331}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.34375, z: 0}
-  m_LocalScale: {x: 0.1981982, y: 0.1981982, z: 1}
+  m_LocalPosition: {x: 0, y: 0.3125, z: 0}
+  m_LocalScale: {x: 1.5625, y: 1.5625, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6395698844068637344}
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: d3a8239b95c639a428a7169514ff86e6, type: 3}
+  m_Sprite: {fileID: 5692242283117488843, guid: c231d2b90ac54a84188058a009975104, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -203,8 +203,21 @@ MonoBehaviour:
   warningSeconds: 0.45
   requireContinuousContact: 0
   restoreSeconds: 2.5
-  breakFrames: []
-  framesPerSecond: 12
+  breakFrames:
+  - {fileID: -910604803149813236, guid: 8bc6599ff78989f478722f02bcb559bd, type: 3}
+  - {fileID: -5234363906758346276, guid: 3778414b696aa454faa9aff3dee26656, type: 3}
+  - {fileID: -1056812549663847143, guid: 3e8716d20f1197b46b330f2aa2f46846, type: 3}
+  - {fileID: 3555949414369894138, guid: 8ef90283f3d5802489dbc0b8e1d69847, type: 3}
+  - {fileID: 3483826060140879197, guid: d17086a83c078974b89ef1e0051536da, type: 3}
+  - {fileID: -1922026982594782062, guid: a43f1e71a80afcd4cb594109b3a03289, type: 3}
+  - {fileID: -5955251685091983107, guid: 419d3894834c4254f87fa1d3ccfdc3bd, type: 3}
+  - {fileID: 2188221864830865453, guid: 4ddd39da30b39b743b274d008ac1cb41, type: 3}
+  - {fileID: -190986400407415697, guid: f123477cbba5fd94093893f913eb53ce, type: 3}
+  - {fileID: 1176802099593943231, guid: 032418fce46c0df4097bdf614aa8dc62, type: 3}
+  - {fileID: -5668019179824624919, guid: de6b67957382d4546b41b59b283eaca8, type: 3}
+  - {fileID: -3000806018065499517, guid: bee5b7b6b1f2605428d5791ba099bd43, type: 3}
+  crumbleIntoPieces: 0
+  framesPerSecond: 14.285714
   onSteppedOn:
     m_PersistentCalls:
       m_Calls: []

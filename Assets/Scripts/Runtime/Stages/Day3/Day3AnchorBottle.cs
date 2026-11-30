@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using OverMyDeadBody.Abilities;
 
@@ -9,45 +10,31 @@ namespace OverMyDeadBody
         [SerializeField] private SpriteRenderer visual;
         [SerializeField] private Sprite fullSprite;
         [SerializeField] private Sprite emptySprite;
-        private Day3BodyController owner;
-        private bool taken, armed;
-        public bool HoldsBody => owner != null;
+        private bool taken;
+        public bool HoldsBody { get; private set; }
         public Vector2 WakePosition => (Vector2)transform.position + Vector2.up * 0.82f;
+        public event Action<Day3BodyController> PickedUp;
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.attachedRigidbody == null || !other.attachedRigidbody.TryGetComponent<Day3BodyController>(out var body)) return;
-            if (HoldsBody)
-            {
-                if (armed && owner == body) body.Recall(this);
-                return;
-            }
-            if (taken) return;
+            if (taken || other.attachedRigidbody == null ||
+                !other.attachedRigidbody.TryGetComponent<Day3BodyController>(out var body)) return;
             var actor = body.GetComponent<CharacterAbilityController>();
             if (actor.Grade >= actor.MaximumGrade) return;
-            if (!actor.TrySetGrade(1)) return;
+            if (!actor.TrySetGrade(actor.Grade + 1)) return;
             body.SetAnchor(this);
             taken = true;
             Refresh();
             Day3Sfx.Play("drink");
+            PickedUp?.Invoke(body);
         }
-        private void OnTriggerExit2D(Collider2D other)
+        public void HoldBody()
         {
-            if (other.attachedRigidbody == null || !other.attachedRigidbody.TryGetComponent<Day3BodyController>(out _)) return;
-            if (HoldsBody) armed = true;
-        }
-        public void HoldBody(Day3BodyController body)
-        {
-            owner = body;
+            HoldsBody = true;
             taken = true;
-            armed = false;
             Refresh();
         }
-        public void ReleaseBody()
-        {
-            owner = null;
-            armed = false;
-        }
+        public void ReleaseBody() => HoldsBody = false;
         public void ResetBottle()
         {
             ReleaseBody();

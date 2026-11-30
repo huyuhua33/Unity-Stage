@@ -47,11 +47,19 @@ namespace OverMyDeadBody
 
         private void Awake() => playerInput = GetComponent<PlayerInput>();
 
-        private void OnEnable() => playerInput.onActionTriggered += OnActionTriggered;
+        private void OnEnable()
+        {
+            ApplyKeyboardBindings();
+            KeyboardBindings.Changed += ApplyKeyboardBindings;
+            playerInput.onActionTriggered += OnActionTriggered;
+        }
+
+        private void ApplyKeyboardBindings() => KeyboardBindings.SyncPlayer(playerInput);
 
         private void OnDisable()
         {
             playerInput.onActionTriggered -= OnActionTriggered;
+            KeyboardBindings.Changed -= ApplyKeyboardBindings;
             Direction = Vector2.zero;
             SprintHeld = false;
             JumpHeld = false;

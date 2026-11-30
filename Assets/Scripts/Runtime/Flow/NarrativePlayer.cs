@@ -9,6 +9,7 @@ namespace OverMyDeadBody
     public sealed class NarrativePlayer : MonoBehaviour
     {
         [SerializeField] private DialogueView view;
+        [SerializeField] private DialogueView cardView;
         [SerializeField] private bool lockActor = true;
         [SerializeField] private UnityEvent onStarted = new();
         [SerializeField] private UnityEvent onCompleted = new();
@@ -24,12 +25,13 @@ namespace OverMyDeadBody
         public object Owner { get; private set; }
         public int StepIndex { get; private set; } = -1;
         public string WaitingCue { get; private set; }
-        public DialogueView View => view;
+        public DialogueView View => currentView != null ? currentView : view;
         public PlatformerMotor Actor => actor;
 
         private PlatformerMotor actor;
         private PlatformerInput input;
         private Rigidbody2D body;
+        private DialogueView currentView;
         private bool restoreInput, acquiredMotion, advancePending, ending, yieldedMotion, cueCompletionPending;
         private float remaining;
 
@@ -64,7 +66,7 @@ namespace OverMyDeadBody
 
         private void Update()
         {
-            if (!IsPlaying) return;
+            if (!IsPlaying || SimpleGameMenu.BlocksGameplayInput) return;
             if (cueCompletionPending)
             {
                 CompleteCue(WaitingCue);
@@ -89,11 +91,15 @@ namespace OverMyDeadBody
             if (++StepIndex >= Sequence.Count) { End(true); return; }
             NarrativeSequence.Step step = Sequence.GetStep(StepIndex);
             WaitingCue = null;
-            view.Hide();
+            currentView?.Hide();
+            currentView = null;
             switch (step.kind)
             {
                 case NarrativeSequence.StepKind.Dialogue:
-                    view.Show(step.speaker, ResolveText?.Invoke(step.lineId, step.text) ?? step.text);
+                case NarrativeSequence.StepKind.Card:
+                    currentView = step.kind == NarrativeSequence.StepKind.Card && cardView != null ? cardView : view;
+                    string text = ResolveText?.Invoke(step.lineId, step.text) ?? step.text;
+                    currentView.Show(step.speaker, KeyboardBindings.ResolvePrompts(text), step.revealBeats, step.seconds);
                     break;
                 case NarrativeSequence.StepKind.Delay:
                     remaining = Mathf.Max(0f, step.seconds);
@@ -111,8 +117,8 @@ namespace OverMyDeadBody
         public void Advance()
         {
             if (!IsPlaying || advancePending || StepIndex < 0 ||
-                Sequence.GetStep(StepIndex).kind != NarrativeSequence.StepKind.Dialogue) return;
-            if (view.Advance()) advancePending = true;
+                currentView == null) return;
+            if (currentView.Advance()) advancePending = true;
         }
 
         public void CompleteCue(string cue)
@@ -161,7 +167,8 @@ namespace OverMyDeadBody
             advancePending = false;
             yieldedMotion = cueCompletionPending = false;
             StepIndex = -1;
-            view.Hide();
+            currentView?.Hide();
+            currentView = null;
             if (actor != null)
             {
                 actor.Respawned -= Cancel;

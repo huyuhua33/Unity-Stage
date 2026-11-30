@@ -17,6 +17,14 @@ namespace OverMyDeadBody
     //   left | right | stop        hold a direction            jump [s]   press jump, hold it s seconds (0.45)
     //   fart | drink | press A     press K, E or action A      wait s     land       until x>3 (x y vx vy, < or >)
     //   peak                       until vy<0                  log text   end
+    //   shutter X [s]              wait for the shutter at relative X to retract with at least s seconds left open
+    //   world                      use world coordinates for this section
+    //   walk X                     steer to X and wait for ground support
+    //   aim X                      steer toward X during subsequent waits
+    //   leap X [boosts]            ground jump to X, using the given number of K boosts near the apex
+    //   climb X Feet [boosts]      leap only when starting below the given foot height
+    //   select Name                select a scene object (Name or Parent/Name) for ox, ovx and powered queries
+    //   follow Lead [MinX]         steer toward the selected object's X plus Lead, clamped to MinX if supplied
     [DefaultExecutionOrder(-200)]
     public sealed class Autopilot : MonoBehaviour
     {
@@ -28,17 +36,31 @@ namespace OverMyDeadBody
         private const float StepTimeout = 20f;
         private struct Op { public string name; public string[] args; public int line; }
 
+        private InputAction toggle;
         private readonly Dictionary<string, List<Op>> routes = new(StringComparer.Ordinal);
         private string routeScene;
         private LevelProgressController progress;
         private PlatformerMotor motor;
         private PlatformerInput input;
         private CharacterAbilityController character;
+        private Collider2D shape;
+        private FirstDrinkTutorial firstDrink;
+        private Day3Route day3;
+        private Day3Circuit circuit;
         private List<Op> ops;
         private NarrativePlayer[] narratives = Array.Empty<NarrativePlayer>();
         private ShuttlePlatform2D[] carts = Array.Empty<ShuttlePlatform2D>();
         private string key, pendingKey;
         private Vector2 origin;
+        private bool checkpointRoute;
+        private Transform selected;
+        private IPlatformSurface selectedSurface;
+        private Collider2D selectedHitbox;
+        private float? aimX;
+        private float followLead, followMinimum;
+        private bool following, leapStarted;
+        private float lastBoost;
+        private int boostsLeft;
         private int index;
         private float opTime, move, jumpHold, talkTimer;
         private bool opStarted, finished, holdingJump;
@@ -57,45 +79,71 @@ namespace OverMyDeadBody
             if (Active == value) return;
             Active = value;
             if (input != null) input.SetOverride(value);
-            key = null; ops = null;
+            key = pendingKey = deathKey = null;
+            ops = null;
+            respawnPending = false;
+            deaths = 0;
+            talkTimer = 0f;
             Log(value ? "on" : "off");
         }
 
-        private void Update()
+        private void OnEnable()
         {
-            var keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.pKey.wasPressedThisFrame) SetActive(!Active);
+            toggle = KeyboardBindings.Action("Game/Autopilot");
+            toggle.performed += Toggle;
+        }
+
+        private void OnDisable()
+        {
+            toggle.performed -= Toggle;
+        }
+
+        private void Toggle(InputAction.CallbackContext context)
+        {
+            if (!SimpleGameMenu.BlocksGameplayInput) SetActive(!Active);
         }
 
         private void FixedUpdate()
         {
-            if (!Active) return;
+            if (!Active || SimpleGameMenu.BlocksGameplayInput) return;
             if (!Bind()) return;
             if (progress.IsCompleted)
             {
                 if (key != "#done") Log($"COMPLETE {SceneManager.GetActiveScene().name}");
                 key = "#done"; ops = null; input.Feed(0f, false); return;
             }
-            if (AdvanceDialogue()) { input.Feed(0f, false); return; }
+            bool talking = AdvanceDialogue();
+            if (firstDrink != null && firstDrink.WaitingForPress) firstDrink.ConfirmSkill();
 
             if (respawnPending) JudgeRespawn();
             if (!Active) return;
-            Transform cp = progress.Checkpoint;
-            string cpKey = cp == null ? "" : KeyOf(cp);
+            if (progress.IsReacting || !input.isActiveAndEnabled || (talking && motor.HasMotionControl))
+            {
+                input.Feed(0f, false);
+                return;
+            }
+            if (key == null && day3 != null && progress.IsDebugFlightActive)
+                day3.SelectFlightRoomForAutopilot();
+            Transform cp = RouteSpawn;
+            if (cp == null) return;
+            string cpKey = KeyOf(cp);
             if (finished && ops != null && cpKey == key && (idle += Time.fixedDeltaTime) > 3f)
             {
                 Log($"STUCK [{key}]: route ended without leaving at {Rel(motor.Position)}");
                 SetActive(false); return;
             }
             if (cpKey != key && cpKey != pendingKey) pendingKey = cpKey;
-            if (pendingKey != null && (ops == null || finished || Vector2.Distance(motor.Position, cp.position) < 0.3f))
-                Begin(pendingKey, cp);
-            if (ops == null || progress.IsReacting || !motor.isActiveAndEnabled) { input.Feed(0f, false); return; }
+            if (pendingKey != null && (day3 != null || ops == null || finished ||
+                (!checkpointRoute && Vector2.Distance(motor.Position, cp.position) < 0.3f)))
+                Begin(pendingKey, cp, checkpointRoute && ops != null && finished);
+            if (ops == null || !motor.isActiveAndEnabled) { input.Feed(0f, false); return; }
 
             lastPosition = motor.Position;
             // the physics clock since the route began: the first step is frame 0 of the recording
             segmentTime = (float)(Time.fixedTimeAsDouble - segmentStart);
             Step(Time.fixedDeltaTime);
+            if (following && selected != null) SteerTo(Mathf.Max(followMinimum, Rel(selected.position).x + followLead));
+            else if (aimX.HasValue) SteerTo(aimX.Value);
             input.Feed(move, holdingJump || jumpHold > 0f);
             jumpHold -= Time.fixedDeltaTime;
             if (Trace && (traceTimer -= Time.fixedDeltaTime) <= 0f)
@@ -126,12 +174,18 @@ namespace OverMyDeadBody
             motor = progress.GetComponent<PlatformerMotor>();
             input = progress.GetComponent<PlatformerInput>();
             character = progress.GetComponent<CharacterAbilityController>();
+            shape = progress.GetComponent<Collider2D>();
+            day3 = progress.GetComponent<Day3Route>();
+            firstDrink = FindAnyObjectByType<FirstDrinkTutorial>();
             input.SetOverride(true);
             motor.Respawned += OnRespawned;
             narratives = FindObjectsByType<NarrativePlayer>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             carts = FindObjectsByType<ShuttlePlatform2D>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             key = pendingKey = null; ops = null;
+            respawnPending = false;
             LoadRoutes();
+            checkpointRoute = routeScene == "Day1" || routeScene == "Day2";
+            talkTimer = 0f;
             return true;
         }
 
@@ -146,50 +200,72 @@ namespace OverMyDeadBody
         // A respawn is either a death or a room entry (Day3 moves the body to the next room's spawn).
         // Decide on the next step, once the checkpoint has had the chance to change.
         private bool respawnPending;
-        private void OnRespawned() { if (Active && key != null) respawnPending = true; }
+        private void OnRespawned()
+        {
+            if (Active && key != null && !progress.IsCompleted) respawnPending = true;
+        }
 
         private void JudgeRespawn()
         {
             respawnPending = false;
-            if (KeyOf(progress.Checkpoint) != key) return; // a new room, not a death
+            string checkpointKey = KeyOf(RouteSpawn);
+            if (!checkpointRoute && checkpointKey != key) return;
             Vector2 at = Rel(lastPosition);
             Op op = ops != null && index < ops.Count ? ops[index] : default;
             Log($"DEATH in [{key}] op {index + 1} (line {op.line} {op.name} {string.Join(" ", op.args ?? Array.Empty<string>())}) near ({at.x:F2},{at.y:F2})");
-            deaths = deathKey == key ? deaths + 1 : 1; deathKey = key;
-            if (deaths >= 3) { Log($"STUCK [{key}]: died 3 times"); SetActive(false); return; }
-            pendingKey = KeyOf(progress.Checkpoint); key = null; ops = null;
+            deaths = deathKey == checkpointKey ? deaths + 1 : 1; deathKey = checkpointKey;
+            if (deaths >= 3) { Log($"STUCK [{checkpointKey}]: died 3 times"); SetActive(false); return; }
+            pendingKey = checkpointKey; key = null; ops = null;
         }
         private Vector2 lastPosition;
 
+        private Transform RouteSpawn => day3 != null ? day3.CurrentRoomSpawn : progress.Checkpoint;
+
         private static string KeyOf(Transform t) => t.parent != null ? t.parent.name + "/" + t.name : t.name;
 
-        private void Begin(string k, Transform cp)
+        private void Begin(string k, Transform cp, bool continuing)
         {
             pendingKey = null; key = k;
             origin = cp.position;
+            circuit = cp.GetComponentInParent<Day3Circuit>();
             if (!routes.TryGetValue(k, out ops) && !routes.TryGetValue(cp.name, out ops))
             {
                 ops = null; finished = true;
                 Log($"no route for [{k}]");
                 return;
             }
-            // Like the web build's P: a route replays from its spawn, whatever happened before.
-            if (Vector2.Distance(motor.Position, cp.position) > 0.02f || motor.Velocity.sqrMagnitude > 0.01f) motor.Relocate(cp.position);
-            if (progress.TryGetComponent(out Day3Route day3)) day3.RestartRoomObjects();
+            // A Day1/Day2 checkpoint crossed during autoplay keeps the actual position and inventory.
+            if (progress.IsDebugFlightActive)
+                progress.EndGodMode(cp.position);
+            else if (checkpointRoute)
+            {
+                float startTolerance = cp.name == "Start" ? 3f : 0.3f;
+                if (!continuing && Vector2.Distance(motor.Position, cp.position) > startTolerance)
+                    progress.Respawn();
+            }
+            else if (Vector2.Distance(motor.Position, cp.position) > 0.02f || motor.Velocity.sqrMagnitude > 0.01f)
+                motor.Relocate(cp.position);
+            day3?.RestartRoomObjects();
+            respawnPending = false;
+            selected = null; selectedSurface = null; selectedHitbox = null;
+            StopSteering();
+            leapStarted = false;
             index = 0; opStarted = false; finished = false; move = 0f; jumpHold = 0f; holdingJump = false; segmentTime = 0f; segmentStart = Time.fixedTimeAsDouble; traceTimer = 0f; idle = 0f;
             Log($"start [{k}]");
         }
 
         private bool AdvanceDialogue()
         {
+            talkTimer -= Time.fixedDeltaTime;
             bool talking = false;
             foreach (var player in narratives)
             {
                 if (player == null || !player.IsPlaying) continue;
                 talking = true;
-                if ((talkTimer -= Time.fixedDeltaTime) <= 0f) { talkTimer = 0.2f; player.Advance(); }
+                if (talkTimer <= 0f) player.Advance();
             }
-            return talking && motor.HasMotionControl;
+            if (talking && talkTimer <= 0f) talkTimer = 0.2f;
+            return talking;
         }
 
         private void Step(float dt)
@@ -197,14 +273,14 @@ namespace OverMyDeadBody
             int guard = 0;
             while (!finished && guard++ < 16)
             {
-                if (index >= ops.Count) { finished = true; move = 0f; Log($"done [{key}]"); return; }
+                if (index >= ops.Count) { finished = true; StopSteering(); Log($"done [{key}]"); return; }
                 Op op = ops[index];
                 if (!opStarted) { opStarted = true; opTime = 0f; }
                 else opTime += dt;
                 if (opTime > StepTimeout)
                 {
                     Log($"STUCK [{key}] line {op.line}: {op.name} {string.Join(" ", op.args)} at {Rel(motor.Position)}");
-                    finished = true; move = 0f; return;
+                    finished = true; StopSteering(); return;
                 }
                 if (!Run(op)) return;
                 index++; opStarted = false;
@@ -219,10 +295,25 @@ namespace OverMyDeadBody
             Vector2 p = Rel(motor.Position), v = motor.Velocity;
             switch (op.name)
             {
-                case "left": move = -1f; return true;
-                case "right": move = 1f; return true;
-                case "stop": move = 0f; return true;
-                case "move": move = Mathf.Clamp(F(op, 0), -1f, 1f); return true; // analog hold, e.g. 0.5 = half speed
+                case "left": StopSteering(); move = -1f; return true;
+                case "right": StopSteering(); move = 1f; return true;
+                case "stop": StopSteering(); return true;
+                case "move": StopSteering(); move = Mathf.Clamp(F(op, 0), -1f, 1f); return true;
+                case "world": origin = Vector2.zero; return true;
+                case "walk":
+                    SetAim(F(op, 0));
+                    return Mathf.Abs(F(op, 0) - p.x) < 0.12f && motor.IsGrounded;
+                case "aim": SetAim(F(op, 0)); return true;
+                case "leap": return Leap(F(op, 0), op.args.Length > 1 ? (int)F(op, 1) : 0);
+                case "climb":
+                    if (!leapStarted && shape.bounds.min.y - origin.y >= F(op, 1)) return true;
+                    return Leap(F(op, 0), op.args.Length > 2 ? (int)F(op, 2) : 0);
+                case "select": return SelectObject(string.Join(" ", op.args));
+                case "follow":
+                    following = true;
+                    followLead = F(op, 0);
+                    followMinimum = op.args.Length > 1 ? F(op, 1) : float.NegativeInfinity;
+                    return true;
                 case "track":
                 {
                     // track step x0 x1 …: follow a recorded x path sampled every `step` seconds (proportional hold)
@@ -254,7 +345,7 @@ namespace OverMyDeadBody
                 case "run":
                 {
                     float dx = F(op, 0) - p.x;
-                    if (opTime == 0f) move = Mathf.Sign(dx);
+                    if (opTime == 0f) { StopSteering(); move = Mathf.Sign(dx); }
                     return Mathf.Abs(dx) < 0.05f || Mathf.Sign(dx) != Mathf.Sign(move);
                 }
                 case "jump":
@@ -280,6 +371,12 @@ namespace OverMyDeadBody
                 }
                 case "land": return opTime > 0f && motor.IsGrounded; // one step, so a jump pressed this step has left the ground
                 case "peak": return opTime > 0.02f && v.y <= 0f;
+                case "shutter":
+                    foreach (var shutter in Day3Shutter.Active)
+                        if (day3 != null && shutter.transform.IsChildOf(day3.CurrentRoomSpawn.parent) &&
+                            Mathf.Abs(Rel(shutter.transform.position).x - F(op, 0)) < 0.05f)
+                            return !shutter.Slab.enabled && shutter.TimeUntilClosing >= (op.args.Length > 1 ? F(op, 1) : 0f);
+                    return false;
                 case "until":
                 {
                     string e = op.args[0];
@@ -289,7 +386,14 @@ namespace OverMyDeadBody
                     float actual = name switch
                     {
                         "x" => p.x, "y" => p.y, "vx" => v.x, "vy" => v.y, "grade" => character != null ? character.Grade : 0,
-                        "cx" => Cart(out _).x, "cvx" => CartVelocity(),
+                        "world" => character != null ? character.WorldGrade : 0,
+                        "feet" => shape.bounds.min.y - origin.y,
+                        "checkpoint" => RouteSpawn.position.x - origin.x,
+                        "ox" => selected != null ? Rel(selected.position).x : float.NaN,
+                        "ovx" => selectedSurface?.Velocity.x ?? float.NaN,
+                        "powered" => selectedHitbox != null && selectedHitbox.isActiveAndEnabled ? 1f : 0f,
+                        "cx" => Cart(out _).x, "cvx" => CartVelocity(), "carry" => motor.Carry,
+                        "sensed" => circuit != null && circuit.Sensed ? 1f : 0f,
                         _ => float.NaN
                     };
                     return e[i] == '<' ? actual < value : actual > value;
@@ -298,6 +402,77 @@ namespace OverMyDeadBody
                 case "end": index = ops.Count; return true;
                 default: Log($"unknown op '{op.name}' line {op.line}"); return true;
             }
+        }
+
+        private void StopSteering()
+        {
+            aimX = null;
+            following = false;
+            move = 0f;
+        }
+
+        private void SetAim(float x)
+        {
+            aimX = x;
+            following = false;
+        }
+
+        private void SteerTo(float x)
+        {
+            float speed = motor.MoveSpeed;
+            float targetVelocity = Mathf.Clamp((x - Rel(motor.Position).x) * 12f, -speed, speed);
+            move = Mathf.Clamp((targetVelocity - motor.Carry) / speed, -1f, 1f);
+        }
+
+        private bool Leap(float target, int boosts)
+        {
+            SetAim(target);
+            if (!leapStarted)
+            {
+                if (!motor.IsGrounded) return false;
+                leapStarted = true;
+                opTime = 0f;
+                lastBoost = float.NegativeInfinity;
+                boostsLeft = boosts;
+                holdingJump = true;
+                input.Press("Jump");
+                return false;
+            }
+            if (opTime > 0.15f && motor.IsGrounded)
+            {
+                if (boostsLeft > 0) return false;
+                leapStarted = false;
+                holdingJump = false;
+                return true;
+            }
+            if (boostsLeft > 0 && opTime > 0.20f && opTime - lastBoost > 0.21f &&
+                motor.Velocity.y <= 1f && character.Grade > 0)
+            {
+                int previousGrade = character.Grade;
+                input.Press("Sober");
+                if (character.Grade < previousGrade)
+                {
+                    lastBoost = opTime;
+                    boostsLeft--;
+                }
+            }
+            return false;
+        }
+
+        private bool SelectObject(string name)
+        {
+            foreach (var candidate in FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (candidate.gameObject.scene != progress.gameObject.scene ||
+                    (candidate.name != name && KeyOf(candidate) != name)) continue;
+                selected = candidate;
+                selectedSurface = selected.GetComponent<IPlatformSurface>();
+                selectedHitbox = selected.GetComponent<Collider2D>();
+                return true;
+            }
+            Log($"STUCK [{key}]: no scene object named '{name}'");
+            SetActive(false);
+            return false;
         }
 
         // The moving cart nearest the body: its position relative to the checkpoint, and its velocity.

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.DrunkGradeMechanicDefinition
   id: drunk-grade
   exclusiveChannel: grade
-  maximumGrade: 2
+  maximumGrade: 1
   initialGrade: 0
   increaseAction: Drink
   decreaseAction: Sober

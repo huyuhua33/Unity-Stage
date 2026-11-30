@@ -30,7 +30,6 @@ namespace OverMyDeadBody
         private readonly HashSet<string> requested = new();
         private readonly HashSet<string> completed = new();
         private Entry current;
-        private LevelProgressController progress;
         public PlatformerMotor Actor => actor;
         public NarrativePlayer Player => player;
         public string CurrentEntry => current?.id;
@@ -43,8 +42,6 @@ namespace OverMyDeadBody
             player.Finished += OnFinished;
             player.Started += OnStarted;
             player.CueRequested += OnCue;
-            progress = actor.GetComponent<LevelProgressController>();
-            if (progress != null) progress.Restarted += ResetStory;
         }
         protected virtual void Start() => QueueOpening();
         protected virtual void PollSignals() { }
@@ -97,18 +94,11 @@ namespace OverMyDeadBody
             requested.Clear();
             current = null;
         }
-        public void ResetStory()
-        {
-            OnRespawn();
-            completed.Clear();
-            QueueOpening();
-        }
         protected virtual void OnDisable()
         {
             OnRespawn();
             if (actor != null) actor.Respawned -= OnRespawn;
             if (player != null) { player.Finished -= OnFinished; player.CueRequested -= OnCue; player.Started -= OnStarted; }
-            if (progress != null) progress.Restarted -= ResetStory;
         }
     }
 }

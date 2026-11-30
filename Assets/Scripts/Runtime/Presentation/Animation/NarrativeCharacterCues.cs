@@ -9,23 +9,47 @@ namespace OverMyDeadBody
         [SerializeField] private NarrativePlayer player;
         [SerializeField] private PlatformerMotor actor;
         [SerializeField] private RunnerAnimator visual;
+        [SerializeField] private RoomCameraController roomCamera;
+        [SerializeField] private NarrativeSequence focusSequence;
         [SerializeField] private GameObject exclamation;
         [SerializeField] private float walkStopX;
         [SerializeField, Min(0.1f)] private float walkSpeed = 1.2f;
         private Coroutine routine;
         private bool walking;
+        private RoomCameraFocus cameraFocus;
 
-        private void OnEnable() { player.CueRequested += OnCue; player.Finished += OnFinished; }
+        private void Awake()
+        {
+            if (roomCamera != null) cameraFocus = new RoomCameraFocus(roomCamera, actor.transform);
+        }
+        private void OnEnable()
+        {
+            player.Started += OnStarted;
+            player.CueRequested += OnCue;
+            player.Finished += OnFinished;
+        }
+        private void OnStarted()
+        {
+            if (player.Sequence == focusSequence) cameraFocus?.Begin();
+        }
         private void OnCue(string cue)
         {
-            if (cue != "actor.approach-glass" && cue != "actor.surprised" && cue != "actor.drink") return;
+            if (cue == "camera.return")
+            {
+                if (cameraFocus != null && cameraFocus.IsActive)
+                    routine = StartCoroutine(ReturnCamera(cue));
+                else
+                    player.CompleteCue(cue);
+                return;
+            }
+            if (!IsWalkCue(cue) && cue != "actor.surprised" && cue != "actor.drink") return;
             ClearCue();
             routine = StartCoroutine(Execute(cue));
         }
         private IEnumerator Execute(string cue)
         {
             var body = actor.GetComponent<Rigidbody2D>();
-            if (cue == "actor.approach-glass")
+            if (IsWalkCue(cue))
             {
                 walking = true;
                 float until = Time.time + 3f;
@@ -48,7 +72,22 @@ namespace OverMyDeadBody
             routine = null;
             player.CompleteCue(cue);
         }
-        private void OnFinished(bool completed) => ClearCue();
+
+        private static bool IsWalkCue(string cue) => cue == "actor.approach-glass" || cue == "actor.walk-to-mark";
+        private IEnumerator ReturnCamera(string cue)
+        {
+            cameraFocus.BeginReturn();
+            yield return new WaitForSecondsRealtime(RoomCameraFocus.DefaultDuration);
+            cameraFocus.Restore();
+            routine = null;
+            player.CompleteCue(cue);
+        }
+        private void LateUpdate() => cameraFocus?.Update();
+        private void OnFinished(bool completed)
+        {
+            ClearCue();
+            cameraFocus?.Restore();
+        }
         private void ClearCue()
         {
             if (routine != null) StopCoroutine(routine);
@@ -63,10 +102,11 @@ namespace OverMyDeadBody
         }
         private void OnDisable()
         {
+            player.Started -= OnStarted;
             player.CueRequested -= OnCue;
             player.Finished -= OnFinished;
-            bool interrupted = routine != null;
-            ClearCue();
+            bool interrupted = routine != null || (cameraFocus != null && cameraFocus.IsActive);
+            OnFinished(false);
             if (interrupted) player.Cancel();
         }
     }

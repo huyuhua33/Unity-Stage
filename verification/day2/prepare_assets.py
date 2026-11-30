@@ -144,7 +144,7 @@ settings=Path('Assets/Settings/Day2');settings.mkdir(parents=True,exist_ok=True)
 layout_path = settings / 'Layout.json'
 if layout_path.exists():
     authored = json.loads(layout_path.read_text(encoding='utf-8-sig'))
-    for key in ('beers', 'npcs', 'ceiling_walls'):
+    for key in ('beers', 'npcs', 'ceiling_walls', 'route_steps', 'carts'):
         if key in authored:
             data[key] = authored[key]
     authored_props = {prop['name']: prop for prop in authored.get('props', [])}

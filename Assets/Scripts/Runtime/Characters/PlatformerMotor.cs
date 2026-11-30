@@ -18,8 +18,10 @@ namespace OverMyDeadBody
         private float airOverspeedDecel = 7.8125f;
         [SerializeField, Tooltip("Web: standing with no input multiplies speed by 0.001 per second.")]
         private bool groundFriction = true;
-        [SerializeField, Min(0f), Tooltip("Web slick 420 px/s²: on spilt booze a held direction speeds him up this fast; nothing else changes his speed.")]
+        [SerializeField, Min(0f), Tooltip("Acceleration while steering on a slick surface.")]
         private float slickAcceleration = 6.5625f;
+        [SerializeField, Min(0f), Tooltip("Deceleration when steering against a slide.")]
+        private float slickBraking = 12.5f;
 
         [Header("Jump")]
         [SerializeField, Min(0f)] private float groundJumpSpeed = 10.3125f; // web 660 px/s; Rigidbody2D gravityScale 3.185525 = 2000 px/s²
@@ -42,6 +44,7 @@ namespace OverMyDeadBody
         [SerializeField] private LayerMask groundLayers = 1;
 
         public bool IsGrounded => grounded.Value;
+        internal float MoveSpeed => moveSpeed;
         public float Carry => carry;
         public IReadOnlyReactiveProperty<bool> Grounded => grounded;
         public Vector2 Velocity => body.linearVelocity;
@@ -51,7 +54,11 @@ namespace OverMyDeadBody
         public event Action Respawned;
         public event Action MotionInterrupted;
         public bool HasMotionControl => motionOwner != null;
-        public bool AirJumpEnabled { get; set; } = true;
+        public bool AirJumpEnabled { get; set; }
+        public static bool UnlimitedJumps { get; set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetJumpMode() => UnlimitedJumps = false;
 
         private readonly Subject<Unit> jumped = new();
         private readonly Subject<Unit> airJumped = new();
@@ -69,6 +76,7 @@ namespace OverMyDeadBody
         // A fart, bounce or skill that pushes the body up is not a jump and keeps its full height.
         private bool jumpRising;
         private float carry;
+        private bool slideMomentum;
         private IBounceSurface bounceUnder;
         private float writtenVy;
         private double groundJumpUntil = double.NegativeInfinity;
@@ -90,6 +98,7 @@ namespace OverMyDeadBody
         {
             MotionInterrupted?.Invoke();
             motionOwner = null;
+            slideMomentum = false;
             subscriptions.Clear();
             jumpRequestedUntil = double.NegativeInfinity;
             groundJumpUntil = double.NegativeInfinity;
@@ -107,7 +116,7 @@ namespace OverMyDeadBody
             Vector2 velocity = body.linearVelocity;
             // Gravity only lowers vy between our writes; any rise means something else launched the body.
             if (velocity.y > writtenVy + 0.01f) jumpRising = false;
-            bool hasGround = TryGetGroundVelocity(out Vector2 surfaceVelocity);
+            bool hasGround = TryGetGround(out Vector2 surfaceVelocity, out bool hasSlickGround);
             // a body moving up fast (thrown by a sofa, a fart, a jump) is not standing on anything
             bool isGrounded = hasGround && velocity.y <= surfaceVelocity.y + (grounded.Value ? 1f : 0.1f);
             if (velocity.y <= 3f && motionOwner == null) bounceUnder = SofaUnderFeet(); // (3: a seam bump is not a bounce yet)
@@ -119,6 +128,7 @@ namespace OverMyDeadBody
                 velocity.x = Mathf.Clamp(velocity.x, -moveSpeed, moveSpeed);
                 bounceUnder.OnBounced();
                 isGrounded = false; jumpRising = false; carry = 0f;
+                slideMomentum = false;
                 groundJumpUntil = jumpRequestedUntil = double.NegativeInfinity;
             }
             if (!isGrounded)
@@ -145,11 +155,17 @@ namespace OverMyDeadBody
             if (isGrounded) carry = surfaceVelocity.x;
             float push = carry, vx = velocity.x;
             float top = moveSpeed + (push != 0f && Mathf.Sign(push) == dir ? Mathf.Abs(push) : 0f);
-            bool slick = isGrounded && OnSlick();
+            bool slick = isGrounded && hasSlickGround;
+            // Leaving the last slick contact keeps the slide until landing or steering in the air.
+            if (isGrounded || move != 0f) slideMomentum = slick;
             if (!isGrounded && dir != 0f && Mathf.Sign(vx) == dir && Mathf.Abs(vx) > top)
                 vx -= dir * Mathf.Min(Mathf.Abs(vx) - top, airOverspeedDecel * dt);
-            else if (slick) { if (dir != 0f && dir * vx >= 0f) vx = Mathf.MoveTowards(vx, dir * moveSpeed, slickAcceleration * dt); }
-            else
+            else if (slick)
+            {
+                if (move != 0f)
+                    vx = Mathf.MoveTowards(vx, move * moveSpeed, (move * vx < 0f ? slickBraking : slickAcceleration) * dt);
+            }
+            else if (!slideMomentum)
             {
                 float accel = isGrounded ? acceleration : airAcceleration * (move != 0f || push != 0f ? 1f : airDrag);
                 vx = Mathf.MoveTowards(vx, move * moveSpeed + push, accel * dt);
@@ -167,13 +183,15 @@ namespace OverMyDeadBody
                     groundJumpUntil = double.NegativeInfinity;
                     jumpRequestedUntil = double.NegativeInfinity;
                     isGrounded = false;
+                    slideMomentum = false;
                     jumpedThisStep = jumpRising = true;
                 }
-                else if (AirJumpEnabled && airJumpAvailable)
+                else if (UnlimitedJumps || (AirJumpEnabled && airJumpAvailable))
                 {
                     velocity.y = airJumpSpeed;
                     airJumpAvailable = false;
                     jumpRequestedUntil = double.NegativeInfinity;
+                    slideMomentum = false;
                     airJumpedThisStep = jumpRising = true;
                 }
             }
@@ -196,13 +214,6 @@ namespace OverMyDeadBody
             if (airJumpedThisStep) airJumped.OnNext(Unit.Default);
         }
 
-        // Web: spilt booze counts when it is the tile under the middle of the feet.
-        private bool OnSlick()
-        {
-            Collider2D under = Physics2D.OverlapPoint(new Vector2(body.position.x, shape.bounds.min.y - 0.05f), groundLayers);
-            return under != null && under.GetComponent<SlickSurface2D>() != null;
-        }
-
         // Web: any sofa under the feet throws him: the full width of the feet (the box's rounded corners included).
         private IBounceSurface SofaUnderFeet()
         {
@@ -213,10 +224,13 @@ namespace OverMyDeadBody
             return null;
         }
 
-        private bool TryGetGroundVelocity(out Vector2 surfaceVelocity)
+        private bool TryGetGround(out Vector2 surfaceVelocity, out bool slick)
         {
             surfaceVelocity = Vector2.zero;
+            bool foundMovingSurface = false;
             bool supported = false;
+            bool slickUnderCenter = false, dryUnderCenter = false, touchingSlick = false;
+            Bounds feet = shape.bounds;
             body.GetContacts(groundFilter, contacts);
             foreach (ContactPoint2D contact in contacts)
             {
@@ -228,19 +242,30 @@ namespace OverMyDeadBody
 
                 // Web: a one-way ledge is ground only for feet at or above its top (landing from above),
                 // never for a body still passing up through it.
-                if (ground.usedByEffector && shape.bounds.min.y < ground.bounds.max.y - 0.05f)
+                Bounds surfaceBounds = ground.bounds;
+                if (ground.usedByEffector && feet.min.y < surfaceBounds.max.y - 0.05f)
                     continue;
 
                 supported = true;
-                if (ground.TryGetComponent(out IPlatformSurface surface))
+                bool underCenter = feet.center.x >= surfaceBounds.min.x && feet.center.x <= surfaceBounds.max.x;
+                if (ground.TryGetComponent<SlickSurface2D>(out _))
+                {
+                    touchingSlick = true;
+                    slickUnderCenter |= underCenter;
+                }
+                else
+                    dryUnderCenter |= underCenter;
+                if (!foundMovingSurface && ground.TryGetComponent(out IPlatformSurface surface))
                 {
                     surfaceVelocity = surface.Velocity;
-                    return true;
+                    foundMovingSurface = true;
                 }
                 // A belt and its underlying floor can both support the same foot.
                 // Keep searching so contact order cannot hide the belt's velocity.
             }
 
+            // Follow the last slick contact past the edge, or give a dry tile underfoot its usual grip.
+            slick = slickUnderCenter || (slideMomentum && touchingSlick && !dryUnderCenter);
             return supported;
         }
 
@@ -271,6 +296,7 @@ namespace OverMyDeadBody
             }
             airJumpAvailable = true;
             jumpRising = false; carry = 0f;
+            slideMomentum = false;
             groundJumpUntil = double.NegativeInfinity;
             jumpRequestedUntil = double.NegativeInfinity;
         }
@@ -288,6 +314,7 @@ namespace OverMyDeadBody
             body.linearVelocity = velocity;
             writtenVy = velocity.y;
             jumpRising = false;
+            slideMomentum = false;
             grounded.Value = false;
             jumpRequestedUntil = groundJumpUntil = double.NegativeInfinity;
         }
@@ -297,6 +324,7 @@ namespace OverMyDeadBody
             if (owner == null || !isActiveAndEnabled || !body.simulated ||
                 (motionOwner != null && !ReferenceEquals(motionOwner, owner))) return false;
             motionOwner = owner;
+            slideMomentum = false;
             jumpRequestedUntil = groundJumpUntil = double.NegativeInfinity;
             return true;
         }

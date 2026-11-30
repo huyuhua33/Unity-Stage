@@ -280,6 +280,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.SceneFlowManager
   gameplayScene: Assets/Scenes/Day2.unity
+  transitionMap: {fileID: 6053019212517047221, guid: 86c91c8f0a086ca49b3bfd6e0229bacc, type: 3}
 --- !u!4 &560992978
 Transform:
   m_ObjectHideFlags: 0
@@ -435,20 +436,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1931781156885753482, guid: 9211f756bcc19a24a99de98e1683e5b1, type: 3}
       propertyPath: m_Name
-      value: Character State HUD
+      value: Gameplay HUD
       objectReference: {fileID: 0}
-    - target: {fileID: 7297862769133292713, guid: 9211f756bcc19a24a99de98e1683e5b1, type: 3}
-      propertyPath: character
-      value: 
-      objectReference: {fileID: 1050792862}
-    - target: {fileID: 7297862769133292713, guid: 9211f756bcc19a24a99de98e1683e5b1, type: 3}
-      propertyPath: showDetails
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9137957284370270300, guid: 9211f756bcc19a24a99de98e1683e5b1, type: 3}
+    - target: {fileID: 1931781156885753482, guid: 9211f756bcc19a24a99de98e1683e5b1, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2994833271850441198, guid: 9211f756bcc19a24a99de98e1683e5b1, type: 3}
+      propertyPath: character
+      value: 
+      objectReference: {fileID: 1050792862}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -711,8 +708,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageOneProgress
   start: {fileID: 1934566581}
   fallLimit: -1
-  objective: {fileID: 1122443432}
-  openingObjective: "\u8DF3\u904E\u788E\u73BB\u7483\uFF0C\u524D\u5F80\u96FB\u68AF"
+  objective: {fileID: 0}
+  openingObjective: 
   completionBanner: {fileID: 409250930}
   onRespawn:
     m_PersistentCalls:
@@ -925,17 +922,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
---- !u!114 &1122443432 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1190948193335798181, guid: 1750a0e2ecf6dc646a6aa7954a491e7b, type: 3}
-  m_PrefabInstance: {fileID: 7605976579327261487}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!114 &1138748950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1733,6 +1719,7 @@ MonoBehaviour:
   actor: {fileID: 1050792859}
   visual: {fileID: 187906340}
   roomCamera: {fileID: 8088891202700505205}
+  focusSequence: {fileID: 11400000, guid: 232e5022a6d7e924794cc434fead9851, type: 2}
   exclamation: {fileID: 1841281138}
   walkStopX: 2.611875
   walkSpeed: 1.2
@@ -3178,6 +3165,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1141787492787314016, guid: cd873990d4cd04343b0e6ad1f50b4072, type: 3}
+      propertyPath: m_text
+      value: Fart / lower drunkenness
+      objectReference: {fileID: 0}
     - target: {fileID: 2188953908053878126, guid: cd873990d4cd04343b0e6ad1f50b4072, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4292275703
@@ -3270,10 +3261,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Simple Game Menu
       objectReference: {fileID: 0}
+    - target: {fileID: 4899675863808129223, guid: cd873990d4cd04343b0e6ad1f50b4072, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7732216014659082870, guid: cd873990d4cd04343b0e6ad1f50b4072, type: 3}
       propertyPath: playerInput
       value: 
       objectReference: {fileID: 1050792868}
+    - target: {fileID: 8183738960028661845, guid: cd873990d4cd04343b0e6ad1f50b4072, type: 3}
+      propertyPath: m_text
+      value: Return to checkpoint
+      objectReference: {fileID: 0}
     - target: {fileID: 9048531226705760530, guid: cd873990d4cd04343b0e6ad1f50b4072, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
       value: 25
@@ -3294,14 +3293,6 @@ PrefabInstance:
     - target: {fileID: 3264743750677921852, guid: 1750a0e2ecf6dc646a6aa7954a491e7b, type: 3}
       propertyPath: m_Name
       value: Stage HUD
-      objectReference: {fileID: 0}
-    - target: {fileID: 4345139562466030354, guid: 1750a0e2ecf6dc646a6aa7954a491e7b, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5664865730239290485, guid: 1750a0e2ecf6dc646a6aa7954a491e7b, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5945920339079584503, guid: 1750a0e2ecf6dc646a6aa7954a491e7b, type: 3}
       propertyPath: m_Pivot.x
@@ -3381,10 +3372,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5945920339079584503, guid: 1750a0e2ecf6dc646a6aa7954a491e7b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6437631220152495250, guid: 1750a0e2ecf6dc646a6aa7954a491e7b, type: 3}
-      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

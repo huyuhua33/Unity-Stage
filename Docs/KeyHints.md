@@ -12,13 +12,15 @@ Each prefab contains a world-space Canvas, initially 0.8 world units across with
 
 `UI Key Hint.prefab` is the same animation without its own Canvas; place it under an existing HUD Canvas at 128 x 128 reference pixels and edit `Glyph`. All graphics have raycast targeting disabled.
 
+The pause menu's `Controls` screen uses the existing raised keycap sprite with labels drawn from the current keyboard bindings. Select a keycap to change that binding. Escape cancels capture, and `Restore Defaults` clears the saved overrides. A new assignment that conflicts with another action is rejected. The default shared keys, such as W for Jump and Fly up, can still be restored.
+
 Day2's first-drink tutorial reuses this linked UI prefab under `Day2 Story > Dialogue Canvas > Safe Area > First Drink Prompt > Key Press`. The sprite loops its press/release animation while waiting for K; its glyph follows the actor's current input binding. The key row appears only at the input prompt and hides when the player presses the key or the tutorial ends.
 
 The Animator uses unscaled time and loops automatically in Play mode. `Assets/Animation/KeyHints/KeyPressLoop.anim` contains the four sprite phases and synchronized glyph positions. The loop lasts about 0.8 seconds: raised pause, half press, pressed pause, release. Adjust Animator speed for another tempo.
 
 The 128 x 128 transparent frame PNGs and 2 x 2 sheet are in `Assets/Art/UI/KeyHints/`. Source generation, exact prompt, cleanup metadata, transparent GIF, and labeled preview GIF are in `_Reference/UI/KeyPressHint/`.
 
-`Day1.unity` inherits four looping Space jump hints from `Night Office.prefab` under `01 - Night Office > Jump Hints`. Their positions match the supplied office screenshot. The group is a nested `Assets/Prefabs/StageOne/Presentation/Office Jump Hints.prefab`, containing four linked `Key Hint Jump` instances. It uses `Assets/Fonts/Naikai/NaikaiFont-Regular.ttf`, matching the stage labels, at 25 reference pixels. Edit an individual hint's Transform in the group prefab to adjust placement. The group contains presentation only; terrain, hazards, checkpoints, and gameplay components are unchanged.
+`Day1.unity` inherits four looping jump hints from `Night Office.prefab` under `01 - Night Office > Jump Hints`. Their positions match the supplied office screenshot. The nested `Office Jump Hints.prefab` contains four linked `Key Hint Jump` instances. Each glyph reads the primary keyboard binding for `Player/Jump`, which defaults to Space. Edit an individual hint's Transform in the group prefab to adjust placement. [Office Jump Hints](../Assets/Prefabs/Day1/Presentation/Office%20Jump%20Hints.prefab)
 
 Verified in Unity 6000.5.5f1: native asset import, font and sprite references, loop flag, two Animator playback cycles, glyph alignment, and isolated preview rendering. Sprite cleanup passed strict edge, empty-frame, and clipping checks. Reports and repeatable build/export scripts are in `verification/key-press-hints/`. The active Day2 scene remained open, outside Play mode.
 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace OverMyDeadBody
@@ -13,7 +14,9 @@ namespace OverMyDeadBody
         private readonly ILevelBounds bounds;
         private readonly Vector2 capsuleSize;
         private readonly Collider2D[] overlaps = new Collider2D[1];
+        private readonly List<RaycastHit2D> triggerHits = new();
         private ContactFilter2D solidFilter;
+        private ContactFilter2D triggerFilter;
 
         public bool IsActive { get; private set; }
 
@@ -27,6 +30,7 @@ namespace OverMyDeadBody
             Vector3 scale = motor.transform.lossyScale;
             capsuleSize = Vector2.Scale(capsule.size, new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y)));
             solidFilter.useTriggers = false;
+            triggerFilter.useTriggers = true;
         }
 
         public bool TryStart()
@@ -41,26 +45,32 @@ namespace OverMyDeadBody
             return true;
         }
 
-        public void Advance(float seconds, float speed, float boostedSpeed)
+        public IReadOnlyList<RaycastHit2D> Advance(float seconds, float speed, float boostedSpeed)
         {
-            if (!IsActive)
-                return;
-
             float currentSpeed = input.SprintHeld ? boostedSpeed : speed;
             Vector2 direction = Vector2.ClampMagnitude(input.Direction, 1f);
             Vector2 position = bounds.ClampToLevel(
                 body.position + direction * (currentSpeed * seconds), capsuleSize * 0.5f);
+            Vector2 travel = position - body.position;
+            triggerHits.Clear();
+            if (travel != Vector2.zero)
+            {
+                // A non-simulated runner receives no trigger callbacks. Sweep its shape so fast flight also sees narrow checkpoints.
+                Physics2D.BoxCast(Center, capsuleSize, body.rotation, travel.normalized, triggerFilter, triggerHits, travel.magnitude);
+            }
             body.position = position;
             Transform actor = motor.transform;
             actor.position = new Vector3(position.x, position.y, actor.position.z);
+            return triggerHits;
         }
+
+        private Vector2 Center => body.position + (Vector2)motor.transform.TransformVector(capsule.offset);
 
         public bool CanStop()
         {
-            Vector2 center = body.position + (Vector2)motor.transform.TransformVector(capsule.offset);
             // Leave a small tolerance so standing on a surface counts as clear.
             Vector2 size = Vector2.Max(capsuleSize - Vector2.one * 0.02f, Vector2.one * 0.01f);
-            return Physics2D.OverlapBox(center, size, body.rotation, solidFilter, overlaps) == 0;
+            return Physics2D.OverlapBox(Center, size, body.rotation, solidFilter, overlaps) == 0;
         }
 
         public void Stop(Vector2 position)

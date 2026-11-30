@@ -24,6 +24,7 @@ namespace OverMyDeadBody
         [SerializeField] private NarrativeSequence openingDialogue;
         [SerializeField] private NarrativeSequence previewDialogue;
         [SerializeField] private NarrativePlayer narrativePlayer;
+        [SerializeField] private LevelSelectionMap levelSelectionMap;
         public float walkSpeed = 350, jumpSpeed = 650, gravity = 1800;
         public float leftBound = -820, rightBound = 820, groundY = -200;
         public Phase CurrentPhase => phase.Value;
@@ -31,11 +32,7 @@ namespace OverMyDeadBody
         const float OpeningZoomDuration = 2.7f, BlinkStartsAt = 6f, BlinkEndsAt = 8.75f;
         const float RunFramesPerSecond = 12f, TitleFramesPerSecond = 24f, TitleInputDelay = .2f;
         const float ActorTitleScale = .6f, ActorTitleZoom = 1.25f, ActorPlayScale = .30f;
-        const string IntroHelp = "Enter / Space / click / gamepad A: continue    Esc / gamepad B: skip intro    R: replay";
         const string TitleHelp = "Press any key or click to begin";
-        const string PlayHelp = "A / D or arrows: move    Space / W: jump    E at right edge: exit    R: replay";
-        const string ExitHelp = "E / Enter / click: leave office";
-        const string CompleteHelp = "Stage complete — connect On Exit to your scene flow. R: replay";
         public NarrativeSequence OpeningDialogue => openingDialogue;
         public NarrativePlayer DialoguePlayer => narrativePlayer;
 
@@ -47,16 +44,27 @@ namespace OverMyDeadBody
         int shownShot = -1;
         bool externalJump, externalAdvance, running, stoppingDialogue, started;
         NarrativeInput narrativeInput;
+        InputAction moveAction, jumpAction, replayAction, resetAction, drinkAction, advanceAction, mapAction;
         private Abilities.CharacterAudioFx audioFx;
 
         void Awake()
         {
             audioFx = GetComponent<Abilities.CharacterAudioFx>();
             if (narrativePlayer != null) narrativeInput = narrativePlayer.GetComponent<NarrativeInput>();
+            moveAction = KeyboardBindings.Action("Player/Move");
+            jumpAction = KeyboardBindings.Action("Player/Jump");
+            replayAction = KeyboardBindings.Action("Player/Restart");
+            resetAction = KeyboardBindings.Action("Player/ResetLevel");
+            drinkAction = KeyboardBindings.Action("Player/Drink");
+            advanceAction = KeyboardBindings.Action("Game/DialogueAdvance");
+            mapAction = KeyboardBindings.Action("Game/LevelMap");
         }
 
         void OnEnable()
         {
+            // The opening has a Canvas runner and no PlayerInput to activate the player map.
+            moveAction.actionMap.Enable();
+            KeyboardBindings.Changed += RefreshHelp;
             if (narrativePlayer != null)
             {
                 narrativePlayer.CueRequested += OnCue;
@@ -77,6 +85,7 @@ namespace OverMyDeadBody
 
         public void Replay()
         {
+            if (levelSelectionMap != null) levelSelectionMap.SetTitleVisible(false);
             audioFx?.StopAllSounds();
             StopDialogue();
             KillPhaseTweens();
@@ -129,11 +138,13 @@ namespace OverMyDeadBody
                 .AppendInterval(2 / TitleFramesPerSecond).AppendCallback(() => SetTitleLights(false))
                 .AppendInterval(3 / TitleFramesPerSecond).AppendCallback(() => SetTitleLights(true))
                 .SetUpdate(true));
+            if (levelSelectionMap != null) levelSelectionMap.SetTitleVisible(true);
             onTitle.Invoke();
         }
 
         public void BeginGameplay()
         {
+            if (levelSelectionMap != null) levelSelectionMap.SetTitleVisible(false);
             StopDialogue();
             if (!showGameplayPreview)
             {
@@ -223,6 +234,7 @@ namespace OverMyDeadBody
 
         void OnDisable()
         {
+            KeyboardBindings.Changed -= RefreshHelp;
             StopDialogue();
             KillPhaseTweens();
             if (narrativePlayer != null)
@@ -244,12 +256,16 @@ namespace OverMyDeadBody
 
         void Update()
         {
+            if (SceneFlowManager.IsLoading || SimpleGameMenu.BlocksGameplayInput
+                || (levelSelectionMap != null && levelSelectionMap.BlocksTitleInput)) return;
             float dt = Time.deltaTime; clock += dt;
             if (narrativeInput != null && narrativeInput.enabled != keyboardControl) narrativeInput.enabled = keyboardControl;
             var k = keyboardControl ? Keyboard.current : null;
             bool click = keyboardControl && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
-            bool advance = externalAdvance || click || (k != null && k.enterKey.wasPressedThisFrame);
-            if (CurrentPhase != Phase.Title && k != null && k.rKey.wasPressedThisFrame) { Replay(); return; }
+            bool jump = keyboardControl && jumpAction.WasPressedThisFrame();
+            bool advance = externalAdvance || click || (keyboardControl && !jump && advanceAction.WasPressedThisFrame());
+            if (CurrentPhase != Phase.Title && keyboardControl
+                && (replayAction.WasPressedThisFrame() || resetAction.WasPressedThisFrame())) { Replay(); return; }
             switch (CurrentPhase)
             {
                 case Phase.Intro:
@@ -257,6 +273,16 @@ namespace OverMyDeadBody
                     if (externalAdvance) narrativePlayer.Advance();
                     break;
                 case Phase.Title:
+                    if (levelSelectionMap != null)
+                    {
+                        if (keyboardControl && mapAction.WasPressedThisFrame())
+                        {
+                            levelSelectionMap.Open();
+                            break;
+                        }
+                        // The UI button handles this click on release instead of starting the story on press.
+                        if (click && levelSelectionMap.IsLaunchPosition(Mouse.current.position.ReadValue())) break;
+                    }
                     if (Time.time - phaseStartedAt > TitleInputDelay && (advance || (k != null && k.anyKey.wasPressedThisFrame) ||
                         (keyboardControl && Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame)))
                         BeginGameplay();
@@ -266,7 +292,7 @@ namespace OverMyDeadBody
                     {
                         if (externalAdvance) narrativePlayer.Advance();
                     }
-                    else TickRunner(dt, k, advance);
+                    else TickRunner(dt, jump, advance);
                     break;
             }
             externalAdvance = false;
@@ -275,14 +301,13 @@ namespace OverMyDeadBody
                 actor.sprite = runFrames[CurrentPhase == Phase.Play && !running ? 0 : (int)(clock * RunFramesPerSecond) % runFrames.Length];
         }
 
-        void TickRunner(float dt, Keyboard k, bool advance)
+        void TickRunner(float dt, bool jump, bool advance)
         {
             float move = externalMove;
-            if (k != null) move += (k.dKey.isPressed || k.rightArrowKey.isPressed ? 1 : 0) - (k.aKey.isPressed || k.leftArrowKey.isPressed ? 1 : 0);
+            if (keyboardControl) move += moveAction.ReadValue<Vector2>().x;
             move = Mathf.Clamp(move, -1, 1); x = Mathf.Clamp(x + move * walkSpeed * dt, leftBound, rightBound);
             running = Mathf.Abs(move) > .01f;
-            bool jump = externalJump || (k != null && (k.spaceKey.wasPressedThisFrame || k.wKey.wasPressedThisFrame || k.upArrowKey.wasPressedThisFrame));
-            if (jump && y <= groundY + .01f)
+            if ((externalJump || jump) && (y <= groundY + .01f || PlatformerMotor.UnlimitedJumps))
             {
                 velocity = jumpSpeed;
                 audioFx?.PlayCue(Abilities.AbilityFxCues.Jump);
@@ -291,15 +316,20 @@ namespace OverMyDeadBody
             actor.rectTransform.anchoredPosition = new Vector2(x, y);
             if (running) actor.rectTransform.localScale = new Vector3(Mathf.Sign(move) * ActorPlayScale, ActorPlayScale, 1);
             nearExit.Value = x > rightBound - 100;
-            if (nearExit.Value && (advance || (k != null && k.eKey.wasPressedThisFrame))) Complete();
+            if (nearExit.Value && (advance || (keyboardControl && drinkAction.WasPressedThisFrame()))) Complete();
         }
+
+        void RefreshHelp() => help.text = HelpFor(CurrentPhase, nearExit.Value);
 
         string HelpFor(Phase current, bool atExit) => current switch
         {
-            Phase.Intro => IntroHelp,
+            Phase.Intro => $"{KeyboardBindings.Label("Game/DialogueAdvance", includeAlternates: true)} / click: continue    "
+                + $"{KeyboardBindings.Label("Game/DialogueCancel")} / gamepad B: skip    {KeyboardBindings.Label("Player/Restart")}: replay",
             Phase.Title => TitleHelp,
-            Phase.Play => atExit ? ExitHelp : PlayHelp,
-            _ => showGameplayPreview ? CompleteHelp : TitleHelp,
+            Phase.Play when atExit => $"{KeyboardBindings.Label("Player/Drink")} / {KeyboardBindings.Label("Game/DialogueAdvance")} / click: leave office",
+            Phase.Play => $"{KeyboardBindings.Label("Player/Move", "left")} / {KeyboardBindings.Label("Player/Move", "right")}: move    "
+                + $"{KeyboardBindings.Label("Player/Jump")}: jump    {KeyboardBindings.Label("Player/Restart")}: replay",
+            _ => showGameplayPreview ? $"Stage complete. {KeyboardBindings.Label("Player/Restart")}: replay" : TitleHelp,
         };
 
         T Track<T>(T tween) where T : Tween

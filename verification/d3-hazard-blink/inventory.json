@@ -1,0 +1,43 @@
+{
+  "rooms": 20,
+  "hazards": [
+    {
+      "name": "Guard (9,15)",
+      "insideRoom": true
+    },
+    {
+      "name": "Guard (5,14)",
+      "insideRoom": true
+    },
+    {
+      "name": "Swivel Chair (16,15)",
+      "insideRoom": true
+    },
+    {
+      "name": "Guard (11,13)",
+      "insideRoom": true
+    },
+    {
+      "name": "Guard (15,15)",
+      "insideRoom": true
+    },
+    {
+      "name": "Swivel Chair (20,9)",
+      "insideRoom": true
+    },
+    {
+      "name": "Guard (14,15)",
+      "insideRoom": true
+    },
+    {
+      "name": "Guard (14,15)",
+      "insideRoom": true
+    }
+  ],
+  "danger": 74,
+  "flames": 0,
+  "beams": 0,
+  "shutters": 12,
+  "colliders": 1064,
+  "dirty": false
+}

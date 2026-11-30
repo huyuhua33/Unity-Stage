@@ -1,0 +1,79 @@
+# Day 2 autopilot. Sections start at the current checkpoint and use world coordinates.
+[Start]
+world
+# The first pickup starts the K tutorial. After a checkpoint retry, climb using the restored bottle.
+right; until x>2.90; stop; wait .20
+climb 8.36 3.75 1; walk 8.36
+run 9.45; leap 14.96 1
+walk 20.5; until checkpoint>20; end
+
+[Checkpoint 2]
+world
+# Board the eastbound ferry. Beer 04 refills the boost in midair.
+walk 21.12; stop; select West Ferry
+until ovx>1; until ox<22.18; until ovx>1
+follow .25; hold; press Jump; until vy>1; land; release
+stop; until x>28.95; leap 31.70 2
+walk 40.26; until checkpoint>40; end
+
+[Checkpoint 3]
+world
+# Use the raised road and cross the long wire at the start of its off phase.
+walk 40.26; until world>0; walk 45.18
+leap 46.875 1; stop; select Raised Long Wire
+until powered>0; until powered<1
+right; hold; press Jump; until grade>0; release
+walk 56.14; wait .26
+leap 56.14; until world>0
+leap 57.55 1
+walk 60.5; until checkpoint>60; end
+
+[Checkpoint 4]
+world
+# Use Beer 08 to move the bridge to its drunk position, then ride the ferry.
+walk 61.37; stop; until world>0; select Bridge Ferry
+until ovx>1; until ox<62.18; until ovx>1
+follow .25; hold; press Jump; until vy>1; land; release
+stop; until x>68.75; leap 72.05
+walk 75; leap 77.62 1
+walk 81.26; until checkpoint>80; end
+
+[Checkpoint 5]
+world
+# Wait until the walking NPC has moved away, then boost over it.
+walk 93.18; select Drunk/Visual; until ox>95.75
+leap 97.53 1; walk 97.60; until world<1
+climb 97.60 1.25; leap 99.45
+walk 100.5; until checkpoint>100; end
+
+[Checkpoint 6]
+world
+walk 107.46; run 108.56; leap 114.30 1
+walk 116.18; leap 117.48 1
+walk 120.5; until checkpoint>120; end
+
+[Checkpoint 7]
+world
+# Jump over each sign wire and land back on the moving ferry.
+walk 121.14; stop; select Sign Ferry
+until ovx>1; until ox<122.18; until ovx>1
+follow .25; hold; press Jump; until vy>1; land; release
+stop; until x>125.39
+follow .25; hold; press Jump; wait .17; follow 1.10; land; release
+follow .45 127.48; until x>129.77
+follow .25; hold; press Jump; wait .17; follow 1.10; land; release
+follow .45 131.86; until x>136.79
+leap 137.90
+walk 140.5; until checkpoint>140; end
+
+[Checkpoint 8]
+world
+# Hop the canopy wire, then use Beer 12 for a second K boost to the exit cabinet.
+walk 141.38; stop; select Canopy Ferry
+until ovx>1; until ox<142.18; until ovx>1
+follow .25; hold; press Jump; until vy>1; land; release
+stop; until x>145.43
+follow .25; hold; press Jump; wait .17; follow 1.10; land; release
+follow .45 147.48; until x>149.27
+leap 150.47; leap 157.91 2
+right; until x>159.5

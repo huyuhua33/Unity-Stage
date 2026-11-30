@@ -30,7 +30,7 @@ namespace OverMyDeadBody.Editor
                 var extras = EditorBuildSettings.scenes.Where(s => !GameStages.IsGameScene(s.path) && s.path != "Assets/Scenes/StageOne.unity");
                 EditorBuildSettings.scenes = stages.Select(stage => new EditorBuildSettingsScene(GameStages.Path(stage), true)).Concat(extras).ToArray();
                 StagePlayMode.ApplyDefaultStart();
-                return "Linked Opening → Day1 → Day2 → Day3; ordered and enabled all four build scenes.";
+                return "Linked Opening → Day1 → Day2 → Day3 → Day4 and enabled the five story scenes.";
             }
             finally
             {
@@ -47,7 +47,8 @@ namespace OverMyDeadBody.Editor
             try
             {
                 var roots = scene.GetRootGameObjects();
-                var flow = roots.SelectMany(r => r.GetComponentsInChildren<SceneFlowManager>(true)).SingleOrDefault();
+                var flow = roots.SelectMany(r => r.GetComponentsInChildren<SceneFlowManager>(true))
+                    .SingleOrDefault(manager => manager.GetComponentInParent<SimpleGameMenu>() == null);
                 if (flow == null)
                 {
                     var manager = new GameObject("Scene Flow Manager");
@@ -56,6 +57,9 @@ namespace OverMyDeadBody.Editor
                 }
                 var settings = new SerializedObject(flow);
                 settings.FindProperty("gameplayScene").stringValue = GameStages.Path(to);
+                settings.FindProperty("transitionMap").objectReferenceValue = from == GameStage.Intro
+                    ? null
+                    : AssetDatabase.LoadAssetAtPath<GameObject>(LevelSelectionMapInstaller.PrefabPath)?.GetComponent<LevelSelectionMap>();
                 settings.ApplyModifiedProperties();
 
                 MonoBehaviour source;
@@ -83,6 +87,7 @@ namespace OverMyDeadBody.Editor
                 PrefabUtility.RecordPrefabInstancePropertyModifications(source);
                 EditorSceneManager.MarkSceneDirty(scene);
                 LevelMusicInstaller.EnsureScene(scene);
+                SimpleGameMenuInstaller.EnsureScene(scene, scene.name);
                 if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save " + path);
             }
             finally

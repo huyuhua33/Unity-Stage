@@ -17,8 +17,11 @@ namespace OverMyDeadBody
         private ContactFilter2D filter;
         public static readonly System.Collections.Generic.List<Day3Shutter> Active = new();
         public Collider2D Slab => slab;
+        public float TimeUntilClosing => Mathf.Max(0f, open - Phase);
+        private float Phase => Mathf.Repeat(clock + offset, open + Drop + shut + Lift);
 
         private void Awake() { filter.useTriggers = false; ResetShutter(); }
+        private void Start() => HazardOutline.Attach(this, slab, new Color(0.6f, 0.75f, 1f), visual: steel, pulse: true);
         private void OnEnable() => Active.Add(this);
         private void OnDisable() => Active.Remove(this);
         public void ResetShutter() { clock = 0f; Apply(); }
@@ -43,7 +46,7 @@ namespace OverMyDeadBody
 
         private void Apply()
         {
-            float period = open + Drop + shut + Lift, t = Mathf.Repeat(clock + offset, period);
+            float t = Phase;
             float down = t < open ? 0f : t < open + Drop ? (t - open) / Drop : t < open + Drop + shut ? 1f : 1f - (t - open - Drop - shut) / Lift;
             float height = reach * down;
             slab.enabled = height > 0.001f;

@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using System.Linq;
 using OverMyDeadBody.Abilities;
 using UnityEditor;
@@ -13,63 +12,59 @@ namespace OverMyDeadBody.Editor
 {
     public static class SharedWorldInstaller
     {
-        public const string HudPrefab = "Assets/Prefabs/Abilities/Character State HUD.prefab";
-        private const string DuctPrefab = "Assets/Prefabs/StageOne/Terrain/Duct Housing.prefab";
+        public const string HudPrefab = "Assets/Prefabs/Presentation/Gameplay HUD.prefab";
+        private static readonly string[] GameplayScenes = { "Day1", "Day2", "Day3", "Day4", "JumpPractice", "SkillSandbox" };
 
         [MenuItem("Over My Dead Body/World State/Connect All Gameplay Scenes")]
         public static void FromMenu() => Debug.Log(Install());
 
         public static string Install()
         {
-            if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play mode first.");
-            if (SceneManager.GetActiveScene().isDirty) throw new InvalidOperationException("Save the current scene first.");
-            BuildHudPrefab();
-            EditPrefab(DuctPrefab, ConfigureDuct);
-            foreach (string path in Directory.GetFiles("Assets/Prefabs/StageOne/Assemblies", "*.prefab"))
-                EditPrefab(path.Replace('\\', '/'), root =>
-                {
-                    EnsureLevel(root);
-                    ClearVentWorldEvents(root);
-                });
-            EditPrefab("Assets/Prefabs/Day2/Assemblies/Night Street.prefab", root => EnsureLevel(root));
-            foreach (string path in Directory.GetFiles("Assets/Prefabs/Day3/Rooms", "*.prefab"))
-                EditPrefab(path.Replace('\\', '/'), root => ConfigureDay3Room(root.GetComponent<Day3Room>()));
-            EditPrefab("Assets/Prefabs/Day2/Presentation/Street HUD.prefab", DisableLegacyDay2Hud);
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Stop Play mode first.");
+            var paths = GameplayScenes.Select(name => $"Assets/Scenes/{name}.unity").ToArray();
+            foreach (string path in paths)
+                if (SceneManager.GetSceneByPath(path).isDirty)
+                    throw new InvalidOperationException("Save changes before connecting " + path);
 
             var original = SceneManager.GetActiveScene();
-            foreach (string name in new[] { "Day1", "Day2", "Day3", "JumpPractice", "SkillSandbox" })
+            int changed = 0;
+            try
             {
-                string path = "Assets/Scenes/" + name + ".unity";
-                var scene = SceneManager.GetSceneByPath(path);
-                bool owned = !scene.isLoaded;
-                if (owned) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
-                try
-                {
-                    var objects = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Transform>(true)).Select(t => t.gameObject).ToArray();
-                    var actor = objects.SelectMany(g => g.GetComponents<CharacterAbilityController>()).Single();
-                    GameObject level = name == "Day1" ? objects.Single(g => g.name == "01 - Night Office")
-                        : name == "Day2" ? objects.Single(g => g.name == "02 - Night Street")
-                        : name == "Day3" ? objects.Single(g => g.name == "Day 3 Map") : null;
-                    if (level != null) Set(EnsureLevel(level), "character", actor);
-                    if (name == "Day1") ClearVentWorldEvents(level);
-                    AddStatusHud(scene);
-                    foreach (var view in scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<CharacterStateHud>(true)))
-                        Set(view, "character", actor);
-                    EditorSceneManager.MarkSceneDirty(scene);
-                    EditorSceneManager.SaveScene(scene);
-                }
-                finally { if (owned) EditorSceneManager.CloseScene(scene, true); }
+                foreach (string path in paths)
+                    if (ConnectScene(path)) changed++;
             }
-            SceneManager.SetActiveScene(original);
-            AssetDatabase.SaveAssets();
-            return "Connected Day1, Day2, Day3, JumpPractice and SkillSandbox to shared character state and skill HUD; the office secret tunnel reveals on contact, while authored sober/drunk terrain follows the character's delayed world state.";
+            finally
+            {
+                if (original.isLoaded && SceneManager.GetActiveScene() != original)
+                    SceneManager.SetActiveScene(original);
+            }
+            return $"Checked the gameplay HUD and world bindings in {paths.Length} scenes. Updated {changed} scenes.";
         }
 
-        private static void EditPrefab(string path, Action<GameObject> edit)
+        private static bool ConnectScene(string path)
         {
-            var root = PrefabUtility.LoadPrefabContents(path);
-            try { edit(root); PrefabUtility.SaveAsPrefabAsset(root, path); }
-            finally { PrefabUtility.UnloadPrefabContents(root); }
+            var scene = SceneManager.GetSceneByPath(path);
+            bool opened = !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try
+            {
+                var roots = scene.GetRootGameObjects();
+                var actor = roots.SelectMany(root => root.GetComponentsInChildren<CharacterAbilityController>(true)).Single();
+                bool changed = AddStatusHud(scene);
+                foreach (var level in roots.SelectMany(root => root.GetComponentsInChildren<LevelWorldState>(true)))
+                {
+                    if (level.Character != null) continue;
+                    Set(level, "character", actor);
+                    changed = true;
+                }
+                if (!changed) return false;
+
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene))
+                    throw new InvalidOperationException("Could not save world bindings in " + path);
+                return true;
+            }
+            finally { if (opened) EditorSceneManager.CloseScene(scene, true); }
         }
 
         private static void Set(Object owner, string field, Object value)
@@ -131,26 +126,6 @@ namespace OverMyDeadBody.Editor
             closed.SetActive(true);
         }
 
-        private static void ClearVentWorldEvents(GameObject root)
-        {
-            foreach (var vent in root.GetComponentsInChildren<StageBreakaway>(true).Where(v => v.name == "Breakaway Vent"))
-            {
-                var data = new SerializedObject(vent);
-                data.FindProperty("onSteppedOn.m_PersistentCalls.m_Calls").ClearArray();
-                data.FindProperty("onReset.m_PersistentCalls.m_Calls").ClearArray();
-                data.ApplyModifiedPropertiesWithoutUndo();
-                PrefabUtility.RecordPrefabInstancePropertyModifications(vent);
-            }
-            var checkpoint = root.GetComponentsInChildren<LevelTrigger>(true).FirstOrDefault(z => z.name == "Service Checkpoint");
-            if (checkpoint != null)
-            {
-                var data = new SerializedObject(checkpoint);
-                data.FindProperty("nextObjective").stringValue = "碰觸隱藏通道即可揭開密道，穿過通風口前往樓梯。";
-                data.ApplyModifiedPropertiesWithoutUndo();
-                PrefabUtility.RecordPrefabInstancePropertyModifications(checkpoint);
-            }
-        }
-
         public static void ConfigureDay3Room(Day3Room room)
         {
             if (room == null) return;
@@ -179,75 +154,14 @@ namespace OverMyDeadBody.Editor
             ConfigureVariant(room.drunkLayers, "Drunk World State", 1, 3);
         }
 
-        private static void DisableLegacyDay2Hud(GameObject root)
+        public static bool AddStatusHud(Scene scene)
         {
-            var legacy = root.GetComponent<Day2WorldStatus>();
-            if (legacy == null) return;
-            var label = new SerializedObject(legacy).FindProperty("label").objectReferenceValue as UnityEngine.UI.Text;
-            legacy.enabled = false;
-            if (label != null) label.gameObject.SetActive(false);
-        }
-
-        public static void AddStatusHud(Scene scene)
-        {
-            if (scene.GetRootGameObjects().Any(g => g.GetComponent<CharacterStateHud>() != null)) return;
-            var day3Hud = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Day3Hud>(true)).FirstOrDefault();
-            if (day3Hud != null)
-            {
-                ConfigureWorldFeedback(day3Hud.gameObject, 90f);
-                return;
-            }
+            if (scene.GetRootGameObjects().Any(root => root.GetComponentInChildren<GameplayHud>(true) != null)) return false;
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(HudPrefab);
-            if (prefab == null) BuildHudPrefab();
-            PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(HudPrefab), scene);
-        }
-
-        public static void ConfigureWorldFeedback(GameObject canvas, float topInset = 26f)
-        {
-            var feedback = canvas.GetComponent<WorldStateFeedback>() ?? canvas.AddComponent<WorldStateFeedback>();
-            Set(feedback, "font", AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Naikai/NaikaiFont-Bold.ttf"));
-            Set(feedback, "outlineMaterial", AssetDatabase.LoadAssetAtPath<Material>("Assets/Settings/CharacterAbilities/AbilityRibbons.mat"));
-            var data = new SerializedObject(feedback);
-            data.FindProperty("topInset").floatValue = topInset;
-            data.ApplyModifiedPropertiesWithoutUndo();
-        }
-
-        private static void BuildHudPrefab()
-        {
-            var scene = EditorSceneManager.NewPreviewScene();
-            var root = new GameObject("Character State HUD", typeof(RectTransform), typeof(Canvas), typeof(UnityEngine.UI.CanvasScaler), typeof(CharacterStateHud));
-            SceneManager.MoveGameObjectToScene(root, scene);
-            try
-            {
-                var canvas = root.GetComponent<Canvas>();
-                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                canvas.sortingOrder = 80;
-                var scaler = root.GetComponent<UnityEngine.UI.CanvasScaler>();
-                scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
-                scaler.referenceResolution = new Vector2(1920f, 1080f);
-                scaler.matchWidthOrHeight = 0.5f;
-                var panel = Child("State Card", root.transform, typeof(RectTransform), typeof(UnityEngine.UI.Image)).GetComponent<UnityEngine.UI.Image>();
-                panel.color = new Color(0.02f, 0.015f, 0.06f, 0.84f);
-                panel.raycastTarget = false;
-                panel.rectTransform.anchorMin = panel.rectTransform.anchorMax = new Vector2(0f, 1f);
-                panel.rectTransform.pivot = new Vector2(0f, 1f);
-                panel.rectTransform.anchoredPosition = new Vector2(24f, -230f);
-                panel.rectTransform.sizeDelta = new Vector2(850f, 115f);
-                var label = Child("Character and World State", panel.transform, typeof(RectTransform), typeof(UnityEngine.UI.Text)).GetComponent<UnityEngine.UI.Text>();
-                label.font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Naikai/NaikaiFont-Bold.ttf");
-                label.fontSize = 26;
-                label.alignment = TextAnchor.MiddleLeft;
-                label.raycastTarget = false;
-                label.rectTransform.anchorMin = Vector2.zero;
-                label.rectTransform.anchorMax = Vector2.one;
-                label.rectTransform.offsetMin = new Vector2(20f, 10f);
-                label.rectTransform.offsetMax = new Vector2(-20f, -10f);
-                label.text = "角色：清醒　世界：清醒\nJ 醉影：清醒時不可用　E 喝酒／K 清醒";
-                Set(root.GetComponent<CharacterStateHud>(), "label", label);
-                ConfigureWorldFeedback(root);
-                PrefabUtility.SaveAsPrefabAsset(root, HudPrefab);
-            }
-            finally { Object.DestroyImmediate(root); EditorSceneManager.ClosePreviewScene(scene); }
+            if (prefab == null || prefab.GetComponent<GameplayHud>() == null)
+                throw new InvalidOperationException("Missing shared gameplay HUD: " + HudPrefab);
+            PrefabUtility.InstantiatePrefab(prefab, scene);
+            return true;
         }
     }
 }

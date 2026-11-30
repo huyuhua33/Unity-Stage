@@ -4,5 +4,7 @@
 
 - 查詢或調整各關角色數值、技能、出生點、重生、NPC 或酒瓶配置時，先讀 [各關角色數值與設定](Docs/LevelCharacters.md)。
 - 以工作區的 `.unity` 場景實例覆寫、`.prefab` 及 Loadout 資產核對有效設定。序列化省略的欄位再查 C# 初始值，並用執行程式確認輸入與重置規則。
-- 正式流程為 Opening → Day1 → Day2 → Day3。三關共用 Runner 的基礎跑跳。D1／D2 的角色醉度立即更新，世界在最後一次變更後跟進。D3 的世界分為清醒與微醺兩態，J 負責留身體／收回，世界變更逐筆排程。各關上限及版本差異見 [角色設定表](Docs/LevelCharacters.md)。
+- 主角預設單跳，二段跳由 K 消耗酒量放屁提供。空中成功撿酒即可再按 K。普通空中跳只從暫停選單的 `Unlimited Jumps` 作弊開關啟用，關卡距離以關閉作弊時的跳躍與酒瓶路線核對。 [跳躍與放屁規則](Docs/LevelCharacters.md#二段跳與空中放屁)
+- 正式流程為 Opening → Day1 → Day2 → Day3 → Day4。四關共用 Runner 的基礎跑跳。Day2 一次只持有 1 瓶，D1／D2 的角色醉度立即更新，世界在最後一次變更後跟進。Day3（3-0～3-10）與 Day4（3-11～3-20）共用 `Day3Loadout`，以 J 留身體／收回，清醒與微醺逐筆排程。各關上限及版本差異見 [角色設定表](Docs/LevelCharacters.md)。
 - 改動角色或關卡配置時，同步更新角色設定表的受影響項目與查核日期。共用元件與關卡職責查 [專案架構](Docs/Architecture.md)。
+- 共用暫停選單的 `Controls` 可自訂鍵盤主鍵與備用鍵，沿用既有鍵帽圖像。預設值由 `InputSystem_Actions.inputactions` 定義，`KeyboardBindings` 管理衝突、PlayerPrefs 覆寫與提示更新。更改操作時以 Input Action 名稱接線，並同步查核 Day1 跳躍提示、Day2 首瓶教學與開場提示。Esc 用於取消改鍵；F1–F5 保留給開發跳關。 [按鍵提示](Docs/KeyHints.md) · [預設操作](Docs/LevelCharacters.md#共用-runner-數值)

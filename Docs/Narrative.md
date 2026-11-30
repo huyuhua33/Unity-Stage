@@ -8,10 +8,10 @@ Enter、Space、滑鼠左鍵、手把南鍵：先顯示目前頁面的完整文�
 
 | 元件／資產 | 責任與狀態 |
 | --- | --- |
-| `NarrativeSequence` | ScriptableObject；唯讀共用步驟設定，包含 Dialogue、Delay、Cue。每句有穩定 `lineId`、說話者與預設文字 |
+| `NarrativeSequence` | ScriptableObject，包含 Dialogue、Delay、Cue、Card。對話與圖卡使用穩定的 `lineId`、標頭與預設文字 |
 | `NarrativePlayer` | 場景內的序列執行者；保存步驟索引、計時、等待 cue 與角色控制權，沒有全域 singleton，也不跨場景保留 |
 | `NarrativeTrigger` | 2D 進入／互動條件、指定角色篩選、碰撞體集合、一次性完成標記；只在正常完成後消耗一次性觸發 |
-| `DialogueView` | TMP 逐字顯示、固定字級分頁、顯示說話者與繼續箭頭；不持有關卡規則 |
+| `DialogueView` | TMP 逐字或分拍顯示、固定字級分頁，以及說話者與繼續箭頭 |
 | `NarrativeInput` | 對話繼續／取消及互動輸入發布；觸發器訂閱互動事件，角色的正常輸入仍由 `PlatformerInput` 發布 |
 | `NarrativeAnimationBridge` | 場景 cue → Animator Trigger／PlayableDirector 綁定；Timeline 停止時回報相同 cue 完成 |
 
@@ -29,7 +29,7 @@ Enter、Space、滑鼠左鍵、手把南鍵：先顯示目前頁面的完整文�
 
 播放時 `TryAcquireMotion` 與技能／飛行協調，控制權被占用會拒絕啟動，不消耗觸發。成功取得後暫停該角色的 `PlatformerInput`，避免對話按鍵同時跳躍或施展技能；不改變世界的 TimeScale。正常完成、取消、角色重生、角色／Player／觸發器停用都釋放控制權與訂閱，恢復原先輸入啟用狀態。不同碰撞體重疊不會重複啟動；自動進入被忙碌序列拒絕時，需重新進入，互動模式則可等候後再按 F。
 
-正式 Intro、Day1、Day2 已接入文件劇情；尚未加入選項分支或跨存檔已讀紀錄。`HasCompleted` 是本次場景實例的狀態，重載場景會重置；`ResolveText(lineId, fallback)` 可接未來的翻譯表。
+正式 Intro、Day1、Day2 與 Day3 的 3-0 沿用同一套劇情系統。`HasCompleted` 記錄本次場景實例內的完成狀態，重載場景會重置。`ResolveText(lineId, fallback)` 可接翻譯表。
 
 ## 文件劇情與正式觸發
 
@@ -38,31 +38,34 @@ Enter、Space、滑鼠左鍵、手把南鍵：先顯示目前頁面的完整文�
 | 正式事件 | 實際接線 |
 | --- | --- |
 | Intro 首次開場 | 四句透過共用播放器逐頁繼續；`intro.shot.1/2/3` cue 切換既有鏡頭，第三鏡頭顯示最後兩句；讀完並確認最後一句後，等待 `intro.blink` 完成再進入標題 |
-| Day1 進入 | 三句醒來台詞 → 自動向玻璃前走 0.55 單位 → 驚嘆號 → 三句玻璃警告 → 恢復操作；跳躍沿用場景按鍵提示，不另開教學對話框 |
+| Day1 進入 | 鏡頭平滑聚焦、三句醒來台詞 → 自動向玻璃前走 0.55 單位 → 驚嘆號 → 三句玻璃警告 → 鏡頭拉回，恢復操作。跳躍沿用場景按鍵提示 |
 | Day1 密道內部 | 入口 `Secret Tunnel Reveal` 只負責揭開密道；角色的完整碰撞體進入獨立 `Tunnel Dialogue Trigger` 後，才請求密道兩句對話 |
 | Day1 打牌者逃跑 | 觀察 `TunnelCardPlayers.HasTriggered`，逃跑動畫照常運作，同時接續三句對話 |
 | Day2 進入 | 兩句出公司台詞與喝酒動畫；此演出不額外改變醉度 |
 | Day2 首次撿酒 | 綁定地上的 `Beer 01.IsTaken`；鏡頭平滑聚焦 → 疑問台詞 → 喝酒、身體變化、持續用力 → 等待玩家新按一次 K → 真實放屁並引導飛上第一個 `Training Left` 平台 → 實際落地、鏡頭拉回 → 後續兩句與 K 提示 |
-| Day2 第一次改變地形 | 玩家在第一段可變路面附近、相機穩定且畫面內實際觀察到 `WorldStageObject.Content` 切換後，等待 0.8 秒才請求道路台詞；畫面外的切換不觸發。世界延遲統一為 0.8 秒，防夾與二階上限保留 |
+| Day2 第一次改變地形 | 玩家在第一段可變路面附近、相機穩定且畫面內實際觀察到 `WorldStageObject.Content` 切換後，等待 0.8 秒才請求道路台詞；畫面外的切換不觸發。世界延遲為 0.8 秒，持酒上限由 `Day2Loadout` 的醉度資產決定 |
 | Day2 NPC 碰撞 | 醉漢、阿彌陀佛姐依既有關卡進度回到檢查點，同時顯示不鎖操作、會自動分頁的短台詞；阿彌陀佛姐仍循環顯示原稿指定泡泡 |
+| Day3 3-0 首次撿酒 | `day3.first-bottle` 由教學酒瓶的成功拾取觸發。鏡頭沿用前兩關的 0.65 秒聚焦，跟著吉姆走到定位點。閃黑期間跟隨吉姆回到酒瓶，畫面恢復後先留 0.55 秒看清吉姆與殘像，再顯示醒來台詞。確認技能圖卡後，鏡頭用 0.65 秒拉回房間全景 |
+
+3-0 使用 `revealBeats` 指定每拍顯示的字數，`seconds` 指定拍間秒數。喘氣依序顯示「呼」和成對的「⋯⋯」，每拍相隔 0.28 秒。沉默的兩個「⋯」相隔 0.3 秒，繼續鍵在分拍結束後才可前進。技能圖卡沿用對話的確認操作，標示既有 J 鍵並使用身體平台美術。
 
 文件一處要求 NPC 不再開啟阻擋流程的對話，後面又列出碰撞台詞，因此採用自動消失／分頁的 `NarrativeCaption`。長串念佛仍完整保留。新的阻擋式對話開始時收起舊教學提示，避免重疊。
 
-試玩調整將 Day1／Day2 的對話框統一為 Intro 繪製區域的 202px 高度（1920×1080 參考畫布），文字依字形垂直置中；Day2 教學文字為「K　放屁（消耗一瓶酒）」。開場最後一句讀完並確認後才開始閉眼。兩關收起常駐目標、操作說明與角色技能狀態表，只在受傷／墜落時短暫顯示死亡原因。`PlaytestFeedbackUpdate.Apply()` 更新既有 Prefab 並重新接線；`Install Document Story` 也保留場景配置。驗證入口為 `verification/playtest-feedback/VerifyFeedback.cs`。
+試玩調整將 Day1／Day2 的對話框統一為 Intro 繪製區域的 202px 高度（1920×1080 參考畫布），文字依字形垂直置中；Day2 教學文字為「K　放屁（消耗一瓶酒）」。開場最後一句讀完並確認後才開始閉眼。Day1 隱藏常駐 HUD，Day2 顯示共用 HUD 的外框和醉意圖示。`PlaytestFeedbackUpdate.Apply()` 更新既有 Prefab 並重新接線；`Install Document Story` 也保留場景配置。驗證入口為 `verification/playtest-feedback/VerifyFeedback.cs`。
 
-`LevelNarrative` 只持有當前場景的請求佇列與完成標記，`Day1Narrative`／`Day2Narrative` 讀取各自關卡的真實條件。完成的劇情在檢查點重生後不重複；R 全關重玩會透過 `LevelProgressController.Restarted` 重新啟用進場劇情。取消未完成的區域對話後，須離開並重新觸發，不會每影格強制重開。
+`LevelNarrative` 只持有當前場景的請求佇列與完成標記，`Day1Narrative`／`Day2Narrative` 讀取各自關卡的真實條件。按 R 回檢查點會保留已完成的劇情記錄。按 X 或從暫停選單重開會重新載入場景與進場劇情。取消未完成的區域對話後，須離開並重新觸發。
 
 `NarrativeCharacterCues` 負責走路、驚嘆號與一般喝酒演出。`FirstDrinkTutorial` 負責第一次撿酒的教學暫態：讀取角色 `PlayerInput` 原有的 `Sober` 操作，依鍵盤／手把顯示目前綁定；提前按鍵、對話繼續鍵都不會跳過等待。Day2 現有配置使用 K 消耗一瓶酒並向上放屁，沒有 J 醉影技能，因此教學沿用正常 `CharacterAbilityController.HandleAction`，不另授予技能或複製醉度。
 
 教學透過 `NarrativePlayer.TryYieldMotion` 交還移動權，完成正常放屁後以 `TryResumeMotion` 取得演出控制權。第一個平台比一般放屁升幅高，僅這次演出暫時降低重力並引導水平速度，沿用真實 Rigidbody2D 與平台碰撞，不傳送角色；確認落在指定平台頂面後恢復重力及房間鏡頭。取消、停用、重生均清理提示、用力動畫、角色圖像變形、重力與鏡頭。場景重玩重新啟用教學，完成後的普通重生保留已完成紀錄。
 
-等待按鍵時沿用 `UI Key Hint.prefab` 的按下／放開 Sprite 動畫，以現有按鍵圖像顯示 K；旁邊顯示「按一下」與「放屁！」。字樣讀取角色目前綁定，動畫僅在等待階段顯示，按鍵後及取消時收起。
+等待按鍵時沿用 `UI Key Hint.prefab` 的按下／放開 Sprite 動畫。鍵帽顯示目前的放屁綁定，鍵盤預設為 K。旁邊顯示「按一下」與「放屁！」。2026-11-30 在 Play Mode 核對等待時從暫停選單改鍵，恢復後鍵帽更新，新的按鍵會觸發放屁、花費酒量並落在原教學平台。動畫僅在等待階段顯示，按鍵後及取消時收起。
 
 `Over My Dead Body → Narrative → Install First Drink Tutorial` 只接線現有 Day2 場景；完整 `Install Document Story` 也會保留這段教學。參數在 `Day2 Story > First Drink Tutorial`，可調聚焦、身體變化、用力與鏡頭拉回時間及落腳碰撞體。執行期與按鍵驗證、截圖位於 `verification/first-drink-tutorial/`；測試使用合成 Input System 鍵盤事件與真實拾取／落地碰撞，未涵蓋桌面實體鍵盤焦點或整關連續通關。
 
 儲存 `Assets/Settings/Narrative/Story/story-script.json` 後，Editor 會自動同步到原有的 `.asset`，保留 GUID 與場景參照。專案載入及開始 Play 前也會同步。Play 期間儲存的修改會等到停止後套用，再次 Play 即可看到新內容。同步前會先驗證整份 JSON，資料有誤時保留既有對話資產，並在 Console 說明錯誤；開始 Play 前遇到錯誤會取消啟動。
 
-`Over My Dead Body → Narrative → Sync Story JSON` 可手動同步對話資料，不會儲存或重新接線場景，因此可保留未儲存的關卡編輯。台詞文字與說話者修改使用此流程；新增劇情事件、變更 `stage`／`onEnter` 或完成場景重建後，使用 `Install Document Story` 接回場景物件。安裝工具不重建關卡地形，已開啟且未儲存的場景會拒絕覆寫。Day3 未出現在來源文件中，沒有新增其劇情。
+`Over My Dead Body → Narrative → Sync Story JSON` 可手動同步台詞和說話者資料。新增劇情事件或變更 `stage`／`onEnter` 後，使用 `Install Document Story` 接回場景物件。`Install Day3 Story` 可單獨接線 3-0，拒絕覆寫開啟中且未儲存的場景。Day3 重建時也會從房間配置和 `story-script.json` 接回酒瓶及劇情。
 
 `verification/story-dialogue/VerifyStoryDialogue.cs` 提供逐句 Audit、正式關卡 Play Mode Run 與 Editor 狀態恢復。碰撞驗證使用受控傳送到真實區域；NPC 提示測試暫停出口 Collider，以避免騎車角色靠近出口時同時觸發換場。它不代表完整連續通關或實體鍵盤焦點驗證。專案原有 TMP Examples HDRP 範例的三個未解 GUID 警告另列在架構報告中。
 

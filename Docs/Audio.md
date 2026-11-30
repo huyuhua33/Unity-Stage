@@ -27,7 +27,7 @@ Opening、IntroDemo、Day1、Day2、Day3、JumpPractice 與 SkillSandbox 均使�
 
 五個遊玩地圖透過共用 `Runner.prefab` 繼承此元件。Opening 與 IntroDemo 則透過共用 `OMDB_InteractiveIntro.prefab` 接入同一套音效 FX；開場控制器只在實際起跳時發出 `jump`，不替未定義的放屁或死亡玩法製造事件。七個場景均有相同的音效 Profile 與音源 Prefab 入口。
 
-死亡音效在受傷反應開始或跌落時播放一次，不會因重疊危險區重複播放，也不會在 R 重玩時額外播放。立即重生會清除舊動作聲，但保留死亡音效的尾音；停用音效元件或卸載角色會停止全部聲道。第三關不再另外訂閱跳躍／二段跳／落地，避免雙重播放；留身體傳送的視覺使用獨立 `body.teleport` cue，避免誤播技能破壞音。
+死亡音效在受傷反應開始或跌落時播放一次，按 R 回存點會清除舊動作聲並保留已播放的死亡尾音。停用音效元件或卸載角色會停止全部聲道。第三關不再另外訂閱跳躍／二段跳／落地，避免雙重播放；留身體傳送的視覺使用獨立 `body.teleport` cue，避免誤播技能破壞音。
 
 **Over My Dead Body > Abilities > Install Shared Player Audio FX** 可重新接線兩份角色 Prefab；重複執行保留已指定的片段與音量。共用技能安裝工具與開場建立器也保留音效元件。
 

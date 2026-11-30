@@ -552,7 +552,8 @@ namespace OverMyDeadBody.Editor
                     root.AddComponent<PlatformEffector2D>().useOneWay = true;
                     Shuttle(root, Visual(root, "cart.png", 104f, .3f).transform, true);
                 });
-                Guard = Patrol("Guard", "guard.png", 120f, -.1f, new Vector2(GuardWidth, 110f / PixelsPerTile));
+                Guard = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabRoot + "Guard.prefab")
+                    ?? Patrol("Guard", "guard.png", 120f, -.1f, new Vector2(GuardWidth, 110f / PixelsPerTile));
                 SwivelChair = Patrol("Swivel Chair", "chair.png", 58f, -.1f, new Vector2(ChairWidth, 34f / PixelsPerTile));
                 // StageOne's Carton setup with the Day 3 boxes art.
                 CrumbleBox = Save("Crumble Box", root =>
@@ -674,7 +675,6 @@ namespace OverMyDeadBody.Editor
             SharedWorldInstaller.EnsureLevel(mapRoot.gameObject);
             var rooms = new List<Day3Room>();
             Transform start = null;
-            string openingLabel = builds[0].label;
             foreach (RoomBuild build in builds)
             {
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(build.prefab, mapRoot);
@@ -702,14 +702,12 @@ namespace OverMyDeadBody.Editor
                 room.transform, new Rect(Vector2.zero, Day3Room.Size), room.at)).ToArray());
 
             BuildSfx(motor);
-            var (objective, banner) = BuildHud(openingLabel);
+            var banner = BuildCompletionBanner();
 
             var progress = runner.AddComponent<LevelProgressController>();
             var so = new SerializedObject(progress);
             so.FindProperty("start").objectReferenceValue = start;
             so.FindProperty("fallLimit").floatValue = -2f;
-            so.FindProperty("objective").objectReferenceValue = objective;
-            so.FindProperty("openingObjective").stringValue = openingLabel;
             so.FindProperty("completionBanner").objectReferenceValue = banner;
             so.FindProperty("levelCamera").objectReferenceValue = roomCamera;
             so.ApplyModifiedPropertiesWithoutUndo();
@@ -765,21 +763,15 @@ namespace OverMyDeadBody.Editor
             return sfx;
         }
 
-        // StageOne-style HUD: room number top-left, controls bottom-left, a completion banner.
-        static (Text objective, GameObject banner) BuildHud(string openingLabel)
+        static GameObject BuildCompletionBanner()
         {
             var font = AssetDatabase.LoadAssetAtPath<Font>(FontPath);
-            var hud = new GameObject("Stage HUD", typeof(Canvas), typeof(CanvasScaler));
+            var hud = new GameObject("Day3 Completion Canvas", typeof(Canvas), typeof(CanvasScaler));
             hud.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
             var scaler = hud.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = .5f;
-
-            var objective = Label(hud.transform, "Room", font, openingLabel, 56, TextAnchor.UpperLeft,
-                new Vector2(0, 1), new Vector2(40, -30), new Vector2(400, 80));
-            Label(hud.transform, "Controls", font, "A / D 移動　Space 跳（空中可再跳一次）　R 重來　G 飛行", 28,
-                TextAnchor.LowerLeft, new Vector2(0, 0), new Vector2(40, 30), new Vector2(1400, 50));
 
             var banner = new GameObject("Completion Banner", typeof(RectTransform), typeof(Image));
             banner.transform.SetParent(hud.transform, false);
@@ -787,9 +779,9 @@ namespace OverMyDeadBody.Editor
             rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = rect.offsetMax = Vector2.zero;
             banner.GetComponent<Image>().color = new Color(0f, 0f, 0f, .65f);
             Label(banner.transform, "Day Clear", font, "下班了", 120, TextAnchor.MiddleCenter, new Vector2(.5f, .5f), new Vector2(0, 60), new Vector2(1200, 160));
-            Label(banner.transform, "Restart Hint", font, "R 重新開始", 40, TextAnchor.MiddleCenter, new Vector2(.5f, .5f), new Vector2(0, -60), new Vector2(1200, 60));
+            Label(banner.transform, "Restart Hint", font, "R 回存點", 40, TextAnchor.MiddleCenter, new Vector2(.5f, .5f), new Vector2(0, -60), new Vector2(1200, 60));
             banner.SetActive(false);
-            return (objective, banner);
+            return banner;
         }
 
         static Text Label(Transform parent, string name, Font font, string text, int size, TextAnchor anchor,

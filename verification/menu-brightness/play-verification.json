@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "startFrame": 21691,
+  "endFrame": 21910,
+  "reports": [
+    {
+      "scene": "Day1",
+      "dark": 0.13884456116230498,
+      "normal": 0.20474422340729881,
+      "light": 0.28805013155425879,
+      "pointer": true,
+      "keyboard": true,
+      "pauseAndResume": true,
+      "passed": true
+    },
+    {
+      "scene": "Day2",
+      "persisted": true,
+      "baseline": 0.22897184936740733,
+      "bright": 0.27878815202979251,
+      "passed": true
+    },
+    {
+      "scene": "Day3",
+      "persisted": true,
+      "baseline": 0.26471514875436497,
+      "bright": 0.31960318415780814,
+      "passed": true
+    }
+  ],
+  "errors": []
+}

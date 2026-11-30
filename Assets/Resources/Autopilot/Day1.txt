@@ -1,0 +1,31 @@
+# Day 1 autopilot. Sections start at the current checkpoint and use world coordinates.
+[Start]
+world
+# Four glass strips across the office floor.
+right; until x>2.40; leap 5.75
+run 6.46; leap 9.96
+run 10.77; leap 14.42
+run 15.53; leap 19.28
+walk 21.05; until checkpoint>20; end
+
+[Office Checkpoint]
+world
+# Keep moving across the cartons before they collapse.
+leap 24.15; leap 26.75; leap 29.20
+leap 32.05; leap 34.55; leap 37.25
+walk 41.25; until checkpoint>40; end
+
+[Service Checkpoint]
+world
+# Enter the upper passage before the vent drops, then follow it to the stairs.
+walk 62.75; until checkpoint>62; end
+
+[Stairwell Checkpoint]
+world
+leap 64.95; leap 65.95; stop
+select Moving Platform
+until ox<66.15; until ovx<0.01
+leap 65.80; stop; until x>67.40
+leap 68.55; leap 70.85; leap 71.95
+leap 72.95; leap 74.40
+right; until x>78.55

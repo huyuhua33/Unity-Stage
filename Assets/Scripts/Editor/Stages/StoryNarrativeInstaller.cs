@@ -17,6 +17,8 @@ namespace OverMyDeadBody.Editor
     public static class StoryNarrativeInstaller
     {
         public const string SourcePath = "Assets/Settings/Narrative/Story/story-script.json";
+        private const string OutsideRoomPath = "Assets/Prefabs/Day3/ReferenceRooms/Room L3-0.prefab";
+        private const string StoryBottleName = "Anchor Bottle (15,16)";
         public static string SequencePath(string id) => "Assets/Settings/Narrative/Story/" + id + ".asset";
 
         [MenuItem("Over My Dead Body/Narrative/Sync Story JSON")]
@@ -54,13 +56,68 @@ namespace OverMyDeadBody.Editor
                 try { InstallStage(scene, stage, source); PlaytestFeedbackUpdate.ApplyStage(scene); EditorSceneManager.SaveScene(scene); }
                 finally { if (!alreadyOpen) EditorSceneManager.CloseScene(scene, true); }
             }
+            InstallDay3Scene(source);
             InstallOpening();
             if (original.IsValid() && original.isLoaded) SceneManager.SetActiveScene(original);
             var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(NarrativeInstaller.FontPath);
-            font.TryAddCharacters(string.Concat(source["sequences"].SelectMany(s => s["steps"]).Select(s => (string)s["text"] ?? "")) + "主角醉漢阿彌陀佛姐：！");
+            font.TryAddCharacters(string.Concat(source["sequences"].SelectMany(s => s["steps"])
+                .Select(s => (string)s["speaker"] + (string)s["text"])) + "主角醉漢阿彌陀佛姐：！");
             AssetDatabase.SaveAssetIfDirty(font);
             AssetDatabase.SaveAssets();
-            return "Installed Intro, Day1 and Day2 document dialogue and gameplay conditions.";
+            return "Installed Intro and Day1–Day3 dialogue and gameplay conditions.";
+        }
+
+        [MenuItem("Over My Dead Body/Narrative/Install Day3 Story")]
+        public static void InstallDay3Story()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Stop Play Mode first.");
+            var source = ReadSource();
+            InstallDay3Scene(source);
+        }
+
+        private static void InstallDay3Scene(JObject source)
+        {
+            const string path = Day3ReferenceBuilder.ScenePath;
+            var scene = SceneManager.GetSceneByPath(path);
+            bool alreadyOpen = scene.isLoaded;
+            if (alreadyOpen && scene.isDirty) throw new InvalidOperationException("Save scene changes before installing: " + path);
+
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(OutsideRoomPath);
+            if (prefab.transform.Find("Static/" + StoryBottleName) == null)
+            {
+                var room = PrefabUtility.LoadPrefabContents(OutsideRoomPath);
+                try
+                {
+                    var bottle = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(
+                        "Assets/Prefabs/Day3/Anchor Bottle.prefab"), room.transform.Find("Static"));
+                    bottle.name = StoryBottleName;
+                    bottle.transform.localPosition = new Vector3(15.5f * Day3Room.TileSize, Day3Room.TileSize, 0f);
+                    PrefabUtility.SaveAsPrefabAsset(room, OutsideRoomPath);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(room); }
+            }
+
+            var original = SceneManager.GetActiveScene();
+            if (!alreadyOpen) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try
+            {
+                InstallDay3InScene(scene, source);
+                if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Could not save " + path);
+            }
+            finally
+            {
+                if (!alreadyOpen) EditorSceneManager.CloseScene(scene, true);
+                if (original.isLoaded) SceneManager.SetActiveScene(original);
+            }
+        }
+
+        internal static void InstallDay3InScene(Scene scene) => InstallDay3InScene(scene, ReadSource());
+
+        private static void InstallDay3InScene(Scene scene, JObject source)
+        {
+            foreach (var item in source["sequences"].OfType<JObject>().Where(item => (string)item["stage"] == "Day3"))
+                AssetDatabase.SaveAssetIfDirty(WriteSequence(item));
+            InstallStage(scene, "Day3", source);
         }
 
         private static JObject ReadSource()
@@ -93,9 +150,11 @@ namespace OverMyDeadBody.Editor
                 {
                     var step = parsed[i];
                     if (step == null || !Enum.IsDefined(typeof(NarrativeSequence.StepKind), step.kind) ||
-                        (step.kind == NarrativeSequence.StepKind.Dialogue &&
+                        (step.IsLine &&
                          string.IsNullOrWhiteSpace(step.text) && string.IsNullOrWhiteSpace(step.lineId)) ||
                         (step.kind == NarrativeSequence.StepKind.Cue && string.IsNullOrWhiteSpace(step.cue)) ||
+                        (step.revealBeats?.Length > 0 && (!step.IsLine || step.seconds <= 0f ||
+                            step.revealBeats.Any(beat => beat <= 0))) ||
                         float.IsNaN(step.seconds) || float.IsInfinity(step.seconds) || step.seconds < 0f)
                         throw new InvalidDataException("Invalid story step " + i + " in " + id);
                 }
@@ -124,6 +183,10 @@ namespace OverMyDeadBody.Editor
                 element.FindPropertyRelative("speaker").stringValue = step.speaker ?? "";
                 element.FindPropertyRelative("text").stringValue = step.text ?? "";
                 element.FindPropertyRelative("seconds").floatValue = step.seconds;
+                var beats = element.FindPropertyRelative("revealBeats");
+                beats.arraySize = step.revealBeats?.Length ?? 0;
+                for (int beat = 0; beat < beats.arraySize; beat++)
+                    beats.GetArrayElementAtIndex(beat).intValue = step.revealBeats[beat];
                 element.FindPropertyRelative("cue").stringValue = step.cue ?? "";
                 element.FindPropertyRelative("waitForCompletion").boolValue = step.waitForCompletion;
             }
@@ -143,7 +206,13 @@ namespace OverMyDeadBody.Editor
             }
             var player = root.GetComponent<NarrativePlayer>();
             var story = root.GetComponent<LevelNarrative>();
-            if (story == null) story = stage == "Day1" ? root.AddComponent<Day1Narrative>() : root.AddComponent<Day2Narrative>();
+            if (story == null) story = stage switch
+            {
+                "Day1" => root.AddComponent<Day1Narrative>(),
+                "Day2" => root.AddComponent<Day2Narrative>(),
+                "Day3" => root.AddComponent<Day3Narrative>(),
+                _ => throw new ArgumentException("Unsupported story stage: " + stage)
+            };
             Set(story, "player", player);
             Set(story, "actor", actor);
             var data = source["sequences"].Where(s => (string)s["stage"] == stage).ToArray();
@@ -159,6 +228,16 @@ namespace OverMyDeadBody.Editor
                 entry.FindPropertyRelative("onEnter").boolValue = (bool?)data[i]["onEnter"] ?? false;
             }
             settings.ApplyModifiedPropertiesWithoutUndo();
+            var cues = root.GetComponent<NarrativeCharacterCues>();
+            if (cues == null) cues = root.AddComponent<NarrativeCharacterCues>();
+            Set(cues, "player", player);
+            Set(cues, "actor", actor);
+            Set(cues, "visual", actor.GetComponentInChildren<RunnerAnimator>(true));
+            if (story is Day3Narrative day3)
+            {
+                ConfigureDay3Story(scene, day3, cues);
+                return;
+            }
             var caption = EnsureCaption(root);
             Set(story, "caption", caption);
             settings = new SerializedObject(story);
@@ -171,13 +250,10 @@ namespace OverMyDeadBody.Editor
                 captions.GetArrayElementAtIndex(0).FindPropertyRelative("sequence").objectReferenceValue = AssetDatabase.LoadAssetAtPath<NarrativeSequence>(SequencePath(hint));
             }
             settings.ApplyModifiedPropertiesWithoutUndo();
-            var cues = root.GetComponent<NarrativeCharacterCues>();
-            if (cues == null) cues = root.AddComponent<NarrativeCharacterCues>();
-            Set(cues, "player", player);
-            Set(cues, "actor", actor);
-            Set(cues, "visual", actor.GetComponentInChildren<RunnerAnimator>(true));
             if (stage == "Day1")
             {
+                Set(cues, "roomCamera", Find<RoomCameraController>(scene).Single());
+                Set(cues, "focusSequence", AssetDatabase.LoadAssetAtPath<NarrativeSequence>(SequencePath("day1.arrival")));
                 EnsureTunnelDialogueArea(root, story, Find<StageSecretTunnel>(scene).Single());
                 Set(story, "cardPlayers", Find<TunnelCardPlayers>(scene).Single());
                 var glass = Find<Collider2D>(scene).Where(c => c.name.StartsWith("Glass ")).OrderBy(c => c.bounds.min.x).First();
@@ -214,6 +290,66 @@ namespace OverMyDeadBody.Editor
                 AddContact(sisterRoot.transform.Find("Visual").gameObject, caption, "day2.sister-contact", true);
                 ConfigureSisterBubble(sisterRoot);
             }
+        }
+
+        private static void ConfigureDay3Story(Scene scene, Day3Narrative story, NarrativeCharacterCues cues)
+        {
+            var room = Find<Day3Room>(scene).Single(data => data.id == "L3-0");
+            var bottle = room.transform.Find("Static/" + StoryBottleName).GetComponent<Day3AnchorBottle>();
+            Set(story, "storyBottle", bottle);
+            Set(story, "bodies", story.Actor.GetComponent<Day3BodyController>());
+            Set(cues, "roomCamera", Find<RoomCameraController>(scene).Single());
+            Set(cues, "focusSequence", AssetDatabase.LoadAssetAtPath<NarrativeSequence>(SequencePath(Day3Narrative.BottleStory)));
+
+            var walk = new SerializedObject(cues);
+            walk.FindProperty("walkStopX").floatValue = bottle.transform.position.x + 1.55f;
+            walk.FindProperty("walkSpeed").floatValue = 3.6f;
+            walk.ApplyModifiedPropertiesWithoutUndo();
+
+            Transform canvas = story.transform.Find("Dialogue Canvas");
+            var blackout = canvas.Find("Blackout");
+            if (blackout == null)
+            {
+                var shade = Child("Blackout", canvas, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                FitRect(shade.rectTransform, Vector2.zero, Vector2.one);
+                shade.color = Color.black;
+                shade.raycastTarget = false;
+                shade.gameObject.SetActive(false);
+                blackout = shade.transform;
+            }
+            Set(story, "blackout", blackout.gameObject);
+
+            Transform safeArea = canvas.Find("Safe Area");
+            var card = safeArea.Find("Shadow Skill Card");
+            if (card == null)
+            {
+                card = Object.Instantiate(safeArea.Find("Dialogue Panel").gameObject, safeArea).transform;
+                card.name = "Shadow Skill Card";
+                card.GetComponent<CanvasGroup>().alpha = 0f;
+                FitRect((RectTransform)card, new Vector2(0.25f, 0.32f), new Vector2(0.75f, 0.68f));
+                var title = card.Find("Speaker").GetComponent<TMP_Text>();
+                FitRect(title.rectTransform, new Vector2(0.26f, 0.62f), new Vector2(0.92f, 0.85f));
+                title.fontSize = 54;
+                var instruction = card.Find("Dialogue").GetComponent<TMP_Text>();
+                FitRect(instruction.rectTransform, new Vector2(0.26f, 0.20f), new Vector2(0.92f, 0.62f));
+                instruction.fontSize = 50;
+                FitRect((RectTransform)card.Find("Continue Arrow"), new Vector2(0.88f, 0.10f), new Vector2(0.93f, 0.22f));
+                var icon = Child("Shadow", card, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                FitRect(icon.rectTransform, new Vector2(0.07f, 0.25f), new Vector2(0.24f, 0.75f));
+                icon.sprite = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Day3/Body Platform.prefab")
+                    .GetComponentInChildren<SpriteRenderer>().sprite;
+                icon.preserveAspect = true;
+                icon.raycastTarget = false;
+            }
+            Set(story.Player, "cardView", card.GetComponent<DialogueView>());
+        }
+
+        private static void FitRect(RectTransform rect, Vector2 min, Vector2 max)
+        {
+            rect.anchorMin = min;
+            rect.anchorMax = max;
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
         }
 
         [MenuItem("Over My Dead Body/Narrative/Install First Drink Tutorial")]

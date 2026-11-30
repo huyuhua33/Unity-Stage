@@ -13,7 +13,7 @@ namespace OverMyDeadBody.Editor
         private static string PreferenceKey => "OMDB.StartFromIntro." + Application.dataPath;
         public static bool StartFromIntro
         {
-            get => EditorPrefs.GetBool(PreferenceKey, true);
+            get => EditorPrefs.GetBool(PreferenceKey, false);
             set
             {
                 EditorPrefs.SetBool(PreferenceKey, value);
@@ -79,13 +79,15 @@ namespace OverMyDeadBody.Editor
         public static void PlayDay2() => StagePlayMode.Play(GameStage.Day2);
         [MenuItem("Over My Dead Body/Stages/Play D3", false, 23)]
         public static void PlayDay3() => StagePlayMode.Play(GameStage.Day3);
+        [MenuItem("Over My Dead Body/Stages/Play D4", false, 24)]
+        public static void PlayDay4() => StagePlayMode.Play(GameStage.Day4);
 
         public void CreateGUI()
         {
             var root = rootVisualElement;
             root.style.paddingLeft = root.style.paddingRight = 12;
             root.style.paddingTop = root.style.paddingBottom = 12;
-            var title = new Label("Intro → D1 → D2 → D3");
+            var title = new Label("Intro → D1 → D2 → D3 → D4");
             title.style.fontSize = 18;
             title.style.unityFontStyleAndWeight = FontStyle.Bold;
             title.style.marginBottom = 12;
@@ -117,7 +119,7 @@ namespace OverMyDeadBody.Editor
                 root.Add(row);
             }
 
-            var hint = new Label("While playing (Editor / development builds):\nF1 Intro   ·   F2 D1   ·   F3 D2   ·   F4 D3");
+            var hint = new Label("While playing (Editor / development builds):\nF1 Intro   ·   F2 D1   ·   F3 D2   ·   F4 D3   ·   F5 D4");
             hint.style.whiteSpace = WhiteSpace.Normal;
             hint.style.marginTop = 8;
             root.Add(hint);

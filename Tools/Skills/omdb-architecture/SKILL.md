@@ -27,9 +27,9 @@ description: 維護 Over My Dead Body Unity 專案的程式架構；在檢查或
 
 ## 保留各關卡政策
 
-Day1／Day2 使用共用醉影、醉度機制與世界延遲；世界待切換時會限制再次調整醉度。Day2 上限為 2。Day3 的 `Day3Loadout` 使用一階醉度、身體放置／收回與排程佇列；身體返回保留倒數，死亡與房間轉換重置。修改前讀取相關的 `Docs/CharacterAbilities.md`、`Docs/WorldStates.md` 或 `Docs/Day3.md`。
+各關共用 Runner 與角色控制器，並在場景選用自己的 Loadout。共用機制定義可以由各關個別的資產提供參數。Day2 的 `Day2Loadout` 使用 `Day2DrunkGrade.asset`，持酒上限為 1 瓶，放屁消耗後可立即拾取下一瓶。D1／D2 的世界依最後一次醉度變更延遲切換。Day3 的 `Day3Loadout` 維持獨立持酒、身體放置／收回及逐筆排程。修改前查 `Docs/LevelCharacters.md` 與對應關卡指南。
 
-`RunnerLoadout` 保留二段跳；`WebPuzzleLoadout`／`Day3Loadout` 沒有預設二段跳機制。以實際場景 Loadout override 為準。
+一般玩法的 Runner 使用單跳。第二段及後續向上推進由 K 消耗酒量的放屁技能提供，普通空中跳只由暫停選單的 `Unlimited Jumps` 開啟。新增場景或重建 Loadout 時保留單跳預設，並以實際場景設定核對。角色數值及路線規則見 `Docs/LevelCharacters.md`。
 
 ## 序列化結構與相依性
 

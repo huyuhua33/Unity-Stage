@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ae9d7e07fe346d40b41e022c556870b, type: 3}
+  m_Name: day3.first-bottle
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.NarrativeSequence
+  steps:
+  - kind: 2
+    lineId: 
+    speaker: 
+    text: 
+    seconds: 1
+    revealBeats: 
+    cue: actor.walk-to-mark
+    waitForCompletion: 1
+  - kind: 0
+    lineId: day3.outside.breath
+    speaker: "\u5409\u59C6"
+    text: "\u547C\u22EF\u22EF\u547C\u22EF\u22EF\u547C\u22EF\u22EF"
+    seconds: 0.28
+    revealBeats: 010000000200000001000000020000000100000002000000
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day3.outside.dizzy
+    speaker: "\u5409\u59C6"
+    text: "\u817F\u597D\u75E0\uFF0C\u982D\u597D\u6688"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day3.outside.found-bottle
+    speaker: "\u5409\u59C6"
+    text: "\u5E78\u597D\u64BF\u5230\u4E86\u4E00\u74F6\u9152"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 2
+    lineId: 
+    speaker: 
+    text: 
+    seconds: 1
+    revealBeats: 
+    cue: actor.drink
+    waitForCompletion: 1
+  - kind: 0
+    lineId: day3.outside.gulp
+    speaker: "\u5409\u59C6"
+    text: "\u5495\u5695\u22EF\u22EF"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day3.outside.silence
+    speaker: "\u5409\u59C6"
+    text: "\u22EF\u22EF"
+    seconds: 0.3
+    revealBeats: 0100000001000000
+    cue: 
+    waitForCompletion: 0
+  - kind: 2
+    lineId: 
+    speaker: 
+    text: 
+    seconds: 1
+    revealBeats: 
+    cue: day3.blackout
+    waitForCompletion: 1
+  - kind: 1
+    lineId: 
+    speaker: 
+    text: 
+    seconds: 0.55
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day3.outside.wake
+    speaker: "\u5409\u59C6"
+    text: "\u6211\u525B\u525B\u662F\u6688\u904E\u53BB\u4E86\u55CE"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 3
+    lineId: day3.outside.shadow-skill
+    speaker: "\u6B98\u50CF"
+    text: "\u6709\u9152\u6642\u6309 {key:Shadow} \u7559\u4E0B\u6B98\u50CF\n\u8E29\u8457\u6B98\u50CF\u7E7C\u7E8C\u524D\u9032"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 2
+    lineId: 
+    speaker: 
+    text: 
+    seconds: 1
+    revealBeats: 
+    cue: camera.return
+    waitForCompletion: 1

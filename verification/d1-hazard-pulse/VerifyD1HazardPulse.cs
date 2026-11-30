@@ -115,6 +115,10 @@ public static class VerifyD1HazardPulse
                     new SerializedObject(effect.GetComponent<LevelTrigger>()).FindProperty("hazard").enumValueIndex ==
                         (int)(name == "Day1" ? CharacterHazardKind.BrokenGlass : CharacterHazardKind.Generic));
                 var sample = sampleEffect.GetComponentsInChildren<MeshRenderer>(true).First(r => r.name == "Hazard Outline");
+                var syncedGlass = name == "Day1" ? effects.Where(effect => effect.isActiveAndEnabled &&
+                    new SerializedObject(effect.GetComponent<LevelTrigger>()).FindProperty("hazard").enumValueIndex == (int)CharacterHazardKind.BrokenGlass)
+                    .SelectMany(effect => effect.GetComponentsInChildren<MeshRenderer>(true)).Where(r => r.name == "Hazard Outline").ToArray()
+                    : Array.Empty<MeshRenderer>();
                 var source = sample.transform.parent.GetComponent<SpriteRenderer>();
                 Color sourceColour = source.color;
                 float min = float.PositiveInfinity, max = 0f;
@@ -134,6 +138,7 @@ public static class VerifyD1HazardPulse
                     min = Mathf.Min(min, value); max = Mathf.Max(max, value);
                     if (name == "Day1")
                     {
+                        Require(syncedGlass.Length >= 4 && syncedGlass.All(r => r.gameObject.activeInHierarchy == visible), "D1 danger outlines blink at different times.");
                         Require(source.enabled && source.gameObject.activeInHierarchy, "Blink hides the obstacle artwork.");
                         Require(hitbox.enabled == hitboxEnabled, "Blink changes hazard collision.");
                         Require(source.color == sourceColour, "Pulse changed source artwork tint.");
@@ -153,7 +158,7 @@ public static class VerifyD1HazardPulse
                     Require(sample.gameObject.activeInHierarchy, "Outline did not resume.");
                 }
                 Require(Find<Collider2D>().Length == colliderCount, "Pulse changed collision count.");
-                report.Add(new { scene = name, outlines = effects.Length, outlineOffObserved = min == 0f, outlineOnObserved = max == 1f, transitions, colliderCount, passed = true });
+                report.Add(new { scene = name, outlines = effects.Length, synchronizedGlass = syncedGlass.Length, outlineOffObserved = min == 0f, outlineOnObserved = max == 1f, transitions, colliderCount, passed = true });
             }
             var shader = Shader.Find("OverMyDeadBody/HazardOutline");
             Require(shader.isSupported && !ShaderUtil.GetShaderMessages(shader).Any(m => m.severity.ToString() == "Error"), "Shader error.");

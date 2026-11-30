@@ -16,7 +16,7 @@ MonoBehaviour:
   - kind: 0
     lineId: tutorial.skill
     speaker: 
-    text: "K\u3000\u653E\u5C41\uFF08\u6D88\u8017\u4E00\u74F6\u9152\uFF09"
+    text: "{key:Sober}\u3000\u653E\u5C41\uFF08\u6D88\u8017\u4E00\u74F6\u9152\uFF09"
     seconds: 1
     cue: 
     waitForCompletion: 0

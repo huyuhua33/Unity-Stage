@@ -1,6 +1,6 @@
 # Stage One map and asset guide
 
-Use **Over My Dead Body > Stages > Stage Launcher > Play D1** in Unity 6000.5.5f1 to test `Assets/Scenes/Day1.unity` directly. Normal Play starts from the intro. Click the Game view to give it keyboard focus. Move with A/D or the arrow keys, jump with Space/W/Up, and release and press jump again for the air jump. E drinks, K lowers drunkenness, and J uses the unlocked drunk-shadow skill. R restarts the whole stage; G toggles debug flight. The elevator exit loads Day2.
+Open `Assets/Scenes/Day1.unity` and press Play in Unity 6000.5.5f1, or use **Over My Dead Body > Stages > Stage Launcher > Play D1**. Click the Game view to give it keyboard focus. Move with A/D or the arrow keys, jump with Space/W/Up, and release and press jump again for the air jump. E drinks, K lowers drunkenness, and J uses the unlocked drunk-shadow skill. R restarts the whole stage; G toggles debug flight. The elevator exit loads Day2.
 
 The secret tunnel uses the existing `前景通道未開／前景通道開` artwork. It stays concealed until the character touches its entrance or enters its passage, reveals immediately while the character overlaps its trigger, and hides again after the character leaves. Drinking and sobering do not control the tunnel. The permanent floor and ceiling remain in place, and the vent still collapses when stepped on. The Service Checkpoint objective explains the contact reveal. See [WorldStates.md](WorldStates.md) for the separate shared character state system.
 
@@ -52,7 +52,7 @@ For an artwork update, copy the relevant image into its existing canonical art p
 
 ## Prefabs
 
-Every object in the saved StageOne scene now belongs to a connected Prefab instance. The five scene roots are the Night Office assembly, the existing Runner, Stage HUD, Main Camera and shared Character State HUD. The assembly keeps its props and terrain as nested Prefab instances, so individual objects can be reused and edited through their own source assets.
+The Day1 scene uses connected Prefab instances for the Night Office assembly, Runner, Stage HUD, Main Camera and the shared Gameplay HUD. Day1 disables the shared Gameplay HUD instance. The stage canvas displays the completion banner, and the map retains its contextual jump hints. The Night Office assembly keeps props and terrain as nested Prefab instances that can be edited through their source assets.
 
 | Prefab folder under `Assets/Prefabs/StageOne/` | Contents |
 | --- | --- |

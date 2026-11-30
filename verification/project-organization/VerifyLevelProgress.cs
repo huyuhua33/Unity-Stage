@@ -65,7 +65,7 @@ public static class VerifyLevelProgress
                 {
                     Press(input.RestartPressed);
                     await Wait(0.1f);
-                    Vector2 spawn = motor.Position;
+                    Transform initialCheckpoint = progress.Checkpoint;
                     Press(input.GodModePressed);
                     Check(progress.IsDebugFlightActive && !motor.enabled && !body.simulated, stage + ": flight exclusively owns physical movement.");
                     Check(!actor.TrySetGrade(1), stage + ": flight blocks character status changes.");
@@ -92,12 +92,39 @@ public static class VerifyLevelProgress
                     Press(input.GodModePressed);
                     Check(!progress.IsDebugFlightActive && motor.enabled && body.simulated, stage + ": clear space restores normal control.");
 
+                    // Start to the left of an authored checkpoint and move through its trigger with simulation disabled.
+                    var destination = Object.FindObjectsByType<LevelTrigger>()
+                        .Where(trigger => trigger.CheckpointSpawn != null && trigger.CheckpointSpawn != initialCheckpoint)
+                        .OrderBy(trigger => trigger.transform.position.x).First();
+                    var destinationField = destination.GetComponent<BoxCollider2D>().bounds;
+                    var playerShape = motor.GetComponent<BoxCollider2D>();
+                    Vector2 approach = (Vector2)destinationField.center - playerShape.offset -
+                        Vector2.right * (destinationField.extents.x + playerShape.size.x / 2f + 0.4f);
                     Press(input.GodModePressed);
+                    motor.Relocate(approach);
+                    typeof(PlatformerInput).GetProperty("Direction").SetValue(input, Vector2.right);
+                    await Wait(0.2f);
+                    typeof(PlatformerInput).GetProperty("Direction").SetValue(input, Vector2.zero);
+                    Check(progress.IsDebugFlightActive && !body.simulated && progress.Checkpoint == destination.CheckpointSpawn,
+                        stage + ": moving through a checkpoint saves it during flight.");
+                    var day3Route = progress.GetComponent<Day3Route>();
+                    if (day3Route != null)
+                        Check(day3Route.CurrentRoomSpawn == destination.CheckpointSpawn &&
+                            !destination.GetComponentsInChildren<SpriteRenderer>().Any(renderer => renderer.enabled),
+                            stage + ": flying to another room updates its route through a hidden checkpoint.");
+
+                    progress.ReceiveHazard(CharacterHazardKind.Electricity);
+                    progress.Complete();
+                    Check(progress.IsDebugFlightActive && !progress.IsReacting && !progress.IsCompleted,
+                        stage + ": flight remains immune to hazards and level completion.");
+
                     Press(input.RestartPressed);
+                    Check(actor.Grade == 0 && !actor.IsWorldPending, stage + ": R clears ability and world state before the next physics step.");
                     await Wait(0.15f);
                     Check(!progress.IsDebugFlightActive && motor.enabled && body.simulated &&
-                        Mathf.Abs(motor.Position.x - spawn.x) < 0.2f && actor.Grade == 0 && !actor.IsWorldPending,
-                        stage + ": restart exits flight, returns to the start and resets character/world state.");
+                        progress.Checkpoint == destination.CheckpointSpawn &&
+                        Mathf.Abs(motor.Position.x - destination.CheckpointSpawn.position.x) < 0.2f,
+                        stage + ": R exits flight and respawns at the latest checkpoint.");
 
                     Press(input.GodModePressed);
                     progress.enabled = false;
@@ -110,9 +137,14 @@ public static class VerifyLevelProgress
                     Check(actor.TrySetGrade(1), stage + ": character status remains usable after flight cleanup.");
                     progress.ReceiveHazard(CharacterHazardKind.Electricity);
                     Check(!motor.enabled && !body.simulated, stage + ": injury presentation freezes control before respawn.");
+                    Press(input.RestartPressed);
+                    Check(motor.enabled && body.simulated && !progress.IsReacting && progress.Checkpoint == destination.CheckpointSpawn &&
+                        actor.Grade == 0 && !actor.IsWorldPending,
+                        stage + ": R can retry immediately during an injury.");
+                    progress.ReceiveHazard(CharacterHazardKind.Electricity);
                     await Wait(1.2f);
-                    Check(motor.enabled && body.simulated && actor.Grade == 0 && actor.WorldGrade == 0 && !actor.IsWorldPending,
-                        stage + ": injury callback respawns and clears ability/world state.");
+                    Check(motor.enabled && body.simulated && !progress.IsReacting && progress.Checkpoint == destination.CheckpointSpawn,
+                        stage + ": injury callback recovers at the saved checkpoint.");
 
                     var serialized = new SerializedObject(progress);
                     foreach (string field in new[] { "onRespawn", "onCompleted" })
@@ -149,16 +181,16 @@ public static class VerifyLevelProgress
 
     private static Vector2 FindClearPosition(PlatformerMotor motor)
     {
-        var capsule = motor.GetComponent<CapsuleCollider2D>();
+        var shape = motor.GetComponent<BoxCollider2D>();
         var camera = Object.FindAnyObjectByType<RoomCameraController>();
         var filter = new ContactFilter2D { useTriggers = false };
         var hits = new Collider2D[8];
-        Vector2 size = Vector2.Scale(capsule.size, motor.transform.lossyScale);
+        Vector2 size = Vector2.Scale(shape.size, motor.transform.lossyScale);
         foreach (float y in new[] { 4f, 6f, 8f, -2f })
         foreach (float x in new[] { 0f, 2f, -2f, 4f })
         {
             Vector2 candidate = camera.ClampToLevel(motor.Position + new Vector2(x, y), size * 0.5f);
-            if (Physics2D.OverlapCapsule(candidate + capsule.offset, size, capsule.direction, 0f, filter, hits) == 0)
+            if (Physics2D.OverlapBox(candidate + (Vector2)motor.transform.TransformVector(shape.offset), size, 0f, filter, hits) == 0)
                 return candidate;
         }
         throw new Exception("No clear flight test position in this room.");
