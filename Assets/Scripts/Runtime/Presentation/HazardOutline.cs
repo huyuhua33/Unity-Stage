@@ -131,8 +131,8 @@ namespace OverMyDeadBody
                 Vector3 scale = outline.root.transform.lossyScale;
                 Vector2 border = new(radius / Mathf.Max(0.001f, Mathf.Abs(scale.x)),
                     radius / Mathf.Max(0.001f, Mathf.Abs(scale.y)));
-                // Maximum red stroke (1.34), black keyline (0.38) and attached bubble (1.45).
-                Vector2 padding = border * 3.25f;
+                // Include the soft glow beyond the stroke, even at the crest of a bubble.
+                Vector2 padding = border * 4.8f;
                 Vector2 min = center - size * 0.5f - padding;
                 Vector2 max = center + size * 0.5f + padding;
                 if (min != outline.lastMin || max != outline.lastMax)
