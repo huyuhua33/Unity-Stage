@@ -11,14 +11,18 @@ namespace OverMyDeadBody.Abilities
         [SerializeField] private GameObject content;
         [SerializeField, Range(0, 3)] private int minimumGrade = 1;
         [SerializeField, Range(0, 3)] private int maximumGrade = 3;
+        [SerializeField] private bool showOutline = true;
+        [SerializeField, Min(0f)] private float soberTransitionDelay;
         private Collider2D[] solids = Array.Empty<Collider2D>();
         private readonly Collider2D[] overlaps = new Collider2D[32];
         private ContactFilter2D filter;
         private bool desired, deferred;
         private bool initialized, subscribed;
+        private float applyAt;
         public bool IsDeferred => deferred;
         public CharacterAbilityController Character => character;
         public GameObject Content => content;
+        public bool ShowOutline => showOutline;
         public event Action<bool> VisibilityChanged;
 
         public bool IsVisibleAtGrade(int grade) => grade >= minimumGrade && grade <= maximumGrade;
@@ -34,20 +38,29 @@ namespace OverMyDeadBody.Abilities
         private void Subscribe()
         {
             if (!initialized || character == null || content == null || content == gameObject) return;
-            if (!subscribed) character.WorldStageChanged += SetStage;
-            subscribed = true;
-            SetStage(character.WorldGrade);
+            if (!subscribed)
+            {
+                character.WorldStageChanged += OnWorldStageChanged;
+                if (soberTransitionDelay > 0f) character.RuntimeReset += ResetStage;
+                subscribed = true;
+            }
+            ResetStage();
         }
         private void OnDisable() => Unsubscribe();
         private void Unsubscribe()
         {
             if (character != null)
             {
-                if (subscribed) character.WorldStageChanged -= SetStage;
+                if (subscribed)
+                {
+                    character.WorldStageChanged -= OnWorldStageChanged;
+                    character.RuntimeReset -= ResetStage;
+                }
                 character.SetWorldDeferred(this, false);
             }
             subscribed = false;
             deferred = false;
+            applyAt = 0f;
         }
         public void BindTarget(CharacterAbilityController target)
         {
@@ -60,13 +73,37 @@ namespace OverMyDeadBody.Abilities
         }
         public void SetStage(int grade)
         {
+            applyAt = 0f;
             desired = IsVisibleAtGrade(grade);
             TryApply();
         }
-        private void FixedUpdate() { if (deferred) TryApply(); }
+
+        private void ResetStage() => SetStage(character.WorldGrade);
+
+        private void OnWorldStageChanged(int grade)
+        {
+            if (grade == 0 && soberTransitionDelay > 0f && content.activeSelf != IsVisibleAtGrade(grade))
+            {
+                desired = IsVisibleAtGrade(grade);
+                if (applyAt == 0f) applyAt = Time.time + soberTransitionDelay;
+                return;
+            }
+            SetStage(grade);
+        }
+
+        private void FixedUpdate()
+        {
+            if (applyAt != 0f)
+            {
+                if (Time.time < applyAt) return;
+                applyAt = 0f;
+                TryApply();
+            }
+            else if (deferred) TryApply();
+        }
         public void TryApply()
         {
-            if (character == null || content == null || content == gameObject) return;
+            if (applyAt != 0f || character == null || content == null || content == gameObject) return;
             deferred = desired && !content.activeSelf && IsOccupied();
             character.SetWorldDeferred(this, deferred);
             if (!deferred && content.activeSelf != desired)

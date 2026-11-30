@@ -27,7 +27,7 @@ namespace OverMyDeadBody.Editor
         private static JObject layout;
         private static readonly string[] Objectives =
         {
-            "跳上平台收集啤酒，觀察電線通電週期。",
+            "跳上平台收集啤酒，避開持續通電的電線。",
             "搭車過街；碰到酒立即收集，地形稍後改變。",
             "醉態會填平長電線道路，清醒則恢復。",
             "橋會隨醉態移位；搭車接上新橋。",
@@ -189,25 +189,23 @@ namespace OverMyDeadBody.Editor
             JObject first = layout["hazards"].OfType<JObject>().First(h => (string)h["family"] == family);
             Prefab(Prefabs + "Hazards/" + family + ".prefab", root =>
             {
-                var visual = Picture("Electric Animation", root.transform, (string)first["off_art"], 8);
+                string framePath = Art + "Hazards/" + family + "/Frame";
+                var visual = Picture("Electric Animation", root.transform, framePath + "01.png", 8);
                 var hitbox = root.AddComponent<BoxCollider2D>();
                 float width = (float)first["width"] / Ppu, height = (float)first["height"] / Ppu;
                 hitbox.size = new Vector2(Mathf.Max(0.2f, width - 0.1f), Mathf.Max(0.2f, height - 0.08f));
                 hitbox.offset = new Vector2(width * 0.5f, height * 0.5f);
                 hitbox.isTrigger = true;
-                hitbox.enabled = false;
                 var zone = root.AddComponent<LevelTrigger>();
                 Set(zone, "kind", (int)LevelTrigger.Kind.Hazard);
                 Set(zone, "hazard", (int)CharacterHazardKind.Electricity);
-                Set(zone, "showHazardOutline", true);
                 var electric = root.AddComponent<Day2ElectricHazard>();
                 Set(electric, "visual", visual);
                 Set(electric, "hitbox", hitbox);
-                Set(electric, "unpoweredSprite", visual.sprite);
                 var settings = new SerializedObject(electric);
                 var frames = settings.FindProperty("frames");
                 frames.arraySize = 8;
-                for (int i = 0; i < 8; i++) frames.GetArrayElementAtIndex(i).objectReferenceValue = SpriteAt(Art + "Hazards/" + family + "/Frame" + (i + 1).ToString("00") + ".png");
+                for (int i = 0; i < 8; i++) frames.GetArrayElementAtIndex(i).objectReferenceValue = SpriteAt(framePath + (i + 1).ToString("00") + ".png");
                 settings.ApplyModifiedPropertiesWithoutUndo();
             });
         }
@@ -217,11 +215,7 @@ namespace OverMyDeadBody.Editor
             var root = Instance(Prefabs + "Hazards/" + (string)data["family"] + ".prefab", parent,
                 new Vector2(((float)data["x"] - originPixels) / Ppu, (float)data["y"] / Ppu), (string)data["name"]);
             var electric = root.GetComponent<Day2ElectricHazard>();
-            Set(electric, "unpoweredSprite", SpriteAt((string)data["off_art"]));
             Set(electric, "phaseOffset", (float)data["phase"]);
-            Set(electric, "powerOnWorldRestore", data["zone"].Type != JTokenType.Null);
-            root.GetComponentInChildren<SpriteRenderer>().sprite = SpriteAt((string)data["off_art"]);
-            PrefabUtility.RecordPrefabInstancePropertyModifications(root.GetComponentInChildren<SpriteRenderer>());
 
             // Keep the authored full-width cables across their platform/road gaps.
             // Sprite frames and their damage collider share the same root scale.
@@ -302,6 +296,7 @@ namespace OverMyDeadBody.Editor
             var observer = Child(name, parent);
             var content = Child("Content", observer.transform);
             var state = observer.AddComponent<WorldStageObject>();
+            Set(state, "showOutline", false);
             Set(state, "content", content);
             Set(state, "minimumGrade", minimum);
             Set(state, "maximumGrade", maximum);

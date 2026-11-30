@@ -15,7 +15,7 @@ MonoBehaviour:
   steps:
   - kind: 0
     lineId: intro.wake
-    speaker: "\u5409\u7C73"
+    speaker: "\u5409\u59C6"
     text: "\u6211\u600E\u9EBC\u7761\u8457\u4E86\uFF1F\u3000\u8981\u5FEB\u9EDE\u56DE\u5BB6\u624D\u884C\u3002"
     seconds: 1
     cue: 

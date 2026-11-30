@@ -32,13 +32,11 @@ namespace OverMyDeadBody
         // Stage-specific composition can opt hazards in without changing shared prefab defaults.
         public void EnableHazardOutline(bool blink)
         {
-            if (kind != Kind.Hazard) return;
+            if (kind != Kind.Hazard || hazard == CharacterHazardKind.Electricity) return;
             showHazardOutline = true;
             pulseHazardOutline = blink;
-            Color family = hazard == CharacterHazardKind.Electricity
-                ? new Color(1f, 0.76f, 0.25f) : new Color(0.52f, 0.65f, 1f);
-            HazardOutline.Attach(this, GetComponent<Collider2D>(), family,
-                followHitbox: hazard == CharacterHazardKind.Electricity, pulse: pulseHazardOutline);
+            HazardOutline.Attach(this, GetComponent<Collider2D>(), new Color(0.52f, 0.65f, 1f),
+                followHitbox: false, pulse: pulseHazardOutline);
         }
 
         private void OnTriggerEnter2D(Collider2D other)

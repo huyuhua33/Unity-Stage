@@ -327,6 +327,9 @@ namespace OverMyDeadBody.Editor
             return child;
         }
 
+        internal static Sprite SisterBubbleSprite() => AssetDatabase.LoadAllAssetsAtPath("Assets/Import/D2/思考泡泡.png")
+            .OfType<Sprite>().Single(sprite => sprite.name == "思考泡泡_1");
+
         private static void BuildSpeechBubble(GameObject root)
         {
             var visual = root.transform.Find("Visual");
@@ -349,7 +352,7 @@ namespace OverMyDeadBody.Editor
 
             var image = UiChild("Bubble Art", bubble.transform, typeof(UnityEngine.UI.Image))
                 .GetComponent<UnityEngine.UI.Image>();
-            image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Day2/UI/ThoughtBubble.png");
+            image.sprite = SisterBubbleSprite();
             image.color = Color.white;
             image.preserveAspect = true;
             image.raycastTarget = false;
@@ -361,7 +364,7 @@ namespace OverMyDeadBody.Editor
                 .GetComponent<UnityEngine.UI.Text>();
             text.font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Naikai/NaikaiFont-Bold.ttf");
             text.text = "阿彌陀佛";
-            text.fontSize = 48;
+            text.fontSize = 46;
             text.alignment = TextAnchor.MiddleCenter;
             text.color = new Color(0.18f, 0.14f, 0.22f);
             text.supportRichText = false;

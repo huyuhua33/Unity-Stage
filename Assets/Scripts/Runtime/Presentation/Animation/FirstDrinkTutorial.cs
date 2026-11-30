@@ -3,6 +3,7 @@ using OverMyDeadBody.Abilities;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace OverMyDeadBody
 {
@@ -19,6 +20,7 @@ namespace OverMyDeadBody
         [SerializeField] private RoomCameraController roomCamera;
         [SerializeField] private Collider2D landingPlatform;
         [SerializeField] private CanvasGroup prompt;
+        [SerializeField] private Sprite thoughtFrame;
         [SerializeField] private TMP_Text promptText;
         [SerializeField] private GameObject keyPrompt;
         [SerializeField] private UnityEngine.UI.Text keyGlyph;
@@ -39,6 +41,7 @@ namespace OverMyDeadBody
         private PlayerInput deviceInput;
         private const string SkillAction = "Sober";
         private SpriteRenderer sprite;
+        private Image promptBackground;
         private Coroutine routine;
         private RoomCameraFocus cameraFocus;
         private Vector3 visualPosition, visualScale;
@@ -54,6 +57,7 @@ namespace OverMyDeadBody
             shape = actor.GetComponent<Collider2D>();
             deviceInput = actor.GetComponent<PlayerInput>();
             sprite = visual.GetComponent<SpriteRenderer>();
+            if (prompt != null) promptBackground = prompt.GetComponent<Image>();
             cameraFocus = new RoomCameraFocus(roomCamera, actor.transform, focusSeconds, focusScale, returnSeconds);
             HidePrompt();
         }
@@ -104,14 +108,15 @@ namespace OverMyDeadBody
             CurrentPhase = Phase.Drinking;
             yield return new WaitForSeconds(Mathf.Max(0.1f, visual.PlayDrinkPresentation()));
             CurrentPhase = Phase.Changing;
-            ShowPrompt("身體好像怪怪的⋯⋯");
+            ShowPrompt("身體好像怪怪的⋯⋯", thought: true);
             yield return new WaitForSeconds(changeSeconds);
             CurrentPhase = Phase.Straining;
-            ShowPrompt("嗚⋯⋯憋不住了！");
+            ShowPrompt("嗚⋯⋯憋不住了！", thought: true);
             yield return new WaitForSeconds(strainSeconds);
             // Accept a fresh skill press only after the prompt appears.
             skillPressed = false;
             CurrentPhase = Phase.WaitingForSkill;
+            StylePrompt(thought: false);
             while (!skillPressed)
             {
                 ShowKeyPrompt();
@@ -164,7 +169,7 @@ namespace OverMyDeadBody
             if (!landed) { Abort(); yield break; }
             body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
             CurrentPhase = Phase.Landing;
-            ShowPrompt("原來放屁可以飛起來！");
+            ShowPrompt("原來放屁可以飛起來！", thought: true);
             yield return new WaitForSeconds(0.55f);
             HidePrompt();
             cameraFocus.BeginReturn();
@@ -203,8 +208,22 @@ namespace OverMyDeadBody
             if (WaitingForPress && prompt != null) prompt.alpha = 0.88f + Mathf.Sin(Time.unscaledTime * 5f) * 0.12f;
         }
 
-        private void ShowPrompt(string message)
+        private void StylePrompt(bool thought)
         {
+            if (promptBackground == null) return;
+            bool framed = thought && thoughtFrame != null;
+            promptBackground.sprite = framed ? thoughtFrame : null;
+            promptBackground.type = framed ? Image.Type.Sliced : Image.Type.Simple;
+            promptBackground.color = framed ? Color.white : new Color(0f, 0f, 0f, 0.72f);
+            RectTransform rect = promptBackground.rectTransform;
+            float y = framed ? 0.76f : 0.08f;
+            rect.anchorMin = new Vector2(0.22f, y);
+            rect.anchorMax = new Vector2(0.78f, y);
+        }
+
+        private void ShowPrompt(string message, bool thought = false)
+        {
+            StylePrompt(thought);
             if (keyPrompt != null) keyPrompt.SetActive(false);
             if (promptText != null) promptText.gameObject.SetActive(true);
             if (promptText != null) promptText.text = message;

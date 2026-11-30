@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -20,38 +19,23 @@ namespace OverMyDeadBody
         private LevelMapLocation preview;
         private Coroutine travelRoutine;
         private bool restorePauseMenu;
+        private bool titleAvailable;
         private int closedAtFrame = -1;
 
         private bool IsOpen => panel.activeSelf;
         public bool BlocksTitleInput => IsOpen || closedAtFrame == Time.frameCount;
         internal bool IsTravelling => travelRoutine != null;
 
-        public void SetTitleVisible(bool visible)
+        public void SetTitleAvailable(bool available)
         {
-            if (!isActiveAndEnabled || launchButton == null) return;
-            if (!visible) Close();
-            if (visible) RefreshShortcut();
-            launchButton.gameObject.SetActive(visible && !IsOpen);
+            titleAvailable = available;
+            if (launchButton != null) launchButton.gameObject.SetActive(false);
+            if (!available) Close();
         }
-
-        private void OnEnable() => KeyboardBindings.Changed += RefreshShortcut;
-
-        private void RefreshShortcut()
-        {
-            var label = launchButton?.Find("Shortcut")?.GetComponent<TMP_Text>();
-            if (label == null) return;
-            label.enableAutoSizing = true;
-            label.fontSizeMin = 9f;
-            label.textWrappingMode = TextWrappingModes.NoWrap;
-            label.text = $"[{KeyboardBindings.Label("Game/LevelMap")}]";
-        }
-
-        public bool IsLaunchPosition(Vector2 position) => launchButton.gameObject.activeInHierarchy
-            && RectTransformUtility.RectangleContainsScreenPoint(launchButton, position);
 
         public void Open()
         {
-            if (IsOpen || !launchButton.gameObject.activeInHierarchy || SceneFlowManager.IsLoading
+            if (!isActiveAndEnabled || !titleAvailable || IsOpen || SceneFlowManager.IsLoading
                 || SimpleGameMenu.BlocksGameplayInput) return;
 
             restorePauseMenu = pauseMenu != null && pauseMenu.enabled;
@@ -66,7 +50,6 @@ namespace OverMyDeadBody
         {
             if (!IsOpen || SceneFlowManager.IsLoading) return;
             Dismiss();
-            launchButton.gameObject.SetActive(true);
         }
 
         internal void Preview(LevelMapLocation location)
@@ -119,7 +102,6 @@ namespace OverMyDeadBody
 
         private void OnDisable()
         {
-            KeyboardBindings.Changed -= RefreshShortcut;
             if (panel != null && IsOpen) Dismiss();
         }
 

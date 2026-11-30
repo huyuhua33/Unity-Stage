@@ -18,20 +18,17 @@ walk 40.26; until checkpoint>40; end
 
 [Checkpoint 3]
 world
-# Use the raised road and cross the long wire at the start of its off phase.
+# Refill on the cabinet, then cross on the raised road.
 walk 40.26; until world>0; walk 45.18
-leap 46.875 1; stop; select Raised Long Wire
-until powered>0; until powered<1
-right; hold; press Jump; until grade>0; release
-walk 56.14; wait .26
-leap 56.14; until world>0
+leap 46.875 1; stop; until grade>0; until world>0
+walk 56.14
 leap 57.55 1
 walk 60.5; until checkpoint>60; end
 
 [Checkpoint 4]
 world
 # Use Beer 08 to move the bridge to its drunk position, then ride the ferry.
-walk 61.37; stop; until world>0; select Bridge Ferry
+aim 61.37; until world>0; walk 61.37; stop; select Bridge Ferry
 until ovx>1; until ox<62.18; until ovx>1
 follow .25; hold; press Jump; until vy>1; land; release
 stop; until x>68.75; leap 72.05

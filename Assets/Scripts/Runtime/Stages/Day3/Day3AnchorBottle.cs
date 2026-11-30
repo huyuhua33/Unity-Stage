@@ -9,7 +9,6 @@ namespace OverMyDeadBody
     {
         [SerializeField] private SpriteRenderer visual;
         [SerializeField] private Sprite fullSprite;
-        [SerializeField] private Sprite emptySprite;
         private bool taken;
         public bool HoldsBody { get; private set; }
         public Vector2 WakePosition => (Vector2)transform.position + Vector2.up * 0.82f;
@@ -44,8 +43,9 @@ namespace OverMyDeadBody
         private void Refresh()
         {
             if (visual == null) return;
-            visual.sprite = taken ? emptySprite : fullSprite;
-            if (visual.sprite != null) visual.transform.localScale = Vector3.one * (Day3Room.TileSize / visual.sprite.bounds.size.y);
+            visual.enabled = !taken;
+            visual.sprite = fullSprite;
+            if (fullSprite != null) visual.transform.localScale = Vector3.one * (Day3Room.TileSize / fullSprite.bounds.size.y);
         }
     }
 }

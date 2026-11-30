@@ -41,6 +41,9 @@ namespace OverMyDeadBody
                 return existing;
             }
 
+            SpriteRenderer[] sources = visual != null
+                ? new[] { visual }
+                : owner.GetComponentsInChildren<SpriteRenderer>(true);
             var effect = owner.gameObject.AddComponent<HazardOutline>();
             effect.owner = owner;
             effect.hitbox = hitbox;
@@ -54,16 +57,19 @@ namespace OverMyDeadBody
                 return effect;
             }
 
-            SpriteRenderer[] sources = visual != null
-                ? new[] { visual }
-                : owner.GetComponentsInChildren<SpriteRenderer>(true);
+            bool hasAnimatedVisual = false;
             foreach (var source in sources)
-                if (source.enabled && source.sprite != null) effect.Create(source, source.transform);
+            {
+                if (!source.enabled || source.sprite == null) continue;
+                if (source.TryGetComponent<StageSpriteLoop>(out _)) hasAnimatedVisual = true;
+                else effect.Create(source, source.transform);
+            }
 
             // Some reference rooms bake glass into the room painting and disable its separate sprite.
             // Mark the real danger area there, rather than outlining the entire room painting.
-            effect.useHitboxShape = effect.outlines.Count == 0 && hitbox != null;
+            effect.useHitboxShape = effect.outlines.Count == 0 && !hasAnimatedVisual && hitbox != null;
             if (effect.useHitboxShape) effect.Create(null, hitbox.transform);
+            if (effect.outlines.Count == 0) effect.enabled = false;
             effect.LateUpdate();
             return effect;
         }

@@ -382,6 +382,7 @@ namespace OverMyDeadBody.Editor
             Set(tutorial, "actor", actor);
             Set(tutorial, "visual", actor.GetComponentInChildren<RunnerAnimator>(true));
             Set(tutorial, "roomCamera", Find<RoomCameraController>(scene).Single());
+            Set(tutorial, "thoughtFrame", AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Dialogue/DialogueFrame.asset"));
             Set(tutorial, "landingPlatform", Find<Collider2D>(scene).Single(c => c.name == "Training Left" && !c.isTrigger));
             var existing = root.transform.Find("Dialogue Canvas/Safe Area/First Drink Prompt");
             if (existing != null)
@@ -591,11 +592,13 @@ namespace OverMyDeadBody.Editor
             if (text == null) return;
             text.text = AssetDatabase.LoadAssetAtPath<NarrativeSequence>(SequencePath("day2.sister-bubble")).GetStep(0).text;
             text.font = AssetDatabase.LoadAssetAtPath<Font>(NarrativeInstaller.FontSource);
-            text.fontSize = 64; text.color = Color.white; text.resizeTextForBestFit = false;
+            text.fontSize = 62; text.color = new Color(0.18f, 0.14f, 0.22f); text.resizeTextForBestFit = false;
             var bubble = text.GetComponentInParent<Canvas>();
             bubble.GetComponent<RectTransform>().sizeDelta = new Vector2(400, 160);
-            bubble.GetComponentInChildren<Image>().color = new Color(0.08f, 0.16f, 0.45f, 1);
-            foreach (Object value in new Object[] { text, bubble.GetComponent<RectTransform>(), bubble.GetComponentInChildren<Image>() })
+            var art = bubble.GetComponentInChildren<Image>(true);
+            art.sprite = NpcPrefabBuilder.SisterBubbleSprite();
+            art.color = Color.white;
+            foreach (Object value in new Object[] { text, bubble.GetComponent<RectTransform>(), art })
             { EditorUtility.SetDirty(value); PrefabUtility.RecordPrefabInstancePropertyModifications(value); }
         }
 

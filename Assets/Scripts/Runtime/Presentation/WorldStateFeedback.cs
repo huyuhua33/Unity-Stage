@@ -68,7 +68,7 @@ namespace OverMyDeadBody.Abilities
                 {
                     foreach (GameObject root in gameObject.scene.GetRootGameObjects())
                     foreach (var source in root.GetComponentsInChildren<WorldStageObject>(true))
-                        if (source.Character == bound && source.Content != null)
+                        if (source.ShowOutline && source.Character == bound && source.Content != null)
                             terrain.Add(new TerrainOutline(source, outlineMaterial));
                 }
             }

@@ -8,6 +8,7 @@ namespace OverMyDeadBody
     {
         [SerializeField] private Sprite[] loweringFrames = Array.Empty<Sprite>();
         [SerializeField] private Sprite[] warningFrames = Array.Empty<Sprite>();
+        [SerializeField] private bool alignToSourceCanvas;
 
         // Match the frame timing of the two imported previews.
         private const float LoweringFrameSeconds = 0.06f;
@@ -22,7 +23,7 @@ namespace OverMyDeadBody
         private void Awake()
         {
             var renderer = GetComponent<SpriteRenderer>();
-            if (renderer.sprite == null || loweringFrames.Length == 0 || warningFrames.Length == 0)
+            if (renderer.sprite == null || loweringFrames.Length == 0)
             {
                 enabled = false;
                 return;
@@ -53,15 +54,19 @@ namespace OverMyDeadBody
                 loweringFrame = Mathf.MoveTowards(loweringFrame, target, Time.deltaTime / LoweringFrameSeconds);
                 Draw(loweringFrames[Mathf.RoundToInt(loweringFrame)]);
             }
-            else if (closed)
+            else if (closed && warningFrames.Length > 0)
             {
                 warningFrame = Mathf.Repeat(warningFrame + Time.deltaTime / WarningFrameSeconds, warningFrames.Length);
                 Draw(warningFrames[(int)warningFrame]);
             }
         }
 
-        private Vector3 PivotOffset(Sprite sprite) =>
-            Vector3.Scale(sprite.pivot / sprite.pixelsPerUnit, transform.localScale);
+        private Vector3 PivotOffset(Sprite sprite)
+        {
+            Vector2 pivot = sprite.pivot;
+            if (alignToSourceCanvas) pivot += sprite.rect.position;
+            return Vector3.Scale(pivot / sprite.pixelsPerUnit, transform.localScale);
+        }
 
         private void Draw(Sprite sprite)
         {

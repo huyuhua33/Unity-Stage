@@ -15,7 +15,7 @@ MonoBehaviour:
   steps:
   - kind: 0
     lineId: story.464
-    speaker: "\u5409\u7C73"
+    speaker: "\u5409\u59C6"
     text: "\u54A6\u8DEF\u4E0A\u600E\u9EBC\u6709\u90A3\u9EBC\u591A\u9152\uFF1F"
     seconds: 1
     cue: 
@@ -29,14 +29,14 @@ MonoBehaviour:
     waitForCompletion: 1
   - kind: 0
     lineId: story.501
-    speaker: "\u5409\u7C73"
+    speaker: "\u5409\u59C6"
     text: "\u86E4\uFF1F\u559D\u4E86\u9152\u7ADF\u7136\u6703\u653E\u5C41\u5674\u5C04\u22EF\u22EF"
     seconds: 1
     cue: 
     waitForCompletion: 0
   - kind: 0
     lineId: story.522
-    speaker: "\u5409\u7C73"
+    speaker: "\u5409\u59C6"
     text: "\u4E0D\u7BA1\u4E86\uFF0C\u8D95\u5FEB\u56DE\u5BB6\u5427"
     seconds: 1
     cue: 

@@ -16,7 +16,7 @@ namespace OverMyDeadBody.Editor
             if(frame==null || stage.DialoguePlayer.View.Body.fontSize!=64)throw new Exception("Prefab presentation was not updated.");
             stage.keyboardControl=false;stage.Replay();
             stage.background.sprite=stage.shots[2];stage.background.rectTransform.localScale=Vector3.one;stage.background.rectTransform.anchoredPosition=Vector2.zero;
-            stage.DialoguePlayer.View.Show("吉米", "咦……奇怪……");
+            stage.DialoguePlayer.View.Show("吉姆", "咦……奇怪……");
             stage.topBar.color=stage.bottomBar.color=Color.black;
             frame.targetCamera=camera;
             string output=Path.GetFullPath("../verification/presentation");Directory.CreateDirectory(output);

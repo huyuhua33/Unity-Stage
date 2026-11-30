@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using OverMyDeadBody.Abilities;
 using UnityEditor;
 using UnityEngine;
 
@@ -70,6 +71,13 @@ namespace OverMyDeadBody.Editor
 
             layout.ConfigureAnimations();
             layout.MatchArtworkCollision();
+            if (number == 4)
+                foreach (var state in room.GetComponentsInChildren<WorldStageObject>(true))
+                {
+                    var settings = new SerializedObject(state);
+                    settings.FindProperty("showOutline").boolValue = false;
+                    settings.ApplyModifiedPropertiesWithoutUndo();
+                }
         }
 
         private static void InstallCrumbleBox()
@@ -144,12 +152,11 @@ namespace OverMyDeadBody.Editor
                         Layer("平台", 200, 0);
                         Layer("大垃圾", 280, 591, Replace("Glass ^ (7,16)", "Existing Glass"));
                         Layer("小垃圾", 955, 399, Replace("Glass ^ (24,10)", "Existing Glass"));
-                        Paint("Terrain cap", ReadSprite(SpritePath("前景"), "Day3_Cap"), 1120, 360, art, 0);
                         break;
                     case 2:
                         Layer("垃圾1", 840, 171, Replace("Glass ^ (21,5)", "Existing Glass"));
                         Layer("垃圾2", 961, 170, Replace("Glass ^ (24,5)", "Existing Glass"));
-                        Loop("廢水", "3-2廢水", 0, 511, Replace("Glass ^ (4,16)", "Existing Glass"));
+                        Loop("廢水", "3-2廢水", 0, 586, Replace("Glass ^ (4,16)", "Existing Glass"));
                         Hide("Cart (5,10)", "Visual");
                         Layer("移動平台", 200, 0, Find("Cart (5,10)"), 2);
                         AlignRoom2Crossing();
@@ -167,8 +174,6 @@ namespace OverMyDeadBody.Editor
                         Loop("污染物", "3-4 污染物", 211, 323, Replace("Glass ^ (5,8)", "Existing Glass"));
                         Layer("小平台 120x30", 200, 240, Variant(room.drunkLayers.transform, '#', 5, 6, 3));
                         Layer("小平台 120x30", 400, 240, Variant(room.drunkLayers.transform, '#', 10, 6, 3));
-                        Paint("Steel platform", ReadSprite(SpritePath("前景"), "Day3_SteelBlock"), 680, 160,
-                            Variant(room.soberLayers.transform, "#", 17, 4, 6, 2), 0, 240);
                         break;
                     case 5:
                         Loop("污水左", "3-5 污水左", 22, 628, Replace("Glass ^ (1,16)", "Existing Glass"), 418);
@@ -245,13 +250,19 @@ namespace OverMyDeadBody.Editor
                         changed |= SetBox("# (0,17)", new Rect(0f, 676f, 1280f, 44f));
                         changed |= SetPosition(room.transform.Find("Spawn"), 500f, 676f - 0.77f * PixelsPerUnit);
                         break;
-                    case 4:
-                        changed |= DressStop("# (15,15)");
+                    case 2:
+                        var water = Find("廢水").GetComponent<SpriteRenderer>();
+                        Vector3 previousWaterPosition = water.transform.position;
+                        SetSprite(water, water.sprite, 0, 586);
+                        changed |= water.transform.position != previousWaterPosition;
+                        break;
+                    case 5:
+                        changed |= AlignRoom5Belt();
                         break;
                     case 6:
-                        changed |= DressStop("# (30,9)");
                         changed |= EnsureSolid("Pit floor", new Rect(960f, 600f, 120f, 40f));
                         changed |= AlignGlass("Glass ^ (24,15)", 960f, 120f, 600f);
+                        changed |= DressBoxPit();
                         break;
                     case 7:
                         var oldLanding = Find("# (0,9)").GetComponent<BoxCollider2D>();
@@ -269,10 +280,6 @@ namespace OverMyDeadBody.Editor
                         }
                         for (int column = 9; column <= 11; column++)
                             changed |= SetBox($"= ({column},9)", new Rect(column * 40f, 352f, 40f, 5f));
-                        break;
-                    case 8:
-                        changed |= DressStop("# (14,15)");
-                        changed |= DressStop("# (24,15)");
                         break;
                     case 9:
                         changed |= SetBox("# (4,17)", new Rect(160f, 650f, 1120f, 70f));
@@ -295,7 +302,6 @@ namespace OverMyDeadBody.Editor
                             tile.gameObject.SetActive(false);
                             changed = true;
                         }
-                        changed |= DressFallingSign();
                         break;
                 }
                 if (changed)
@@ -319,19 +325,34 @@ namespace OverMyDeadBody.Editor
                 return true;
             }
 
-            private bool DressFallingSign()
+            private bool DressBoxPit()
             {
-                Transform sign = Find("Falling Sign L (25,2)");
-                var renderer = sign.GetComponent<SpriteRenderer>();
-                Sprite head = ReadSprite($"{Import}/逐格物件/3-9 燈/frames/lamp_fall_break_01.png", "Day3_LampHead");
-                if (renderer.sprite == head) return false;
-
-                var box = sign.GetComponent<BoxCollider2D>();
-                sign.localPosition -= Vector3.up * (box.size.y / 2f);
-                box.offset += Vector2.up * (box.size.y / 2f);
-                renderer.sprite = head;
-                renderer.color = Color.white;
+                Transform hazard = Find("Glass ^ (24,15)");
+                if (hazard.Find("Pit scrap left") != null) return false;
+                hazard.Find("Existing Glass").GetComponent<SpriteRenderer>().enabled = false;
+                Paint("Pit scrap left", ReadSprite(SpritePath("小垃圾左")), 964, 569, hazard, 4);
+                Paint("Pit scrap right", ReadSprite(SpritePath("小垃圾右")), 1018, 571, hazard, 4);
                 return true;
+            }
+
+            private bool AlignRoom5Belt()
+            {
+                bool changed = false;
+                foreach (string name in new[] { "污水左", "污水右" })
+                {
+                    var water = Find(name).GetComponent<SpriteRenderer>();
+                    if (water.sortingOrder == -21) continue;
+                    water.sortingOrder = -21;
+                    changed = true;
+                }
+                foreach (int column in new[] { 16, 18 })
+                {
+                    var bottle = Find($"Anchor Bottle ({column},15)");
+                    if (!SetPosition(bottle, column * 40 + 20, 616f)) continue;
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(bottle);
+                    changed = true;
+                }
+                return changed;
             }
 
             private bool AlignGlass(string name, float x, float width, float floor)

@@ -15,21 +15,21 @@ MonoBehaviour:
   steps:
   - kind: 0
     lineId: story.147
-    speaker: "\u5409\u7C73"
+    speaker: "\u5409\u59C6"
     text: "\u54A6\uFF0C\u6211\u600E\u9EBC\u7761\u8457\u4E86\uFF1F"
     seconds: 1
     cue: 
     waitForCompletion: 0
   - kind: 0
     lineId: story.159
-    speaker: "\u5409\u7C73"
+    speaker: "\u5409\u59C6"
     text: "\u662F\u6211\u4E0D\u5C0F\u5FC3\u559D\u9189\u55CE\uFF1F"
     seconds: 1
     cue: 
     waitForCompletion: 0
   - kind: 0
     lineId: story.171
-    speaker: "\u5409\u7C73"
+    speaker: "\u5409\u59C6"
     text: "\u8981\u5FEB\u9EDE\u56DE\u5BB6\u624D\u884C\u22EF\u22EF"
     seconds: 1
     cue: 
@@ -50,21 +50,21 @@ MonoBehaviour:
     waitForCompletion: 1
   - kind: 0
     lineId: story.212
-    speaker: "\u5409\u7C73"
+    speaker: "\u5409\u59C6"
     text: "\u8FA6\u516C\u5BA4\u600E\u9EBC\u8B8A\u6210\u9019\u6A23\uFF1F"
     seconds: 1
     cue: 
     waitForCompletion: 0
   - kind: 0
     lineId: story.225
-    speaker: "\u5409\u7C73"
+    speaker: "\u5409\u59C6"
     text: "\u54C7\u22EF\u22EF\u8981\u5C0F\u5FC3\u4E0D\u8981\u8E29\u5230\u788E\u73BB\u7483"
     seconds: 1
     cue: 
     waitForCompletion: 0
   - kind: 0
     lineId: story.241
-    speaker: "\u5409\u7C73"
+    speaker: "\u5409\u59C6"
     text: "\u9084\u662F\u5FEB\u9EDE\u56DE\u5BB6\u5427\u3002"
     seconds: 1
     cue: 

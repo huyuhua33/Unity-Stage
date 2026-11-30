@@ -19,6 +19,7 @@ namespace OverMyDeadBody
         private PlatformerMotor player;
         private float warning, speed;
         private bool triggered;
+        internal bool UsesSpriteFrames => fallingFrames.Length > 0;
         private void Awake()
         {
             home = transform.position;

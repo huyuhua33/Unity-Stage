@@ -32,7 +32,6 @@ namespace OverMyDeadBody
         const float OpeningZoomDuration = 2.7f, BlinkStartsAt = 6f, BlinkEndsAt = 8.75f;
         const float RunFramesPerSecond = 12f, TitleFramesPerSecond = 24f, TitleInputDelay = .2f;
         const float ActorTitleScale = .6f, ActorTitleZoom = 1.25f, ActorPlayScale = .30f;
-        const string TitleHelp = "Press any key or click to begin";
         public NarrativeSequence OpeningDialogue => openingDialogue;
         public NarrativePlayer DialoguePlayer => narrativePlayer;
 
@@ -85,7 +84,7 @@ namespace OverMyDeadBody
 
         public void Replay()
         {
-            if (levelSelectionMap != null) levelSelectionMap.SetTitleVisible(false);
+            if (levelSelectionMap != null) levelSelectionMap.SetTitleAvailable(false);
             audioFx?.StopAllSounds();
             StopDialogue();
             KillPhaseTweens();
@@ -138,13 +137,13 @@ namespace OverMyDeadBody
                 .AppendInterval(2 / TitleFramesPerSecond).AppendCallback(() => SetTitleLights(false))
                 .AppendInterval(3 / TitleFramesPerSecond).AppendCallback(() => SetTitleLights(true))
                 .SetUpdate(true));
-            if (levelSelectionMap != null) levelSelectionMap.SetTitleVisible(true);
+            if (levelSelectionMap != null) levelSelectionMap.SetTitleAvailable(true);
             onTitle.Invoke();
         }
 
         public void BeginGameplay()
         {
-            if (levelSelectionMap != null) levelSelectionMap.SetTitleVisible(false);
+            if (levelSelectionMap != null) levelSelectionMap.SetTitleAvailable(false);
             StopDialogue();
             if (!showGameplayPreview)
             {
@@ -273,15 +272,10 @@ namespace OverMyDeadBody
                     if (externalAdvance) narrativePlayer.Advance();
                     break;
                 case Phase.Title:
-                    if (levelSelectionMap != null)
+                    if (levelSelectionMap != null && keyboardControl && mapAction.WasPressedThisFrame())
                     {
-                        if (keyboardControl && mapAction.WasPressedThisFrame())
-                        {
-                            levelSelectionMap.Open();
-                            break;
-                        }
-                        // The UI button handles this click on release instead of starting the story on press.
-                        if (click && levelSelectionMap.IsLaunchPosition(Mouse.current.position.ReadValue())) break;
+                        levelSelectionMap.Open();
+                        break;
                     }
                     if (Time.time - phaseStartedAt > TitleInputDelay && (advance || (k != null && k.anyKey.wasPressedThisFrame) ||
                         (keyboardControl && Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame)))
@@ -323,13 +317,11 @@ namespace OverMyDeadBody
 
         string HelpFor(Phase current, bool atExit) => current switch
         {
-            Phase.Intro => $"{KeyboardBindings.Label("Game/DialogueAdvance", includeAlternates: true)} / click: continue    "
-                + $"{KeyboardBindings.Label("Game/DialogueCancel")} / gamepad B: skip    {KeyboardBindings.Label("Player/Restart")}: replay",
-            Phase.Title => TitleHelp,
             Phase.Play when atExit => $"{KeyboardBindings.Label("Player/Drink")} / {KeyboardBindings.Label("Game/DialogueAdvance")} / click: leave office",
             Phase.Play => $"{KeyboardBindings.Label("Player/Move", "left")} / {KeyboardBindings.Label("Player/Move", "right")}: move    "
                 + $"{KeyboardBindings.Label("Player/Jump")}: jump    {KeyboardBindings.Label("Player/Restart")}: replay",
-            _ => showGameplayPreview ? $"Stage complete. {KeyboardBindings.Label("Player/Restart")}: replay" : TitleHelp,
+            Phase.Complete when showGameplayPreview => $"Stage complete. {KeyboardBindings.Label("Player/Restart")}: replay",
+            _ => string.Empty,
         };
 
         T Track<T>(T tween) where T : Tween

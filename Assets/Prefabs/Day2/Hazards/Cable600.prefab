@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 8
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 95f3dbab3899aec4694088756048f9d3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9da5fbbbdb46ff1468e4502ffcb5d61e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -134,7 +134,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7232761029791936491}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -187,7 +187,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageOneZone
   kind: 0
   hazard: 1
+  showHazardOutline: 0
+  pulseHazardOutline: 0
   spawn: {fileID: 0}
+  roomCheckpoint: 0
   checkpointOrder: 1
   nextObjective: 
 --- !u!114 &8314954953632083905
@@ -204,7 +207,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day2ElectricHazard
   visual: {fileID: 7524037461507143980}
   hitbox: {fileID: 1232122873403024070}
-  unpoweredSprite: {fileID: 21300000, guid: 95f3dbab3899aec4694088756048f9d3, type: 3}
   frames:
   - {fileID: 21300000, guid: 9da5fbbbdb46ff1468e4502ffcb5d61e, type: 3}
   - {fileID: 21300000, guid: 555d49830862ab5459da239260949b54, type: 3}
@@ -214,8 +216,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 33a93304c8394dc4495d55d086823b20, type: 3}
   - {fileID: 21300000, guid: 5ff498ad1e23c4a4496c50ed03452d84, type: 3}
   - {fileID: 21300000, guid: 42016304a2e7c1241a29e4834a038803, type: 3}
-  offSeconds: 2.2
-  onSeconds: 1.4
-  warningSeconds: 0.45
   framesPerSecond: 14
   phaseOffset: 0

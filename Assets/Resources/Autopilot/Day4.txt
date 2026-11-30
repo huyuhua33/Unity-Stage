@@ -13,9 +13,9 @@ wait 2
 [Room L3-12/Spawn]
 # Cross the three shutters and jump the gaps while sober.
 right; until x>1.79; jump .3; go 4.25; land
-shutter 5; right; until x>5.63; stop; shutter 8.125
+shutter 5; right; until x>5.63; stop; shutter 8.75 .70
 right; jump .45; until vy>4; land
-go 9.92; wait .12; shutter 10.625
+go 9.92; shutter 10.625 .52
 right; until x>11.14; jump .46; until vy>4; land
 until x>17.90; jump .52; wait 2
 
@@ -27,15 +27,16 @@ press Shadow; wait .18; until sensed>0
 right; wait 2.4
 
 [Room L3-14/Spawn]
-# Climb the left ledges, follow the patrol bridge and take both springs to the exit ledge.
+# Climb the left ledges and leave a body on the switch before crossing the bridge.
 stop; land; jump .42; until vy>4; land
 jump .42; until vy>4; land
 stop; jump .50; until vy>4; land
 jump .50; until vy>4; until y>3.12; right; land
 until x>4.42; jump .46; until x>5.88
-left; until vx<.65; stop; land; until sensed<.5; until sensed>0
+left; until vx<.65; stop; land; until sensed<.5
+right; jump .50; until vy>4; go 10.45; until y<.44; press Shadow; wait .22; until sensed>0
 # Build speed as the shutter lifts, then jump clear of the bridge past the overhead sign.
-go 10.54; at 4.78
+go 10.54; wait 1.20; shutter 12.5 .65
 right; until x>12.86; jump .38; until x>13.40
 left; until vx<.65; stop; land
 right; until x>14.38; jump .46; until x>15.16; stop
@@ -61,10 +62,11 @@ until grade>1; go -2.65; land
 hold; press Jump; until vy>4; peak; fart; peak; fart; until y>7.32; right; wait 3
 
 [Room L3-16/Spawn]
-# Hold the bridge sensor, then cross the upper gaps from the bottle anchor.
+# Bounce off the lower sofa to reach the switch, then cross the upper gaps from the bottle anchor.
 right; until grade>0; go 2.2; land
 right; until x>5.10; stop; shutter 6.25 .52
-right; until x>12.32; stop; press Shadow; wait .22; until sensed>0
+right; until x>9.79; jump .30; until x>12.20; go 12.50; until vy>8
+go 13.08; until feet>-5.72; press Shadow; wait .22; until sensed>0
 right; until x>1.43; jump .48; until vy>4; go 3.10; land
 right; jump .44; until grade>0; land
 jump .16; until vy>4; land
@@ -73,11 +75,14 @@ jump .16; until vy>4; land
 jump .48; until vy>4; peak; fart; wait 3
 
 [Room L3-17/Spawn]
-# Cross the patrol bridge, jump the glass and ride the cart to the lower exit.
+# Wait for the left platform to rise, hop the small gap, then ride the cart.
 right; until grade>0; go 7.48; until sensed>0
 right; until x>15.20; jump .35; until vy>4; land
 go 16.86; until grade>1; land; wait .85
-left; until x<12.38; jump .48; go 9.28; land
+stop; fart; until vy>4; land
+walk 14.98; stop; fart; until world<1
+left; until x<13.08; jump .22; go 10.18; land
+leap 9.28
 left; jump .44; go 8.73; land
 stop; until cvx>0; until cx>7.42
 left; until x<7.65; stop; land; until carry<-2
@@ -91,36 +96,33 @@ right; until x>11.62; jump .46; until vy>4; land
 go 16.15; land; press Shadow; left; go -1.11; until y<-4.74
 right; until grade>0; go 4.19; until y<-7.28
 press Shadow; wait .23
-go 5.76; wait 1.55
+go 5.45; wait 1.55
 right; until x>13.0; jump .46; until vy>4; wait 3
 
 [Room L3-19/Spawn]
-# Use both boosts to reach the timed shelf and drop through the lower shaft.
+# Delay the second boost until the fixed ledge is within the world-change window.
 right; until grade>0; stop; wait .85
 right; jump .42; go 2.36; land
-hold; left; press Jump; until vy>4; until grade>1; right; peak; fart; peak; fart
-until x>5.99; jump .48; until vy>4; land
+hold; left; press Jump; until vy>4; until grade>1; right; peak; fart
+until x>1.45; fart; until x>6.61
+jump .48; until vy>4; land
 until x>12.93; stop; shutter 13.75 .48
 # Coast off the slick shelf, then brake in the air above the shaft.
 right; until x>15.66; left; until vx<.50; stop; until y<3.60
 left; until x<15.53; right; until vx>-.40; stop; until y<-4.9; wait 2
 
 [Room L3-20/Spawn]
-# Ride the cart, hold the sensor with a body and climb the stairs to the exit.
+# Ride the cart, leave a body on the switch and climb the three authored steps to the lift.
 go -0.53; until cvx>0; until cx>-2.13
 left; until x<-2.0; stop; land
 until cvx<0; until cx<-8.92
 left; jump .40; go -10.62; until grade>0; land
 go -9.42; land; until cvx>0; until cx>-10.78
 stop; jump .44; until vy>4; land
-until cx>-6.10; until x>-6.40; press Shadow; wait .22
-go -9.42; land; until cvx<0; until cvx>0; until cx>-10.78
-stop; jump .44; until vy>4; land
-until cx>-7.04; right; jump .46; until x>-6.55; stop; land
-until cvx<0; until cvx>0; until cx>-6.35
-right; until x>-5.44; stop; until carry>2
-until cx>-2.22; right; until x>-1.79; jump .44; until vy>4; go -.63; land
-jump .50; until vy>4; until y>1.26; left; go -2.59; land
-jump .50; until vy>4; until y>2.51; left; go -3.13; land
-right; until x>-2.92; jump .50; until vy>4; until y>3.74; go .12; land
-jump .50; until vy>4; wait 2
+until cx>-6.10; until x>-6.40; press Shadow; wait .22; until sensed>0
+walk -9.77; stop; jump .50; until feet>-.93; aim -8.58; land
+walk -8.84; leap -10.48
+stop; jump .50; until feet>1.61; aim -12.16; land
+select Static/Lift (1,8); until ovy<0; until oy<1.25
+aim -14.06; until x<-13.78; walk -14.06
+until y>4.2; jump .46; wait 2

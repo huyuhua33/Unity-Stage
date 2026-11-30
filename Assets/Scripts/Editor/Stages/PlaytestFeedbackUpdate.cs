@@ -5,7 +5,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using OverMyDeadBody.Abilities;
 
 namespace OverMyDeadBody.Editor
 {
@@ -66,7 +65,6 @@ namespace OverMyDeadBody.Editor
                 }
                 return;
             }
-            var roads = all.Where(t => t.GetComponent<WorldStageObject>() != null).Select(t => t.GetComponent<WorldStageObject>()).ToArray();
             var surfaces = all.SelectMany(t => t.GetComponents<Collider2D>()).Where(c => !c.isTrigger &&
                 c.GetComponentsInParent<Transform>(true).Any(t => t.name == "Terrain") && c.GetComponentInParent<Day2ElectricHazard>() == null).ToArray();
             foreach (var npc in all.Where(t => t.GetComponent<Animator>() != null && (t.name == "Drunk" || t.name == "Amitabha Sister")))
@@ -80,13 +78,6 @@ namespace OverMyDeadBody.Editor
                 for (int i = 0; i < surfaces.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = surfaces[i];
                 settings.ApplyModifiedPropertiesWithoutUndo();
                 Record(follower);
-            }
-            foreach (var obstacle in roads.SelectMany(r => r.GetComponentsInChildren<Day2ElectricHazard>(true)))
-            {
-                var settings = new SerializedObject(obstacle);
-                settings.FindProperty("powerOnWorldRestore").boolValue = true;
-                settings.ApplyModifiedPropertiesWithoutUndo();
-                Record(obstacle);
             }
         }
 

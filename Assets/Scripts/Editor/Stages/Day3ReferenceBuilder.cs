@@ -226,7 +226,8 @@ namespace OverMyDeadBody.Editor
             var body = new GameObject("Body Platform", typeof(Day3BodyPlank));
             var box = body.AddComponent<BoxCollider2D>(); box.size = new Vector2(1.3125f, 0.34375f); box.usedByEffector = true;
             body.AddComponent<PlatformEffector2D>().useOneWay = true;
-            var visual = Sprite(body.transform, "Visual", Art("body"), new Vector2(0f, -0.17f), 1.75f);
+            var fallen = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Characters/Protagonist/Fall/fall_8.png");
+            var visual = Sprite(body.transform, "Visual", fallen, new Vector2(0f, -0.10f), 1.75f);
             visual.sortingOrder = 25;
             bodyPrefab = PrefabUtility.SaveAsPrefabAsset(body, "Assets/Prefabs/Day3/Body Platform.prefab");
             UnityEngine.Object.DestroyImmediate(body);
@@ -236,7 +237,7 @@ namespace OverMyDeadBody.Editor
             visual = Sprite(bottle.transform, "Visual", AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Props/Beer.png"), Vector2.zero, 0.34f);
             visual.transform.localScale = Vector3.one * (T / visual.sprite.bounds.size.y);
             var anchor = bottle.AddComponent<Day3AnchorBottle>();
-            Set(anchor, "visual", visual); Set(anchor, "fullSprite", visual.sprite); Set(anchor, "emptySprite", Art("bottle-empty"));
+            Set(anchor, "visual", visual); Set(anchor, "fullSprite", visual.sprite);
             bottlePrefab = PrefabUtility.SaveAsPrefabAsset(bottle, "Assets/Prefabs/Day3/Anchor Bottle.prefab");
             UnityEngine.Object.DestroyImmediate(bottle);
         }
@@ -283,9 +284,13 @@ namespace OverMyDeadBody.Editor
                 }
                 else
                 {
-                    PlaceVariant(data.soberLayers.transform, sober, x, r, false, painted, rows, definition, sensors, gates);
-                    PlaceVariant(data.drunkLayers.transform, drunk, x, r, true, painted, rows, definition, sensors, gates);
-                    x++;
+                    int width = 1;
+                    if (stage == GameStage.Day4 && "#^~.".Contains(sober) && "#^~.".Contains(drunk))
+                        while (x + width < Day3Room.Columns && rows[r][x + width] == sober &&
+                            Overlay(sober, overlay, r, x + width) == drunk) width++;
+                    PlaceVariant(data.soberLayers.transform, sober, x, r, width, false, painted, rows, definition, sensors, gates);
+                    PlaceVariant(data.drunkLayers.transform, drunk, x, r, width, true, painted, rows, definition, sensors, gates);
+                    x += width;
                 }
             }
             for (int r = 0; r < 18; r++)
@@ -351,14 +356,16 @@ namespace OverMyDeadBody.Editor
             return root;
         }
         private static char Overlay(char sober, string[] overlay, int r, int x) => overlay == null || overlay[r][x] == '.' ? sober : overlay[r][x] == '_' ? '.' : overlay[r][x];
-        private static void PlaceVariant(Transform parent, char c, int x, int r, bool drunk, bool painted, string[] rows, JObject definition, List<Day3Circuit.Sensor> sensors, List<Day3Circuit.Gate> gates)
+        private static void PlaceVariant(Transform parent, char c, int x, int r, int width, bool drunk, bool painted, string[] rows, JObject definition, List<Day3Circuit.Sensor> sensors, List<Day3Circuit.Gate> gates)
         {
             if (c == '.') return;
             var observer = Child(parent, $"{(drunk ? "Drunk" : "Sober")} {c} ({x},{r})");
             var content = Child(observer.transform, "Content");
-            Place(content.transform, c, x, r, 1, painted, rows, definition, sensors, gates);
+            Place(content.transform, c, x, r, width, painted, rows, definition, sensors, gates);
             var state = observer.AddComponent<WorldStageObject>();
             Set(state, "content", content); Set(state, "minimumGrade", drunk ? 1 : 0); Set(state, "maximumGrade", drunk ? 1 : 0);
+            if ((float?)definition["soberTransitionDelays"]?[$"{x},{r}"] is float delay)
+                Set(state, "soberTransitionDelay", delay);
             content.SetActive(!drunk);
         }
         private static void Place(Transform parent, char c, int x, int r, int width, bool painted, string[] rows, JObject definition, List<Day3Circuit.Sensor> sensors, List<Day3Circuit.Gate> gates)
@@ -449,10 +456,10 @@ namespace OverMyDeadBody.Editor
                 var bottle = (GameObject)PrefabUtility.InstantiatePrefab(bottlePrefab, parent); bottle.name += $" ({x},{r})";
                 bottle.transform.localPosition = bottom; return;
             }
-            if (c == 'C' || c == 'M' || c == 'R' || c == 'B')
+            if (c is 'C' or 'M' or 'R' or 'B' or 'E')
             {
                 bool guard = (string)definition["patrol"] == "guard" || (string)definition["theme"] == "street";
-                string prefab = c == 'M' ? "Cart" : c == 'R' ? guard ? "Guard" : "Swivel Chair" : "Crumble Box";
+                string prefab = c is 'M' or 'E' ? "Cart" : c == 'R' ? guard ? "Guard" : "Swivel Chair" : "Crumble Box";
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Day3/{prefab}.prefab"), parent);
                 instance.name = prefab + $" ({x},{r})"; instance.transform.localPosition = bottom;
                 foreach (var renderer in instance.GetComponentsInChildren<SpriteRenderer>(true)) renderer.sharedMaterial = material;
@@ -460,6 +467,15 @@ namespace OverMyDeadBody.Editor
                 {
                     float speed = ((float?)definition["cartSpeed"] ?? 120f) / 64f;
                     ConfigureCart(instance.GetComponent<ShuttlePlatform2D>(), rows, x, r, speed);
+                }
+                if (c == 'E')
+                {
+                    instance.name = $"Lift ({x},{r})";
+                    instance.transform.localPosition += Vector3.right * (T * 0.5f);
+                    var lift = instance.GetComponent<ShuttlePlatform2D>();
+                    Set(lift, "vertical", true);
+                    Set(lift, "speed", 2f);
+                    Set(lift, "rightTravel", 5f);
                 }
                 if (c == 'R')
                 {

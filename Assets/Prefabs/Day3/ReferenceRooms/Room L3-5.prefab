@@ -725,6 +725,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3Danger
   hazard: 2
+  showOutline: 1
 --- !u!1 &1836913608060849465
 GameObject:
   m_ObjectHideFlags: 0
@@ -805,7 +806,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: -21
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6070650920068267076, guid: 4005ce285e2bf7b4e83498d9d79c5bb6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2173,6 +2174,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3Danger
   hazard: 2
+  showOutline: 1
 --- !u!1 &5117982541387326188
 GameObject:
   m_ObjectHideFlags: 0
@@ -3579,7 +3581,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: -21
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1617974908883927378, guid: 8b2ca32b684dae643906257f84fc97f1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3958,7 +3960,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4785792737390868017, guid: cfcbe6d7d2bd3ff45878d582356c604f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.25
+      value: 1.625
       objectReference: {fileID: 0}
     - target: {fileID: 4785792737390868017, guid: cfcbe6d7d2bd3ff45878d582356c604f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4160,7 +4162,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4785792737390868017, guid: cfcbe6d7d2bd3ff45878d582356c604f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.25
+      value: 1.625
       objectReference: {fileID: 0}
     - target: {fileID: 4785792737390868017, guid: cfcbe6d7d2bd3ff45878d582356c604f, type: 3}
       propertyPath: m_LocalPosition.z

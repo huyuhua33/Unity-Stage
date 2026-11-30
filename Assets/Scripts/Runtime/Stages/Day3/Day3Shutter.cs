@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace OverMyDeadBody
@@ -12,6 +13,10 @@ namespace OverMyDeadBody
         [SerializeField, Tooltip("Housing bottom to the first solid tile below.")] private float reach = 1f;
         [SerializeField] private BoxCollider2D slab;
         [SerializeField] private SpriteRenderer steel, warnLight;
+        [SerializeField] private SpriteRenderer frameVisual;
+        [SerializeField] private Sprite restFrame;
+        [SerializeField] private Sprite[] extensionFrames = Array.Empty<Sprite>();
+        [SerializeField] private Sprite[] closedFrames = Array.Empty<Sprite>();
         private float clock;
         private readonly Collider2D[] hits = new Collider2D[8];
         private ContactFilter2D filter;
@@ -21,7 +26,11 @@ namespace OverMyDeadBody
         private float Phase => Mathf.Repeat(clock + offset, open + Drop + shut + Lift);
 
         private void Awake() { filter.useTriggers = false; ResetShutter(); }
-        private void Start() => HazardOutline.Attach(this, slab, new Color(0.6f, 0.75f, 1f), visual: steel, pulse: true);
+        private void Start()
+        {
+            if (frameVisual == null)
+                HazardOutline.Attach(this, slab, new Color(0.6f, 0.75f, 1f), visual: steel, pulse: true);
+        }
         private void OnEnable() => Active.Add(this);
         private void OnDisable() => Active.Remove(this);
         public void ResetShutter() { clock = 0f; Apply(); }
@@ -52,6 +61,17 @@ namespace OverMyDeadBody
             slab.enabled = height > 0.001f;
             slab.size = new Vector2(slab.size.x, Mathf.Max(0.001f, height));
             slab.offset = new Vector2(0f, -height * 0.5f);
+            if (frameVisual != null)
+            {
+                Sprite frame = t < open ? restFrame : t >= open + Drop && t < open + Drop + shut
+                    ? closedFrames[Mathf.FloorToInt((t - open - Drop) * 10f) % closedFrames.Length]
+                    : extensionFrames[Mathf.RoundToInt(Mathf.Clamp01(down) * (extensionFrames.Length - 1))];
+                frameVisual.sprite = frame;
+                // The PNG imports trim transparent pixels. Restore each frame's top-center anchor.
+                Vector2 origin = new(frame.texture.width * 0.5f, frame.texture.height);
+                frameVisual.transform.localPosition = (frame.rect.position + frame.pivot - origin) / 64f;
+                return;
+            }
             steel.enabled = slab.enabled;
             steel.size = new Vector2(steel.size.x, Mathf.Max(0.001f, height));
             steel.transform.localPosition = new Vector3(0f, -height * 0.5f, 0f);

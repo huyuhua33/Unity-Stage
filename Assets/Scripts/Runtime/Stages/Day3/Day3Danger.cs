@@ -6,9 +6,11 @@ namespace OverMyDeadBody
     public sealed class Day3Danger : MonoBehaviour
     {
         [SerializeField] private CharacterHazardKind hazard = CharacterHazardKind.BrokenGlass;
+        [SerializeField] private bool showOutline = true;
 
         private void Start()
         {
+            if (!showOutline || (TryGetComponent(out Day3Faller faller) && faller.UsesSpriteFrames)) return;
             Color family = hazard == CharacterHazardKind.BrokenGlass
                 ? new Color(0.52f, 0.65f, 1f) : new Color(1f, 0.76f, 0.25f);
             HazardOutline.Attach(this, GetComponent<Collider2D>(), family, pulse: true);

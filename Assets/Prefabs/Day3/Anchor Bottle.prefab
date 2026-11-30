@@ -186,4 +186,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3AnchorBottle
   visual: {fileID: 6751014943077598662}
   fullSprite: {fileID: 21300000, guid: 5187276693e01254494caf8f794fe447, type: 3}
-  emptySprite: {fileID: 21300000, guid: 34e5bb909943f3c49aefa580c5679ea3, type: 3}

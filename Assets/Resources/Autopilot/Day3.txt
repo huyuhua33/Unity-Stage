@@ -54,13 +54,15 @@ sync 3.5083 -2.475 1; hold; press Jump   # (-2.48,6.25)
 at 12.1917
 
 [Room L3-4/Spawn]
-# Cross the upper platforms, then jump over the guard on the way to the bottom exit.
+# Leave a body over the upper gap, then jump over the guard on the way to the bottom exit.
 go 1.83; stop; wait .9
 right; until x>3.57; jump .5
 go 6.16; land
-right; until x>7.08; hold; press Jump; until vy>4; until vy<-6; until y<0.06
-fart
-go 15.58; release; land
+right; until x>7.08; jump .50; aim 10.15; until vy<0; until feet<-.85
+press Shadow; wait .22; walk 7.05; leap 10.15
+right; until x>10.58; jump .50; go 15.58; land
+# Let the guard reach the lower spill before dropping into its patrol lane.
+wait 2.6
 left; until x<13.37; jump .5; go 11.03; land
 left; until x<10.30; jump .5; go 8.07; land
 stop; wait 2.95; left; until x<7.80; hold; press Jump; until vy>4; until vy<-0.2; fart
@@ -118,6 +120,7 @@ at 0.7417; stop
 at 0.7667; left
 sync 1.075 -5.275 -1; hold; press Jump
 at 1.4625; release
+until x<-9.26; land; jump .50
 at 2.7542; stop
 at 3.1792; right; press Shadow
 at 3.1833; stop
