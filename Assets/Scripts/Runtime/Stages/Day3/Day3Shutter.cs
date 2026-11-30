@@ -21,7 +21,7 @@ namespace OverMyDeadBody
         private float Phase => Mathf.Repeat(clock + offset, open + Drop + shut + Lift);
 
         private void Awake() { filter.useTriggers = false; ResetShutter(); }
-        private void Start() => HazardOutline.Attach(this, slab, new Color(0.6f, 0.75f, 1f), visual: steel, pulse: true);
+        private void Start() => HazardOutline.Attach(this, slab, steel);
         private void OnEnable() => Active.Add(this);
         private void OnDisable() => Active.Remove(this);
         public void ResetShutter() { clock = 0f; Apply(); }

@@ -109,6 +109,12 @@ namespace OverMyDeadBody.Editor
             }
             else if (tile.TryGetComponent<Day3Patrol>(out _))
             {
+                // Factory patrols use the robot artwork, including instances based on the guard prefab.
+                var trigger = tile.GetComponent<LevelTrigger>();
+                var hazard = new SerializedObject(trigger);
+                hazard.FindProperty("showHazardOutline").boolValue = true;
+                hazard.ApplyModifiedPropertiesWithoutUndo();
+                PrefabUtility.RecordPrefabInstancePropertyModifications(trigger);
                 var visual = tile.Find("Visual").GetComponent<SpriteRenderer>();
                 if (visual.TryGetComponent<Animator>(out var guardWalk))
                 {

@@ -434,7 +434,6 @@ MonoBehaviour:
   kind: 2
   hazard: 0
   showHazardOutline: 0
-  pulseHazardOutline: 0
   spawn: {fileID: 0}
   checkpointOrder: 1
   nextObjective: 

@@ -997,8 +997,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.LevelTrigger
   kind: 0
   hazard: 0
-  showHazardOutline: 1
-  pulseHazardOutline: 0
+  showHazardOutline: 0
   spawn: {fileID: 0}
   roomCheckpoint: 0
   checkpointOrder: 1
@@ -2528,7 +2527,7 @@ PrefabInstance:
       objectReference: {fileID: 8046158549178384375}
     - target: {fileID: 8955170292886962017, guid: 3669fb38a16fc7f4c94e77086ad5f2f9, type: 3}
       propertyPath: showHazardOutline
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9068552818669384449, guid: 3669fb38a16fc7f4c94e77086ad5f2f9, type: 3}
       propertyPath: character

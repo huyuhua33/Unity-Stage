@@ -13,8 +13,10 @@ namespace OverMyDeadBody
         [SerializeField] private CharacterHazardKind hazard;
         [SerializeField, Tooltip("Highlight this obstacle with a matching danger outline.")]
         private bool showHazardOutline;
-        [SerializeField, Tooltip("Blink the danger outline on and off; the obstacle stays visible.")]
-        private bool pulseHazardOutline;
+        [SerializeField, Range(0.01f, 1f), Tooltip("Right edge of the outlined artwork in sprite UVs. Crop attached effects such as a flashlight beam.")]
+        private float outlineSpriteEnd = 1f;
+        [SerializeField, Range(0.1f, 2f), Tooltip("Speed of the lava current and frequency of bubbles.")]
+        private float outlineFlowSpeed = 1f;
         [SerializeField] private Transform spawn;
         [SerializeField, Tooltip("Use the active room's checkpoint policy instead of the level's numbered sequence.")]
         private bool roomCheckpoint;
@@ -26,19 +28,7 @@ namespace OverMyDeadBody
         private void Start()
         {
             if (kind != Kind.Hazard || !showHazardOutline) return;
-            EnableHazardOutline(pulseHazardOutline);
-        }
-
-        // Stage-specific composition can opt hazards in without changing shared prefab defaults.
-        public void EnableHazardOutline(bool blink)
-        {
-            if (kind != Kind.Hazard) return;
-            showHazardOutline = true;
-            pulseHazardOutline = blink;
-            Color family = hazard == CharacterHazardKind.Electricity
-                ? new Color(1f, 0.76f, 0.25f) : new Color(0.52f, 0.65f, 1f);
-            HazardOutline.Attach(this, GetComponent<Collider2D>(), family,
-                followHitbox: hazard == CharacterHazardKind.Electricity, pulse: pulseHazardOutline);
+            HazardOutline.Attach(this, GetComponent<Collider2D>(), spriteEnd: outlineSpriteEnd, flowSpeed: outlineFlowSpeed);
         }
 
         private void OnTriggerEnter2D(Collider2D other)

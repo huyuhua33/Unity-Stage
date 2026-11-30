@@ -12296,6 +12296,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6840828389003823204, guid: 3f2b779a2fb56214587b69573ce1debb, type: 3}
+      propertyPath: showHazardOutline
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7595020834860842833, guid: 3f2b779a2fb56214587b69573ce1debb, type: 3}
       propertyPath: m_Name
       value: Guard (14,15)
