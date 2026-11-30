@@ -14,7 +14,7 @@ namespace OverMyDeadBody.Editor
     {
         public const string ClipPath = "Assets/Audio/Day1/BGM.mp3";
         public const string PrefabPath = "Assets/Prefabs/Presentation/Background Music.prefab";
-        public static readonly string[] Scenes = { "Opening", "IntroDemo", "Day1", "Day2", "Day3", "JumpPractice", "SkillSandbox" };
+        public static readonly string[] Scenes = { "Opening", "IntroDemo", "Day1", "Day2", "Day3", "Day4", "JumpPractice", "SkillSandbox" };
 
         [MenuItem("Over My Dead Body/Audio/Apply Music To All Levels")]
         public static void FromMenu() => Debug.Log(Install());

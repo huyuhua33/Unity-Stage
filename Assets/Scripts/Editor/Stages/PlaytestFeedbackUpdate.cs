@@ -53,21 +53,6 @@ namespace OverMyDeadBody.Editor
         {
             var all = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Transform>(true)).ToArray();
             foreach (var view in all.Select(t => t.GetComponent<DialogueView>()).Where(v => v != null)) Layout(view);
-            foreach (var hud in all.Select(t => t.GetComponent<CharacterStateHud>()).Where(h => h != null))
-            {
-                var settings = new SerializedObject(hud);
-                settings.FindProperty("showDetails").boolValue = false;
-                var label = (UnityEngine.UI.Text)settings.FindProperty("label").objectReferenceValue;
-                label.transform.parent.gameObject.SetActive(false);
-                settings.ApplyModifiedPropertiesWithoutUndo();
-                Record(hud);
-                Record(label.transform.parent.gameObject);
-            }
-            foreach (var item in all.Where(t => t.name == "Objective Card" || t.name == "Controls"))
-            {
-                item.gameObject.SetActive(false);
-                Record(item.gameObject);
-            }
             if (scene.name == "Day1")
             {
                 foreach (var obstacle in all.Select(t => t.GetComponent<StageBreakaway>()).Where(o => o != null &&

@@ -61,7 +61,12 @@ public static class VerifySceneLinks
             progress = UnityEngine.Object.FindAnyObjectByType<LevelProgressController>();
             progress.Complete();
             progress.Complete();
-            Check(progress.IsCompleted && SceneManager.GetActiveScene().name == "Day3", "Day3 completion stays terminal.");
+            await Until(() => SceneManager.GetActiveScene().name == "Day4");
+            CheckGameplay("Day4");
+            progress = UnityEngine.Object.FindAnyObjectByType<LevelProgressController>();
+            progress.Complete();
+            progress.Complete();
+            Check(progress.IsCompleted && SceneManager.GetActiveScene().name == "Day4", "Day4 completion stays terminal.");
             StagePlayMode.Play(GameStage.Day2);
             await Until(() => SceneManager.GetActiveScene().name == "Day2");
             CheckGameplay("Stage Launcher -> Day2");
@@ -88,6 +93,6 @@ public static class VerifySceneLinks
     {
         LevelTrigger exit = UnityEngine.Object.FindObjectsByType<LevelTrigger>()
             .First(zone => new SerializedObject(zone).FindProperty("kind").enumValueIndex == (int)LevelTrigger.Kind.Exit);
-        exit.SendMessage("OnTriggerEnter2D", progress.GetComponent<CapsuleCollider2D>());
+        exit.SendMessage("OnTriggerEnter2D", progress.GetComponent<BoxCollider2D>());
     }
 }

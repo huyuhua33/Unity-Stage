@@ -34,6 +34,8 @@ namespace OverMyDeadBody.Abilities
             character.SkillEnded += OnSkillEnded;
             character.RuntimeReset += ClearActions;
             character.Motor.Jumped.Subscribe(_ => Emit(AbilityFxCues.Jump)).AddTo(subscriptions);
+            character.Motor.AirJumped.Where(_ => PlatformerMotor.UnlimitedJumps && !character.Motor.AirJumpEnabled)
+                .Subscribe(_ => Emit(AbilityFxCues.AirJump)).AddTo(subscriptions);
             character.Motor.Grounded.Skip(1).Where(grounded => grounded).Subscribe(_ => Emit(AbilityFxCues.Land)).AddTo(subscriptions);
         }
 

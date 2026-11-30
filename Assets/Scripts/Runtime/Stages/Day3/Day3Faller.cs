@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace OverMyDeadBody
@@ -5,8 +6,16 @@ namespace OverMyDeadBody
     [RequireComponent(typeof(BoxCollider2D), typeof(SpriteRenderer))]
     public sealed class Day3Faller : MonoBehaviour
     {
+        private const float WarningSeconds = 0.8f;
+        private const float FallingFrameSeconds = 0.04f;
+
+        [SerializeField] private Sprite[] fallingFrames = Array.Empty<Sprite>();
+        [SerializeField] private GameObject hangingCables;
+
         private Vector3 home;
         private SpriteRenderer visual;
+        private Sprite intactSprite;
+        private Vector2 intactSize;
         private PlatformerMotor player;
         private float warning, speed;
         private bool triggered;
@@ -14,6 +23,8 @@ namespace OverMyDeadBody
         {
             home = transform.position;
             visual = GetComponent<SpriteRenderer>();
+            intactSprite = visual.sprite;
+            intactSize = visual.size;
             player = FindAnyObjectByType<PlatformerMotor>();
         }
         private void FixedUpdate()
@@ -23,18 +34,41 @@ namespace OverMyDeadBody
                 triggered = true;
             if (!triggered) return;
             warning += Time.fixedDeltaTime;
-            if (warning < 0.8f) { visual.enabled = Mathf.Repeat(warning * 8f, 1f) < 0.5f; return; }
+            if (warning < WarningSeconds) { visual.enabled = Mathf.Repeat(warning * 8f, 1f) < 0.5f; return; }
             visual.enabled = true;
+            DrawFallingLamp();
             speed += 46.875f * Time.fixedDeltaTime;
             transform.position += Vector3.down * speed * Time.fixedDeltaTime;
             if (transform.position.y < home.y - 10f) gameObject.SetActive(false);
         }
+
+        private void DrawFallingLamp()
+        {
+            if (fallingFrames.Length == 0)
+                return;
+
+            if (hangingCables != null && !hangingCables.activeSelf)
+                hangingCables.SetActive(true);
+            int frame = Mathf.Min((int)((warning - WarningSeconds) / FallingFrameSeconds), fallingFrames.Length - 1);
+            Sprite sprite = fallingFrames[frame];
+            if (visual.sprite == sprite)
+                return;
+
+            // The cropped animation follows the moving hitbox while the cables stay in place.
+            visual.sprite = sprite;
+            visual.size = sprite.rect.size * (intactSize.x / intactSprite.rect.width);
+        }
+
         public void ResetFaller()
         {
             triggered = false;
             warning = speed = 0f;
             transform.position = home;
+            visual.sprite = intactSprite;
+            visual.size = intactSize;
             visual.enabled = true;
+            if (hangingCables != null)
+                hangingCables.SetActive(false);
             gameObject.SetActive(true);
         }
     }

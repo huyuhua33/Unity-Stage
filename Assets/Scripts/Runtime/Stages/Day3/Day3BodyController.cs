@@ -9,24 +9,44 @@ namespace OverMyDeadBody
     {
         [SerializeField] private GameObject bodyPrefab;
         private readonly List<(Day3AnchorBottle bottle, GameObject plank)> bodies = new();
+        private readonly List<Day3AnchorBottle> anchors = new();
         private CharacterAbilityController actor;
-        private Day3AnchorBottle anchor;
-        public bool HasAnchor => anchor != null && !anchor.HoldsBody;
+        private Day3AnchorBottle LatestAnchor => anchors.Count == 0 ? null : anchors[^1];
+        public bool HasAnchor => LatestAnchor != null && !LatestAnchor.HoldsBody;
         public int BodyCount => bodies.Count;
 
         private void Awake() => actor = GetComponent<CharacterAbilityController>();
-        private void OnEnable() => actor.RuntimeReset += ResetBodies;
+        private void OnEnable()
+        {
+            actor.RuntimeReset += ResetBodies;
+            actor.GradeChanged += TrimAnchors;
+        }
         private void OnDisable()
         {
             actor.RuntimeReset -= ResetBodies;
+            actor.GradeChanged -= TrimAnchors;
             ResetBodies();
         }
-        public void SetAnchor(Day3AnchorBottle bottle) => anchor = bottle;
+
+        public void SetAnchor(Day3AnchorBottle bottle)
+        {
+            anchors.Remove(bottle);
+            anchors.Add(bottle);
+        }
+
+        private void TrimAnchors(int bottles)
+        {
+            if (anchors.Count > bottles)
+                anchors.RemoveRange(bottles, anchors.Count - bottles);
+        }
+
         public bool UseBody()
         {
             if (actor.Grade == 0) return RecallLast();
             if (!HasAnchor || bodyPrefab == null) return false;
-            Day3AnchorBottle bottle = anchor;
+            Day3AnchorBottle bottle = LatestAnchor;
+            if (!actor.TrySetGrade(actor.Grade - 1)) return false;
+            anchors.Remove(bottle);
             Vector2 from = actor.Body.position;
             float feet = actor.Shape.bounds.min.y;
             GameObject plank = Instantiate(bodyPrefab, new Vector3(from.x, feet + 0.17f, 0f), Quaternion.identity);
@@ -35,9 +55,7 @@ namespace OverMyDeadBody
             scale.x = Mathf.Abs(scale.x) * actor.Facing;
             plank.transform.localScale = scale;
             bodies.Add((bottle, plank));
-            bottle.HoldBody(this);
-            anchor = null;
-            actor.TrySetGrade(0);
+            bottle.HoldBody();
             Warp(bottle.WakePosition, from);
             actor.RequestFx(AbilityFxCues.BodyLeave, actor.Body.position, Vector2.zero);
             return true;
@@ -45,26 +63,19 @@ namespace OverMyDeadBody
         public bool RecallLast()
         {
             if (bodies.Count == 0) return false;
-            Day3AnchorBottle bottle = bodies[bodies.Count - 1].bottle;
+            int last = bodies.Count - 1;
+            var (bottle, plank) = bodies[last];
+            if (plank != null)
+            {
+                plank.SetActive(false);
+                Destroy(plank);
+            }
+            bodies.RemoveAt(last);
+            bottle.ReleaseBody();
             Vector2 from = actor.Body.position;
-            Recall(bottle);
             Warp(bottle.WakePosition, from);
             actor.RequestFx(AbilityFxCues.BodyRecall, actor.Body.position, Vector2.zero);
             return true;
-        }
-        public void Recall(Day3AnchorBottle bottle)
-        {
-            for (int i = bodies.Count - 1; i >= 0; i--)
-            {
-                if (bodies[i].bottle != bottle) continue;
-                if (bodies[i].plank != null)
-                {
-                    bodies[i].plank.SetActive(false);
-                    Destroy(bodies[i].plank);
-                }
-                bodies.RemoveAt(i);
-            }
-            bottle.ReleaseBody();
         }
         public void ResetBodies()
         {
@@ -74,7 +85,7 @@ namespace OverMyDeadBody
                 if (entry.bottle != null) entry.bottle.ReleaseBody();
             }
             bodies.Clear();
-            anchor = null;
+            anchors.Clear();
         }
         private void Warp(Vector2 destination, Vector2 origin)
         {

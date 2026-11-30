@@ -1,0 +1,6 @@
+asset,x_top_left_px,y_top_left_px,width_px,height_px,center_x_px,center_y_from_bottom_px,sorting_order
+01_Office,12,605,406,399,215,275.5,50
+02_Street,258,460,467,293,491.5,473.5,40
+03_Warehouse,589,353,415,269,796.5,592.5,20
+04_Factory_Bridge,958,256,384,347,1150,650.5,30
+05_Metro,1356,432,564,241,1638,527.5,10

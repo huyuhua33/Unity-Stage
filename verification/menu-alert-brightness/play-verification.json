@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "startFrame": 17503,
+  "endFrame": 18529,
+  "reports": [
+    {
+      "scene": "Day1",
+      "changedPixels": 9777,
+      "low": 0.42189365798477185,
+      "high": 0.74601735052450857,
+      "persisted": true,
+      "blinkVerified": true,
+      "passed": true
+    },
+    {
+      "scene": "Day2",
+      "changedPixels": 11546,
+      "low": 0.43674242779944034,
+      "high": 0.76200052455140443,
+      "persisted": true,
+      "blinkVerified": false,
+      "passed": true
+    },
+    {
+      "scene": "Day3",
+      "changedPixels": 12429,
+      "low": 0.42371563841047211,
+      "high": 0.74807257202087607,
+      "persisted": true,
+      "blinkVerified": true,
+      "passed": true
+    }
+  ],
+  "errors": []
+}

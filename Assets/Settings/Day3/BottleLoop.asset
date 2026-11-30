@@ -15,3 +15,4 @@ MonoBehaviour:
   id: day3-bottle-loop
   exclusiveChannel: grade
   worldDelay: 0.8
+  bottleCapacity: 2

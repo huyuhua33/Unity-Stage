@@ -13,10 +13,22 @@ namespace OverMyDeadBody
         private float maxHeight = 5.17f;
         [SerializeField, Min(0f), Tooltip("Share of the landing speed kept, so a long drop bounces higher.")]
         private float keep = 1.2f;
+        [SerializeField] private StageSpriteLoop animationFrames;
 
         public float BounceSpeed(float landingSpeed, float gravity) =>
             Mathf.Clamp(landingSpeed * keep, Mathf.Sqrt(2f * gravity * minHeight), Mathf.Sqrt(2f * gravity * maxHeight));
-        public void OnBounced() => Day3Sfx.Play("bounce");
+        public void OnBounced()
+        {
+            if (animationFrames != null)
+                animationFrames.PlayOnce();
+            Day3Sfx.Play("bounce");
+        }
+
+        public void ResetVisual()
+        {
+            if (animationFrames != null)
+                animationFrames.SetLoopPlaying(false);
+        }
 
         // The PlatformerMotor bounces itself on landing (IBounceSurface); other bodies use the collision.
         private void OnCollisionEnter2D(Collision2D collision)
@@ -31,7 +43,7 @@ namespace OverMyDeadBody
             Vector2 velocity = rider.linearVelocity;
             velocity.y = Mathf.Clamp(Mathf.Abs(collision.relativeVelocity.y) * keep, slowest, fastest);
             rider.linearVelocity = velocity;
-            Day3Sfx.Play("bounce");
+            OnBounced();
         }
 
         private static bool FromAbove(Collision2D collision)

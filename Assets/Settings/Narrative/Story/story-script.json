@@ -114,6 +114,11 @@
           "lineId": "story.241",
           "speaker": "吉米",
           "text": "還是快點回家吧。"
+        },
+        {
+          "kind": "Cue",
+          "cue": "camera.return",
+          "waitForCompletion": true
         }
       ]
     },
@@ -236,6 +241,82 @@
       ]
     },
     {
+      "id": "day3.first-bottle",
+      "stage": "Day3",
+      "steps": [
+        {
+          "kind": "Cue",
+          "cue": "actor.walk-to-mark",
+          "waitForCompletion": true
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day3.outside.breath",
+          "speaker": "吉姆",
+          "text": "呼⋯⋯呼⋯⋯呼⋯⋯",
+          "revealBeats": [1, 2, 1, 2, 1, 2],
+          "seconds": 0.28
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day3.outside.dizzy",
+          "speaker": "吉姆",
+          "text": "腿好痠，頭好暈"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day3.outside.found-bottle",
+          "speaker": "吉姆",
+          "text": "幸好撿到了一瓶酒"
+        },
+        {
+          "kind": "Cue",
+          "cue": "actor.drink",
+          "waitForCompletion": true
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day3.outside.gulp",
+          "speaker": "吉姆",
+          "text": "咕嚕⋯⋯"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day3.outside.silence",
+          "speaker": "吉姆",
+          "text": "⋯⋯",
+          "revealBeats": [1, 1],
+          "seconds": 0.3
+        },
+        {
+          "kind": "Cue",
+          "cue": "day3.blackout",
+          "waitForCompletion": true
+        },
+        {
+          "kind": "Delay",
+          "seconds": 0.55
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day3.outside.wake",
+          "speaker": "吉姆",
+          "text": "我剛剛是暈過去了嗎"
+        },
+        {
+          "kind": "Card",
+          "lineId": "day3.outside.shadow-skill",
+          "speaker": "殘像",
+          "text": "有酒時按 {key:Shadow} 留下殘像\n踩著殘像繼續前進"
+        },
+        {
+          "kind": "Cue",
+          "cue": "camera.return",
+          "waitForCompletion": true
+        }
+      ]
+    },
+    {
       "id": "day2.sister-contact",
       "stage": "Caption",
       "steps": [
@@ -272,7 +353,7 @@
         {
           "kind": "Dialogue",
           "lineId": "tutorial.jump",
-          "text": "Space　跳躍"
+          "text": "{key:Jump}　跳躍"
         }
       ]
     },
@@ -283,7 +364,7 @@
         {
           "kind": "Dialogue",
           "lineId": "tutorial.skill",
-          "text": "K　放屁（消耗一瓶酒）"
+          "text": "{key:Sober}　放屁（消耗一瓶酒）"
         }
       ]
     },

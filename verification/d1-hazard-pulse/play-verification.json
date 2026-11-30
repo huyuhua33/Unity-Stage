@@ -1,11 +1,12 @@
 {
   "passed": true,
-  "startFrame": 547,
-  "endFrame": 1861,
+  "startFrame": 25364,
+  "endFrame": 25971,
   "report": [
     {
       "scene": "Day1",
       "outlines": 11,
+      "synchronizedGlass": 7,
       "outlineOffObserved": true,
       "outlineOnObserved": true,
       "transitions": 3,
@@ -15,10 +16,11 @@
     {
       "scene": "Day2",
       "outlines": 13,
+      "synchronizedGlass": 0,
       "outlineOffObserved": false,
       "outlineOnObserved": true,
       "transitions": 0,
-      "colliderCount": 84,
+      "colliderCount": 100,
       "passed": true
     }
   ],

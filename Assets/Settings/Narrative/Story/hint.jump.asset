@@ -16,7 +16,7 @@ MonoBehaviour:
   - kind: 0
     lineId: tutorial.jump
     speaker: 
-    text: "Space\u3000\u8DF3\u8E8D"
+    text: "{key:Jump}\u3000\u8DF3\u8E8D"
     seconds: 1
     cue: 
     waitForCompletion: 0

@@ -6,26 +6,28 @@
 
 所有場景已統一使用 Day3 衍生的 `RoomCameraController`：相鄰房間平移、重生直接切換，開場與單房間場景使用固定構圖。設定方式見 [共用相機系統](Docs/CameraSystem.md)。
 
-清醒／酒醉與技能也共用同一套角色系統：E 增加醉度、K 降低醉度，這些是可控元素；所有地圖的 J 都是一階放屁、二階衝→丟、三階升天→衝→丟。放屁提供向上推力且不消耗醉度，K 不施展技能；第三關留身體／收回改用 B，不佔用 J 的技能階序。角色醉度立即改變，世界地形三秒後切換。第一關密道由角色碰觸時揭開、離開後隱藏，與醉度無關；第二關切換路面與橋樑，第三關使用 Sober／Drunk 地形。各關 HUD 顯示角色與世界狀態，詳見 [共用世界狀態](Docs/WorldStates.md)。
+正常玩法是單跳，空中按 K 消耗一份酒量放屁，可接上第二段上升。空中補酒後可以立即再按 K。普通空中跳由暫停選單的 **Unlimited Jumps** 開啟，預設關閉。各關的技能、醉度與世界變化規則見 [角色數值與設定](Docs/LevelCharacters.md)。
 
-共用主角已加入觸電與踩碎玻璃死亡動畫，使用匯入的原始八格素材。受傷時中斷技能並播放對應動畫，再回到最近檢查點；按 R 可立即重開。接線與動畫設定見 [主角受傷狀態](Docs/CharacterHazards.md)。
+共用主角已加入觸電與踩碎玻璃死亡動畫，使用匯入的原始八格素材。受傷時中斷技能並播放對應動畫，再回到最近檢查點。按 R 可立即回到檢查點。接線與動畫設定見 [主角受傷狀態](Docs/CharacterHazards.md)。
 
-用 Unity 6000.5.5f1 開啟 `Unity Stage`。一般按 Play 會從開場自動播放，標題出現後按任意鍵或點擊開始第一關（`Day1`）。第一關的電梯出口載入第二關（`Day2`），第二關的街道出口載入第三關（`Day3`）。四個場景各自保留，Build Profiles 順序為 `Opening` → `Day1` → `Day2` → `Day3`。
+用 Unity 6000.5.5f1 開啟 `Unity Stage`。一般按 Play 會播放目前開啟的場景。用 **Over My Dead Body > Stages > Play Full Game** 可從開場開始，標題出現後按任意鍵或點擊進入第一關（`Day1`）。各關出口會在地圖播放主角沿道路移動的動畫，再載入下一關。第三關倉庫在 3-10 結束，第四關工廠從 3-11 到 3-20。Build Profiles 順序為 `Opening` → `Day1` → `Day2` → `Day3` → `Day4`。
 
-要直接測試某一關，開啟 **Over My Dead Body > Stages > Stage Launcher**，按對應的 **Play** 即可；播放中也能切關。Game 視窗取得焦點後，Editor／Development Build 可按 **F1 開場、F2 D1、F3 D2、F4 D3**。Launcher 的 **Normal Play starts from Intro** 預設開啟；關閉後，Unity 的一般 Play 會播放目前編輯的場景。**Open** 可開啟場景進行編輯。若重建關卡，執行 **Stages > Repair Scene Links** 可重新接好出口並整理 Build Profiles。
+要直接測試某一關，開啟 **Over My Dead Body > Stages > Stage Launcher**，按對應的 **Play** 即可，播放中也能切關。Game 視窗取得焦點後，Editor／Development Build 可按 **F1 開場、F2 D1、F3 D2、F4 D3、F5 D4**。也可以勾選 Launcher 的 **Normal Play starts from Intro**，讓一般 Play 從開場開始。**Open** 可開啟場景進行編輯。若重建關卡，執行 **Stages > Repair Scene Links** 可重新接好出口並整理 Build Profiles。
 
 | 操作 | 行為 |
 | --- | --- |
 | A／D 或 ←／→ | 左右移動 |
-| 空白鍵、W 或 ↑ | 起跳。放開後在空中再按一次可二段跳，落地重置 |
-| R | 從關卡起點重玩 |
-| F1／F2／F3／F4 | Editor／Development Build：跳到開場／D1／D2／D3 |
+| 空白鍵、W 或 ↑ | 地面單跳 |
+| K | 消耗一份酒量並放屁向上推進 |
+| R | 回到最新登記的檢查點 |
+| X | 立即重開目前關卡，重置本輪進度 |
+| F1～F5 | Editor／Development Build 可跳到開場及 Day1～Day4 |
 
 ## 第一關 · 夜間辦公室
 
 第一關地圖資產與維護方式見 [Stage One map guide](Docs/StageOne.md)。更新版前景圖缺少的七處地板已獨立整理到 `Assets/Art/StageOne/Terrain/OfficeSurfaces.png`，場景中的圖面與原有碰撞保持對齊。
 
-在 Game 視窗按 **G** 切換無敵飛行。用 WASD 或方向鍵穿越地形，按住 Shift 加速。飛行時會跳過傷害、檢查點與出口觸發。在空曠處再按 G 恢復正常移動，或按 R 回到起點並退出飛行。
+在 Game 視窗按 **G** 切換無敵飛行。用 WASD 或方向鍵穿越地形，按住 Shift 加速。飛過檢查點會登記重生位置，傷害與出口在飛行中停用。在空曠處再按 G 恢復正常移動，或按 R 回到已登記的檢查點並退出飛行。
 
 跳過碎玻璃，踩紙箱到通風口，再經服務走廊或密道前往樓梯。輸送帶向左推，燈管閃爍後墜落，轉椅會來回滑動。搭乘移動平台跨過斷裂樓梯，走進電梯即可完成。碰到危險物件會回到最近的檢查點。
 
@@ -45,27 +47,27 @@
 
 ## 第二關 · 夜歸街道（Day2）
 
-開啟 `Assets/Scenes/Day2.unity` 即可遊玩。八個街道區段使用 `Assets/Import/第二關` 的背景、地形、橋、推車與通電障礙動畫，全部整理為 Prefab 並沿用共用相機。碰到啤酒或按 E 提高醉度，K 清醒，世界三秒後切換；搭推車、跳過電線並抵達右側巷口。完整操作、規則與編輯方式見 [Day2 關卡指南](Docs/Day2.md)。
+開啟 `Assets/Scenes/Day2.unity` 即可遊玩。八個街道區段使用 `Assets/Import/第二關` 的背景、地形、橋、推車與通電障礙動畫，全部整理為 Prefab 並沿用共用相機。碰到啤酒或按 E 提高醉度，K 消耗一階醉度放屁，世界在最後一次醉度改變後 0.8 秒切換。搭推車、跳過電線並抵達右側巷口。完整操作、規則與編輯方式見 [Day2 關卡指南](Docs/Day2.md)。
 
-## 第三關 · 醉影（Day3）
+## 第三、四關 · 倉庫與工廠
 
-開啟 `Assets/Scenes/Day3.unity`。二十間房重用現有美術，一階 J 使用共用放屁技能。碰酒瓶後按 B 留下可站立、壓感應區與擋光束的身體，並返回最後一瓶酒；清醒時 B 收回身體，K 僅降低醉度。角色狀態立即改變，世界三秒後切換。操作、影片配置差異、Prefab 編輯與驗證見 [Day3 關卡指南](Docs/Day3.md)。
+在標題的 **Level Map** 選 Warehouse 或 Factory，或在 Unity 開啟 `Day3.unity` 或 `Day4.unity`。碰酒瓶後按 J 留下可站立、壓感應區與擋光束的身體，並返回最後一瓶酒。清醒時 J 收回身體，K 消耗一瓶酒放屁。酒量變化各自排入 0.8 秒的世界切換佇列。操作、影片配置差異、Prefab 編輯與驗證見 [Day3 關卡指南](Docs/Day3.md)。
 
 ## 跳躍練習
 
 在 Stage Launcher 關閉 **Normal Play starts from Intro**，開啟 `JumpPractice.unity` 後按 Play 可單獨練習跑跳。
 
-第一個缺口可單跳跨越，第二個高台可從下方穿過，接近第一跳最高點時再跳一次即可登上。穿過右側出口會顯示完成提示，掉入缺口會回到起點。
+第一個缺口可單跳跨越。第二個高台可從下方穿過，先按 E 喝酒，接近起跳最高點時按 K 再向上推進。穿過右側出口會顯示完成提示，掉入缺口會回到起點。
 
 ## 在 Unity 裡修改
 
 | 要修改的內容 | 在哪裡改 |
 | --- | --- |
 | 開場、標題到關卡的路徑 | `Opening` 中的 `IntroStage` 透過 **On Gameplay** 呼叫 `SceneFlowManager.LoadGameplay`。Manager 的 **Gameplay Scene** 填 Build Profiles 中已啟用的場景路徑 |
-| 關卡間的路徑 | `Day1`／`Day2` 的 Runner 上，`LevelProgressController > On Completed` 呼叫場景內 `Scene Flow Manager > LoadGameplay`，目的地分別為 `Day2.unity`／`Day3.unity`。`Day3` 保留完成畫面 |
-| 直接跳關與預設起始場景 | **Over My Dead Body > Stages > Stage Launcher**，或播放時按 F1–F4。場景路徑集中於 `GameStages.cs` |
+| 關卡間的路徑 | Day1～Day3 的 `LevelProgressController > On Completed` 呼叫場景內的 `SceneFlowManager.LoadGameplay`，播放地圖動畫後載入下一關。Day4 保留最終完成畫面 |
+| 直接跳關與預設起始場景 | **Over My Dead Body > Stages > Stage Launcher**，或播放時按 F1～F5。場景路徑集中於 `GameStages.cs` |
 | 按鍵與輸入事件 | `Assets/Settings/InputSystem_Actions.inputactions` 的 `Player` action map。Runner 上的 `PlayerInput` 把 Move、Jump、Restart 交給 `PlatformerInput` |
-| 移速、跳高、輸入緩衝 | `Prefabs/Runner.prefab` 的 `PlatformerMotor`，以及同物件的 `Rigidbody2D > Gravity Scale`。Motor 只在物理更新時推進移動，並依腳下接觸重置空中跳 |
+| 移速、跳高、輸入緩衝 | `Prefabs/Runner.prefab` 的 `PlatformerMotor`，以及同物件的 `Rigidbody2D > Gravity Scale`。放屁速度在 `CharacterAbilityController` |
 | 角色姿勢與跑步影格 | `Animation/Runner.controller` 和同資料夾的三個 clips。Visual 上的 `RunnerAnimator` 將速度與接地狀態送給 Animator。Idle 和 Air 各取一張既有跑步圖當姿勢 |
 | 平台位置與碰撞 | `JumpPractice > Platforms`。各平台以 `BoxCollider2D` 定義碰撞，調整大小時也要同步縮放其 Body、Top Edge 和 Bottom Edge；高台另有 `PlatformEffector2D` |
 | 出生點、重生與出口 | 移動 `Spawn Point` 或調整 `Practice Room Manager > Fall Limit`。Manager 監聽 Restart，`Exit Goal` 則透過 **On Reached** 顯示完成提示 |

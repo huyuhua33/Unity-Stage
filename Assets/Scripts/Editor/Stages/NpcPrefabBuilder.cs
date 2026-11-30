@@ -16,6 +16,7 @@ namespace OverMyDeadBody.Editor
         public const string BeerSpritePath = "Assets/Art/Props/Beer.png";
         public const string DrunkPrefabPath = "Assets/Prefabs/NPCs/Drunk.prefab";
         public const string SisterPrefabPath = "Assets/Prefabs/NPCs/Amitabha Sister.prefab";
+        public const string VomitOfficeWorkerPrefabPath = "Assets/Prefabs/NPCs/Vomit Office Worker.prefab";
         private const string ArtRoot = "Assets/Art/Characters/NPCs/";
         private const string AnimationRoot = "Assets/Animation/NPCs/";
 
@@ -436,6 +437,18 @@ namespace OverMyDeadBody.Editor
                 PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
+        public static void PopulateFactoryEntrance(Transform room)
+        {
+            const string name = "Vomit Office Worker";
+            if (room.Find(name) != null)
+                return;
+
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(VomitOfficeWorkerPrefabPath);
+            var npc = (GameObject)PrefabUtility.InstantiatePrefab(prefab, room);
+            npc.transform.localPosition = new Vector3(15.3125f, 1.25f, 0f);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(npc.transform);
         }
 
         public static void PopulateRoom(GameObject room, int index)

@@ -70,6 +70,7 @@ namespace OverMyDeadBody.Editor
             cameraObject.AddComponent<RoomCameraController>().ConfigureFixedFrame(Vector2.zero,new Vector2(5.65f*2f*16f/9f,5.65f*2f));
             instance.GetComponentInChildren<Canvas>().worldCamera=camera;
             LevelMusicInstaller.EnsureScene(scene);
+            SimpleGameMenuInstaller.EnsureScene(scene, "IntroDemo");
             EditorSceneManager.SaveScene(scene,Root+"/Scenes/IntroDemo.unity");
             UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
             Selection.activeGameObject=instance;AssetDatabase.SaveAssets();

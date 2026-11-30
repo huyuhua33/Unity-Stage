@@ -1,0 +1,3 @@
+interface:
+  display_name: "OMDB 角色與關卡設定"
+  short_description: "查詢並核對各關主角、技能、出生點與 NPC，將變動同步到專案記憶"

@@ -22,7 +22,6 @@ namespace OverMyDeadBody
         private SpriteRenderer spriteRenderer;
         private int previousGrade;
         private float actionUntil;
-        private bool straining;
 
         private void Awake()
         {
@@ -74,19 +73,6 @@ namespace OverMyDeadBody
             return drink != null ? drink.length : 0f;
         }
 
-        // Reuse the preparation frames without emitting a skill, propulsion or audio event.
-        public void SetStrainPresentation(bool value)
-        {
-            straining = value;
-            if (value) actionUntil = 0f;
-        }
-
-        private void LateUpdate()
-        {
-            if (straining && fart != null)
-                fart.SampleAnimation(gameObject, Mathf.PingPong(Time.time * 0.32f, fart.length * 0.28f));
-        }
-
         private void OnFxRequested(AbilityFxEvent cue)
         {
             if (cue.Cue == AbilityFxCues.Fart) PlayAction(fart, 2);
@@ -111,7 +97,6 @@ namespace OverMyDeadBody
         private void ResetPresentation()
         {
             actionUntil = 0f;
-            straining = false;
             if (character != null) previousGrade = character.Grade;
             if (animator != null) animator.SetInteger(ActionId, 0);
         }

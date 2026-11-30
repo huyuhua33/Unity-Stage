@@ -20,6 +20,7 @@ namespace OverMyDeadBody
 
         private void Update()
         {
+            if (SimpleGameMenu.BlocksGameplayInput) return;
             var keyboard = Keyboard.current;
             if (keyboard == null || !GameStages.IsGameScene(SceneManager.GetActiveScene().path)) return;
 
@@ -27,6 +28,7 @@ namespace OverMyDeadBody
             else if (keyboard.f2Key.wasPressedThisFrame) SceneFlowManager.TryLoadScene(GameStages.Path(GameStage.Day1));
             else if (keyboard.f3Key.wasPressedThisFrame) SceneFlowManager.TryLoadScene(GameStages.Path(GameStage.Day2));
             else if (keyboard.f4Key.wasPressedThisFrame) SceneFlowManager.TryLoadScene(GameStages.Path(GameStage.Day3));
+            else if (keyboard.f5Key.wasPressedThisFrame) SceneFlowManager.TryLoadScene(GameStages.Path(GameStage.Day4));
         }
 #endif
     }

@@ -9,6 +9,7 @@ using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace OverMyDeadBody.Editor
@@ -18,6 +19,7 @@ namespace OverMyDeadBody.Editor
         public const float GlassInset = 12f / 64f, GlassHeight = 24f / 64f;
         public const string DataPath = "Assets/Settings/Day3/Day3Reference.json";
         public const string ScenePath = "Assets/Scenes/Day3.unity";
+        private const string FirstFactoryRoom = "L3-11";
         private const string Root = "Assets/Prefabs/Day3/ReferenceRooms";
         private const string Settings = "Assets/Settings/Day3/";
         private const float T = Day3Room.TileSize;
@@ -28,8 +30,73 @@ namespace OverMyDeadBody.Editor
         [MenuItem("Over My Dead Body/Day 3/Build Video Reference Route")]
         public static string Build()
         {
-            if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play mode before building Day3.");
-            if (EditorSceneManager.GetActiveScene().isDirty) throw new InvalidOperationException("Save the current scene before building Day3.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Save open scenes before rebuilding both days.");
+            InitializeBuild();
+            var definitions = ReadRoute();
+            BuildAbilityPrefabs();
+            CharacterLoadout loadout = BuildLoadout();
+            string warehouse = BuildScene(GameStage.Day3, definitions.Take(11), loadout);
+            string factory = BuildScene(GameStage.Day4, definitions.Skip(11), loadout);
+            GameFlowInstaller.Install();
+            AssetDatabase.SaveAssets();
+            string report = warehouse + Environment.NewLine + factory;
+            Directory.CreateDirectory("verification/day3-reference");
+            File.WriteAllText("verification/day3-reference/build-report.txt", report);
+            Debug.Log(report);
+            return report;
+        }
+
+        [MenuItem("Over My Dead Body/Day 4/Rebuild Factory")]
+        public static string BuildFactory()
+        {
+            InitializeBuild();
+            string path = GameStages.Path(GameStage.Day4);
+            Scene previousFactory = SceneManager.GetSceneByPath(path);
+            bool reopenFactory = previousFactory.isLoaded;
+            if (reopenFactory && previousFactory.isDirty)
+                throw new InvalidOperationException("Save the open Day4 scene before rebuilding it.");
+            var definitions = ReadRoute();
+            var loadout = AssetDatabase.LoadAssetAtPath<CharacterLoadout>(Settings + "Day3Loadout.asset");
+            bottlePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Day3/Anchor Bottle.prefab");
+            bodyPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Day3/Body Platform.prefab");
+            if (loadout == null || bottlePrefab == null || bodyPrefab == null)
+                throw new InvalidDataException("The factory requires the shared Day3 loadout, bottle and body prefabs.");
+
+            Scene previousActive = SceneManager.GetActiveScene();
+            bool factoryWasActive = previousActive == previousFactory;
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            SceneManager.SetActiveScene(scene);
+            try
+            {
+                if (reopenFactory)
+                    EditorSceneManager.CloseScene(previousFactory, true);
+                string report = BuildScene(GameStage.Day4, definitions.Skip(11), loadout, scene);
+                AssetDatabase.SaveAssets();
+                return report;
+            }
+            finally
+            {
+                if (reopenFactory && scene.path != path)
+                {
+                    Scene restoredFactory = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+                    if (factoryWasActive)
+                        previousActive = restoredFactory;
+                }
+                else if (factoryWasActive)
+                    previousActive = scene;
+                if (previousActive.isLoaded)
+                    SceneManager.SetActiveScene(previousActive);
+                if (!reopenFactory || scene.path != path)
+                    EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        private static void InitializeBuild()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Stop Play Mode before rebuilding the rooms.");
             Directory.CreateDirectory(Root);
             AssetDatabase.Refresh();
             white = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Day3/Placeholder/white.png");
@@ -41,29 +108,42 @@ namespace OverMyDeadBody.Editor
                 material = new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default"));
                 AssetDatabase.CreateAsset(material, Settings + "Day3Sprites.mat");
             }
-            BuildAbilityPrefabs();
-            CharacterLoadout loadout = BuildLoadout();
+        }
+
+        private static JObject[] ReadRoute()
+        {
             JObject map = JObject.Parse(File.ReadAllText(DataPath))["maps"].Children<JObject>().Single();
             var definitions = map["rooms"].Children<JObject>().ToArray();
-            if (definitions.Length != 20) throw new InvalidDataException("The reference route must contain twenty rooms.");
-            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            var mapRoot = new GameObject("Day 3 · Video Reference Route");
+            if (!definitions.Select(definition => (string)definition["id"]).SequenceEqual(
+                    Enumerable.Range(0, 21).Select(index => $"L3-{index}")))
+                throw new InvalidDataException("The reference route must contain L3-0 through L3-20 in order.");
+            return definitions;
+        }
+
+        private static string BuildScene(GameStage stage, IEnumerable<JObject> definitions, CharacterLoadout loadout, Scene scene = default)
+        {
+            string path = GameStages.Path(stage);
+            if (!scene.IsValid())
+                scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var mapRoot = new GameObject(GameStages.Label(stage));
             var level = mapRoot.AddComponent<LevelWorldState>();
             var roomEntries = new List<Day3Route.Room>();
 
-            foreach (JObject definition in definitions)
+            var rooms = definitions.Select(definition => BuildRoom(stage, definition)).ToArray();
+            foreach (GameObject temporaryRoom in rooms)
             {
-                GameObject room = BuildRoom(definition);
-                string path = $"{Root}/Room {(string)definition["id"]}.prefab";
-                GameObject prefab = PrefabUtility.SaveAsPrefabAsset(room, path);
-                UnityEngine.Object.DestroyImmediate(room);
-                room = (GameObject)PrefabUtility.InstantiatePrefab(prefab, mapRoot.transform);
+                string roomPath = $"{Root}/{temporaryRoom.name}.prefab";
+                GameObject prefab = PrefabUtility.SaveAsPrefabAsset(temporaryRoom, roomPath);
+                if (prefab == null)
+                    throw new IOException("Could not save " + roomPath);
+                UnityEngine.Object.DestroyImmediate(temporaryRoom);
+                var room = (GameObject)PrefabUtility.InstantiatePrefab(prefab, mapRoot.transform);
                 var data = room.GetComponent<Day3Room>();
                 room.transform.position = new Vector3(data.at.x * 20f, -data.at.y * 11.25f, 0f);
                 roomEntries.Add(new Day3Route.Room { data = data, spawn = room.transform.Find("Spawn") });
             }
             GameObject runner = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Runner.prefab"));
-            runner.name = "Runner · Day3 Body Ability";
+            runner.name = $"Runner · {stage} Body Ability";
             runner.transform.position = roomEntries[0].spawn.position;
             var actor = runner.GetComponent<CharacterAbilityController>();
             Set(actor, "initialLoadout", loadout);
@@ -78,22 +158,21 @@ namespace OverMyDeadBody.Editor
             camera.orthographicSize = 5.625f;
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(0.14f, 0.16f, 0.2f);
-            camera.transform.position = new Vector3(10f, 5.625f, -10f);
+            Vector3 firstRoomCenter = roomEntries[0].data.transform.position + (Vector3)(Day3Room.Size * 0.5f);
+            camera.transform.position = new Vector3(firstRoomCenter.x, firstRoomCenter.y, -10f);
             var roomCamera = cameraObject.AddComponent<RoomCameraController>();
             roomCamera.Configure(runner.transform, roomEntries.Select(r => new RoomCameraController.RoomFrame(r.data.id,
                 r.data.transform, new Rect(Vector2.zero, Day3Room.Size), r.data.at)).ToArray());
 
-            var hud = BuildHud();
+            var banner = BuildCompletionBanner(stage);
+            SharedWorldInstaller.AddStatusHud(scene);
             var progress = runner.AddComponent<LevelProgressController>();
             Set(progress, "start", roomEntries[0].spawn);
             Set(progress, "fallLimit", -2f);
-            Set(progress, "objective", hud.room);
-            Set(progress, "openingObjective", "3-1　留位置");
-            Set(progress, "completionBanner", hud.banner);
+            Set(progress, "completionBanner", banner);
             Set(progress, "levelCamera", roomCamera);
             var route = runner.AddComponent<Day3Route>();
             Set(route, "roomCamera", roomCamera);
-            Set(route, "collectibles", hud.caps);
             var so = new SerializedObject(route);
             var list = so.FindProperty("rooms"); list.arraySize = roomEntries.Count;
             for (int i = 0; i < roomEntries.Count; i++)
@@ -103,20 +182,15 @@ namespace OverMyDeadBody.Editor
             }
             so.ApplyModifiedPropertiesWithoutUndo();
             UnityEventTools.AddPersistentListener(Event(progress, "onRespawn"), route.ResetCurrentRoom);
-            var status = hud.room.transform.parent.gameObject.AddComponent<Day3Hud>();
-            Set(status, "actor", actor); Set(status, "bodies", bodies); Set(status, "label", hud.state);
             Set(level, "character", actor);
             foreach (StageFallingLight light in mapRoot.GetComponentsInChildren<StageFallingLight>(true)) Set(light, "player", motor);
             BuildAudio(motor);
             LevelMusicInstaller.EnsureScene(scene);
-            EditorSceneManager.SaveScene(scene, ScenePath);
-            AssetDatabase.SaveAssets();
-            string report = $"Day3 reference built: {roomEntries.Count} rooms, {mapRoot.GetComponentsInChildren<Day3AnchorBottle>(true).Length} bottle anchors, " +
+            SimpleGameMenuInstaller.EnsureScene(scene, stage.ToString());
+            if (stage == GameStage.Day3) StoryNarrativeInstaller.InstallDay3InScene(scene);
+            if (!EditorSceneManager.SaveScene(scene, path)) throw new IOException("Could not save " + path);
+            return $"{stage} reference built: {roomEntries.Count} rooms, {mapRoot.GetComponentsInChildren<Day3AnchorBottle>(true).Length} bottle anchors, " +
                 $"{mapRoot.GetComponentsInChildren<Day3Collectible>(true).Length} collectibles. All visual sources already existed in Assets.";
-            Directory.CreateDirectory("verification/day3-reference");
-            File.WriteAllText("verification/day3-reference/build-report.txt", report);
-            Debug.Log(report);
-            return report;
         }
 
         private static CharacterLoadout BuildLoadout()
@@ -166,7 +240,7 @@ namespace OverMyDeadBody.Editor
             bottlePrefab = PrefabUtility.SaveAsPrefabAsset(bottle, "Assets/Prefabs/Day3/Anchor Bottle.prefab");
             UnityEngine.Object.DestroyImmediate(bottle);
         }
-        private static GameObject BuildRoom(JObject definition)
+        private static GameObject BuildRoom(GameStage stage, JObject definition)
         {
             string id = (string)definition["id"];
             string[] rows = definition["tiles"].Values<string>().ToArray();
@@ -252,10 +326,28 @@ namespace OverMyDeadBody.Editor
                 data.exits.Add(new Day3Room.Exit { side = side, target = (string)exit.Value });
                 Vector2 size = side == "left" || side == "right" ? new Vector2(0.14f, 11.25f) : new Vector2(20f, 0.14f);
                 Vector2 position = side switch { "left" => new Vector2(0.03f, 5.625f), "right" => new Vector2(19.97f, 5.625f), "top" => new Vector2(10f, 11.22f), _ => new Vector2(10f, 0.03f) };
+                JToken settings = definition["exitSettings"]?[side];
+                if (settings?["rect"] is JArray rect && rect.Count == 4)
+                {
+                    position = new Vector2((float)rect[0], (float)rect[1]);
+                    size = new Vector2((float)rect[2], (float)rect[3]);
+                }
                 var go = Child(root.transform, side + " Exit"); go.transform.localPosition = position;
                 var trigger = go.AddComponent<BoxCollider2D>(); trigger.size = size; trigger.isTrigger = true;
                 var portal = go.AddComponent<Day3RoomExit>(); Set(portal, "fromRoom", id); Set(portal, "targetRoom", (string)exit.Value ?? ""); Set(portal, "side", side);
+                Set(portal, "cutCamera", (bool?)settings?["cutCamera"] ?? false);
             }
+            if (id == FirstFactoryRoom)
+            {
+                var wall = Child(root.transform, "Factory Entrance Boundary");
+                wall.transform.localPosition = new Vector2(0.03f, Day3Room.Size.y * 0.5f);
+                wall.AddComponent<BoxCollider2D>().size = new Vector2(0.14f, Day3Room.Size.y);
+            }
+            if (stage == GameStage.Day4)
+                new Day4RoomArt(material, int.Parse(id.Substring(3))).Apply(data);
+            else
+                Day3RoomArt.Apply(data);
+            Day3CheckpointInstaller.Apply(root.transform.Find("Spawn"));
             return root;
         }
         private static char Overlay(char sober, string[] overlay, int r, int x) => overlay == null || overlay[r][x] == '.' ? sober : overlay[r][x] == '_' ? '.' : overlay[r][x];
@@ -406,24 +498,20 @@ namespace OverMyDeadBody.Editor
             Set(shuttle, "leftTravel", (x - left - 0.5f) * T);
             Set(shuttle, "rightTravel", (right - x - 0.5f) * T);
         }
-        private static (Text room, Text caps, Text state, GameObject banner) BuildHud()
+        private static GameObject BuildCompletionBanner(GameStage stage)
         {
             Font font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Naikai/NaikaiFont-Regular.ttf");
-            var canvas = new GameObject("Day3 HUD", typeof(Canvas), typeof(CanvasScaler));
+            var canvas = new GameObject($"{stage} Completion Canvas", typeof(Canvas), typeof(CanvasScaler));
             canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
             var scaler = canvas.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280, 720); scaler.matchWidthOrHeight = 0.5f;
-            SharedWorldInstaller.ConfigureWorldFeedback(canvas, 90f);
-            Text room = Label(canvas.transform, font, "Room", "3-1　留位置", new Vector2(18f, -14f), new Vector2(400f, 34f), 23);
-            Text caps = Label(canvas.transform, font, "Cocktails", "◇ 0 / 15", new Vector2(900f, -14f), new Vector2(360f, 34f), 21);
-            Text state = Label(canvas.transform, font, "Body and World", "", new Vector2(18f, -52f), new Vector2(470f, 60f), 18);
-            Label(canvas.transform, font, "Controls", Day3Hud.ControlsHint, new Vector2(18f, -686f), new Vector2(1220f, 28f), 17);
-            var banner = new GameObject("Day3 Clear", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)); banner.transform.SetParent(canvas.transform, false);
+            var banner = new GameObject($"{stage} Clear", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)); banner.transform.SetParent(canvas.transform, false);
             var rect = (RectTransform)banner.transform; rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = rect.offsetMax = Vector2.zero;
             banner.GetComponent<Image>().color = new Color(0.04f, 0.04f, 0.09f, 0.88f);
-            Label(banner.transform, font, "Finish", "天快亮了。\n第三天完成\n\nR 再走一次", new Vector2(380f, -240f), new Vector2(600f, 240f), 42);
+            string message = stage == GameStage.Day4 ? "天快亮了。\n第四天完成\n\nX 再走一次" : "第三天完成";
+            Label(banner.transform, font, "Finish", message, new Vector2(380f, -240f), new Vector2(600f, 240f), 42);
             banner.SetActive(false);
-            return (room, caps, state, banner);
+            return banner;
         }
         private static Text Label(Transform parent, Font font, string name, string text, Vector2 position, Vector2 size, int fontSize)
         {

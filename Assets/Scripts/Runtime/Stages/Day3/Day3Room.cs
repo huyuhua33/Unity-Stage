@@ -38,6 +38,13 @@ namespace OverMyDeadBody
         public GameObject drunkLayers;
 
         public bool HasDrunkStage => drunkLayers != null;
+        public string DisplayName => id.Replace("L", "") + "　" + roomName;
+
+        private void Start()
+        {
+            foreach (var trigger in GetComponentsInChildren<LevelTrigger>(true))
+                trigger.EnableHazardOutline(true);
+        }
 
         public void SetDrunk(bool drunk)
         {

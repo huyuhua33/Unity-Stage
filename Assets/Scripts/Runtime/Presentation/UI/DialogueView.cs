@@ -13,6 +13,9 @@ namespace OverMyDeadBody
         [SerializeField, Min(0f)] private float charactersPerSecond = 32f;
 
         private float visibleCharacters;
+        private int[] revealBeats;
+        private int nextBeat;
+        private float beatInterval, beatRemaining;
         private int pageEnd;
         private bool showing;
         public TMP_Text Body => body;
@@ -23,19 +26,31 @@ namespace OverMyDeadBody
 
         private void Update()
         {
-            if (!showing) return;
+            if (!showing || SimpleGameMenu.BlocksGameplayInput) return;
             if (!IsRevealed)
             {
-                visibleCharacters += Time.unscaledDeltaTime * charactersPerSecond;
-                body.maxVisibleCharacters = charactersPerSecond <= 0f ? pageEnd :
-                    Mathf.Min(pageEnd, Mathf.FloorToInt(visibleCharacters));
+                if (revealBeats != null && nextBeat < revealBeats.Length)
+                {
+                    beatRemaining -= Time.unscaledDeltaTime;
+                    if (beatRemaining <= 0f) RevealBeat();
+                }
+                else
+                {
+                    visibleCharacters += Time.unscaledDeltaTime * charactersPerSecond;
+                    body.maxVisibleCharacters = charactersPerSecond <= 0f ? pageEnd :
+                        Mathf.Min(pageEnd, Mathf.FloorToInt(visibleCharacters));
+                }
             }
             if (continueIndicator != null) continueIndicator.SetActive(IsRevealed);
         }
 
-        public void Show(string name, string text)
+        public void Show(string name, string text, int[] beats = null, float secondsBetweenBeats = 0f)
         {
             showing = true;
+            revealBeats = beats;
+            nextBeat = 0;
+            beatInterval = secondsBetweenBeats;
+            beatRemaining = 0f;
             group.alpha = 1f;
             group.interactable = group.blocksRaycasts = false;
             speaker.text = name ?? string.Empty;
@@ -45,6 +60,14 @@ namespace OverMyDeadBody
             body.maxVisibleCharacters = int.MaxValue;
             body.ForceMeshUpdate();
             BeginPage();
+            if (revealBeats != null && revealBeats.Length > 0) RevealBeat();
+        }
+
+        private void RevealBeat()
+        {
+            visibleCharacters = Mathf.Min(pageEnd, visibleCharacters + revealBeats[nextBeat++]);
+            body.maxVisibleCharacters = (int)visibleCharacters;
+            beatRemaining += beatInterval;
         }
 
         private void BeginPage()
@@ -61,6 +84,7 @@ namespace OverMyDeadBody
         {
             if (!IsRevealed)
             {
+                if (revealBeats != null && nextBeat < revealBeats.Length) return false;
                 body.maxVisibleCharacters = pageEnd;
                 visibleCharacters = pageEnd;
                 return false;

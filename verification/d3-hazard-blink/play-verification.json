@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "startFrame": 4845,
+  "endFrame": 6895,
+  "reports": [
+    {
+      "grade": 0,
+      "activeDangerOwners": 80,
+      "synchronizedDangers": 55,
+      "shutters": 12,
+      "transitions": 5,
+      "colliderCount": 1064,
+      "passed": true
+    },
+    {
+      "grade": 1,
+      "activeDangerOwners": 81,
+      "synchronizedDangers": 56,
+      "shutters": 12,
+      "transitions": 4,
+      "colliderCount": 1064,
+      "passed": true
+    },
+    {
+      "grade": 0,
+      "activeDangerOwners": 80,
+      "synchronizedDangers": 55,
+      "shutters": 12,
+      "transitions": 5,
+      "colliderCount": 1064,
+      "passed": true
+    }
+  ],
+  "errors": []
+}

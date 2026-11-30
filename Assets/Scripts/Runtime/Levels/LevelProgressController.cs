@@ -27,11 +27,13 @@ namespace OverMyDeadBody
         [SerializeField, Min(1f)] private float flightSpeed = 20f;
         [SerializeField, Min(1f)] private float boostedFlightSpeed = 36f;
 
-        private const string FlightHint = "無敵飛行　Shift 加速　G 關閉";
+        private const string FlightHint = "無敵飛行　Shift 加速　G 關閉　R 回存點";
         private readonly CompositeDisposable subscriptions = new();
         private PlatformerMotor player;
         private PlatformerInput input;
         private Transform checkpoint;
+        private Transform checkpointArea;
+        private float roomFloorY;
         private int checkpointOrder;
         private string checkpointObjective;
         private bool completed;
@@ -43,7 +45,8 @@ namespace OverMyDeadBody
         public bool IsCompleted => completed;
         public Transform Checkpoint => checkpoint;
         public bool IsReacting => reaction != null && reaction.IsReacting;
-        public event Action Restarted;
+        public event Action<Transform> CheckpointChanged;
+        internal event Action<Transform> FlightCheckpointOutsideRoom;
 
         private void Awake()
         {
@@ -62,7 +65,7 @@ namespace OverMyDeadBody
 
         private void OnEnable()
         {
-            input.RestartPressed.Subscribe(_ => Restart()).AddTo(subscriptions);
+            input.RestartPressed.Subscribe(_ => RetryCheckpoint()).AddTo(subscriptions);
             input.GodModePressed.Subscribe(_ => ToggleGodMode()).AddTo(subscriptions);
         }
 
@@ -73,24 +76,35 @@ namespace OverMyDeadBody
                 EndGodMode(checkpoint.position);
         }
 
-        private void Update() => debugFlight.Advance(Time.deltaTime, flightSpeed, boostedFlightSpeed);
+        private void Update()
+        {
+            if (!IsDebugFlightActive) return;
+
+            var hits = debugFlight.Advance(Time.deltaTime, flightSpeed, boostedFlightSpeed);
+            for (int i = 0; i < hits.Count; i++)
+            {
+                var collider = hits[i].collider;
+                if (collider != null && collider.isTrigger && collider.TryGetComponent(out LevelTrigger trigger))
+                    trigger.ActivateCheckpoint(this);
+            }
+        }
 
         private void FixedUpdate()
         {
             if (reaction != null && reaction.IsReacting) return;
-            if (player.Position.y < fallLimit)
+            if (player.Position.y < roomFloorY + fallLimit)
                 ReceiveHazard(CharacterHazardKind.Fall);
         }
 
         public void SetCheckpoint(int order, Transform spawn, string nextObjective)
         {
-            if (completed || IsDebugFlightActive || (reaction != null && reaction.IsReacting) || order <= checkpointOrder)
+            if (!isActiveAndEnabled || completed || IsReacting || spawn == null || order <= checkpointOrder)
                 return;
 
             checkpointOrder = order;
-            checkpoint = spawn;
             checkpointObjective = nextObjective;
-            objective.text = checkpointObjective;
+            if (!IsDebugFlightActive && objective != null) objective.text = checkpointObjective;
+            AssignCheckpoint(spawn);
         }
 
         public void Complete()
@@ -105,20 +119,44 @@ namespace OverMyDeadBody
             onCompleted.Invoke();
         }
 
-        public void SetRoomCheckpoint(Transform spawn, string nextObjective)
+        public void SetRoomCheckpoint(Transform spawn, string nextObjective, float floorY, Transform area = null)
         {
-            if (completed || IsDebugFlightActive || spawn == null) return;
-            checkpoint = spawn;
+            if (completed || spawn == null) return;
+            checkpointArea = area;
             checkpointObjective = nextObjective;
-            objective.text = checkpointObjective;
+            roomFloorY = floorY;
+            if (!IsDebugFlightActive && objective != null) objective.text = checkpointObjective;
+            AssignCheckpoint(spawn);
+        }
+
+        public void ActivateRoomCheckpoint(Transform spawn)
+        {
+            if (!isActiveAndEnabled || completed || IsReacting || spawn == null || checkpointArea == null)
+                return;
+
+            if (spawn.IsChildOf(checkpointArea))
+                AssignCheckpoint(spawn);
+            else if (IsDebugFlightActive)
+                FlightCheckpointOutsideRoom?.Invoke(spawn);
+        }
+
+        private void AssignCheckpoint(Transform spawn)
+        {
+            if (checkpoint == spawn)
+                return;
+
+            checkpoint = spawn;
+            CheckpointChanged?.Invoke(spawn);
         }
 
         public void Respawn()
         {
-            if (completed || IsDebugFlightActive)
-                return;
+            if (completed) return;
 
-            player.Respawn(checkpoint.position);
+            if (IsDebugFlightActive)
+                EndGodMode(checkpoint.position);
+            else
+                player.Respawn(checkpoint.position);
             onRespawn.Invoke();
         }
 
@@ -130,21 +168,17 @@ namespace OverMyDeadBody
             Respawn();
         }
 
-        private void Restart()
+        private void RetryCheckpoint()
         {
-            if (reaction != null) reaction.CancelReaction();
-            if (IsDebugFlightActive)
-                EndGodMode(start.position);
+            if (SceneFlowManager.IsLoading) return;
 
-            completed = false;
-            player.enabled = true;
-            completionBanner.SetActive(false);
-            checkpoint = start;
-            checkpointOrder = 0;
-            checkpointObjective = openingObjective;
-            objective.text = checkpointObjective;
+            if (completed)
+            {
+                completed = false;
+                player.enabled = true;
+                completionBanner.SetActive(false);
+            }
             Respawn();
-            Restarted?.Invoke();
         }
 
         private void ToggleGodMode()
@@ -156,22 +190,22 @@ namespace OverMyDeadBody
             {
                 if (!debugFlight.TryStop())
                 {
-                    objective.text = "先飛到空曠處，再按 G";
+                    if (objective != null) objective.text = "先飛到空曠處，再按 G";
                     return;
                 }
 
-                objective.text = checkpointObjective;
+                if (objective != null) objective.text = checkpointObjective;
                 return;
             }
 
-            if (debugFlight.TryStart())
+            if (debugFlight.TryStart() && objective != null)
                 objective.text = FlightHint;
         }
 
-        private void EndGodMode(Vector2 position)
+        internal void EndGodMode(Vector2 position)
         {
             debugFlight.Stop(position);
-            objective.text = checkpointObjective;
+            if (objective != null) objective.text = checkpointObjective;
         }
     }
 }

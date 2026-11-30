@@ -45,7 +45,7 @@ namespace OverMyDeadBody.Editor
             if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play mode before building Day2.");
             if (SceneManager.GetActiveScene().isDirty) throw new InvalidOperationException("Save the open scene before building Day2.");
             layout = JObject.Parse(File.ReadAllText(Settings + "Layout.json"));
-            artMaterial = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/StageOne/Presentation/Office Backgrounds.prefab")
+            artMaterial = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Day1/Presentation/Office Backgrounds.prefab")
                 .GetComponentInChildren<SpriteRenderer>().sharedMaterial;
             ImportArt();
             NpcPrefabBuilder.BuildAssets();
@@ -160,10 +160,11 @@ namespace OverMyDeadBody.Editor
         {
             Folder(Settings.TrimEnd('/'));
             string gradePath = Settings + "Day2DrunkGrade.asset", loadoutPath = Settings + "Day2Loadout.asset";
-            if (!File.Exists(gradePath)) AssetDatabase.CopyAsset("Assets/Settings/CharacterAbilities/DrunkGrade.asset", gradePath);
+            bool createGrade = !File.Exists(gradePath);
+            if (createGrade) AssetDatabase.CopyAsset("Assets/Settings/CharacterAbilities/DrunkGrade.asset", gradePath);
             if (!File.Exists(loadoutPath)) AssetDatabase.CopyAsset("Assets/Settings/CharacterAbilities/RunnerLoadout.asset", loadoutPath);
             var grade = AssetDatabase.LoadAssetAtPath<DrunkGradeMechanicDefinition>(gradePath);
-            Set(grade, "maximumGrade", 2);
+            if (createGrade) Set(grade, "maximumGrade", 1);
             var loadout = AssetDatabase.LoadAssetAtPath<CharacterLoadout>(loadoutPath);
             var settings = new SerializedObject(loadout);
             settings.FindProperty("skills").arraySize = 0; // web day 2: K (fart) only, J does nothing
@@ -172,8 +173,11 @@ namespace OverMyDeadBody.Editor
             {
                 var item = mechanics.GetArrayElementAtIndex(i);
                 if (item.objectReferenceValue is DrunkGradeMechanicDefinition) item.objectReferenceValue = grade;
-                // No free second jump: K's fart (one bottle) is the only lift in the air.
-                else if (item.objectReferenceValue is AirJumpMechanicDefinition) mechanics.DeleteArrayElementAtIndex(i);
+                else if (item.objectReferenceValue is AirJumpMechanicDefinition)
+                {
+                    item.objectReferenceValue = null;
+                    mechanics.DeleteArrayElementAtIndex(i);
+                }
             }
             settings.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(loadout);
@@ -380,6 +384,10 @@ namespace OverMyDeadBody.Editor
             foreach (JObject data in layout["props"].OfType<JObject>().Where(p => (float)p["x"] >= origin && (float)p["x"] < origin + 1280f))
                 Instance(Prefabs + "Props/" + Key((string)data["name"]) + ".prefab", props,
                     new Vector2(((float)data["x"] - origin) / Ppu, (float)data["base"] / Ppu), (string)data["name"]);
+            var steps = layout["route_steps"]?.Values<JObject>() ?? Enumerable.Empty<JObject>();
+            foreach (JObject step in steps.Where(s => (float)s["x"] >= origin && (float)s["x"] < origin + 1280f))
+                Instance(Prefabs + "Props/" + Key((string)step["prop"]) + ".prefab", props,
+                    new Vector2(((float)step["x"] - origin) / Ppu, (float)step["base"] / Ppu), (string)step["name"]);
             var hazards = Child("Electric Obstacles", root.transform).transform;
             foreach (JObject data in layout["hazards"].OfType<JObject>().Where(h => h["zone"].Type == JTokenType.Null && (float)h["x"] >= origin && (float)h["x"] < origin + 1280f))
                 PlaceHazard(data, hazards, origin);
@@ -460,14 +468,12 @@ namespace OverMyDeadBody.Editor
             PrefabUtility.SaveAsPrefabAssetAndConnect(cameraRig, Prefabs + "Presentation/Room Camera.prefab", InteractionMode.AutomatedAction);
             controller.Configure(runner.transform, RoomCameraController.HorizontalFrames("Street", root.transform, new Rect(0f, 0f, 160f, 11.25f)));
             PrefabUtility.RecordPrefabInstancePropertyModifications(controller);
-            var hud = BuildHud(scene, character, out var objective, out var banner);
+            var banner = BuildCompletionBanner(scene);
             SharedWorldInstaller.AddStatusHud(scene);
 
             var progress = runner.AddComponent<LevelProgressController>();
             Set(progress, "start", start);
             Set(progress, "fallLimit", -3f);
-            Set(progress, "objective", objective);
-            Set(progress, "openingObjective", Objectives[0]);
             Set(progress, "completionBanner", banner);
             Set(progress, "levelCamera", controller);
             var onRespawn = (UnityEvent)typeof(LevelProgressController).GetField("onRespawn", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(progress);
@@ -478,6 +484,7 @@ namespace OverMyDeadBody.Editor
             PrefabUtility.RecordPrefabInstancePropertyModifications(progress);
             EditorSceneManager.MarkSceneDirty(scene);
             LevelMusicInstaller.EnsureScene(scene);
+            SimpleGameMenuInstaller.EnsureScene(scene, "Day2");
             EditorSceneManager.SaveScene(scene, ScenePath);
             var scenes = EditorBuildSettings.scenes.ToList();
             if (!scenes.Any(s => s.path == ScenePath))
@@ -489,44 +496,11 @@ namespace OverMyDeadBody.Editor
             Selection.activeGameObject = root;
         }
 
-        private static GameObject BuildHud(Scene scene, CharacterAbilityController character, out Text objective, out GameObject banner)
+        private static GameObject BuildCompletionBanner(Scene scene)
         {
-            var hud = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/StageOne/Presentation/Stage HUD.prefab"), scene);
-            var texts = hud.GetComponentsInChildren<Text>(true).ToDictionary(t => t.name);
-            texts["Stage Title"].text = "02   夜歸街道";
-            texts["Stage Clear"].text = "第二關完成";
-            texts["Restart Hint"].text = "已抵達巷口   /   R  再玩一次";
-            texts["Controls"].text = "A / D 移動　空白鍵 二段跳　E 喝酒／K 清醒　J 醉影　R 重來　G 飛行";
-            texts["Controls"].fontSize = 23;
-            texts["Controls"].rectTransform.sizeDelta = new Vector2(1370f, 50f);
-            texts["Controls"].transform.parent.GetComponent<RectTransform>().sizeDelta = new Vector2(1420f, 60f);
-            objective = texts["Objective"];
-            objective.text = Objectives[0];
-            objective.fontSize = 27;
-            objective.rectTransform.sizeDelta = new Vector2(850f, 70f);
-            objective.transform.parent.GetComponent<RectTransform>().sizeDelta = new Vector2(900f, 190f);
-            var hint = Child("World Hint", hud.transform, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-            hint.sprite = SpriteAt(Art + "UI/ThoughtBubble.png");
-            hint.type = Image.Type.Simple;
-            hint.preserveAspect = true;
-            hint.rectTransform.anchorMin = hint.rectTransform.anchorMax = Vector2.one;
-            hint.rectTransform.pivot = Vector2.one;
-            hint.rectTransform.anchoredPosition = new Vector2(-32f, -26f);
-            hint.rectTransform.sizeDelta = new Vector2(360f, 145f);
-            var hintText = Child("Hint Text", hint.transform, typeof(RectTransform), typeof(Text)).GetComponent<Text>();
-            hintText.font = objective.font;
-            hintText.fontSize = 25;
-            hintText.color = new Color(0.13f, 0.11f, 0.2f);
-            hintText.alignment = TextAnchor.MiddleCenter;
-            hintText.text = "E 喝酒　K 清醒\n地形 0.8 秒後改變";
-            hintText.rectTransform.anchorMin = Vector2.zero;
-            hintText.rectTransform.anchorMax = Vector2.one;
-            hintText.rectTransform.offsetMin = new Vector2(25f, 35f);
-            hintText.rectTransform.offsetMax = new Vector2(-25f, -15f);
-            banner = texts["Stage Clear"].transform.parent.gameObject;
-            banner.SetActive(false);
-            PrefabUtility.SaveAsPrefabAssetAndConnect(hud, Prefabs + "Presentation/Street HUD.prefab", InteractionMode.AutomatedAction);
-            return hud;
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "Presentation/Street HUD.prefab");
+            var hud = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+            return hud.transform.Find("Completion Banner").gameObject;
         }
     }
 }

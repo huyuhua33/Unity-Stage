@@ -12,7 +12,6 @@ namespace OverMyDeadBody
         [SerializeField] private bool pulse;
 
         private const float PulsePeriod = 1.2f;
-        private float pulsePhase;
 
         private sealed class Outline
         {
@@ -36,7 +35,11 @@ namespace OverMyDeadBody
         public static HazardOutline Attach(Behaviour owner, Collider2D hitbox, Color neutralColour,
             bool followHitbox = true, SpriteRenderer visual = null, bool pulse = false)
         {
-            if (owner.TryGetComponent<HazardOutline>(out var existing)) return existing;
+            if (owner.TryGetComponent<HazardOutline>(out var existing))
+            {
+                existing.pulse = pulse;
+                return existing;
+            }
 
             var effect = owner.gameObject.AddComponent<HazardOutline>();
             effect.owner = owner;
@@ -44,7 +47,6 @@ namespace OverMyDeadBody
             effect.neutralColour = neutralColour;
             effect.followHitbox = followHitbox;
             effect.pulse = pulse;
-            effect.pulsePhase = Mathf.Repeat(owner.transform.position.x * 0.173f + owner.transform.position.y * 0.317f, 1f);
             effect.material = Resources.Load<Material>("Presentation/Hazard Outline");
             if (effect.material == null)
             {
@@ -87,8 +89,8 @@ namespace OverMyDeadBody
         {
             bool dangerous = owner != null && owner.isActiveAndEnabled &&
                 (!followHitbox || (hitbox != null && hitbox.enabled));
-            // Blink the separate outline only; the obstacle and its collision stay active.
-            bool blinkOn = !pulse || Mathf.Repeat(Time.time / PulsePeriod + pulsePhase, 1f) < 0.5f;
+            // All danger outlines share the same clock, including newly enabled obstacles.
+            bool blinkOn = !pulse || Mathf.Repeat(Time.time / PulsePeriod, 1f) < 0.5f;
             foreach (var outline in outlines)
             {
                 var source = outline.source;
@@ -150,6 +152,7 @@ namespace OverMyDeadBody
                 outline.properties.SetVector("_Padding", new Vector4(padding.x / size.x, padding.y / size.y));
                 outline.properties.SetVector("_Radius", new Vector4(border.x / size.x, border.y / size.y));
                 outline.properties.SetColor("_NeutralColour", neutralColour);
+                outline.properties.SetFloat("_Brightness", GameBrightness.AlertBrightness);
                 outline.properties.SetFloat("_SolidShape", useHitboxShape ? 1f : 0f);
                 outline.renderer.SetPropertyBlock(outline.properties);
             }

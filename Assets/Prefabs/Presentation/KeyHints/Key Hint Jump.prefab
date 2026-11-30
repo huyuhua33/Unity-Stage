@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4258931026264873857}
   - component: {fileID: 1855738735578853011}
   - component: {fileID: 3454901413843023019}
+  - component: {fileID: 2099566966671195050}
   m_Layer: 0
   m_Name: Glyph
   m_TagString: Untagged
@@ -74,11 +75,25 @@ MonoBehaviour:
     m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
-    m_RichText: 1
+    m_RichText: 0
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: Space
+--- !u!114 &2099566966671195050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5321547213578725989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd364a8b29cc44aeb82665ae09f71c58, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.KeyboardHint
+  actionPath: Player/Jump
+  compositePart:
 --- !u!1 &7342627442505846061
 GameObject:
   m_ObjectHideFlags: 0

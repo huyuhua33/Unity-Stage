@@ -9,6 +9,7 @@ Shader "OverMyDeadBody/HazardOutline"
         _Padding ("Quad padding", Vector) = (0, 0, 0, 0)
         _Radius ("Outline radius", Vector) = (0.02, 0.02, 0, 0)
         _SolidShape ("Collider fallback", Float) = 0
+        _Brightness ("Alert brightness", Range(0.5, 2)) = 1
     }
     SubShader
     {
@@ -28,7 +29,7 @@ Shader "OverMyDeadBody/HazardOutline"
             CBUFFER_START(UnityPerMaterial)
                 half4 _NeutralColour, _SourceTint;
                 float4 _UvRect, _Padding, _Radius;
-                float _SolidShape;
+                float _SolidShape, _Brightness;
             CBUFFER_END
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
             struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
@@ -68,7 +69,7 @@ Shader "OverMyDeadBody/HazardOutline"
                 half3 family = _NeutralColour.rgb;
                 half3 bright = lerp(family, half3(1, 1, 1), 0.25);
                 half3 colour = lerp(half3(0.045, 0.035, 0.10), bright, smoothstep(0.08, 0.35, inner.a));
-                return half4(colour, ring);
+                return half4(colour * _Brightness, ring);
             }
             ENDHLSL
         }

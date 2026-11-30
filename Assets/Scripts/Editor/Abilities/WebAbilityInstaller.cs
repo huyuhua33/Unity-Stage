@@ -27,7 +27,7 @@ namespace OverMyDeadBody.Editor
             var ascend = Asset<AscendActionDefinition>("AscendAction");
             var grade = Asset<DrunkGradeMechanicDefinition>("DrunkGrade", so => Identity(so, "drunk-grade", "grade"));
             var delay = Asset<DelayedWorldMechanicDefinition>("DelayedWorld", so => Identity(so, "delayed-world", "world-stage"));
-            var airJump = Asset<AirJumpMechanicDefinition>("AirJump", so => Identity(so, "air-jump", "air-jump"));
+            Asset<AirJumpMechanicDefinition>("AirJump", so => Identity(so, "air-jump", "air-jump"));
             var shadow = Asset<SequenceSkillDefinition>("DrunkShadow", so =>
             {
                 SkillIdentity(so, "drunk-shadow", "醉影", "Shadow");
@@ -63,7 +63,6 @@ namespace OverMyDeadBody.Editor
             var runner = Asset<CharacterLoadout>("RunnerLoadout", so =>
             {
                 so.FindProperty("skills").arraySize = 0; // Formal Day1 uses K; shadow is reserved for Day3.
-                // No free second jump: K's fart (one bottle) is the only lift in the air, as in the web build.
                 References(so.FindProperty("mechanics"), grade, delay);
             });
             Material particles = FxMaterial("AbilityParticles", 1f);
@@ -99,7 +98,7 @@ namespace OverMyDeadBody.Editor
             }
             finally { PrefabUtility.UnloadPrefabContents(prefab); }
             AbilityPrefabBuilder.EnsurePackages(web, fxProfile);
-            if (!File.Exists(SandboxPath)) BuildSandbox(web, shadow, airJump);
+            if (!File.Exists(SandboxPath)) BuildSandbox(web, shadow);
             AssetDatabase.SaveAssets();
             Debug.Log("Web abilities installed on Runner. Open " + SandboxPath + " to test dynamic grants.");
         }
@@ -178,7 +177,7 @@ namespace OverMyDeadBody.Editor
             action.AddBinding(gamepad, groups: "Gamepad");
         }
 
-        private static void BuildSandbox(CharacterLoadout loadout, SkillDefinition shadow, MechanicDefinition airJump)
+        private static void BuildSandbox(CharacterLoadout loadout, SkillDefinition shadow)
         {
             Scene previous = SceneManager.GetActiveScene();
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
@@ -226,11 +225,11 @@ namespace OverMyDeadBody.Editor
                 var sandboxSo = new SerializedObject(sandbox);
                 sandboxSo.FindProperty("character").objectReferenceValue = character;
                 sandboxSo.FindProperty("shadow").objectReferenceValue = shadow;
-                sandboxSo.FindProperty("airJump").objectReferenceValue = airJump;
                 sandboxSo.FindProperty("spawn").objectReferenceValue = spawn;
                 References(sandboxSo.FindProperty("breakables"), impact);
                 sandboxSo.ApplyModifiedPropertiesWithoutUndo();
                 LevelMusicInstaller.EnsureScene(scene);
+                SimpleGameMenuInstaller.EnsureScene(scene, "SkillSandbox");
                 EditorSceneManager.SaveScene(scene, SandboxPath);
             }
             finally
