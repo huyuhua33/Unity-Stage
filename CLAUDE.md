@@ -15,6 +15,7 @@ This file guides Claude Code when working in this repository.
 
 - 標【已定】的照做。標【待決定】的不要自己選一個做下去，先問使用者。
 - 做的東西改變了規則、數值、關卡或機關，同一次工作裡把對應的企劃書一起改掉，並更新 README 的「最後整理」日期。
+- 設計或改關卡之前，逐條對照 `Docs/企劃/關卡世界.md` 第九節「設計原則」，特別是「難度曲線」：一天分四段，難度一路往上；舊機關放前兩段，新機關放後兩段。
 - 企劃書要讓不寫程式的人看得懂：用條列、短句、少用表格，數字後面附單位。遊戲內文字和企劃書用繁體中文。
 - 這份 CLAUDE.md 下面「Project／Layout／Architecture notes」講的 `Assets/OverMyDeadBody/…` 路徑和 MCP 外掛已經過期（資料夾早就攤平到 `Assets/Scripts`、`Assets/Scenes`、`Assets/Prefabs`、`Assets/Settings`）。路徑以實際專案為準。
 
