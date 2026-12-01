@@ -16,6 +16,8 @@ namespace OverMyDeadBody
         private float flowPhase;
         private float spriteEnd;
         private float flowSpeed;
+        // > 0: only this many world units at the bottom of the art kill (a shutter's leading edge).
+        private float lethalBottom;
         // Urgency: 1 right after the hazard switches on, or while it moves (falling, closing, rolling).
         private float urgency, flash;
         private bool wasDangerous = true;
@@ -39,7 +41,7 @@ namespace OverMyDeadBody
         private Material material;
 
         public static HazardOutline Attach(Behaviour owner, Collider2D hitbox,
-            SpriteRenderer visual = null, float spriteEnd = 1f, float flowSpeed = 1f)
+            SpriteRenderer visual = null, float spriteEnd = 1f, float flowSpeed = 1f, float lethalBottom = 0f)
         {
             if (owner.TryGetComponent<HazardOutline>(out var existing)) return existing;
 
@@ -48,6 +50,7 @@ namespace OverMyDeadBody
             effect.hitbox = hitbox;
             effect.spriteEnd = spriteEnd;
             effect.flowSpeed = flowSpeed;
+            effect.lethalBottom = lethalBottom;
             effect.flowPhase = Mathf.Repeat(owner.transform.position.x * 0.173f + owner.transform.position.y * 0.317f, 1f);
             effect.material = Resources.Load<Material>("Presentation/Hazard Outline");
             if (effect.material == null)
@@ -147,7 +150,9 @@ namespace OverMyDeadBody
                     outline.properties.SetColor("_SourceTint", source.color);
                     float clipTop = 10f;
                     float hitTop = hitbox.bounds.max.y;
-                    if (source.bounds.max.y - hitTop > HarmlessOverhang)
+                    if (lethalBottom > 0f)
+                        clipTop = lethalBottom / Mathf.Max(0.001f, Mathf.Abs(outline.root.transform.lossyScale.y)) / Mathf.Max(0.001f, size.y);
+                    else if (source.bounds.max.y - hitTop > HarmlessOverhang)
                     {
                         float localTop = outline.root.transform.InverseTransformPoint(new Vector3(source.bounds.center.x, hitTop + ClipMargin)).y;
                         clipTop = (localTop - (center.y - size.y * 0.5f)) / size.y;
