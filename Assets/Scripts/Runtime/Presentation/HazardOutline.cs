@@ -13,6 +13,10 @@ namespace OverMyDeadBody
         // Art reaching this far above its hitbox (world units) is mostly harmless rigging: clip the outline there.
         private const float HarmlessOverhang = 1.5f, ClipMargin = 0.3f;
         private static Camera gameplayCamera;
+        // Movement only reads as urgent near the player: a robot patrolling across the room stays at idle brightness.
+        private const float NearPlayer = 3f, FarFromPlayer = 6f;
+        private static Transform player;
+        private static int playerLookupFrame = -1000;
         private float flowPhase;
         private float spriteEnd;
         private float flowSpeed;
@@ -107,6 +111,8 @@ namespace OverMyDeadBody
             {
                 Vector3 c = hitbox.bounds.center;
                 moving = Mathf.InverseLerp(0.4f, 1.5f, (c - lastCenter).magnitude / dt);
+                Transform p = Player();
+                if (p != null) moving *= 1f - Mathf.InverseLerp(NearPlayer, FarFromPlayer, Vector2.Distance(p.position, hitbox.ClosestPoint(p.position)));
                 lastCenter = c;
             }
             urgency = Mathf.Lerp(urgency, Mathf.Max(flash, moving), 1f - Mathf.Exp(-12f * dt));
@@ -187,6 +193,17 @@ namespace OverMyDeadBody
                 outline.properties.SetFloat("_Urgency", urgency);
                 outline.renderer.SetPropertyBlock(outline.properties);
             }
+        }
+
+        private static Transform Player()
+        {
+            if (player == null && Time.frameCount - playerLookupFrame > 30)
+            {
+                playerLookupFrame = Time.frameCount;
+                var found = FindAnyObjectByType<LevelProgressController>();
+                player = found != null ? found.transform : null;
+            }
+            return player;
         }
 
         // Let a mechanism announce "about to kill" (e.g. a warning beat) with the same strong halo.

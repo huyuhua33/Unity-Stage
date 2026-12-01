@@ -305,7 +305,7 @@ MonoBehaviour:
   acceleration: 50
   groundJumpSpeed: 10.3125
   airJumpSpeed: 11.5
-  coyoteTime: 0.1
+  coyoteTime: 0.15
   jumpBuffer: 0.12
   apexHang: 0.5
   apexSpeed: 1.71875

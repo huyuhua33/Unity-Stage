@@ -26,7 +26,7 @@ namespace OverMyDeadBody
         [Header("Jump")]
         [SerializeField, Min(0f)] private float groundJumpSpeed = 10.3125f; // web 660 px/s; Rigidbody2D gravityScale 3.185525 = 2000 px/s²
         [SerializeField, Min(0f)] private float airJumpSpeed = 11.5f;
-        [SerializeField, Min(0f)] private float coyoteTime = 0.1f;
+        [SerializeField, Min(0f)] private float coyoteTime = 0.15f;
         [SerializeField, Min(0f)] private float jumpBuffer = 0.12f;
 
         // Web build (Celeste-style) jump feel; 1 / 0 would leave plain Rigidbody2D gravity untouched.
