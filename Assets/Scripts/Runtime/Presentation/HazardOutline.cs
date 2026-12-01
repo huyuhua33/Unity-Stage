@@ -22,6 +22,8 @@ namespace OverMyDeadBody
         private float urgency, flash;
         private bool wasDangerous = true;
         private Vector3 lastCenter;
+        // Set by a mechanism whose hitbox stays on while it is harmless (a shutter resting on the floor).
+        public bool Suppressed { get; set; }
 
         private sealed class Outline
         {
@@ -97,7 +99,7 @@ namespace OverMyDeadBody
             float radius = width;
             if (gameplayCamera != null && gameplayCamera.orthographic && gameplayCamera.pixelHeight > 0)
                 radius = Mathf.Max(width, MinimumRadiusPixels * 2f * gameplayCamera.orthographicSize / gameplayCamera.pixelHeight);
-            bool dangerous = owner != null && owner.isActiveAndEnabled && hitbox != null && hitbox.isActiveAndEnabled;
+            bool dangerous = !Suppressed && owner != null && owner.isActiveAndEnabled && hitbox != null && hitbox.isActiveAndEnabled;
             float dt = Time.deltaTime;
             if (dangerous && !wasDangerous) flash = 1f;
             wasDangerous = dangerous;

@@ -23,7 +23,8 @@ Shader "OverMyDeadBody/HazardOutline"
         [PerRendererData] _Urgency ("Urgency (set by script)", Range(0, 1)) = 0
         [HDR] _LipColor ("Inner seam", Color) = (0.73, 0.20, 0.029, 1)
         _FlowRate ("Flow speed", Range(0, 0.3)) = 0.065
-        _BubbleSize ("Bubble size", Range(0, 1)) = 0.35
+        _BubbleSize ("Bubble size (old look)", Range(0, 1)) = 0
+        _Sparks ("Sparks rising off the top", Range(0, 2)) = 1
         _BodyTint ("Warm shade on the art", Range(0, 1)) = 0
         _SolidCorner ("Collider fallback roundness", Range(0, 1)) = 0.6
     }
@@ -49,7 +50,7 @@ Shader "OverMyDeadBody/HazardOutline"
                 float _SolidShape, _Brightness;
                 half4 _RimColor, _CoreColor, _GlowColor, _LipColor, _DarkColor;
                 float _UrgentGlow, _DarkRim, _Urgency, _ClipTop;
-                float _StrokeScale, _GlowStrength, _FlowRate, _BubbleSize, _BodyTint, _SolidCorner;
+                float _StrokeScale, _GlowStrength, _FlowRate, _BubbleSize, _BodyTint, _SolidCorner, _Sparks;
             CBUFFER_END
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
             struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
@@ -135,6 +136,20 @@ Shader "OverMyDeadBody/HazardOutline"
                 float lateral = (x - center) / 1.35;
                 float dome = saturate(1.0 - lateral * lateral);
                 return 0.70 * growth * dome * dome;
+            }
+            // Embers lifting off a top edge: x runs along the edge, h is the height above it (both in stroke radii).
+            float Sparks(float x, float h, float time)
+            {
+                const float spacing = 3.2;
+                float column = floor(x / spacing);
+                float seed = frac(sin(column * 12.9898 + _Flow.x * 7.7) * 43758.5);
+                float age = frac(time * (0.45 + 0.35 * seed) + seed * 3.1);
+                float2 at = float2((column + 0.2 + 0.6 * seed) * spacing + 0.6 * sin(age * 6.0 + seed * 9.0), -0.2 + 3.9 * age);
+                float2 delta = float2(x, h) - at;
+                float size = lerp(0.95, 0.40, age);
+                // Only about half the columns are lit at once, so the row never reads as a pattern.
+                float lit = step(0.45, frac(seed * 7.3 + floor(time * 0.21 + seed)));
+                return lit * exp2(-dot(delta, delta) / (size * size)) * smoothstep(0.0, 0.08, age) * (1.0 - age);
             }
             // Quiet halo on idle hazards; a strong one only while it is about to kill (switched on, falling, closing).
             float HaloGain() { return _GlowStrength * lerp(1.0, _UrgentGlow, saturate(_Urgency)); }
@@ -245,9 +260,13 @@ Shader "OverMyDeadBody/HazardOutline"
                 float haloDistance = max(0.0, lineDist - 0.30 * width);
                 float glow = exp2(-HaloFalloff() * haloDistance * haloDistance) * heat * openness * HaloGain()
                            * (1.0 - smoothstep(reach - 0.7, reach, dist)) * (1.0 - alpha) * lethal;
-                half3 emitted = metal * alpha + _GlowColor.rgb * glow;
+                float spark = _Sparks > 0.001
+                    ? _Sparks * (1.0 + 0.8 * saturate(_Urgency)) * Sparks(edgeUV.x / _Radius.x, lineDist, time)
+                      * exposed * saturate(normal.y * 1.6 - 0.4) * openness * clearSide * lethal * (1.0 - alpha)
+                    : 0.0;
+                half3 emitted = metal * alpha + _GlowColor.rgb * glow + _CoreColor.rgb * spark;
                 return half4((emitted * (1.0 - body) + _LipColor.rgb * innerLip) * _Brightness + surface,
-                             (alpha + min(1.0 - alpha, 1.26 * glow)) * (1.0 - body) + surfaceTint);
+                             (alpha + min(1.0 - alpha, 1.26 * glow + spark)) * (1.0 - body) + surfaceTint);
             }
             ENDHLSL
         }
