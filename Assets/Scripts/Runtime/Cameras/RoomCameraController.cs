@@ -147,8 +147,10 @@ namespace OverMyDeadBody
             bool neighbours = currentRoomIndex >= 0 &&
                 Mathf.Abs(frames[next].cell.x - frames[currentRoomIndex].cell.x) + Mathf.Abs(frames[next].cell.y - frames[currentRoomIndex].cell.y) == 1;
             bool cut = cutRequested || currentRoomIndex < 0 || !neighbours || panSeconds <= 0f;
+            bool entered = next != currentRoomIndex;
             currentRoomIndex = next;
             cutRequested = false;
+            if (entered && frames.Length > 1) RoomTitleCard.Entered(frames[next].name);
             StopPan();
             Vector3 destination = new Vector3(room.center.x, room.center.y, transform.position.z);
             if (cut) transform.position = destination;

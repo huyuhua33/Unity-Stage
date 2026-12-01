@@ -1,23 +1,40 @@
 using System.Collections;
+using OverMyDeadBody.Abilities;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 
 namespace OverMyDeadBody
 {
-    // Global hit-stop and camera shake. Shake offsets the main camera only while it renders, so camera controllers never see it.
+    // Global hit-stop, camera shake and drunk sway. Camera offsets exist only while the main camera renders, so camera controllers never see them.
     public sealed class GameFeel : MonoBehaviour
     {
         public static bool ShakeEnabled = true;
+        public static bool DrunkSwayEnabled = true;
+        private const float SwayDegrees = 0.7f, SwayDrift = 0.035f, DrunkVignette = 0.22f, SwayBlendSeconds = 0.6f, SwayZoom = 0.035f;
+        public static float DrunkAmount { get; private set; } // 0 sober … 1 at the day's highest grade.
         public static bool HitStopping { get; private set; }
         public static float ScaleBeforeHitStop { get; private set; } = 1f;
 
         private static GameFeel host;
         private static float shakeAmp, shakeLeft, shakeLength;
-        private static Vector3 applied;
+        // The camera's own pose before this frame's offsets; restored absolutely so nothing can accumulate.
+        private static Vector3 basePosition;
+        private static Quaternion baseRotation;
+        private static float baseSize;
         private static Camera shaken;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() { host = null; HitStopping = false; ScaleBeforeHitStop = 1f; shakeAmp = shakeLeft = shakeLength = 0f; applied = Vector3.zero; shaken = null; }
+        private static void ResetStatics() { host = null; HitStopping = false; ScaleBeforeHitStop = 1f; shakeAmp = shakeLeft = shakeLength = 0f; shaken = null; DrunkAmount = 0f; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Boot() => Host();
+
+        private CharacterAbilityController character;
+        private Scene characterScene;
+        private float nextLookup;
+        private Vignette vignette;
 
         private static GameFeel Host()
         {
@@ -53,22 +70,67 @@ namespace OverMyDeadBody
 
         private void OnEnable() { RenderPipelineManager.beginCameraRendering += Begin; RenderPipelineManager.endCameraRendering += End; }
         private void OnDisable() { RenderPipelineManager.beginCameraRendering -= Begin; RenderPipelineManager.endCameraRendering -= End; Restore(); }
-        private void Update() { if (shakeLeft > 0f) shakeLeft = Mathf.Max(0f, shakeLeft - Time.unscaledDeltaTime); }
+        private void Update()
+        {
+            if (shakeLeft > 0f) shakeLeft = Mathf.Max(0f, shakeLeft - Time.unscaledDeltaTime);
+            Scene active = SceneManager.GetActiveScene();
+            if ((character == null || characterScene != active) && Time.unscaledTime >= nextLookup)
+            {
+                character = LevelWorldState.FindSceneCharacter(active); characterScene = active; nextLookup = Time.unscaledTime + 1f;
+            }
+            float target = DrunkSwayEnabled && character != null && character.isActiveAndEnabled && character.MaximumGrade > 0 ? (float)character.Grade / character.MaximumGrade : 0f;
+            DrunkAmount = Mathf.MoveTowards(DrunkAmount, target, Time.unscaledDeltaTime / SwayBlendSeconds);
+            if (DrunkAmount > 0f || vignette != null) Vignette().intensity.value = DrunkVignette * DrunkAmount;
+        }
+
+        private Vignette Vignette()
+        {
+            if (vignette != null) return vignette;
+            var go = new GameObject("Drunk Vignette Volume") { hideFlags = HideFlags.DontSave, layer = 0 };
+            go.transform.SetParent(transform, false);
+            var volume = go.AddComponent<Volume>(); volume.isGlobal = true; volume.priority = 9000f;
+            var profile = ScriptableObject.CreateInstance<VolumeProfile>(); profile.hideFlags = HideFlags.DontSave;
+            vignette = profile.Add<Vignette>(true);
+            vignette.color.value = new Color(0.16f, 0.04f, 0.2f); vignette.smoothness.value = 0.45f; vignette.intensity.value = 0f;
+            volume.sharedProfile = profile;
+            return vignette;
+        }
 
         private static void Begin(ScriptableRenderContext _, Camera cam)
         {
-            if (shakeLeft <= 0f || cam.cameraType != CameraType.Game || cam != Camera.main) return;
-            float k = shakeLeft / shakeLength, t = Time.unscaledTime * 38f;
-            applied = new Vector3(Mathf.PerlinNoise(t, 0.3f) - 0.5f, Mathf.PerlinNoise(0.7f, t) - 0.5f, 0f) * (2f * shakeAmp * k * k);
-            shaken = cam; cam.transform.position += applied;
+            if (cam.cameraType != CameraType.Game || cam != Camera.main) return;
+            Vector3 offset = Vector3.zero; float roll = 0f;
+            if (shakeLeft > 0f)
+            {
+                float k = shakeLeft / shakeLength, t = Time.unscaledTime * 38f;
+                offset = new Vector3(Mathf.PerlinNoise(t, 0.3f) - 0.5f, Mathf.PerlinNoise(0.7f, t) - 0.5f, 0f) * (2f * shakeAmp * k * k);
+            }
+            if (DrunkAmount > 0f)
+            {
+                // Two slow, unrelated sines so the sway never looks like a loop.
+                float t = Time.unscaledTime;
+                roll = DrunkAmount * SwayDegrees * (0.7f * Mathf.Sin(t * 0.83f) + 0.3f * Mathf.Sin(t * 1.91f + 1.3f));
+                offset += DrunkAmount * SwayDrift * new Vector3(Mathf.Sin(t * 0.61f + 0.4f), 0.6f * Mathf.Sin(t * 1.07f), 0f);
+            }
+            if (offset == Vector3.zero && roll == 0f) return;
+            Restore(); // A render that never reached End must not leave its offset behind.
+            Transform tr = cam.transform;
+            shaken = cam; basePosition = tr.position; baseRotation = tr.rotation; baseSize = cam.orthographicSize;
+            tr.SetPositionAndRotation(basePosition + offset, Quaternion.Euler(0f, 0f, roll) * baseRotation);
+            // Zoom in just enough that the tilted, drifting view never shows past the room edge.
+            if (cam.orthographic && DrunkAmount > 0f) cam.orthographicSize = baseSize * (1f - SwayZoom * DrunkAmount);
         }
 
         private static void End(ScriptableRenderContext _, Camera cam) { if (cam == shaken) Restore(); }
 
         private static void Restore()
         {
-            if (shaken != null) shaken.transform.position -= applied;
-            shaken = null; applied = Vector3.zero;
+            if (shaken != null)
+            {
+                shaken.transform.SetPositionAndRotation(basePosition, baseRotation);
+                shaken.orthographicSize = baseSize;
+            }
+            shaken = null;
         }
     }
 }
