@@ -14,6 +14,10 @@ namespace OverMyDeadBody
         private float flowPhase;
         private float spriteEnd;
         private float flowSpeed;
+        // Urgency: 1 right after the hazard switches on, or while it moves (falling, closing, rolling).
+        private float urgency, flash;
+        private bool wasDangerous = true;
+        private Vector3 lastCenter;
 
         private sealed class Outline
         {
@@ -59,6 +63,7 @@ namespace OverMyDeadBody
             // Some reference rooms bake glass into the room painting and disable its separate sprite.
             // Mark the real danger area there, rather than outlining the entire room painting.
             effect.useHitboxShape = effect.outlines.Count == 0 && hitbox != null;
+            if (hitbox != null) effect.lastCenter = hitbox.bounds.center;
             if (effect.useHitboxShape) effect.Create(null, hitbox.transform);
             effect.LateUpdate();
             return effect;
@@ -88,6 +93,18 @@ namespace OverMyDeadBody
             if (gameplayCamera != null && gameplayCamera.orthographic && gameplayCamera.pixelHeight > 0)
                 radius = Mathf.Max(width, MinimumRadiusPixels * 2f * gameplayCamera.orthographicSize / gameplayCamera.pixelHeight);
             bool dangerous = owner != null && owner.isActiveAndEnabled && hitbox != null && hitbox.isActiveAndEnabled;
+            float dt = Time.deltaTime;
+            if (dangerous && !wasDangerous) flash = 1f;
+            wasDangerous = dangerous;
+            flash = Mathf.MoveTowards(flash, 0f, dt / 0.8f);
+            float moving = 0f;
+            if (hitbox != null && dt > 0f)
+            {
+                Vector3 c = hitbox.bounds.center;
+                moving = Mathf.InverseLerp(0.4f, 1.5f, (c - lastCenter).magnitude / dt);
+                lastCenter = c;
+            }
+            urgency = Mathf.Lerp(urgency, Mathf.Max(flash, moving), 1f - Mathf.Exp(-12f * dt));
             foreach (var outline in outlines)
             {
                 var source = outline.source;
@@ -152,8 +169,16 @@ namespace OverMyDeadBody
                 outline.properties.SetFloat("_Brightness", GameBrightness.AlertBrightness);
                 outline.properties.SetVector("_Flow", new Vector4(flowPhase, spriteEnd, source != null && source.flipX ? 1f : 0f, flowSpeed));
                 outline.properties.SetFloat("_SolidShape", useHitboxShape ? 1f : 0f);
+                outline.properties.SetFloat("_Urgency", urgency);
                 outline.renderer.SetPropertyBlock(outline.properties);
             }
+        }
+
+        // Let a mechanism announce "about to kill" (e.g. a warning beat) with the same strong halo.
+        public void Flash()
+        {
+            flash = urgency = 1f;
+            LateUpdate();
         }
 
         private void OnDisable()

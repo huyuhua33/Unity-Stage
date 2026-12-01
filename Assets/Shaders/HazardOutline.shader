@@ -10,6 +10,21 @@ Shader "OverMyDeadBody/HazardOutline"
         _Radius ("Outline radius (UV xy, world z)", Vector) = (0.02, 0.02, 0.053, 0)
         _Brightness ("Alert brightness", Range(0.5, 2)) = 1
         _SolidShape ("Collider fallback", Float) = 0
+        [Header(Look)]
+        _StrokeScale ("Stroke width", Range(0.5, 1.8)) = 1
+        [HDR] _RimColor ("Rim red", Color) = (1.12, 0.105, 0.007, 1)
+        [HDR] _CoreColor ("Hot core", Color) = (2.10, 0.82, 0.19, 1)
+        [HDR] _GlowColor ("Halo", Color) = (0.51, 0.030, 0.003, 1)
+        _GlowStrength ("Halo strength (idle)", Range(0, 3)) = 0.55
+        _UrgentGlow ("Halo boost when urgent", Range(1, 5)) = 3.2
+        [HDR] _DarkColor ("Dark rim", Color) = (0.035, 0.006, 0.008, 1)
+        _DarkRim ("Dark rim width", Range(0, 1.2)) = 0.45
+        [PerRendererData] _Urgency ("Urgency (set by script)", Range(0, 1)) = 0
+        [HDR] _LipColor ("Inner seam", Color) = (0.73, 0.20, 0.029, 1)
+        _FlowRate ("Flow speed", Range(0, 0.3)) = 0.065
+        _BubbleSize ("Bubble size", Range(0, 1)) = 0.35
+        _BodyTint ("Warm shade on the art", Range(0, 1)) = 0
+        _SolidCorner ("Collider fallback roundness", Range(0, 1)) = 0.6
     }
     SubShader
     {
@@ -31,6 +46,9 @@ Shader "OverMyDeadBody/HazardOutline"
                 half4 _SourceTint;
                 float4 _UvRect, _Padding, _Radius, _Flow;
                 float _SolidShape, _Brightness;
+                half4 _RimColor, _CoreColor, _GlowColor, _LipColor, _DarkColor;
+                float _UrgentGlow, _DarkRim, _Urgency;
+                float _StrokeScale, _GlowStrength, _FlowRate, _BubbleSize, _BodyTint, _SolidCorner;
             CBUFFER_END
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
             struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
@@ -117,37 +135,75 @@ Shader "OverMyDeadBody/HazardOutline"
                 float dome = saturate(1.0 - lateral * lateral);
                 return 0.70 * growth * dome * dome;
             }
+            // Quiet halo on idle hazards; a strong one only while it is about to kill (switched on, falling, closing).
+            float HaloGain() { return _GlowStrength * lerp(1.0, _UrgentGlow, saturate(_Urgency)); }
+            float HaloFalloff() { return 0.65 / (1.0 + 0.9 * saturate(_Urgency)); }
+            // Art baked into the room painting: a rounded heat zone from the hitbox, solved analytically.
+            half4 SolidZone(float2 uv, float time)
+            {
+                float2 halfSize = 0.5 / _Radius.xy;
+                float2 p = (uv - 0.5) / _Radius.xy;
+                float corner = _SolidCorner * min(halfSize.x, halfSize.y);
+                float2 q = abs(p) - halfSize + corner;
+                float sd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - corner;
+                float2 n = (q.x > 0.0 && q.y > 0.0) ? normalize(q) : (q.x > q.y ? float2(1, 0) : float2(0, 1));
+                n *= float2(p.x < 0.0 ? -1.0 : 1.0, p.y < 0.0 ? -1.0 : 1.0);
+                float exposed = smoothstep(-0.52, 0.68, dot(n, float2(-0.32, 0.95)));
+                float heat = 0.40 + 0.60 * exposed;
+                float width = lerp(0.70, 1.10, exposed) * _StrokeScale;
+                float d = abs(sd) / width;
+                float core = 1.0 - smoothstep(0.10, 0.50, d);
+                float shell = 1.0 - smoothstep(0.30, 1.00, d);
+                float alpha = 1.0 - smoothstep(0.80, 1.15, d);
+                float phase = TWO_PI * (PerimeterPhase(uv) - time * _FlowRate);
+                half3 col = lerp(half3(0.038, 0.003, 0.006), _RimColor.rgb, heat * shell);
+                col = lerp(col, _CoreColor.rgb, heat * core * (0.88 + 0.12 * sin(phase)));
+                float outside = max(0.0, sd - 0.30 * width);
+                float glow = sd > 0.0 ? exp2(-HaloFalloff() * outside * outside) * heat * HaloGain() * (1.0 - alpha) : 0.0;
+                float ember = sd < 0.0 ? 0.30 * exp2(-0.45 * -sd) * heat * (1.0 - alpha) : 0.0;
+                half3 rgb = col * alpha + _GlowColor.rgb * glow + _RimColor.rgb * 0.45 * ember;
+                return half4(rgb * _Brightness, alpha + min(1.0 - alpha, 1.26 * glow + ember));
+            }
             half4 Frag(Varyings input) : SV_Target
             {
                 float2 uv = input.uv;
-                half body = smoothstep(0.05, 0.35, Coverage(uv));
                 float time = _Time.y * _Flow.w + 5.0 * _Flow.x;
+                if (_SolidShape > 0.5) return SolidZone(uv, time);
+                half body = smoothstep(0.05, 0.35, Coverage(uv));
                 // Let the hot seam touch the art itself. An opaque interior needs no outer-stroke work.
                 half surfaceTint = 0;
                 half3 surface = 0;
                 float innerLip = 0;
-                if (body > 0.0 && _SolidShape < 0.5)
+                if (body > 0.0)
                 {
-                    half3 art = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, lerp(_UvRect.xy, _UvRect.zw, saturate(uv)), 0).rgb;
-                    // Give cold metal the warm shadow in the reference; retain already-warm paint.
-                    half coolMetal = smoothstep(-0.04, 0.09, art.b - art.r);
-                    half underside = (1.0 - Coverage(uv - float2(0, 0.90) * _Radius.xy))
-                                   * (1.0 - Coverage(uv - float2(0, 2.60) * _Radius.xy));
-                    surfaceTint = body * lerp(lerp(0.10, 0.64, coolMetal), 0.78, underside);
-                    half3 patina = art.r * half3(0.63, 0.28, 0.12) + half3(0.018, 0.009, 0.006);
-                    surface = lerp(patina, half3(0.027, 0.007, 0.006), underside) * surfaceTint;
+                    // Optional warm shade over the art itself. Off by default so the painted colours stay.
+                    if (_BodyTint > 0.001)
+                    {
+                        half3 art = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, lerp(_UvRect.xy, _UvRect.zw, saturate(uv)), 0).rgb;
+                        half coolMetal = smoothstep(-0.04, 0.09, art.b - art.r);
+                        half underside = (1.0 - Coverage(uv - float2(0, 0.90) * _Radius.xy))
+                                       * (1.0 - Coverage(uv - float2(0, 2.60) * _Radius.xy));
+                        surfaceTint = body * lerp(lerp(0.10, 0.64, coolMetal), 0.78, underside) * _BodyTint;
+                        half3 patina = art.r * half3(0.63, 0.28, 0.12) + half3(0.018, 0.009, 0.006);
+                        surface = lerp(patina, half3(0.027, 0.007, 0.006), underside) * surfaceTint;
+                    }
                     float2 up = float2(-0.12, 0.32) * _Radius.xy;
                     innerLip = body * (1.0 - Coverage(uv + up)) * (1.0 - Coverage(uv + 7.0 * up));
                 }
                 if (body >= 1.0)
-                    return half4(surface + half3(0.73, 0.20, 0.029) * innerLip * _Brightness, surfaceTint);
+                    return half4(surface + _LipColor.rgb * innerLip * _Brightness, surfaceTint);
 
                 const float reach = 4.30;
-                float2 hit, nearHit;
-                float mass, nearMass;
+                float2 hit, nearHit = 0, nearFacing = 0;
+                float mass, nearMass = 0;
                 float2 facing = EdgeFacing(uv, reach, hit, mass);
-                float2 nearFacing = EdgeFacing(uv, 1.15, nearHit, nearMass);
-                if (mass + nearMass < 0.001) return 0;
+                // The close ring only matters when the wide ring misses thin art; skip its 12 taps otherwise.
+                bool nearDone = mass < 0.001;
+                if (nearDone)
+                {
+                    nearFacing = EdgeFacing(uv, 1.15, nearHit, nearMass);
+                    if (nearMass < 0.001) return 0;
+                }
                 float2 direction = mass > 0.001 ? facing : nearFacing;
                 float openness = smoothstep(0.13, 0.60, length(direction));
                 float2 normal = direction / max(0.001, length(direction));
@@ -155,7 +211,10 @@ Shader "OverMyDeadBody/HazardOutline"
                 float clearSide = 1.0 - max(Coverage(uv + 1.1 * outward), Coverage(uv + 2.8 * outward));
                 float dist = EdgeDistance(uv, normal, reach);
                 if (dist > reach - 0.01)
+                {
+                    if (!nearDone) nearFacing = EdgeFacing(uv, 1.15, nearHit, nearMass);
                     dist = EdgeDistance(uv, nearMass > 0.001 ? nearHit : hit, reach);
+                }
 
                 float2 edgeUV = uv - normal * dist * _Radius.xy;
                 float2 artUV = float2(lerp(edgeUV.x, 1.0 - edgeUV.x, _Flow.z), edgeUV.y);
@@ -166,21 +225,24 @@ Shader "OverMyDeadBody/HazardOutline"
                 float facet = smoothstep(-0.45, 0.48, slope + 0.76 * brush);
                 float heat = exposed * (0.18 + 0.82 * facet) * clearSide;
                 float swell = RimSwell(edgeUV.x / _Radius.x, time) * saturate(normal.y);
-                float width = lerp(0.86, 1.35, exposed) + 0.12 * brush * exposed + 0.35 * swell;
-                float d = dist / width;
+                float width = (lerp(0.86, 1.35, exposed) + 0.12 * brush * exposed + _BubbleSize * swell) * _StrokeScale;
+                // A dark contour hugs the art; the hot line starts just outside it. Separates warm art from the glow.
+                float lineDist = max(0.0, dist - _DarkRim);
+                float d = lineDist / width;
                 float core = 1.0 - smoothstep(0.16, 0.58, d);
                 float shell = 1.0 - smoothstep(0.35, 1.04, d);
                 float alpha = (1.0 - smoothstep(0.86, 1.20, d)) * lerp(0.14, 1.0, openness) * lerp(0.18, 1.0, clearSide);
-                float phase = TWO_PI * (PerimeterPhase(edgeUV) - time * 0.065);
+                float phase = TWO_PI * (PerimeterPhase(edgeUV) - time * _FlowRate);
                 half3 baseMetal = lerp(half3(0.038, 0.003, 0.006), half3(0.32, 0.012, 0.006),
                     (1.0 - exposed) * saturate(1.0 - 2.4 * abs(d - 0.52)));
-                half3 metal = lerp(baseMetal, half3(1.12, 0.105, 0.007), heat * shell);
-                metal = lerp(metal, half3(2.10, 0.82, 0.19), heat * core * (0.92 + 0.08 * sin(phase)));
-                float haloDistance = max(0.0, dist - 0.30 * width);
-                float glow = exp2(-0.65 * haloDistance * haloDistance) * heat * openness
+                half3 metal = lerp(baseMetal, _RimColor.rgb, heat * shell);
+                metal = lerp(metal, _CoreColor.rgb * (1.0 + 0.25 * saturate(_Urgency)), heat * core * (0.92 + 0.08 * sin(phase)));
+                metal = lerp(metal, _DarkColor.rgb, 1.0 - smoothstep(0.5 * _DarkRim, _DarkRim + 0.001, dist));
+                float haloDistance = max(0.0, lineDist - 0.30 * width);
+                float glow = exp2(-HaloFalloff() * haloDistance * haloDistance) * heat * openness * HaloGain()
                            * (1.0 - smoothstep(reach - 0.7, reach, dist)) * (1.0 - alpha);
-                half3 emitted = metal * alpha + half3(0.51, 0.030, 0.003) * glow;
-                return half4((emitted * (1.0 - body) + half3(0.73, 0.20, 0.029) * innerLip) * _Brightness + surface,
+                half3 emitted = metal * alpha + _GlowColor.rgb * glow;
+                return half4((emitted * (1.0 - body) + _LipColor.rgb * innerLip) * _Brightness + surface,
                              (alpha + min(1.0 - alpha, 1.26 * glow)) * (1.0 - body) + surfaceTint);
             }
             ENDHLSL
