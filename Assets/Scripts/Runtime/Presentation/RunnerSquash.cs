@@ -1,0 +1,104 @@
+using UniRx;
+using UnityEngine;
+using OverMyDeadBody.Abilities;
+
+namespace OverMyDeadBody
+{
+    // Presentation only: squash/stretch on the sprite (pivoting on the feet) plus jump and landing dust. Never touches physics.
+    [DefaultExecutionOrder(200), DisallowMultipleComponent, RequireComponent(typeof(PlatformerMotor))]
+    public sealed class RunnerSquash : MonoBehaviour
+    {
+        [SerializeField] private SpriteRenderer visual;
+        [SerializeField, Range(0f, 0.5f)] private float landSquash = 0.22f;
+        [SerializeField, Range(0f, 0.5f)] private float jumpStretch = 0.14f;
+        [SerializeField, Min(0.01f)] private float recoverSeconds = 0.14f;
+        [SerializeField, Min(0f), Tooltip("Landings slower than this (units/s) get no squash or dust.")] private float softLanding = 5f;
+        [SerializeField, Min(0f), Tooltip("Fall speed that gives the full squash.")] private float hardLanding = 14f;
+
+        private static readonly Color Dust = new(0.86f, 0.80f, 0.70f, 0.75f);
+        private PlatformerMotor motor;
+        private Collider2D shape;
+        private CharacterAbilityFx fx;
+        private CharacterHazardResponse reaction;
+        private readonly CompositeDisposable subscriptions = new();
+        private Vector3 homePos, homeScale;
+        private float amount, left, fallSpeed; // amount > 0 squashes, < 0 stretches.
+
+        public float CurrentAmount => left > 0f ? amount * (left / recoverSeconds) : 0f;
+
+        private void Awake()
+        {
+            motor = GetComponent<PlatformerMotor>();
+            shape = GetComponent<Collider2D>();
+            fx = GetComponent<CharacterAbilityFx>();
+            reaction = GetComponent<CharacterHazardResponse>();
+            if (visual == null) visual = GetComponentInChildren<SpriteRenderer>();
+            if (visual != null && visual.transform != transform) { homePos = visual.transform.localPosition; homeScale = visual.transform.localScale; }
+            else visual = null; // Scaling the root would scale the collider.
+        }
+
+        private void OnEnable()
+        {
+            if (visual == null) return;
+            motor.Jumped.Subscribe(_ => OnJump()).AddTo(subscriptions);
+            motor.Grounded.Skip(1).Where(g => g).Subscribe(_ => OnLand()).AddTo(subscriptions);
+            motor.Respawned += Clear;
+        }
+
+        private void OnDisable()
+        {
+            subscriptions.Clear();
+            motor.Respawned -= Clear;
+            Clear(); Apply(0f);
+        }
+
+        private void Clear() { left = 0f; fallSpeed = 0f; }
+
+        private Vector2 Feet => shape != null ? new Vector2(shape.bounds.center.x, shape.bounds.min.y) : motor.Position;
+
+        private void OnJump()
+        {
+            amount = -jumpStretch; left = recoverSeconds;
+            Puff(4, 0.6f);
+        }
+
+        private void OnLand()
+        {
+            float k = Mathf.InverseLerp(softLanding, hardLanding, fallSpeed);
+            fallSpeed = 0f;
+            if (k <= 0f) return;
+            amount = landSquash * Mathf.Lerp(0.35f, 1f, k); left = recoverSeconds;
+            Puff(Mathf.RoundToInt(Mathf.Lerp(4f, 10f, k)), Mathf.Lerp(0.8f, 1.6f, k));
+        }
+
+        private void Puff(int count, float speed)
+        {
+            if (fx == null) return;
+            fx.PlayDust(Feet, count, speed, Dust);
+        }
+
+        private void FixedUpdate()
+        {
+            if (!motor.IsGrounded) fallSpeed = Mathf.Max(fallSpeed, -motor.Velocity.y);
+        }
+
+        private void LateUpdate()
+        {
+            if (visual == null) return;
+            if (reaction != null && reaction.IsReacting) left = 0f;
+            if (left > 0f) left = Mathf.Max(0f, left - Time.deltaTime);
+            Apply(CurrentAmount);
+        }
+
+        private void Apply(float a)
+        {
+            if (visual == null) return;
+            float sy = 1f - a, sx = 1f + a * 0.8f;
+            Transform t = visual.transform;
+            t.localScale = new Vector3(homeScale.x * sx, homeScale.y * sy, homeScale.z);
+            // Keep the sprite's bottom edge where it was, so squashing never lifts the feet off the ground.
+            float bottom = visual.sprite != null ? visual.sprite.bounds.min.y : 0f;
+            t.localPosition = homePos + Vector3.up * (bottom * homeScale.y * (1f - sy));
+        }
+    }
+}

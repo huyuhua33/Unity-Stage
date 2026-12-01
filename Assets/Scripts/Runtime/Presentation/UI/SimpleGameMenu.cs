@@ -89,7 +89,7 @@ namespace OverMyDeadBody
             if (IsOpen || overlay == null || SceneFlowManager.IsLoading) return;
             restorePlayerInput = playerInput != null && playerInput.inputIsActive;
             if (restorePlayerInput) playerInput.DeactivateInput();
-            previousTimeScale = Time.timeScale;
+            previousTimeScale = GameFeel.HitStopping ? GameFeel.ScaleBeforeHitStop : Time.timeScale;
             Time.timeScale = 0f;
             overlay.SetActive(true);
             mainPanel.SetActive(true);

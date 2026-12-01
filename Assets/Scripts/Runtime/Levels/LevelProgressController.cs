@@ -163,6 +163,8 @@ namespace OverMyDeadBody
         public void ReceiveHazard(CharacterHazardKind kind)
         {
             if (completed || IsDebugFlightActive || (reaction != null && reaction.IsReacting)) return;
+            if (kind == CharacterHazardKind.Fall) GameFeel.Shake(0.1f, 0.2f);
+            else { GameFeel.HitStop(0.07f); GameFeel.Shake(0.18f, 0.3f); }
             if (reaction != null && reaction.TryReact(kind, Respawn)) return;
             character?.RequestFx(Abilities.AbilityFxCues.Death, player.Position, Vector2.zero);
             Respawn();
