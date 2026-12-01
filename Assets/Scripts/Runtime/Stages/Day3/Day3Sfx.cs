@@ -24,8 +24,9 @@ namespace OverMyDeadBody
 
         public static void Play(string cue)
         {
-            if (active != null)
-                active.PlayCue(cue);
+            // Scenes without their own Day3Sfx (Day 5, later days) still get the same sounds from the global library.
+            if (active != null) active.PlayCue(cue);
+            else GameSfx.Play(cue);
         }
 
         private void Awake() => source = GetComponent<AudioSource>();

@@ -8,11 +8,14 @@ namespace OverMyDeadBody
     public sealed class Day3Shutter : MonoBehaviour
     {
         public const float Drop = 0.16f, Lift = 0.3f, Warn = 0.4f;
+        // Only the falling bottom edge crushes; the hanging steel is just a wall, so outline the edge alone.
+        private const float CrushEdge = 0.4f;
         [SerializeField] private float open = 1.4f, shut = 0.9f, offset;
         [SerializeField, Tooltip("Housing bottom to the first solid tile below.")] private float reach = 1f;
         [SerializeField] private BoxCollider2D slab;
         [SerializeField] private SpriteRenderer steel, warnLight;
         private float clock;
+        private HazardOutline outline;
         private readonly Collider2D[] hits = new Collider2D[8];
         private ContactFilter2D filter;
         public static readonly System.Collections.Generic.List<Day3Shutter> Active = new();
@@ -21,7 +24,7 @@ namespace OverMyDeadBody
         private float Phase => Mathf.Repeat(clock + offset, open + Drop + shut + Lift);
 
         private void Awake() { filter.useTriggers = false; ResetShutter(); }
-        private void Start() => HazardOutline.Attach(this, slab, steel);
+        private void Start() { outline = HazardOutline.Attach(this, slab, steel, lethalBottom: CrushEdge); Apply(); }
         private void OnEnable() => Active.Add(this);
         private void OnDisable() => Active.Remove(this);
         public void ResetShutter() { clock = 0f; Apply(); }
@@ -55,6 +58,8 @@ namespace OverMyDeadBody
             steel.enabled = slab.enabled;
             steel.size = new Vector2(steel.size.x, Mathf.Max(0.001f, height));
             steel.transform.localPosition = new Vector3(0f, -height * 0.5f, 0f);
+            // Resting on the floor or rising, the steel is only a wall: outline it only while it comes down.
+            if (outline != null) outline.Suppressed = !(t >= open && t < open + Drop);
             bool warn = t < open && t > open - Warn;
             warnLight.color = warn && Mathf.Repeat(t * 8f, 1f) < 0.5f ? new Color(1f, 0.3f, 0.3f) : new Color(0.55f, 0.6f, 0.68f);
         }

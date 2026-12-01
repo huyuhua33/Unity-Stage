@@ -1,0 +1,231 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30fb3488649bd3a40b2392292c206434, type: 3}
+  m_Name: GameSfxLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.GameSfxLibrary
+  output: {fileID: 24300002, guid: a7c83e615dac9d04d8415f67191df66b, type: 2}
+  cues:
+  - name: ui.move
+    clips:
+    - {fileID: 8300000, guid: d61140d5836e1cd4cb671e4c0e61376a, type: 3}
+    volume: 0.5
+    pitchJitter: 0.04
+    minInterval: 0.04
+    yieldTo: []
+  - name: ui.confirm
+    clips:
+    - {fileID: 8300000, guid: b6c13df0c7c6ae14b855395bf73cf38a, type: 3}
+    volume: 0.7
+    pitchJitter: 0
+    minInterval: 0.05
+    yieldTo: []
+  - name: ui.back
+    clips:
+    - {fileID: 8300000, guid: 88e1df7d1927e484399ffa44ebe9297a, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+    minInterval: 0.05
+    yieldTo: []
+  - name: ui.open
+    clips:
+    - {fileID: 8300000, guid: d6f28da14c01d824c937a36fdf2f13c1, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+    minInterval: 0.1
+    yieldTo: []
+  - name: ui.close
+    clips:
+    - {fileID: 8300000, guid: 0861623f1412f01409f4f8be17d101d5, type: 3}
+    volume: 0.55
+    pitchJitter: 0
+    minInterval: 0.1
+    yieldTo: []
+  - name: talk
+    clips:
+    - {fileID: 8300000, guid: e14777ac3d99cc247a0083ba52b49656, type: 3}
+    - {fileID: 8300000, guid: 8cdb7997561992740b706aefbb14b4a2, type: 3}
+    - {fileID: 8300000, guid: 59075f4a4421c974d9fc2e7eb58b8834, type: 3}
+    volume: 0.35
+    pitchJitter: 0.12
+    minInterval: 0.05
+    yieldTo: []
+  - name: talk.next
+    clips:
+    - {fileID: 8300000, guid: 11db3cf63924cc64db1723a4f539883f, type: 3}
+    volume: 0.5
+    pitchJitter: 0.03
+    minInterval: 0.08
+    yieldTo: []
+  - name: room
+    clips:
+    - {fileID: 8300000, guid: 2dd138c7e46cc704794791fcd4e6ce26, type: 3}
+    volume: 0.5
+    pitchJitter: 0
+    minInterval: 0.3
+    yieldTo: []
+  - name: checkpoint
+    clips:
+    - {fileID: 8300000, guid: 1f6f62cb13098c746aefc680030da420, type: 3}
+    volume: 0.4
+    pitchJitter: 0.03
+    minInterval: 0.4
+    yieldTo:
+    - room
+    - respawn
+  - name: respawn
+    clips:
+    - {fileID: 8300000, guid: 5c2a80055eacd9c4db31ab6f1e9f3a01, type: 3}
+    volume: 0.45
+    pitchJitter: 0.03
+    minInterval: 0.2
+    yieldTo: []
+  - name: clear
+    clips:
+    - {fileID: 8300000, guid: 50bd513a1ed2c3744bedd1d107d2c9e1, type: 3}
+    volume: 0.85
+    pitchJitter: 0
+    minInterval: 1
+    yieldTo: []
+  - name: step
+    clips:
+    - {fileID: 8300000, guid: d7d473c908697bb4a9cf65690759e9b6, type: 3}
+    - {fileID: 8300000, guid: a14dd1eb13dfc454cb9a08a0a41f402f, type: 3}
+    - {fileID: 8300000, guid: 82a9b2cbec2caa149aa638cc31a8ce44, type: 3}
+    - {fileID: 8300000, guid: a12b8515cb830fb4997794d36e8243fb, type: 3}
+    - {fileID: 8300000, guid: 24d388dc353ee7947bdf8878e92e0269, type: 3}
+    volume: 0.35
+    pitchJitter: 0.08
+    minInterval: 0.12
+    yieldTo: []
+  - name: death.zap
+    clips:
+    - {fileID: 8300000, guid: 68479ecb07007ec448e665b334ab96a4, type: 3}
+    - {fileID: 8300000, guid: f48967224f6e6e84480dcec7092b51da, type: 3}
+    volume: 0.7
+    pitchJitter: 0.05
+    minInterval: 0.3
+    yieldTo: []
+  - name: death.glass
+    clips:
+    - {fileID: 8300000, guid: 66f8fe517d969d341ac3ba41bc103a5b, type: 3}
+    - {fileID: 8300000, guid: 18c33743e56343043b3b548fbf7e34eb, type: 3}
+    volume: 0.75
+    pitchJitter: 0.05
+    minInterval: 0.3
+    yieldTo: []
+  - name: death.fall
+    clips:
+    - {fileID: 8300000, guid: ac4db636bc5d1d540ada6c54454e272f, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+    minInterval: 0.3
+    yieldTo: []
+  - name: world.drunk
+    clips:
+    - {fileID: 8300000, guid: 9d3a92e35ce67584ebc975581133d5a4, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+    minInterval: 0.3
+    yieldTo: []
+  - name: world.sober
+    clips:
+    - {fileID: 8300000, guid: 535175aa25b6fee4192a3d9f17f8aa44, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+    minInterval: 0.3
+    yieldTo: []
+  - name: drink
+    clips:
+    - {fileID: 8300000, guid: 1b52bf8ebb9c79f4fa7a18cb17772a8d, type: 3}
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0.1
+    yieldTo: []
+  - name: gulp
+    clips:
+    - {fileID: 8300000, guid: 499cc2ee588855c4f82f4aee8cc1f56e, type: 3}
+    - {fileID: 8300000, guid: 10a102decd4944e4aa39032b51019e47, type: 3}
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0.1
+    yieldTo: []
+  - name: bounce
+    clips:
+    - {fileID: 8300000, guid: 423506fb03ac0dc40a4190de2cc06f4a, type: 3}
+    volume: 1
+    pitchJitter: 0.04
+    minInterval: 0.08
+    yieldTo: []
+  - name: cap
+    clips:
+    - {fileID: 8300000, guid: ef170917ff5ece346928c75dc63fb44b, type: 3}
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0.1
+    yieldTo: []
+  - name: crumble
+    clips:
+    - {fileID: 8300000, guid: 021931f7ddd82af44bf5ca9490e856ab, type: 3}
+    volume: 1
+    pitchJitter: 0.05
+    minInterval: 0.08
+    yieldTo: []
+  - name: crash
+    clips:
+    - {fileID: 8300000, guid: a77abcb36c1d7ac4bbeada37bf3bcc6a, type: 3}
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0.1
+    yieldTo: []
+  - name: reveal
+    clips:
+    - {fileID: 8300000, guid: 5e88e01338cf6e04dbe8f47194fecee9, type: 3}
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0.1
+    yieldTo: []
+  - name: warn
+    clips:
+    - {fileID: 8300000, guid: e1490b81bf549f747bb61de6a73dcc40, type: 3}
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0.1
+    yieldTo: []
+  - name: tick
+    clips:
+    - {fileID: 8300000, guid: 19844b1227a97674f9cb03363a8c738c, type: 3}
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0.05
+    yieldTo: []
+  - name: ready
+    clips:
+    - {fileID: 8300000, guid: 7e23bc75081fe1d49a8454fddd5b7d22, type: 3}
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0.1
+    yieldTo: []
+  - name: deny
+    clips:
+    - {fileID: 8300000, guid: d99a31abeb43a4f4d9ac91cb38efab15, type: 3}
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0.1
+    yieldTo: []
+  - name: break
+    clips:
+    - {fileID: 8300000, guid: 1bccf44caa80fe849ac2552433380c76, type: 3}
+    - {fileID: 8300000, guid: 6b027340fababf540a0c7d4afedcd869, type: 3}
+    volume: 1
+    pitchJitter: 0.05
+    minInterval: 0.05
+    yieldTo: []

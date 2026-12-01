@@ -42,6 +42,8 @@ namespace OverMyDeadBody
         private Abilities.CharacterAbilityController character;
 
         public bool IsDebugFlightActive => debugFlight != null && debugFlight.IsActive;
+        // Day5: a thrown Jimmy ignores most hazards (Day5Launcher sets this).
+        public static System.Func<CharacterHazardKind, bool> HazardShield;
         public bool IsCompleted => completed;
         public Transform Checkpoint => checkpoint;
         public bool IsReacting => reaction != null && reaction.IsReacting;
@@ -116,6 +118,7 @@ namespace OverMyDeadBody
             player.enabled = false;
             player.Respawn(player.Position);
             completionBanner.SetActive(true);
+            GameSfx.Play("clear"); LevelMusic.Duck(0.2f, 1.6f);
             onCompleted.Invoke();
         }
 
@@ -145,7 +148,9 @@ namespace OverMyDeadBody
             if (checkpoint == spawn)
                 return;
 
+            bool first = checkpoint == null;
             checkpoint = spawn;
+            if (!first && Time.timeSinceLevelLoad > 0.5f) GameSfx.Play("checkpoint");
             CheckpointChanged?.Invoke(spawn);
         }
 
@@ -157,12 +162,18 @@ namespace OverMyDeadBody
                 EndGodMode(checkpoint.position);
             else
                 player.Respawn(checkpoint.position);
+            GameSfx.Play("respawn");
             onRespawn.Invoke();
         }
 
         public void ReceiveHazard(CharacterHazardKind kind)
         {
-            if (completed || IsDebugFlightActive || (reaction != null && reaction.IsReacting)) return;
+            if (completed || IsDebugFlightActive || (reaction != null && reaction.IsReacting) || (HazardShield != null && HazardShield(kind))) return;
+            if (kind == CharacterHazardKind.Fall) GameFeel.Shake(0.1f, 0.2f);
+            else { GameFeel.HitStop(0.07f); GameFeel.Shake(0.18f, 0.3f); }
+            // The character's own death sound still plays; these add what killed it.
+            GameSfx.Play(kind switch { CharacterHazardKind.Electricity => "death.zap", CharacterHazardKind.BrokenGlass => "death.glass", CharacterHazardKind.Fall => "death.fall", _ => "death.hit" });
+            LevelMusic.Duck(0.35f, 0.9f);
             if (reaction != null && reaction.TryReact(kind, Respawn)) return;
             character?.RequestFx(Abilities.AbilityFxCues.Death, player.Position, Vector2.zero);
             Respawn();

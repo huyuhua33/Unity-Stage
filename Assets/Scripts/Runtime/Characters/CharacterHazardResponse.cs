@@ -14,6 +14,8 @@ namespace OverMyDeadBody
         [SerializeField] private AnimationClip electrocute;
         [SerializeField] private AnimationClip glassDeath;
         [SerializeField, Min(0f)] private float fallPauseSeconds = 0.85f;
+        [SerializeField, Min(0f), Tooltip("After this, Jump or a skill key respawns without waiting for the whole animation.")]
+        private float skippableAfter = 0.3f;
 
         public CharacterHazardKind CurrentState { get; private set; }
         public bool IsReacting => CurrentState != CharacterHazardKind.Generic;
@@ -22,14 +24,17 @@ namespace OverMyDeadBody
         private PlatformerMotor motor;
         private Rigidbody2D body;
         private Abilities.CharacterAbilityController character;
+        private PlatformerInput input;
         private Coroutine sequence;
-        private bool restoreMotor, restoreSimulation;
+        private bool restoreMotor, restoreSimulation, skipPressed;
+        private IDisposable skipListener;
 
         private void Awake()
         {
             motor = GetComponent<PlatformerMotor>();
             body = GetComponent<Rigidbody2D>();
             character = GetComponent<Abilities.CharacterAbilityController>();
+            input = GetComponent<PlatformerInput>();
         }
 
         private void OnEnable() => motor.Respawned += CancelReaction;
@@ -61,9 +66,20 @@ namespace OverMyDeadBody
             return true;
         }
 
+        private static bool Skips(string action) => action is "Jump" or "Shadow" or "Sober" or "Drink";
+
         private IEnumerator FinishAfter(float seconds, Action onFinished)
         {
-            yield return new WaitForSeconds(seconds);
+            skipPressed = false;
+            skipListener?.Dispose();
+            if (input != null) skipListener = UniRx.ObservableExtensions.Subscribe(input.ActionPressed, a => skipPressed |= Skips(a));
+            for (float t = 0f; t < seconds; t += Time.deltaTime)
+            {
+                if (t >= skippableAfter && skipPressed) break;
+                if (t < skippableAfter) skipPressed = false; // Presses during the hit itself do not count.
+                yield return null;
+            }
+            skipListener?.Dispose(); skipListener = null;
             sequence = null;
             Restore();
             onFinished?.Invoke();
@@ -73,6 +89,7 @@ namespace OverMyDeadBody
         {
             if (sequence != null) StopCoroutine(sequence);
             sequence = null;
+            skipListener?.Dispose(); skipListener = null;
             Restore();
         }
 
