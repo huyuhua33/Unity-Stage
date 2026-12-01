@@ -10,6 +10,8 @@ namespace OverMyDeadBody
     {
         [SerializeField, Min(0.01f)] private float width = 0.053f;
         private const float MinimumRadiusPixels = 3.6f;
+        // Art reaching this far above its hitbox (world units) is mostly harmless rigging: clip the outline there.
+        private const float HarmlessOverhang = 1.5f, ClipMargin = 0.3f;
         private static Camera gameplayCamera;
         private float flowPhase;
         private float spriteEnd;
@@ -143,6 +145,14 @@ namespace OverMyDeadBody
                     outline.renderer.forceRenderingOff = source.forceRenderingOff;
                     outline.properties.SetTexture("_MainTex", sprite.texture);
                     outline.properties.SetColor("_SourceTint", source.color);
+                    float clipTop = 10f;
+                    float hitTop = hitbox.bounds.max.y;
+                    if (source.bounds.max.y - hitTop > HarmlessOverhang)
+                    {
+                        float localTop = outline.root.transform.InverseTransformPoint(new Vector3(source.bounds.center.x, hitTop + ClipMargin)).y;
+                        clipTop = (localTop - (center.y - size.y * 0.5f)) / size.y;
+                    }
+                    outline.properties.SetFloat("_ClipTop", clipTop);
                 }
 
                 Vector3 scale = outline.root.transform.lossyScale;

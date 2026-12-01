@@ -19,6 +19,7 @@ Shader "OverMyDeadBody/HazardOutline"
         _UrgentGlow ("Halo boost when urgent", Range(1, 5)) = 3.2
         [HDR] _DarkColor ("Dark rim", Color) = (0.035, 0.006, 0.008, 1)
         _DarkRim ("Dark rim width", Range(0, 1.2)) = 0.45
+        [PerRendererData] _ClipTop ("Outline stops above this sprite V (set by script)", Float) = 10
         [PerRendererData] _Urgency ("Urgency (set by script)", Range(0, 1)) = 0
         [HDR] _LipColor ("Inner seam", Color) = (0.73, 0.20, 0.029, 1)
         _FlowRate ("Flow speed", Range(0, 0.3)) = 0.065
@@ -47,7 +48,7 @@ Shader "OverMyDeadBody/HazardOutline"
                 float4 _UvRect, _Padding, _Radius, _Flow;
                 float _SolidShape, _Brightness;
                 half4 _RimColor, _CoreColor, _GlowColor, _LipColor, _DarkColor;
-                float _UrgentGlow, _DarkRim, _Urgency;
+                float _UrgentGlow, _DarkRim, _Urgency, _ClipTop;
                 float _StrokeScale, _GlowStrength, _FlowRate, _BubbleSize, _BodyTint, _SolidCorner;
             CBUFFER_END
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
@@ -188,7 +189,8 @@ Shader "OverMyDeadBody/HazardOutline"
                         surface = lerp(patina, half3(0.027, 0.007, 0.006), underside) * surfaceTint;
                     }
                     float2 up = float2(-0.12, 0.32) * _Radius.xy;
-                    innerLip = body * (1.0 - Coverage(uv + up)) * (1.0 - Coverage(uv + 7.0 * up));
+                    innerLip = body * (1.0 - Coverage(uv + up)) * (1.0 - Coverage(uv + 7.0 * up))
+                             * (1.0 - smoothstep(_ClipTop, _ClipTop + 0.6 * _Radius.y, uv.y));
                 }
                 if (body >= 1.0)
                     return half4(surface + _LipColor.rgb * innerLip * _Brightness, surfaceTint);
@@ -231,7 +233,9 @@ Shader "OverMyDeadBody/HazardOutline"
                 float d = lineDist / width;
                 float core = 1.0 - smoothstep(0.16, 0.58, d);
                 float shell = 1.0 - smoothstep(0.35, 1.04, d);
-                float alpha = (1.0 - smoothstep(0.86, 1.20, d)) * lerp(0.14, 1.0, openness) * lerp(0.18, 1.0, clearSide);
+                // Art far taller than its hitbox (a lamp on long rods): outline only the lethal part.
+                float lethal = 1.0 - smoothstep(_ClipTop, _ClipTop + 0.6 * _Radius.y, edgeUV.y);
+                float alpha = (1.0 - smoothstep(0.86, 1.20, d)) * lerp(0.14, 1.0, openness) * lerp(0.18, 1.0, clearSide) * lethal;
                 float phase = TWO_PI * (PerimeterPhase(edgeUV) - time * _FlowRate);
                 half3 baseMetal = lerp(half3(0.038, 0.003, 0.006), half3(0.32, 0.012, 0.006),
                     (1.0 - exposed) * saturate(1.0 - 2.4 * abs(d - 0.52)));
@@ -240,7 +244,7 @@ Shader "OverMyDeadBody/HazardOutline"
                 metal = lerp(metal, _DarkColor.rgb, 1.0 - smoothstep(0.5 * _DarkRim, _DarkRim + 0.001, dist));
                 float haloDistance = max(0.0, lineDist - 0.30 * width);
                 float glow = exp2(-HaloFalloff() * haloDistance * haloDistance) * heat * openness * HaloGain()
-                           * (1.0 - smoothstep(reach - 0.7, reach, dist)) * (1.0 - alpha);
+                           * (1.0 - smoothstep(reach - 0.7, reach, dist)) * (1.0 - alpha) * lethal;
                 half3 emitted = metal * alpha + _GlowColor.rgb * glow;
                 return half4((emitted * (1.0 - body) + _LipColor.rgb * innerLip) * _Brightness + surface,
                              (alpha + min(1.0 - alpha, 1.26 * glow)) * (1.0 - body) + surfaceTint);
