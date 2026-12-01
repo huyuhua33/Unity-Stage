@@ -112,6 +112,8 @@ namespace OverMyDeadBody
                 if (key != "#done") Log($"COMPLETE {SceneManager.GetActiveScene().name}");
                 key = "#done"; ops = null; input.Feed(0f, false); return;
             }
+            // Day5 replays the web build's own plans instead of a route script.
+            if (progress.TryGetComponent<Day5Pilot>(out var webPlan)) { webPlan.Drive(Time.fixedDeltaTime); return; }
             bool talking = AdvanceDialogue();
             if (firstDrink != null && firstDrink.WaitingForPress) firstDrink.ConfirmSkill();
 

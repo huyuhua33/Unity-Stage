@@ -42,6 +42,8 @@ namespace OverMyDeadBody
         private Abilities.CharacterAbilityController character;
 
         public bool IsDebugFlightActive => debugFlight != null && debugFlight.IsActive;
+        // Day5: a thrown Jimmy ignores most hazards (Day5Launcher sets this).
+        public static System.Func<CharacterHazardKind, bool> HazardShield;
         public bool IsCompleted => completed;
         public Transform Checkpoint => checkpoint;
         public bool IsReacting => reaction != null && reaction.IsReacting;
@@ -166,7 +168,7 @@ namespace OverMyDeadBody
 
         public void ReceiveHazard(CharacterHazardKind kind)
         {
-            if (completed || IsDebugFlightActive || (reaction != null && reaction.IsReacting)) return;
+            if (completed || IsDebugFlightActive || (reaction != null && reaction.IsReacting) || (HazardShield != null && HazardShield(kind))) return;
             if (kind == CharacterHazardKind.Fall) GameFeel.Shake(0.1f, 0.2f);
             else { GameFeel.HitStop(0.07f); GameFeel.Shake(0.18f, 0.3f); }
             // The character's own death sound still plays; these add what killed it.
