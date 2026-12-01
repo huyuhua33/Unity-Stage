@@ -4,7 +4,7 @@ using OverMyDeadBody.Abilities;
 
 namespace OverMyDeadBody
 {
-    // Presentation only: squash/stretch on the sprite (pivoting on the feet) plus jump and landing dust. Never touches physics.
+    // Presentation only: squash/stretch on the sprite (pivoting on the feet), jump and landing dust, and the player's footsteps. Never touches physics.
     [DefaultExecutionOrder(200), DisallowMultipleComponent, RequireComponent(typeof(PlatformerMotor))]
     public sealed class RunnerSquash : MonoBehaviour
     {
@@ -20,6 +20,8 @@ namespace OverMyDeadBody
         private Collider2D shape;
         private CharacterAbilityFx fx;
         private CharacterHazardResponse reaction;
+        private PlatformerInput input;
+        private float stepLeft;
         private readonly CompositeDisposable subscriptions = new();
         private Vector3 homePos, homeScale;
         private float amount, left, fallSpeed; // amount > 0 squashes, < 0 stretches.
@@ -32,6 +34,7 @@ namespace OverMyDeadBody
             shape = GetComponent<Collider2D>();
             fx = GetComponent<CharacterAbilityFx>();
             reaction = GetComponent<CharacterHazardResponse>();
+            input = GetComponent<PlatformerInput>();
             if (visual == null) visual = GetComponentInChildren<SpriteRenderer>();
             if (visual != null && visual.transform != transform) { homePos = visual.transform.localPosition; homeScale = visual.transform.localScale; }
             else visual = null; // Scaling the root would scale the collider.
@@ -80,6 +83,18 @@ namespace OverMyDeadBody
         private void FixedUpdate()
         {
             if (!motor.IsGrounded) fallSpeed = Mathf.Max(fallSpeed, -motor.Velocity.y);
+        }
+
+        // Only the player walks audibly; NPC runners share this prefab but have no active input.
+        private void Update()
+        {
+            float vx = Mathf.Abs(motor.Velocity.x);
+            bool walking = input != null && input.isActiveAndEnabled && motor.IsGrounded && vx > 1.5f && (reaction == null || !reaction.IsReacting);
+            if (!walking) { stepLeft = 0.08f; return; }
+            stepLeft -= Time.deltaTime;
+            if (stepLeft > 0f) return;
+            GameSfx.Play("step");
+            stepLeft = Mathf.Clamp(1.75f / vx, 0.24f, 0.4f);
         }
 
         private void LateUpdate()

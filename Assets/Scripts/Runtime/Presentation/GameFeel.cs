@@ -29,7 +29,14 @@ namespace OverMyDeadBody
         private static void ResetStatics() { host = null; HitStopping = false; ScaleBeforeHitStop = 1f; shakeAmp = shakeLeft = shakeLength = 0f; shaken = null; DrunkAmount = 0f; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void Boot() => Host();
+        private static void Boot()
+        {
+            Host();
+            // A DontSave object outlives Play mode in the Editor; without this it would keep moving edit-mode cameras, which then get saved into scenes.
+            Application.quitting -= Shutdown; Application.quitting += Shutdown;
+        }
+
+        private static void Shutdown() { if (host != null) { Restore(); Destroy(host.gameObject); } host = null; }
 
         private CharacterAbilityController character;
         private Scene characterScene;
@@ -98,7 +105,7 @@ namespace OverMyDeadBody
 
         private static void Begin(ScriptableRenderContext _, Camera cam)
         {
-            if (cam.cameraType != CameraType.Game || cam != Camera.main) return;
+            if (!Application.isPlaying || cam.cameraType != CameraType.Game || cam != Camera.main) return;
             Vector3 offset = Vector3.zero; float roll = 0f;
             if (shakeLeft > 0f)
             {

@@ -24,7 +24,11 @@ namespace OverMyDeadBody
         {
             host = null; seen.Clear(); LastShown = null;
             SceneManager.sceneLoaded -= OnLoaded; SceneManager.sceneLoaded += OnLoaded;
+            // The DontSave card would otherwise survive into edit mode.
+            Application.quitting -= Shutdown; Application.quitting += Shutdown;
         }
+
+        private static void Shutdown() { if (host != null) Destroy(host.gameObject); host = null; }
 
         private static void OnLoaded(Scene scene, LoadSceneMode mode) { if (mode == LoadSceneMode.Single) ForgetScene(scene.name); }
 
@@ -82,6 +86,7 @@ namespace OverMyDeadBody
             var font = FindNaikai();
             if (font != null && label.font != font) { label.font = font; shadow.font = font; }
             label.text = shadow.text = text; age = 0f; LastShown = text;
+            GameSfx.Play("room");
         }
 
         private static TMP_FontAsset FindNaikai()

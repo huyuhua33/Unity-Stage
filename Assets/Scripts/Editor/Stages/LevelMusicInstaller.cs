@@ -12,9 +12,12 @@ namespace OverMyDeadBody.Editor
     // A shared AudioSource prefab is enough: each scene owns its music and unloads it normally.
     public static class LevelMusicInstaller
     {
-        public const string ClipPath = "Assets/Audio/Day1/BGM.mp3";
+        public const string ClipPath = "Assets/Audio/Music/bgm-b-sober.ogg";
+        // B plays normally, A during story and dialogue; each has a drunk take for the drunk world.
+        public const string NormalDrunkPath = "Assets/Audio/Music/bgm-b-drunk.ogg", StorySoberPath = "Assets/Audio/Day3/Music/bgm-sober.mp3", StoryDrunkPath = "Assets/Audio/Day3/Music/bgm-drunk.mp3";
+        private const string OldClipPath = "Assets/Audio/Day1/BGM.mp3";
         public const string PrefabPath = "Assets/Prefabs/Presentation/Background Music.prefab";
-        public static readonly string[] Scenes = { "Opening", "IntroDemo", "Day1", "Day2", "Day3", "Day4", "JumpPractice", "SkillSandbox" };
+        public static readonly string[] Scenes = { "Opening", "IntroDemo", "Day1", "Day2", "Day3", "Day4", "Day5", "JumpPractice", "SkillSandbox" };
 
         [MenuItem("Over My Dead Body/Audio/Apply Music To All Levels")]
         public static void FromMenu() => Debug.Log(Install());
@@ -24,7 +27,7 @@ namespace OverMyDeadBody.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Stop Play mode before applying music.");
             for (int i = 0; i < SceneManager.sceneCount; i++)
                 if (SceneManager.GetSceneAt(i).isDirty) throw new InvalidOperationException("Save unsaved scenes before applying music.");
-            EnsurePrefab();
+            ConfigurePrefab();
             Scene original = SceneManager.GetActiveScene();
             try
             {
@@ -46,7 +49,7 @@ namespace OverMyDeadBody.Editor
                     finally { if (owned) EditorSceneManager.CloseScene(scene, true); }
                 }
                 AssetDatabase.SaveAssets();
-                return "Applied shared looping 2D BGM to Opening, IntroDemo, Day1, Day2, Day3, JumpPractice and SkillSandbox; disabled duplicate music sources and preserved sound effects.";
+                return "Applied shared B/A level music to " + string.Join(", ", Scenes) + "; disabled duplicate music sources and preserved sound effects.";
             }
             finally { if (original.IsValid() && original.isLoaded) SceneManager.SetActiveScene(original); }
         }
@@ -76,10 +79,37 @@ namespace OverMyDeadBody.Editor
             finally { Object.DestroyImmediate(root); EditorSceneManager.ClosePreviewScene(preview); }
         }
 
+        [MenuItem("Over My Dead Body/Audio/Update Music Prefab")]
+        public static void ConfigurePrefabFromMenu() => Debug.Log("Music prefab: " + ConfigurePrefab());
+
+        // Sets the shared prefab to B, and adds the layer switcher with its four clips.
+        public static string ConfigurePrefab()
+        {
+            EnsurePrefab();
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var source = root.GetComponent<AudioSource>();
+                source.clip = Load(ClipPath);
+                if (!root.TryGetComponent<LevelMusic>(out var music)) music = root.AddComponent<LevelMusic>();
+                var so = new SerializedObject(music);
+                so.FindProperty("normalSober").objectReferenceValue = Load(ClipPath);
+                so.FindProperty("normalDrunk").objectReferenceValue = Load(NormalDrunkPath);
+                so.FindProperty("storySober").objectReferenceValue = Load(StorySoberPath);
+                so.FindProperty("storyDrunk").objectReferenceValue = Load(StoryDrunkPath);
+                so.ApplyModifiedPropertiesWithoutUndo();
+                PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+                return "B normal, A story, each with a drunk take";
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
+        private static AudioClip Load(string path) => AssetDatabase.LoadAssetAtPath<AudioClip>(path) ?? throw new FileNotFoundException("Music clip is missing.", path);
+
         public static bool IsMusic(AudioSource source)
         {
             string path = AssetDatabase.GetAssetPath(source.clip);
-            return path == ClipPath || path.StartsWith("Assets/Audio/Day3/Music/", StringComparison.Ordinal);
+            return path == ClipPath || path == OldClipPath || path.StartsWith("Assets/Audio/Music/", StringComparison.Ordinal) || path.StartsWith("Assets/Audio/Day3/Music/", StringComparison.Ordinal);
         }
 
         public static void EnsureScene(Scene scene)

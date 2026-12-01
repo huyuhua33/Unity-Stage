@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3131630019934404457}
   - component: {fileID: 7903332546101569658}
+  - component: {fileID: 6118834069094510770}
   m_Layer: 0
   m_Name: Background Music
   m_TagString: Untagged
@@ -43,7 +44,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: dcb30ab7c288a7948945fcc584dfb10b, type: 3}
+  m_Resource: {fileID: 8300000, guid: 6b64f2aba7ef267429de5b47cdad4c1a, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.22
   m_Pitch: 1
@@ -129,3 +130,26 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &6118834069094510770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7257125955050445759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f119cbd3a0d740840bedbf71e0cd8272, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.LevelMusic
+  normalSober: {fileID: 8300000, guid: 6b64f2aba7ef267429de5b47cdad4c1a, type: 3}
+  normalDrunk: {fileID: 8300000, guid: 4e54fb195331e004489d95691f6bc698, type: 3}
+  storySober: {fileID: 8300000, guid: b5555d45a01038f45a3c8751eec06c9a, type: 3}
+  storyDrunk: {fileID: 8300000, guid: d43405595bb4e9c49b202fbf5a7c93b3, type: 3}
+  fadeSeconds: 1.2
+  normalBpm: 92.004
+  normalFirstBeat: 0.221
+  storyBpm: 99.986
+  storyFirstBeat: 0.398
+  pausedVolume: 0.55
+  pausedCutoff: 900

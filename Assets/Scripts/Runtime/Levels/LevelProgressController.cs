@@ -116,6 +116,7 @@ namespace OverMyDeadBody
             player.enabled = false;
             player.Respawn(player.Position);
             completionBanner.SetActive(true);
+            GameSfx.Play("clear"); LevelMusic.Duck(0.2f, 1.6f);
             onCompleted.Invoke();
         }
 
@@ -145,7 +146,9 @@ namespace OverMyDeadBody
             if (checkpoint == spawn)
                 return;
 
+            bool first = checkpoint == null;
             checkpoint = spawn;
+            if (!first && Time.timeSinceLevelLoad > 0.5f) GameSfx.Play("checkpoint");
             CheckpointChanged?.Invoke(spawn);
         }
 
@@ -157,6 +160,7 @@ namespace OverMyDeadBody
                 EndGodMode(checkpoint.position);
             else
                 player.Respawn(checkpoint.position);
+            GameSfx.Play("respawn");
             onRespawn.Invoke();
         }
 
@@ -165,6 +169,9 @@ namespace OverMyDeadBody
             if (completed || IsDebugFlightActive || (reaction != null && reaction.IsReacting)) return;
             if (kind == CharacterHazardKind.Fall) GameFeel.Shake(0.1f, 0.2f);
             else { GameFeel.HitStop(0.07f); GameFeel.Shake(0.18f, 0.3f); }
+            // The character's own death sound still plays; these add what killed it.
+            GameSfx.Play(kind switch { CharacterHazardKind.Electricity => "death.zap", CharacterHazardKind.BrokenGlass => "death.glass", CharacterHazardKind.Fall => "death.fall", _ => "death.hit" });
+            LevelMusic.Duck(0.35f, 0.9f);
             if (reaction != null && reaction.TryReact(kind, Respawn)) return;
             character?.RequestFx(Abilities.AbilityFxCues.Death, player.Position, Vector2.zero);
             Respawn();

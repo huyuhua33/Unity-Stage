@@ -70,6 +70,7 @@ namespace OverMyDeadBody.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
             UnityEventTools.AddPersistentListener((UnityEvent)typeof(LevelProgressController).GetField("onRespawn", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(progress), route.ResetCurrentRoom);
             Set(level, "character", runner.GetComponent<CharacterAbilityController>());
+            LevelMusicInstaller.EnsureScene(scene);
             if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new IOException("Could not save " + ScenePath);
             string report = $"Day5 built: {entries.Count} rooms (4-1～4-20) from {DataPath} → {ScenePath}";
             Debug.Log(report);

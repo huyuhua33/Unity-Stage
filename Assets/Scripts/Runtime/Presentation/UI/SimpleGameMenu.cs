@@ -30,6 +30,7 @@ namespace OverMyDeadBody
 
         public bool IsOpen => overlay != null && overlay.activeSelf;
         public static bool HasActiveMenu => activeMenu != null;
+        public static bool AnyOpen => HasActiveMenu && activeMenu.IsOpen;
         public static bool BlocksGameplayInput => HasActiveMenu && (activeMenu.IsOpen || activeMenu.closedAtFrame == Time.frameCount);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -91,6 +92,7 @@ namespace OverMyDeadBody
             if (restorePlayerInput) playerInput.DeactivateInput();
             previousTimeScale = GameFeel.HitStopping ? GameFeel.ScaleBeforeHitStop : Time.timeScale;
             Time.timeScale = 0f;
+            GameSfx.Play("ui.open");
             overlay.SetActive(true);
             mainPanel.SetActive(true);
             controlsPanel.SetActive(false);
@@ -110,6 +112,7 @@ namespace OverMyDeadBody
             keyboardControls?.Cancel();
             GetComponent<GameBrightness>()?.Save();
             overlay.SetActive(false);
+            GameSfx.Play("ui.close");
             closedAtFrame = Time.frameCount;
             Time.timeScale = previousTimeScale;
             if (restorePlayerInput && playerInput != null) playerInput.ActivateInput();
@@ -122,6 +125,7 @@ namespace OverMyDeadBody
 
         public void ShowControls()
         {
+            GameSfx.Play("ui.confirm");
             keyboardControls ??= new KeyboardControlsPanel(controlsPanel.transform.Find("Content"), backButton, keycapSprite);
             mainPanel.SetActive(false);
             controlsPanel.SetActive(true);
@@ -130,6 +134,7 @@ namespace OverMyDeadBody
 
         public void ShowMain()
         {
+            GameSfx.Play("ui.back");
             keyboardControls?.Cancel();
             controlsPanel.SetActive(false);
             mainPanel.SetActive(true);
@@ -139,6 +144,7 @@ namespace OverMyDeadBody
         public void ToggleUnlimitedJumps()
         {
             PlatformerMotor.UnlimitedJumps = !PlatformerMotor.UnlimitedJumps;
+            GameSfx.Play("ui.confirm");
             RefreshJumpModeLabel();
         }
 
