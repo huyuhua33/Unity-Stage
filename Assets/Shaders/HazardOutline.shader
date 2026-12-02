@@ -3,7 +3,7 @@ Shader "OverMyDeadBody/HazardOutline"
     Properties
     {
         _MainTex ("Sprite", 2D) = "white" {}
-        _NeutralColour ("Neutral sprite outline", Color) = (0.6, 0.7, 1, 1)
+        _NeutralColour ("Warning outline", Color) = (1, 0.055, 0.04, 1)
         _SourceTint ("Sprite tint", Color) = (1, 1, 1, 1)
         _UvRect ("Sprite UV rectangle", Vector) = (0, 0, 1, 1)
         _Padding ("Quad padding", Vector) = (0, 0, 0, 0)
@@ -67,10 +67,7 @@ Shader "OverMyDeadBody/HazardOutline"
                 half4 outer = Dilate(input.uv, 1.5);
                 float ring = smoothstep(0.08, 0.35, max(outer.a, inner.a)) * (1.0 - smoothstep(0.05, 0.35, body.a));
                 ring *= step(input.uv.y, _ClipTop);
-                // One consistent family colour makes fragmented artwork read as a single danger.
-                half3 family = _NeutralColour.rgb;
-                half3 bright = lerp(family, half3(1, 1, 1), 0.25);
-                half3 colour = lerp(half3(0.045, 0.035, 0.10), bright, smoothstep(0.08, 0.35, inner.a));
+                half3 colour = lerp(half3(0.10, 0.008, 0.008), _NeutralColour.rgb, smoothstep(0.08, 0.35, inner.a));
                 return half4(colour * _Brightness, ring);
             }
             ENDHLSL

@@ -11,9 +11,7 @@ namespace OverMyDeadBody
         private void Start()
         {
             if (!showOutline || (TryGetComponent(out Day3Faller faller) && faller.UsesSpriteFrames)) return;
-            Color family = hazard == CharacterHazardKind.BrokenGlass
-                ? new Color(0.52f, 0.65f, 1f) : new Color(1f, 0.76f, 0.25f);
-            HazardOutline.Attach(this, GetComponent<Collider2D>(), family, pulse: true);
+            HazardOutline.Attach(this, GetComponent<Collider2D>(), pulse: true);
         }
 
         private void OnTriggerEnter2D(Collider2D other)

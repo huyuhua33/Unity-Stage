@@ -31,7 +31,7 @@ namespace OverMyDeadBody
         private void Awake() { filter.useTriggers = false; ResetShutter(); }
         private void Start()
         {
-            outline = HazardOutline.Attach(this, slab, new Color(0.6f, 0.75f, 1f),
+            outline = HazardOutline.Attach(this, slab,
                 visual: frameVisual != null ? frameVisual : steel, lethalBottom: CrushEdge);
             Apply();
         }

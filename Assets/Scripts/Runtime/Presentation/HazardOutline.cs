@@ -27,7 +27,6 @@ namespace OverMyDeadBody
         private readonly List<Outline> outlines = new();
         private Behaviour owner;
         private Collider2D hitbox;
-        private Color neutralColour;
         private bool followHitbox;
         private bool useHitboxShape;
         private float lethalBottom;
@@ -35,7 +34,7 @@ namespace OverMyDeadBody
 
         public bool Suppressed { get; set; }
 
-        public static HazardOutline Attach(Behaviour owner, Collider2D hitbox, Color neutralColour,
+        public static HazardOutline Attach(Behaviour owner, Collider2D hitbox,
             bool followHitbox = true, SpriteRenderer visual = null, bool pulse = false,
             bool includeAnimatedVisual = false, float lethalBottom = 0f)
         {
@@ -51,7 +50,6 @@ namespace OverMyDeadBody
             var effect = owner.gameObject.AddComponent<HazardOutline>();
             effect.owner = owner;
             effect.hitbox = hitbox;
-            effect.neutralColour = neutralColour;
             effect.followHitbox = followHitbox;
             effect.pulse = pulse;
             effect.lethalBottom = lethalBottom;
@@ -171,7 +169,6 @@ namespace OverMyDeadBody
                 outline.properties.SetFloat("_ClipTop", clipTop);
                 outline.properties.SetVector("_Padding", new Vector4(padding.x / size.x, padding.y / size.y));
                 outline.properties.SetVector("_Radius", new Vector4(border.x / size.x, border.y / size.y));
-                outline.properties.SetColor("_NeutralColour", neutralColour);
                 outline.properties.SetFloat("_Brightness", GameBrightness.AlertBrightness);
                 outline.properties.SetFloat("_SolidShape", useHitboxShape ? 1f : 0f);
                 outline.renderer.SetPropertyBlock(outline.properties);

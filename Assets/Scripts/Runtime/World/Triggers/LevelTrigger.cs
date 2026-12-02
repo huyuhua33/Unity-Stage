@@ -35,7 +35,7 @@ namespace OverMyDeadBody
             if (kind != Kind.Hazard || hazard == CharacterHazardKind.Electricity) return;
             showHazardOutline = true;
             pulseHazardOutline = blink;
-            HazardOutline.Attach(this, GetComponent<Collider2D>(), new Color(0.52f, 0.65f, 1f),
+            HazardOutline.Attach(this, GetComponent<Collider2D>(),
                 followHitbox: false, pulse: pulseHazardOutline, includeAnimatedVisual: outlineAnimatedVisual);
         }
 
