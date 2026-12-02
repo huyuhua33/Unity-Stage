@@ -1,0 +1,15 @@
+{
+  "object": "可撞碎牆_80x120",
+  "kind": "可撞碎牆",
+  "width": 80,
+  "height": 120,
+  "frame_width": 80,
+  "frame_height": 120,
+  "padding_each_side_px": 0,
+  "animations": [
+    "可撞碎牆_80x120"
+  ],
+  "used_in_levels": [
+    "4-20"
+  ]
+}

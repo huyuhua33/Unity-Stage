@@ -1,0 +1,265 @@
+[
+  {
+    "level": "4-7",
+    "file": "objects/001_易碎地面_酒醉_80x40.png",
+    "kind": "易碎地面",
+    "variant": "酒醉",
+    "group": "crack_1",
+    "state": "B",
+    "x": 440,
+    "y": 520,
+    "width": 80,
+    "height": 40,
+    "center_x": 480,
+    "center_y": 540,
+    "z": 2,
+    "preview": false,
+    "animation": "易碎地面_80x40",
+    "source": "x=440, y=520, 80×40",
+    "note": "清醒：空白或其他機關；酒醉：變動後實體地形。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        11,
+        13
+      ],
+      [
+        12,
+        13
+      ]
+    ]
+  },
+  {
+    "level": "4-7",
+    "file": "objects/002_施工路障_加寬護欄_共用_80x48.png",
+    "kind": "施工路障",
+    "variant": "加寬護欄_共用",
+    "group": "barrier_145",
+    "state": "A/B",
+    "x": 680,
+    "y": 152,
+    "width": 80,
+    "height": 48,
+    "center_x": 720,
+    "center_y": 176,
+    "z": 2,
+    "preview": true,
+    "animation": "施工路障_加寬護欄_80x48",
+    "source": "x=680, y=160, 80×40",
+    "note": "連續相同狀態危險格合併為 80×48 之獨立路障。比例保持、底部對齊；碰撞沿用原始格位。",
+    "cells": [
+      [
+        17,
+        4
+      ],
+      [
+        18,
+        4
+      ]
+    ]
+  },
+  {
+    "level": "4-7",
+    "file": "objects/003_施工路障_加寬護欄_共用_80x48.png",
+    "kind": "施工路障",
+    "variant": "加寬護欄_共用",
+    "group": "barrier_152",
+    "state": "A/B",
+    "x": 960,
+    "y": 152,
+    "width": 80,
+    "height": 48,
+    "center_x": 1000,
+    "center_y": 176,
+    "z": 2,
+    "preview": true,
+    "animation": "施工路障_加寬護欄_80x48",
+    "source": "x=960, y=160, 80×40",
+    "note": "連續相同狀態危險格合併為 80×48 之獨立路障。比例保持、底部對齊；碰撞沿用原始格位。",
+    "cells": [
+      [
+        24,
+        4
+      ],
+      [
+        25,
+        4
+      ]
+    ]
+  },
+  {
+    "level": "4-7",
+    "file": "objects/004_電動步道_藍綠線_共用_400x40.png",
+    "kind": "電動步道",
+    "variant": "藍綠線_共用",
+    "group": "walkway_600_360",
+    "state": "A/B",
+    "x": 600,
+    "y": 360,
+    "width": 400,
+    "height": 40,
+    "center_x": 800,
+    "center_y": 380,
+    "z": 2,
+    "preview": true,
+    "animation": "電動步道_藍綠線_400x40",
+    "source": "x=600, y=360, 400×40",
+    "note": "原生短版或等比例截取中段；滾輪與端件不壓扁。滾動方向由程式決定，素材可水平鏡像翻轉。",
+    "cells": []
+  },
+  {
+    "level": "4-7",
+    "file": "objects/005_感應開關_共用_40x40.png",
+    "kind": "感應開關",
+    "variant": "共用",
+    "group": "sensor_412",
+    "state": "A/B",
+    "x": 1120,
+    "y": 480,
+    "width": 40,
+    "height": 40,
+    "center_x": 1140,
+    "center_y": 500,
+    "z": 2,
+    "preview": true,
+    "animation": "感應開關_40x40",
+    "source": "x=1120, y=480, 40×40",
+    "note": "感應區，非實體平台；與閘門、平台的連動由程式處理。本圖是靜態預設圖，遊戲中用逐格的亮暗循環（感應前後共用同一套）。",
+    "cells": [
+      [
+        28,
+        12
+      ]
+    ]
+  },
+  {
+    "level": "4-7",
+    "file": "objects/007_感應階梯_40x94.png",
+    "kind": "感應階梯",
+    "variant": "",
+    "group": "step_335",
+    "state": "sensor_on",
+    "x": 600,
+    "y": 400,
+    "width": 40,
+    "height": 94,
+    "center_x": 620,
+    "center_y": 447,
+    "z": 2,
+    "preview": true,
+    "animation": "感應階梯_40x94",
+    "source": "x=600, y=400, 40×120",
+    "note": "三階依格位排列，透明間隙不是碰撞。感應到時直接顯示、沒感應到時直接隱藏，沒有伸出或收回的動作；顯示時播放逐格的燈條循環。",
+    "cells": [
+      [
+        15,
+        10
+      ],
+      [
+        15,
+        11
+      ],
+      [
+        15,
+        12
+      ]
+    ]
+  },
+  {
+    "level": "4-7",
+    "file": "objects/008_感應閘門_關閉_80x40.png",
+    "kind": "感應閘門",
+    "variant": "關閉",
+    "group": "gate_173",
+    "state": "sensor_off",
+    "x": 520,
+    "y": 200,
+    "width": 80,
+    "height": 40,
+    "center_x": 560,
+    "center_y": 220,
+    "z": 2,
+    "preview": true,
+    "animation": "感應閘門_橫向_80x40/關到開",
+    "source": "x=520, y=200, 80×40",
+    "note": "實體捷運閘門。沒感應到時一律是這張（關閉）；感應到才開啟。",
+    "cells": [
+      [
+        13,
+        5
+      ],
+      [
+        14,
+        5
+      ]
+    ]
+  },
+  {
+    "level": "4-7",
+    "file": "objects/009_感應閘門_開啟_80x40.png",
+    "kind": "感應閘門",
+    "variant": "開啟",
+    "group": "gate_173",
+    "state": "sensor_on",
+    "x": 520,
+    "y": 200,
+    "width": 80,
+    "height": 40,
+    "center_x": 560,
+    "center_y": 220,
+    "z": 2,
+    "preview": false,
+    "animation": "感應閘門_橫向_80x40/開到關",
+    "source": "x=520, y=200, 80×40",
+    "note": "感應到時的狀態：門片完全收起，只保留短馬達頭。感應結束就回到關閉。",
+    "cells": [
+      [
+        13,
+        5
+      ],
+      [
+        14,
+        5
+      ]
+    ]
+  },
+  {
+    "level": "4-7",
+    "file": "objects/010_單人椅_共用_40x44.png",
+    "kind": "單人椅",
+    "variant": "共用",
+    "group": "chair_0",
+    "state": "A/B",
+    "x": 680,
+    "y": 476,
+    "width": 40,
+    "height": 44,
+    "center_x": 700,
+    "center_y": 498,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=682, y=476, 36×36",
+    "note": "單人椅獨立，保持比例。靜態圖；如需移動由程式平移，沒有逐格動畫。",
+    "cells": []
+  },
+  {
+    "level": "4-7",
+    "file": "objects/011_單人椅_共用_40x44.png",
+    "kind": "單人椅",
+    "variant": "共用",
+    "group": "chair_1",
+    "state": "A/B",
+    "x": 840,
+    "y": 476,
+    "width": 40,
+    "height": 44,
+    "center_x": 860,
+    "center_y": 498,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=842, y=476, 36×36",
+    "note": "單人椅獨立，保持比例。靜態圖；如需移動由程式平移，沒有逐格動畫。",
+    "cells": []
+  }
+]

@@ -1,0 +1,126 @@
+<meta charset="utf-8">
+<title>第四天試玩：被自己丟出去</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one night-office game screen, with the room brief and the tuning switch under it. Single dark look by choice. */
+:root {
+  --ink: #12151f;        /* page ground */
+  --panel: #1b2030;      /* raised strips */
+  --line: #2c3348;
+  --paper: #e9e4d8;      /* main text */
+  --dim: #9aa0b4;
+  --amber: #f0a43a;      /* drunk world */
+  --teal: #48d1bf;       /* sensors, doors */
+  --danger: #ff6b6b;
+  --f-display: "LXGW WenKai TC", "Noto Sans TC", "PingFang TC", sans-serif;
+  --f-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { background: var(--ink); color: var(--paper); }
+body { font-family: var(--f-body); font-size: 15px; line-height: 1.6; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(26px, 4vw, 36px); margin: 0; letter-spacing: 0.02em; text-wrap: balance; }
+header p { margin: 0; color: var(--dim); }
+.stage { position: relative; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #0d1018; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-width: 100%; outline: none; }
+canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--teal); }
+.cover { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(13,16,24,0.72); cursor: pointer; border: 0; color: var(--paper); font: inherit; width: 100%; }
+.cover[hidden] { display: none; }
+.cover span { font-family: var(--f-display); font-size: clamp(18px, 2.6vw, 26px); padding: 10px 22px; border: 1px solid var(--teal); border-radius: 4px; background: var(--panel); }
+.cover:focus-visible span { box-shadow: 0 0 0 2px var(--teal); }
+.row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 760px) { .row { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: grid; gap: 8px; min-width: 0; }
+.card h2 { font-family: var(--f-display); font-size: 19px; margin: 0; font-weight: 700; }
+.label { font-size: 12px; letter-spacing: 0.12em; color: var(--dim); }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+.keys dt { font-family: var(--f-mono); font-size: 13px; color: var(--amber); white-space: nowrap; }
+.keys dd { margin: 0; }
+#brief p { margin: 0; }
+#brief .why { color: var(--dim); }
+#brief summary { cursor: pointer; color: var(--teal); }
+.times { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: 13px; color: var(--dim); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.times b { color: var(--paper); font-weight: 500; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; width: fit-content; }
+.seg button { font: inherit; font-size: 14px; color: var(--dim); background: transparent; border: 0; padding: 5px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--amber); color: #1b1408; font-weight: 700; }
+.seg button:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+.note { font-size: 13px; color: var(--dim); margin: 0; }
+/* Touch controls: hidden on desktop; under the game when the phone is upright, laid over the game when it lies flat */
+.pad { display: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.pad button { font: inherit; color: var(--paper); background: rgba(27,32,48,0.78); border: 1px solid var(--line); border-radius: 50%; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.pad button.on { background: var(--amber); color: #1b1408; border-color: var(--amber); }
+.stick { width: 132px; height: 132px; border-radius: 50%; background: rgba(27,32,48,0.6); border: 1px solid var(--line); display: grid; place-items: center; touch-action: none; }
+.stick i { width: 56px; height: 56px; border-radius: 50%; background: rgba(233,228,216,0.28); border: 1px solid var(--dim); pointer-events: none; }
+.acts { display: grid; grid-template-columns: repeat(2, 68px); grid-template-rows: repeat(2, 68px); gap: 10px; }
+.acts button { font-family: var(--f-display); font-size: 18px; font-weight: 700; }
+.acts .jump { grid-column: 2; grid-row: 2; background: rgba(72,209,191,0.32); }
+.acts .body { grid-column: 1; grid-row: 2; background: rgba(240,164,58,0.3); }
+.acts .fart { grid-column: 2; grid-row: 1; }
+.sys { display: flex; gap: 8px; }
+.sys button { border-radius: 4px; font-size: 13px; padding: 4px 10px; }
+@media (pointer: coarse) { .pad { display: flex; } }
+body.touch .pad { display: flex; }
+.pad { justify-content: space-between; align-items: flex-end; padding: 12px; gap: 12px; flex-wrap: wrap; }
+.pad .sys { width: 100%; justify-content: flex-end; order: -1; }
+@media (pointer: coarse) and (orientation: landscape) {
+  .stage { position: fixed; inset: 0; z-index: 10; border: 0; border-radius: 0; background: #000; display: grid; place-items: center; }
+  .stage canvas { width: min(100vw, calc(100dvh * 16 / 9)); }
+  .pad { position: absolute; inset: 0; pointer-events: none; padding: max(12px, env(safe-area-inset-left, 0px)); padding-block: 10px; }
+  .pad > * { pointer-events: auto; }
+  .pad .stick, .pad .acts { opacity: 0.85; }
+  .pad .sys { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: auto; justify-content: center; }
+  .pad .sys button { font-size: 12px; padding: 2px 8px; opacity: 0.8; }
+  .cover { z-index: 2; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>第四天試玩：被自己丟出去</h1>
+    <p>20 間＋BOSS。醉兩瓶放下的身體是你的彈射台，撞上去就被丟出去。後半段有列車和會變成怪物的垃圾桶。大夜班站務員廖伯會在路上跟你聊幾句（空白鍵下一句，Esc 跳過）。最後在頭班車的車廂裡打 BOSS。</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="game" width="1280" height="720" tabindex="0" aria-label="遊戲畫面，用鍵盤或觸控操作"></canvas>
+    <div class="pad" aria-label="觸控按鈕">
+      <div class="sys"><button type="button" data-key="Escape">略過</button><button type="button" data-key="KeyR">重來</button><button type="button" data-key="KeyP">自動</button><button type="button" data-key="KeyB">上一間</button><button type="button" data-key="KeyN">下一間</button></div>
+      <div class="stick" id="stick" aria-label="移動／瞄準"><i></i></div>
+      <div class="acts"><button type="button" class="fart" data-key="KeyK">屁</button><button type="button" class="body" data-key="KeyJ">身體</button><button type="button" class="jump" data-key="Space">跳</button></div>
+    </div>
+    <button class="cover" id="cover" type="button"><span>點這裡開始（鍵盤或觸控）</span></button>
+  </div>
+
+  <div class="row">
+    <section class="card" id="brief" aria-live="polite">
+      <div class="label">這一間</div>
+      <h2 id="roomName">4-1</h2>
+      <p id="roomGoal"></p>
+      <details class="why"><summary>卡住了？看解法</summary><p id="roomWhy"></p></details>
+      <div class="times" id="times"></div>
+    </section>
+    <section class="card">
+      <div class="label">操作</div>
+      <dl class="keys">
+        <dt>A D / ← →</dt><dd>移動</dd>
+        <dt>Space / W</dt><dd>跳</dd>
+        <dt>J</dt><dd>醉時：放下身體，人回到最後喝的酒瓶　清醒時：收回身體，酒還你</dd>
+        <dt>醉 2 瓶 + J</dt><dd>放下二階身體（發紅光）。跑過去撞到它，頓一下就被丟出去</dd>
+        <dt>撞到時按住</dt><dd>不按：往前斜上　W：往上　S：貼地衝　A / D：往那邊平飛</dd>
+        <dt>飛的時候</dt><dd>撞破木板、玻璃、招牌，撞飛警衛和垃圾桶怪；撞到牆會彈回來；A / D 可以微調。列車和鐵捲門還是會要你的命</dd>
+        <dt>K</dt><dd>放屁：花掉這口酒，多跳一下</dd>
+        <dt>R</dt><dd>這間重來</dd>
+        <dt>P</dt><dd>自動通關（從這間開頭跑，再按一次停止）</dd>
+        <dt>N / B</dt><dd>跳到下一間／上一間（測試用）</dd>
+      </dl>
+      <p class="note">手機：橫放玩，畫面會鋪滿。左下圓盤移動和瞄準（往上推＝W，也會跳；往下推＝S），右下「跳」「身體」（J）「屁」（K），上方有略過、重來、自動、換間。直拿時按鈕在畫面下面，可以往下看解法。</p>
+      <p class="note">醉醒切換延遲 3 秒：喝了酒，世界 3 秒後才變。虛線方塊只有醉時才出現，淡掉的方塊醉時會消失；牆上的路線圖醉了會變成踏板。台車、輸送帶、列車車頂上起跳，會保留它的速度。</p>
+    </section>
+  </div>
+</div>
+

@@ -9,6 +9,7 @@ Shader "OverMyDeadBody/HazardOutline"
         _Padding ("Quad padding", Vector) = (0, 0, 0, 0)
         _Radius ("Outline radius", Vector) = (0.02, 0.02, 0, 0)
         _SolidShape ("Collider fallback", Float) = 0
+        [PerRendererData] _ClipTop ("Top edge of the warning", Float) = 10
         _Brightness ("Alert brightness", Range(0.5, 2)) = 1
     }
     SubShader
@@ -29,7 +30,7 @@ Shader "OverMyDeadBody/HazardOutline"
             CBUFFER_START(UnityPerMaterial)
                 half4 _NeutralColour, _SourceTint;
                 float4 _UvRect, _Padding, _Radius;
-                float _SolidShape, _Brightness;
+                float _SolidShape, _Brightness, _ClipTop;
             CBUFFER_END
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
             struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
@@ -65,6 +66,7 @@ Shader "OverMyDeadBody/HazardOutline"
                 inner = near.a > inner.a ? near : inner;
                 half4 outer = Dilate(input.uv, 1.5);
                 float ring = smoothstep(0.08, 0.35, max(outer.a, inner.a)) * (1.0 - smoothstep(0.05, 0.35, body.a));
+                ring *= step(input.uv.y, _ClipTop);
                 // One consistent family colour makes fragmented artwork read as a single danger.
                 half3 family = _NeutralColour.rgb;
                 half3 bright = lerp(family, half3(1, 1, 1), 0.25);

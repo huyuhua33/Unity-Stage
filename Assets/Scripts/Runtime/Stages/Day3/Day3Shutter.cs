@@ -9,6 +9,8 @@ namespace OverMyDeadBody
     public sealed class Day3Shutter : MonoBehaviour
     {
         public const float Drop = 0.16f, Lift = 0.3f, Warn = 0.4f;
+        // Only the falling bottom edge crushes; the hanging steel is just a wall, so outline the edge alone.
+        private const float CrushEdge = 0.4f;
         [SerializeField] private float open = 1.4f, shut = 0.9f, offset;
         [SerializeField, Tooltip("Housing bottom to the first solid tile below.")] private float reach = 1f;
         [SerializeField] private BoxCollider2D slab;
@@ -18,6 +20,7 @@ namespace OverMyDeadBody
         [SerializeField] private Sprite[] extensionFrames = Array.Empty<Sprite>();
         [SerializeField] private Sprite[] closedFrames = Array.Empty<Sprite>();
         private float clock;
+        private HazardOutline outline;
         private readonly Collider2D[] hits = new Collider2D[8];
         private ContactFilter2D filter;
         public static readonly System.Collections.Generic.List<Day3Shutter> Active = new();
@@ -28,8 +31,9 @@ namespace OverMyDeadBody
         private void Awake() { filter.useTriggers = false; ResetShutter(); }
         private void Start()
         {
-            if (frameVisual == null)
-                HazardOutline.Attach(this, slab, new Color(0.6f, 0.75f, 1f), visual: steel, pulse: true);
+            outline = HazardOutline.Attach(this, slab, new Color(0.6f, 0.75f, 1f),
+                visual: frameVisual != null ? frameVisual : steel, lethalBottom: CrushEdge);
+            Apply();
         }
         private void OnEnable() => Active.Add(this);
         private void OnDisable() => Active.Remove(this);
@@ -61,6 +65,7 @@ namespace OverMyDeadBody
             slab.enabled = height > 0.001f;
             slab.size = new Vector2(slab.size.x, Mathf.Max(0.001f, height));
             slab.offset = new Vector2(0f, -height * 0.5f);
+            if (outline != null) outline.Suppressed = !(t >= open && t < open + Drop);
             if (frameVisual != null)
             {
                 Sprite frame = t < open ? restFrame : t >= open + Drop && t < open + Drop + shut

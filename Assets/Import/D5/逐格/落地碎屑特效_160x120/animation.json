@@ -1,0 +1,52 @@
+{
+  "folder": "落地碎屑特效_160x120",
+  "object_folder": "落地碎屑特效_160x120",
+  "kind": "共用碎屑特效",
+  "action": "碎屑爆散",
+  "playback": "one_shot_hold_transparent",
+  "preview_only": false,
+  "how_to_use": "牆面或地面的碎裂動畫開始時，在撞擊點同步播一次，停在第 8 格（全透明）。",
+  "width": 160,
+  "height": 120,
+  "frames": 8,
+  "frame_duration_ms": 60,
+  "frame_width": 160,
+  "frame_height": 120,
+  "padding_each_side_px": 0,
+  "body_rect_px": [
+    0,
+    0,
+    160,
+    120
+  ],
+  "pivot_normalized": [
+    0.5,
+    0.35
+  ],
+  "pivot_px": [
+    80,
+    42
+  ],
+  "frames_dir": "frames",
+  "sheet": "sprite_sheet_4x2.png",
+  "sheet_cols": 4,
+  "sheet_rows": 2,
+  "body_sheet": "",
+  "strip": "sprite_strip_8x1.png",
+  "preview_background": "transparent",
+  "extra": {
+    "particle_count": 52,
+    "visible_fragments": [
+      52,
+      52,
+      52,
+      50,
+      39,
+      14
+    ],
+    "timing": "與牆面／地面碎裂同步；第2格先小幅碎裂、第三格全面爆散。"
+  },
+  "source": null,
+  "usage_count": 0,
+  "usages": []
+}

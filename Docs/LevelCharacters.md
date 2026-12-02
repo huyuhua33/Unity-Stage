@@ -6,6 +6,8 @@
 
 2026-12-01 在 Unity Play Mode 核對 Runner 播完死亡動畫才重生，以及 Day3、Day4 前後換房時的陷阱緩衝。
 
+2026-12-02 核對合併後的 Runner Prefab、受傷流程與輸入資產。原本的跑跳數值和換房緩衝沿用。受傷 0.3 秒後可主動按跳躍或技能鍵提早重生，未操作時由 Animator 播完死亡動畫再重生。遠端同步帶入 Day5 捷運站場景，可在 Unity 直接開啟測試，正式劇情流程仍到 Day4。
+
 ## 各關主角速查
 
 | 正式場景 | 主角與 Loadout | 跑速／地面起跳速度／重力倍率 | 角色初始位置 `(x, y)` | 主要設定 |
@@ -33,12 +35,14 @@
 | 基礎重力／下落速度上限 | Rigidbody2D 重力倍率 3.185525，乘專案重力 −9.81，約 −31.25 單位／秒²；Motor 在物理步進前以 14.84375 單位／秒限制下落 |
 | Rigidbody2D／碰撞盒 | Dynamic，質量 1，鎖定 Z 旋轉，連續碰撞。BoxCollider2D 為 0.6075 × 1.045，偏移 (0, −0.1775)，圓角 0.04，物理材質摩擦與彈性皆為 0 |
 | K 放屁 | 成功消耗 1 階醉度或 1 瓶、且移動權空閒時，垂直速度至少提高到 8.75 單位／秒，保留既有水平速度與較高的上升速度。空中可再次使用，耗盡後停止觸發。放屁動畫約 0.69 秒 |
-| 受傷／重生 | 觸電播放約 0.88 秒的觸電動畫。碎玻璃、一般陷阱與跌落共用約 1.49 秒的預設死亡動畫。角色停在受傷處，等 Animator 播完才回檢查點，按 R 也會等動畫結束。重生時清除醉度、進行中的技能與世界切換 |
+| 受傷／重生 | 觸電播放約 0.88 秒的動畫。碎玻璃、一般陷阱與跌落共用約 1.49 秒的死亡動畫。角色停在受傷處，預設播完才回檢查點。受傷 0.3 秒後可按跳躍或技能鍵提早重生，按 R 仍會等動畫播完。重生時清除醉度、進行中的技能與世界切換 |
 | 主角畫面 | `Visual` 縮放 0.35，垂直偏移 0.067。以移動、接地、跳落、喝酒、放屁及受傷狀態切換動畫。2026-12-02 核對移動平台，放開方向鍵時維持站立，主動走動時以角色相對平台的速度判定動畫與朝向 |
 
 2026-11-30 核對共用輸入資產與暫停選單的鍵盤自訂操作。本文件提到的鍵名皆為預設值。玩家可在暫停選單的 `Controls` 點選按鍵圖示，分別修改各動作的主鍵與備用鍵。設定保存後會套用至各關，並可用 `Restore Defaults` 恢復。
 
 預設移動為 A／D、左右方向鍵或手把左搖桿。跳躍為 Space、W、↑ 或手把南鍵。E／J／K 分別綁定 `Drink`／`Shadow`／`Sober`，手把分別使用方向鍵上／右肩鍵／方向鍵下。四個正式關卡使用 R 回到目前存檔點，X 重開關卡。除錯飛行以 G 切換，速度為 20，按住 Shift 加速至 36。飛行碰到存檔點會登記，按 R 會退出飛行並在該點恢復正常移動。 [輸入資產](../Assets/Settings/InputSystem_Actions.inputactions) · [移動程式](../Assets/Scripts/Runtime/Characters/PlatformerMotor.cs) · [技能控制器](../Assets/Scripts/Runtime/Characters/Abilities/CharacterAbilityController.cs) · [受傷與動畫](CharacterHazards.md)
+
+手把方向鍵左右也可移動，西鍵也可觸發 `Shadow`，Start 可暫停。 [輸入資產](../Assets/Settings/InputSystem_Actions.inputactions)
 
 遊玩時按 **X**（`ResetLevel`）立即重開目前關卡。Day1～Day4 與跳躍練習會重新載入同一場景，恢復該關起點與本輪進度。技能試驗場沿用暫停選單的原地重開流程。 [遊戲選單](../Assets/Scripts/Runtime/Presentation/UI/SimpleGameMenu.cs)
 
@@ -142,6 +146,7 @@ P 自動操作從當前房間的 `Spawn` 開始。飛行中按 P 會依角色所
 
 | 場景 | 角色／出生點 | 行為 |
 | --- | --- | --- |
+| [Day5 捷運站](../Assets/Scenes/Day5.unity) | Runner／`Day5Loadout` | 4-1～4-20，最多持有 2 瓶，單跳，世界切換逐筆延遲 3 秒。沿用 J／K 並新增二階身體丟人，帶電軌道仍可觸發受傷。 [Loadout](../Assets/Settings/Day5/Day5Loadout.asset) · [酒瓶規則](../Assets/Settings/Day5/Day5BottleLoop.asset) |
 | [JumpPractice](../Assets/Scenes/JumpPractice.unity) | Runner／(−8.5, −2.81) | `RunnerLoadout`，預設單跳，醉度 0–3，E／K。低於 y = −6.2 或按 R 回出生點 |
 | [SkillSandbox](../Assets/Scenes/SkillSandbox.unity) | Runner／(−8, 1.1) | `WebPuzzleLoadout`，預設單跳。醉度 0–3，E／K，J 可試一階放屁、二階衝→丟、三階升天→衝→丟。低於 y = −5 或按「重來」回出生點 |
 | [DialogueDemo](../Assets/Scenes/DialogueDemo.unity) | Runner／(−5, −2.15) | `RunnerLoadout`，預設單跳。開場自動播對話，靠近右側路燈可按 F 調查 |

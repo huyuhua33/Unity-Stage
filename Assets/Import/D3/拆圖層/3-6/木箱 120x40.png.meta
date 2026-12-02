@@ -214,13 +214,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "\u6728\u7BB1 120x40_0": 8559884432234954096
       Day3_Panel0: -8129626224226453090
       Day3_Panel1: 5692242283117488843
       Day3_Panel2: 7559038787032788272
+      "\u6728\u7BB1 120x40_0": 8559884432234954096
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-

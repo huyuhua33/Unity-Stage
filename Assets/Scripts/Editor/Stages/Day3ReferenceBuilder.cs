@@ -93,6 +93,17 @@ namespace OverMyDeadBody.Editor
             }
         }
 
+        // Day5 (web Day 4 metro) reuses these rooms with the shared Day3 bottle and body prefabs.
+        internal static void PrepareShared()
+        {
+            InitializeBuild();
+            bottlePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Day3/Anchor Bottle.prefab");
+            bodyPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Day3/Body Platform.prefab");
+            if (bottlePrefab == null || bodyPrefab == null) throw new InvalidDataException("Day5 requires the shared Day3 bottle and body prefabs.");
+        }
+        internal static GameObject BodyPrefab => bodyPrefab;
+        internal static Material SpriteMaterial => material;
+
         private static void InitializeBuild()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -242,7 +253,7 @@ namespace OverMyDeadBody.Editor
             bottlePrefab = PrefabUtility.SaveAsPrefabAsset(bottle, "Assets/Prefabs/Day3/Anchor Bottle.prefab");
             UnityEngine.Object.DestroyImmediate(bottle);
         }
-        private static GameObject BuildRoom(GameStage stage, JObject definition)
+        internal static GameObject BuildRoom(GameStage stage, JObject definition)
         {
             string id = (string)definition["id"];
             string[] rows = definition["tiles"].Values<string>().ToArray();
@@ -351,6 +362,8 @@ namespace OverMyDeadBody.Editor
             }
             if (stage == GameStage.Day4)
                 new Day4RoomArt(material, int.Parse(id.Substring(3))).Apply(data);
+            else if (data.theme == "metro")
+                Day5RoomArt.Apply(data);
             else
                 Day3RoomArt.Apply(data);
             Day3CheckpointInstaller.Apply(root.transform.Find("Spawn"));
@@ -375,6 +388,7 @@ namespace OverMyDeadBody.Editor
             Vector2 bottom = new Vector2((x + width * 0.5f) * T, (17 - r) * T);
             Vector2 center = bottom + Vector2.up * T * 0.5f;
             string name = $"{c} ({x},{r})";
+            string theme = (string)definition["theme"];
             // Web "groups": { "x,y": n } pairs sensors with doors; anything unlisted is group 0.
             int group = (int?)definition["groups"]?[$"{x},{r}"] ?? 0;
             if ("#=<>SgG~Z".Contains(c))
@@ -415,7 +429,7 @@ namespace OverMyDeadBody.Editor
                 visual.drawMode = SpriteDrawMode.Sliced;
                 visual.size = new Vector2(width * T, 0.32f);
                 visual.sortingOrder = 4; if (painted && c == '^') visual.enabled = false;
-                if (c == '^') go.AddComponent<Day3Danger>();
+                if (c == '^') { go.AddComponent<Day3Danger>(); if (theme == "metro") go.AddComponent<Day5Breakable>(); }
                 else { var flame = go.AddComponent<Day3Flame>(); Set(flame, "visual", visual); Set(flame, "phase", x * 0.13f); }
                 return;
             }
@@ -457,10 +471,41 @@ namespace OverMyDeadBody.Editor
                 var bottle = (GameObject)PrefabUtility.InstantiatePrefab(bottlePrefab, parent); bottle.name += $" ({x},{r})";
                 bottle.transform.localPosition = bottom; return;
             }
-            if (c is 'C' or 'M' or 'R' or 'B' or 'E')
+            if (c == 'X')
             {
-                bool guard = (string)definition["patrol"] == "guard" || (string)definition["theme"] == "street";
-                string prefab = c is 'M' or 'E' ? "Cart" : c == 'R' ? guard ? "Guard" : "Swivel Chair" : "Crumble Box";
+                // Day5 board wall: solid until a thrown Jimmy smashes it.
+                var go = Child(parent, "Board Wall " + name); go.transform.localPosition = center;
+                go.AddComponent<BoxCollider2D>().size = Vector2.one * T;
+                Rectangle(go.transform, "Boards", Vector2.zero, Vector2.one * (T - 0.014f), new Color(0.54f, 0.35f, 0.17f), 2);
+                Rectangle(go.transform, "Seam", new Vector2(0f, T * 0.12f), new Vector2(T - 0.03f, 0.045f), new Color(0.42f, 0.26f, 0.13f), 3);
+                go.AddComponent<Day5Breakable>(); return;
+            }
+            if (c == 'E' && theme == "metro")
+            {
+                // Day5 third rail: the live bottom row of the metro line; kills even a thrown Jimmy.
+                var go = Child(parent, "Third Rail " + name); go.transform.localPosition = center;
+                var box = go.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = new Vector2(width * T, T * 0.75f); box.offset = new Vector2(0f, -T * 0.125f);
+                Rectangle(go.transform, "Rail", new Vector2(0f, -T * 0.125f), new Vector2(width * T, T * 0.75f), new Color(0.11f, 0.12f, 0.16f), 2);
+                Rectangle(go.transform, "Live Edge", new Vector2(0f, T * 0.1f), new Vector2(width * T, 0.09f), new Color(0.85f, 0.7f, 0.23f), 3);
+                var danger = go.AddComponent<Day3Danger>(); Set(danger, "hazard", (int)CharacterHazardKind.Electricity); return;
+            }
+            if (c is 'C' or 'M' or 'R' or 'r' or 'B' or 'E')
+            {
+                bool guard = (string)definition["patrol"] == "guard" || theme == "street";
+                string prefab = c switch
+                {
+                    'M' or 'E' => "Cart",
+                    'R' when guard => "Guard",
+                    'R' or 'r' => "Swivel Chair",
+                    _ => "Crumble Box"
+                };
+                // The metro bin is a solid box until the bin monster exists.
+                if (c == 'B' && theme == "metro")
+                {
+                    var bin = Child(parent, "Bin " + name); bin.transform.localPosition = center;
+                    bin.AddComponent<BoxCollider2D>().size = Vector2.one * T;
+                    Rectangle(bin.transform, "Bin", Vector2.zero, Vector2.one * (T - 0.014f), new Color(0.36f, 0.42f, 0.33f), 2); return;
+                }
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Day3/{prefab}.prefab"), parent);
                 instance.name = prefab + $" ({x},{r})"; instance.transform.localPosition = bottom;
                 foreach (var renderer in instance.GetComponentsInChildren<SpriteRenderer>(true)) renderer.sharedMaterial = material;
@@ -478,7 +523,7 @@ namespace OverMyDeadBody.Editor
                     Set(lift, "speed", 2f);
                     Set(lift, "rightTravel", 5f);
                 }
-                if (c == 'R')
+                if (c is 'R' or 'r')
                 {
                     UnityEngine.Object.DestroyImmediate(instance.GetComponent<ShuttlePlatform2D>());
                     var patrol = instance.AddComponent<Day3Patrol>(); Set(patrol, "visual", instance.transform.Find("Visual"));
@@ -503,7 +548,7 @@ namespace OverMyDeadBody.Editor
             Set(shutter, "reach", (below - r - 1) * T);
             Set(shutter, "slab", slab); Set(shutter, "steel", steel); Set(shutter, "warnLight", light);
         }
-        private const string Solid = "#BC<>SGV~Z";
+        private const string Solid = "#BC<>SGV~ZX";
         private static void ConfigureCart(ShuttlePlatform2D shuttle, string[] rows, int x, int r, float speed)
         {
             bool Free(int column) => column >= 0 && column < 32 && Solid.IndexOf(rows[r][column]) < 0;
@@ -537,7 +582,7 @@ namespace OverMyDeadBody.Editor
             Text label = go.GetComponent<Text>(); label.font = font; label.text = text; label.fontSize = fontSize; label.color = Color.white; label.raycastTarget = false;
             go.AddComponent<Shadow>().effectColor = new Color(0f, 0f, 0f, 0.9f); return label;
         }
-        private static void BuildAudio(PlatformerMotor motor)
+        internal static void BuildAudio(PlatformerMotor motor)
         {
             var go = new GameObject("Existing Day3 Sound Effects", typeof(AudioSource), typeof(Day3Sfx));
             go.GetComponent<AudioSource>().playOnAwake = false;
@@ -554,7 +599,7 @@ namespace OverMyDeadBody.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
         }
         private static Sprite Art(string name) => AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Art/Day3/Objects/{name}.png");
-        private static GameObject Child(Transform parent, string name) { var go = new GameObject(name); go.transform.SetParent(parent, false); return go; }
+        internal static GameObject Child(Transform parent, string name) { var go = new GameObject(name); go.transform.SetParent(parent, false); return go; }
         private static SpriteRenderer Sprite(Transform parent, string name, Sprite sprite, Vector2 position, float width = 0f)
         {
             if (sprite == null) throw new InvalidDataException("Missing existing sprite: " + name);
@@ -563,12 +608,12 @@ namespace OverMyDeadBody.Editor
             if (width > 0f) go.transform.localScale = Vector3.one * (width / sprite.bounds.size.x);
             return renderer;
         }
-        private static SpriteRenderer Rectangle(Transform parent, string name, Vector2 position, Vector2 size, Color color, int order)
+        internal static SpriteRenderer Rectangle(Transform parent, string name, Vector2 position, Vector2 size, Color color, int order)
         {
             var renderer = Sprite(parent, name, white, position); renderer.drawMode = SpriteDrawMode.Sliced; renderer.size = size; renderer.color = color; renderer.sortingOrder = order; return renderer;
         }
-        private static UnityEvent Event(UnityEngine.Object target, string field) => (UnityEvent)target.GetType().GetField(field, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(target);
-        private static void Set(UnityEngine.Object target, string field, object value)
+        internal static UnityEvent Event(UnityEngine.Object target, string field) => (UnityEvent)target.GetType().GetField(field, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(target);
+        internal static void Set(UnityEngine.Object target, string field, object value)
         {
             var so = new SerializedObject(target); SerializedProperty property = so.FindProperty(field);
             if (property == null) throw new MissingFieldException(target.GetType().Name, field);

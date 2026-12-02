@@ -16,8 +16,9 @@ namespace OverMyDeadBody
         private int[] revealBeats;
         private int nextBeat;
         private float beatInterval, beatRemaining;
-        private int pageEnd;
+        private int pageEnd, blipAt;
         private bool showing;
+        private const int CharactersPerBlip = 2;
         public TMP_Text Body => body;
         public bool IsRevealed => showing && body.maxVisibleCharacters >= pageEnd;
         public bool HasNextPage => showing && body.pageToDisplay < body.textInfo.pageCount;
@@ -42,6 +43,18 @@ namespace OverMyDeadBody
                 }
             }
             if (continueIndicator != null) continueIndicator.SetActive(IsRevealed);
+            Blip();
+        }
+
+        // A soft tick every couple of characters while the text types out; punctuation and spaces stay quiet.
+        private void Blip()
+        {
+            int shown = Mathf.Min(pageEnd, body.maxVisibleCharacters);
+            if (shown < blipAt + CharactersPerBlip) { if (shown < blipAt) blipAt = shown; return; }
+            blipAt = shown;
+            var info = body.textInfo;
+            char c = shown > 0 && shown - 1 < info.characterCount ? info.characterInfo[shown - 1].character : ' ';
+            if (!char.IsWhiteSpace(c) && !char.IsPunctuation(c)) GameSfx.Play("talk");
         }
 
         public void Show(string name, string text, int[] beats = null, float secondsBetweenBeats = 0f)
@@ -76,6 +89,7 @@ namespace OverMyDeadBody
             visibleCharacters = body.textInfo.characterCount == 0 ? 0 : body.textInfo.pageInfo[page].firstCharacterIndex;
             pageEnd = body.textInfo.characterCount == 0 ? 0 : body.textInfo.pageInfo[page].lastCharacterIndex + 1;
             body.maxVisibleCharacters = (int)visibleCharacters;
+            blipAt = (int)visibleCharacters;
             if (continueIndicator != null) continueIndicator.SetActive(false);
         }
 
@@ -87,8 +101,10 @@ namespace OverMyDeadBody
                 if (revealBeats != null && nextBeat < revealBeats.Length) return false;
                 body.maxVisibleCharacters = pageEnd;
                 visibleCharacters = pageEnd;
+                blipAt = pageEnd; // Skipping to the end makes no burst of ticks.
                 return false;
             }
+            GameSfx.Play("talk.next");
             if (HasNextPage)
             {
                 body.pageToDisplay++;

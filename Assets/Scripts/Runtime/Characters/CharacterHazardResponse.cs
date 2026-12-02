@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using UniRx;
 using UnityEngine;
 
 namespace OverMyDeadBody
@@ -15,6 +16,8 @@ namespace OverMyDeadBody
         [SerializeField] private AnimationClip glassDeath;
         [SerializeField, Min(0f), Tooltip("Fall recovery delay when the Animator cannot play the death state.")]
         private float fallPauseSeconds = 0.85f;
+        [SerializeField, Min(0f), Tooltip("After this, Jump or a skill key respawns without waiting for the whole animation.")]
+        private float skippableAfter = 0.3f;
 
         public CharacterHazardKind CurrentState { get; private set; }
         public bool IsReacting { get; private set; }
@@ -23,14 +26,17 @@ namespace OverMyDeadBody
         private PlatformerMotor motor;
         private Rigidbody2D body;
         private Abilities.CharacterAbilityController character;
+        private PlatformerInput input;
         private Coroutine sequence;
         private bool restoreMotor, restoreSimulation;
+        private IDisposable skipListener;
 
         private void Awake()
         {
             motor = GetComponent<PlatformerMotor>();
             body = GetComponent<Rigidbody2D>();
             character = GetComponent<Abilities.CharacterAbilityController>();
+            input = GetComponent<PlatformerInput>();
         }
 
         private void OnEnable() => motor.Respawned += CancelReaction;
@@ -64,8 +70,20 @@ namespace OverMyDeadBody
 
         private IEnumerator FinishReaction(CharacterHazardKind kind, float fallbackSeconds, Action onFinished)
         {
-            yield return visual.PlayHazardAnimation(kind, fallbackSeconds);
+            bool skipPressed = false;
+            float skipAt = Time.time + skippableAfter;
+            if (input != null)
+            {
+                skipListener = input.ActionPressed.Subscribe(action =>
+                {
+                    if (Time.time >= skipAt && action is "Jump" or "Shadow" or "Sober" or "Drink")
+                        skipPressed = true;
+                });
+            }
 
+            yield return visual.PlayHazardAnimation(kind, fallbackSeconds, () => skipPressed);
+
+            ClearSkipListener();
             sequence = null;
             Restore();
             onFinished?.Invoke();
@@ -75,7 +93,14 @@ namespace OverMyDeadBody
         {
             if (sequence != null) StopCoroutine(sequence);
             sequence = null;
+            ClearSkipListener();
             Restore();
+        }
+
+        private void ClearSkipListener()
+        {
+            skipListener?.Dispose();
+            skipListener = null;
         }
 
         private void Restore()

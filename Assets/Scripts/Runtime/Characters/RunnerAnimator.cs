@@ -61,7 +61,7 @@ namespace OverMyDeadBody
             animator.SetInteger(HazardId, (int)kind);
         }
 
-        internal IEnumerator PlayHazardAnimation(CharacterHazardKind kind, float fallbackSeconds)
+        internal IEnumerator PlayHazardAnimation(CharacterHazardKind kind, float fallbackSeconds, System.Func<bool> skipRequested)
         {
             bool electric = kind == CharacterHazardKind.Electricity;
             int stateId = electric ? ElectrocutedState : DeathState;
@@ -73,6 +73,7 @@ namespace OverMyDeadBody
             while (true)
             {
                 yield return null;
+                if (skipRequested()) yield break;
                 if (animator != null && animator.isActiveAndEnabled && animator.isInitialized)
                 {
                     AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);

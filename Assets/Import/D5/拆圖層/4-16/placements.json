@@ -1,0 +1,193 @@
+[
+  {
+    "level": "4-16",
+    "file": "objects/001_下軌四節列車_粉線_1100x120.png",
+    "kind": "下軌四節列車",
+    "variant": "粉線",
+    "group": "train_lower",
+    "state": "A/B",
+    "x": 23,
+    "y": 557,
+    "width": 1100,
+    "height": 120,
+    "center_x": 573,
+    "center_y": 617,
+    "z": 0,
+    "preview": true,
+    "animation": "下軌四節列車_粉線_1100x120",
+    "source": "長車 1100×120，下軌 y=676",
+    "note": "完整車身；X 為代表位置，列車由程式水平移動。",
+    "cells": []
+  },
+  {
+    "level": "4-16",
+    "file": "objects/002_易碎地面_清醒_120x40.png",
+    "kind": "易碎地面",
+    "variant": "清醒",
+    "group": "crack_1",
+    "state": "A",
+    "x": 720,
+    "y": 520,
+    "width": 120,
+    "height": 40,
+    "center_x": 780,
+    "center_y": 540,
+    "z": 2,
+    "preview": true,
+    "animation": "易碎地面_120x40",
+    "source": "x=720, y=520, 120×40",
+    "note": "清醒：變動灰模牆／地面；酒醉：消失或其他機關。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        18,
+        13
+      ],
+      [
+        19,
+        13
+      ],
+      [
+        20,
+        13
+      ]
+    ]
+  },
+  {
+    "level": "4-16",
+    "file": "objects/003_施工路障_厚型警示柱_共用_40x48.png",
+    "kind": "施工路障",
+    "variant": "厚型警示柱_共用",
+    "group": "barrier_388",
+    "state": "A/B",
+    "x": 160,
+    "y": 472,
+    "width": 40,
+    "height": 48,
+    "center_x": 180,
+    "center_y": 496,
+    "z": 2,
+    "preview": true,
+    "animation": "施工路障_厚型警示柱_40x48",
+    "source": "x=160, y=480, 40×40",
+    "note": "連續相同狀態危險格合併為 40×48 之獨立路障。比例保持、底部對齊；碰撞沿用原始格位。",
+    "cells": [
+      [
+        4,
+        12
+      ]
+    ]
+  },
+  {
+    "level": "4-16",
+    "file": "objects/004_施工路障_伸縮安全欄_酒醉_120x48.png",
+    "kind": "施工路障",
+    "variant": "伸縮安全欄_酒醉",
+    "group": "barrier_434",
+    "state": "B",
+    "x": 720,
+    "y": 512,
+    "width": 120,
+    "height": 48,
+    "center_x": 780,
+    "center_y": 536,
+    "z": 2,
+    "preview": false,
+    "animation": "",
+    "source": "x=720, y=520, 120×40",
+    "note": "連續相同狀態危險格合併為 120×48 之獨立路障。比例保持、底部對齊；碰撞沿用原始格位。目前沒有逐格動畫，使用靜態圖。",
+    "cells": [
+      [
+        18,
+        13
+      ],
+      [
+        19,
+        13
+      ],
+      [
+        20,
+        13
+      ]
+    ]
+  },
+  {
+    "level": "4-16",
+    "file": "objects/005_電動步道_藍綠線_共用_160x40.png",
+    "kind": "電動步道",
+    "variant": "藍綠線_共用",
+    "group": "walkway_0_520",
+    "state": "A/B",
+    "x": 0,
+    "y": 520,
+    "width": 160,
+    "height": 40,
+    "center_x": 80,
+    "center_y": 540,
+    "z": 2,
+    "preview": true,
+    "animation": "電動步道_藍綠線_160x40",
+    "source": "x=0, y=520, 160×40",
+    "note": "原生短版或等比例截取中段；滾輪與端件不壓扁。滾動方向由程式決定，素材可水平鏡像翻轉。",
+    "cells": []
+  },
+  {
+    "level": "4-16",
+    "file": "objects/006_壁掛踏板_共用_320x20.png",
+    "kind": "壁掛踏板",
+    "variant": "共用",
+    "group": "ledge_960_520",
+    "state": "A/B",
+    "x": 960,
+    "y": 520,
+    "width": 320,
+    "height": 20,
+    "center_x": 1120,
+    "center_y": 530,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=960, y=520, 320×6",
+    "note": "實際站立高度保留，托架等比例，延伸中段。",
+    "cells": []
+  },
+  {
+    "level": "4-16",
+    "file": "objects/007_站內指示牌_共用_100x38.png",
+    "kind": "站內指示牌",
+    "variant": "共用",
+    "group": "sign_0",
+    "state": "A/B",
+    "x": 1050,
+    "y": 201,
+    "width": 100,
+    "height": 38,
+    "center_x": 1100,
+    "center_y": 220,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=1050, y=201, 100×38",
+    "note": "僅保留圖示／箭頭及文字佔位。",
+    "cells": []
+  },
+  {
+    "level": "4-16",
+    "file": "objects/008_站內指示牌_共用_112x38.png",
+    "kind": "站內指示牌",
+    "variant": "共用",
+    "group": "sign_1",
+    "state": "A/B",
+    "x": 44,
+    "y": 361,
+    "width": 112,
+    "height": 38,
+    "center_x": 100,
+    "center_y": 380,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=44, y=361, 112×38",
+    "note": "僅保留圖示／箭頭及文字佔位。",
+    "cells": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "object": "易碎地面_200x40",
+  "kind": "易碎地面",
+  "width": 200,
+  "height": 40,
+  "frame_width": 200,
+  "frame_height": 40,
+  "padding_each_side_px": 0,
+  "animations": [
+    "易碎地面_200x40"
+  ],
+  "used_in_levels": [
+    "4-2",
+    "4-12"
+  ]
+}

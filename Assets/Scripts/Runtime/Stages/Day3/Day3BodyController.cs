@@ -8,6 +8,8 @@ namespace OverMyDeadBody
     public sealed class Day3BodyController : MonoBehaviour
     {
         [SerializeField] private GameObject bodyPrefab;
+        [SerializeField, Tooltip("Day5: at 2 bottles J leaves this tier-2 body instead (costs both, wakes sober). Empty on Day3/Day4.")]
+        private GameObject throwBodyPrefab;
         private readonly List<(Day3AnchorBottle bottle, GameObject plank)> bodies = new();
         private readonly List<Day3AnchorBottle> anchors = new();
         private CharacterAbilityController actor;
@@ -45,11 +47,12 @@ namespace OverMyDeadBody
             if (actor.Grade == 0) return RecallLast();
             if (!HasAnchor || bodyPrefab == null) return false;
             Day3AnchorBottle bottle = LatestAnchor;
-            if (!actor.TrySetGrade(actor.Grade - 1)) return false;
+            bool thrower = throwBodyPrefab != null && actor.Grade >= 2;
+            if (!actor.TrySetGrade(thrower ? 0 : actor.Grade - 1)) return false;
             anchors.Remove(bottle);
             Vector2 from = actor.Body.position;
             float feet = actor.Shape.bounds.min.y;
-            GameObject plank = Instantiate(bodyPrefab, new Vector3(from.x, feet + 0.17f, 0f), Quaternion.identity);
+            GameObject plank = Instantiate(thrower ? throwBodyPrefab : bodyPrefab, new Vector3(from.x, feet + 0.17f, 0f), Quaternion.identity);
             // A body remains level in the air, even when it was placed from a moving cart.
             Vector3 scale = plank.transform.localScale;
             scale.x = Mathf.Abs(scale.x) * actor.Facing;

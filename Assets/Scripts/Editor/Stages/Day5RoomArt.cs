@@ -1,0 +1,279 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Newtonsoft.Json.Linq;
+using OverMyDeadBody.Abilities;
+using UnityEditor;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+using B = OverMyDeadBody.Editor.Day3ReferenceBuilder;
+
+namespace OverMyDeadBody.Editor
+{
+    // Import settings for the Day5 metro art (Drive「第四關」): 64 px = 1 unit, centre pivot, no compression.
+    public sealed class Day5AssetPostprocessor : AssetPostprocessor
+    {
+        private void OnPreprocessTexture()
+        {
+            if (!assetPath.StartsWith(Day5RoomArt.Import + "/", StringComparison.Ordinal)) return;
+            var importer = (TextureImporter)assetImporter;
+            if (importer.importSettingsMissing == false && importer.textureType == TextureImporterType.Sprite && importer.spriteImportMode == SpriteImportMode.Multiple) return; // sliced by Day5RoomArt
+            importer.textureType = TextureImporterType.Sprite; importer.spriteImportMode = SpriteImportMode.Single;
+            importer.spritePixelsPerUnit = Day5RoomArt.PixelsPerUnit; importer.filterMode = FilterMode.Bilinear;
+            importer.textureCompression = TextureImporterCompression.Uncompressed; importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true; importer.maxTextureSize = 4096;
+            var s = new TextureImporterSettings(); importer.ReadTextureSettings(s);
+            s.spriteMeshType = SpriteMeshType.FullRect; s.spriteAlignment = (int)SpriteAlignment.Center; importer.SetTextureSettings(s);
+        }
+    }
+
+    // Day5 metro rooms L4-1～L4-20: background + foreground paintings, then every object in placements.json hung on the
+    // mechanism in its cells so it follows the world state (sober/drunk), breaks with it, and opens with it.
+    // Breakable walls and floors break one tile at a time in the game, so their art is cut into 40 px tiles.
+    // Not dressed yet (no game object to hang them on): trains, the short car, the telescopic cart, open gates, shutters.
+    public static class Day5RoomArt
+    {
+        public const string Import = "Assets/Import/D5";
+        public const float PixelsPerUnit = 64f;
+        private const string Layers = Import + "/拆圖層", Frames = Import + "/逐格", Artwork = "Imported Room Art";
+        private const float T = Day3Room.TileSize, H = 720f;
+        private static readonly string[] Placeholders = { "Surface", "Boards", "Seam", "Bin", "Visual", "Existing Glass", "Sensor Field", "Fixture", "Red LED", "Rail", "Live Edge", "Belt" };
+        private static readonly string[] Sliced = { "可撞碎牆", "易碎地面" };
+        private static readonly string[] NoTarget = { "下軌四節列車", "上軌短車", "伸縮台車" };
+        private static readonly Regex CellName = new(@"\((\d+),(\d+)\)");
+        private static JArray placements;
+        private static Material material;
+
+        [MenuItem("Over My Dead Body/Day 5/Rebuild With Imported Art")]
+        public static void Rebuild() => Debug.Log(Day5Builder.Build());
+        public static void BatchBuildAndCapture() { Rebuild(); Capture(); }
+
+        // One 1280×720 picture per room, sober and drunk, in verification/day5-art (for checking the art against the colliders).
+        [MenuItem("Over My Dead Body/Day 5/Capture Room Previews")]
+        public static void Capture()
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene(Day5Builder.ScenePath);
+            const string dir = "verification/day5-art";
+            Directory.CreateDirectory(dir);
+            var go = new GameObject("Preview Camera"); var cam = go.AddComponent<Camera>();
+            cam.orthographic = true; cam.orthographicSize = Day3Room.Size.y * 0.5f; cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.black;
+            var rt = new RenderTexture(1280, 720, 24); cam.targetTexture = rt;
+            var tex = new Texture2D(1280, 720, TextureFormat.RGB24, false);
+            var rooms = UnityEngine.Object.FindObjectsByType<Day3Room>(FindObjectsInactive.Include).OrderBy(r => r.transform.position.x).ToArray();
+            foreach (bool drunk in new[] { false, true })
+            foreach (var room in rooms)
+            {
+                foreach (var w in room.GetComponentsInChildren<WorldStageObject>(true))
+                {
+                    var so = new SerializedObject(w); var content = (GameObject)so.FindProperty("content").objectReferenceValue;
+                    int min = so.FindProperty("minimumGrade").intValue, max = so.FindProperty("maximumGrade").intValue, g = drunk ? 1 : 0;
+                    if (content != null) content.SetActive(g >= min && g <= max);
+                }
+                Vector3 c = room.transform.position + (Vector3)(Day3Room.Size * 0.5f);
+                go.transform.position = new Vector3(c.x, c.y, -10f);
+                cam.Render(); cam.Render(); RenderTexture.active = rt; tex.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0); tex.Apply(); RenderTexture.active = null;
+                File.WriteAllBytes($"{dir}/{room.id}{(drunk ? "_drunk" : "")}.png", tex.EncodeToPNG());
+            }
+            UnityEngine.Object.DestroyImmediate(go); rt.Release();
+            Debug.Log($"Day5 previews: {rooms.Length} rooms → {dir}");
+        }
+
+        internal static void Apply(Day3Room room)
+        {
+            if (!room.id.StartsWith("L4-", StringComparison.Ordinal)) return;
+            string level = room.id.Substring(1);
+            string folder = $"{Layers}/{level}";
+            if (!AssetDatabase.IsValidFolder(folder)) { Debug.LogWarning($"Day5 art: {folder} is missing, {room.id} stays grey."); return; }
+            material ??= AssetDatabase.LoadAssetAtPath<Material>("Assets/Settings/Day3/Day3Sprites.mat");
+            placements ??= JArray.Parse(File.ReadAllText($"{Layers}/placements.json"));
+
+            foreach (Transform child in room.transform.Cast<Transform>().ToArray())
+                if (child.name is "Grid" or "Backdrop" or "Existing Room Artwork" or Artwork) UnityEngine.Object.DestroyImmediate(child.gameObject);
+            Transform art = NewChild(room.transform, Artwork);
+            Draw(art, "Background", Read($"{folder}/background.png"), Day3Room.Size * 0.5f, -100);
+            Draw(art, "Foreground", Read($"{folder}/foreground.png"), Day3Room.Size * 0.5f, -20);
+
+            // Fixed terrain and the third rail are in the paintings.
+            foreach (Transform t in room.staticLayers.GetComponentsInChildren<Transform>(true))
+                if (t.name.StartsWith("# ", StringComparison.Ordinal) || t.name.StartsWith("Third Rail ", StringComparison.Ordinal)) HidePlaceholders(t);
+
+            var cells = Cells(room);
+            int dressed = 0, skipped = 0;
+            foreach (JObject p in placements.Children<JObject>().Where(o => (string)o["level"] == level))
+                if (Place(room, art, folder, p, cells)) dressed++; else skipped++;
+            Debug.Log($"Day5 art {room.id}: {dressed} objects dressed, {skipped} left for later.");
+        }
+
+        private static bool Place(Day3Room room, Transform art, string folder, JObject p, Dictionary<(int, int), List<Transform>> cells)
+        {
+            string kind = (string)p["kind"], state = (string)p["state"], file = (string)p["file"], anim = (string)p["animation"];
+            if (NoTarget.Contains(kind) || state.StartsWith("timed", StringComparison.Ordinal) || (state == "sensor_on" && kind == "感應閘門")) return false;
+            int order = (int?)p["z"] == 0 ? -50 : 2;
+            Vector2 center = Px((float)p["center_x"], (float)p["center_y"]);
+            Sprite sprite = Read($"{folder}/{file}");
+            var spots = (p["cells"] as JArray ?? new JArray()).Select(c => ((int)c[0], (int)c[1])).ToArray();
+            // Bins come without cells: find the bin tile under the picture.
+            if (spots.Length == 0 && kind == "垃圾桶")
+                spots = new[] { ((int)p["center_x"] / 40, ((int)p["y"] + (int)p["height"] - 1) / 40) };
+            var targets = spots.SelectMany(c => cells.TryGetValue(c, out var list) ? list : new List<Transform>()).Where(t => Fits(room, t, state)).Distinct().ToList();
+
+            if (targets.Count == 0)
+            {
+                // Decoration (benches, signs, bins with no tile): stays put, shown in the world state it is drawn for.
+                Transform holder = state is "A" or "B" ? StateHolder(art, $"{kind} {p["group"]}", state == "B") : art;
+                Animate(Draw(holder, kind, sprite, center, order), anim);
+                return true;
+            }
+            foreach (var t in targets) HidePlaceholders(t);
+            if (Sliced.Contains(kind))
+            {
+                Sprite[] tiles = Slice($"{folder}/{file}", (int)p["width"], (int)p["height"]);
+                int left = (int)p["x"], top = (int)p["y"], columns = (int)p["width"] / 40;
+                foreach (var t in targets)
+                {
+                    var (cx, cr) = Cell(t);
+                    int i = (cr * 40 - top) / 40 * columns + (cx * 40 - left) / 40;
+                    if (i < 0 || i >= tiles.Length) continue;
+                    Draw(t, kind, tiles[i], Px(cx * 40 + 20, cr * 40 + 20), order);
+                }
+                return true;
+            }
+            // One picture per mechanism: hang it on the first tile of each world-state layer it covers.
+            foreach (var t in targets.GroupBy(Layer).Select(g => g.OrderBy(t => Cell(t)).First()))
+            {
+                // A sober-only or drunk-only picture on a tile that exists in both worlds (the bin box) switches by itself.
+                Transform parent = Layer(t) == 0 && state is "A" or "B" ? StateHolder(t, kind, state == "B") : t;
+                var renderer = Draw(parent, kind, sprite, center, order);
+                if (kind == "電動步道") renderer.flipX = t.name.StartsWith("< ", StringComparison.Ordinal);
+                Animate(renderer, anim);
+            }
+            return true;
+        }
+
+        // Which tiles of this cell the picture belongs to: A = sober, B = drunk, everything else = both.
+        private static bool Fits(Day3Room room, Transform t, string state) =>
+            state == "A" ? !t.IsChildOf(room.drunkLayers.transform) : state != "B" || !t.IsChildOf(room.soberLayers.transform);
+        private static int Layer(Transform t) => t.parent != null && t.parent.name == "Content" ? (t.parent.parent.name.StartsWith("Drunk", StringComparison.Ordinal) ? 2 : 1) : 0;
+
+        // Every named mechanism in the room by the cell in its name, "# (19,8)", "Board Wall X (19,8)", "Cart (5,10) ×4" …
+        private static Dictionary<(int, int), List<Transform>> Cells(Day3Room room)
+        {
+            var map = new Dictionary<(int, int), List<Transform>>();
+            foreach (Transform layer in new[] { room.staticLayers.transform, room.soberLayers.transform, room.drunkLayers.transform })
+            foreach (Transform t in layer.GetComponentsInChildren<Transform>(true))
+            {
+                if (t == layer || t.name == "Content" || t.name.StartsWith("Sober ", StringComparison.Ordinal) || t.name.StartsWith("Drunk ", StringComparison.Ordinal)) continue;
+                if (t.parent != layer && t.parent.name != "Content") continue;
+                if (!CellName.IsMatch(t.name)) continue;
+                var (x, r) = Cell(t);
+                int width = t.TryGetComponent<BoxCollider2D>(out var box) && !box.isTrigger ? Mathf.Max(1, Mathf.RoundToInt(box.size.x / T)) : 1;
+                for (int i = 0; i < width; i++)
+                {
+                    if (!map.TryGetValue((x + i, r), out var list)) map[(x + i, r)] = list = new List<Transform>();
+                    list.Add(t);
+                }
+            }
+            return map;
+        }
+        private static (int, int) Cell(Transform t) { var m = CellName.Match(t.name); return (int.Parse(m.Groups[1].Value), int.Parse(m.Groups[2].Value)); }
+
+        private static void HidePlaceholders(Transform t)
+        {
+            // Cleared, not just disabled: a broken board wall re-enables every renderer when the room restarts.
+            foreach (var r in t.GetComponentsInChildren<SpriteRenderer>(true))
+                if (Placeholders.Contains(r.name)) { r.sprite = null; r.enabled = false; }
+        }
+
+        private static Transform StateHolder(Transform parent, string name, bool drunk)
+        {
+            var observer = NewChild(parent, (drunk ? "Drunk " : "Sober ") + name);
+            var content = NewChild(observer, "Content");
+            var state = observer.gameObject.AddComponent<WorldStageObject>();
+            B.Set(state, "content", content.gameObject); B.Set(state, "minimumGrade", drunk ? 1 : 0); B.Set(state, "maximumGrade", drunk ? 1 : 0);
+            content.gameObject.SetActive(!drunk);
+            return content;
+        }
+
+        // Room pixels (origin top-left, y down) → room units.
+        private static Vector2 Px(float x, float y) => new(x / PixelsPerUnit, (H - y) / PixelsPerUnit);
+
+        private static SpriteRenderer Draw(Transform parent, string name, Sprite sprite, Vector2 roomCenter, int order)
+        {
+            var renderer = NewChild(parent, name).gameObject.AddComponent<SpriteRenderer>();
+            renderer.sharedMaterial = material; renderer.sortingOrder = order; renderer.sprite = sprite;
+            Vector3 roomPosition = new(roomCenter.x - sprite.bounds.center.x, roomCenter.y - sprite.bounds.center.y, 0f);
+            Transform room = parent.GetComponentInParent<Day3Room>(true).transform;
+            Vector3 s = parent.lossyScale;
+            renderer.transform.localScale = new Vector3(1f / s.x, 1f / s.y, 1f);
+            renderer.transform.position = room.TransformPoint(roomPosition);
+            return renderer;
+        }
+
+        // 逐格: frames are bigger than the body (glow padding) and centred on it, so they share the static picture's centre.
+        private static void Animate(SpriteRenderer renderer, string anim)
+        {
+            if (string.IsNullOrEmpty(anim) || Sliced.Any(anim.StartsWith)) return;
+            string dir = $"{Frames}/{anim}/frames";
+            if (!AssetDatabase.IsValidFolder(dir)) return;
+            Sprite[] frames = Directory.GetFiles(dir, "*.png").OrderBy(f => f, StringComparer.Ordinal).Select(f => Read(f.Replace('\\', '/'))).ToArray();
+            if (frames.Length == 0) return;
+            string meta = $"{Frames}/{anim}/animation.json";
+            var info = File.Exists(meta) ? JObject.Parse(File.ReadAllText(meta)) : new JObject();
+            if ((string)info["playback"] != "loop") return; // one-shot breaks and gate swings need game hooks first
+            float fps = (float?)info["frame_duration_ms"] is float ms && ms > 0f ? 1000f / ms : 10f;
+            Vector3 center = renderer.bounds.center;
+            renderer.sprite = frames[0];
+            renderer.transform.position += center - renderer.bounds.center;
+            var loop = renderer.gameObject.AddComponent<StageSpriteLoop>();
+            var so = new SerializedObject(loop);
+            so.FindProperty("framesPerSecond").floatValue = Mathf.Max(1f, fps);
+            var list = so.FindProperty("frames"); list.arraySize = frames.Length;
+            for (int i = 0; i < frames.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // Cut a wall/floor picture into 40 px tiles (row-major from its top-left) once, in its import settings.
+        private static Sprite[] Slice(string path, int width, int height)
+        {
+            int columns = width / 40, rows = height / 40;
+            string Name(int i) => $"{Path.GetFileNameWithoutExtension(path)}_{i}";
+            Sprite[] Load() => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToArray();
+            var existing = Load();
+            if (existing.Length != columns * rows || existing.Any(s => !s.name.StartsWith(Path.GetFileNameWithoutExtension(path) + "_", StringComparison.Ordinal)))
+            {
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.spriteImportMode = SpriteImportMode.Multiple;
+                var factory = new SpriteDataProviderFactories(); factory.Init();
+                var provider = factory.GetSpriteEditorDataProviderFromObject(importer); provider.InitSpriteEditorDataProvider();
+                var rects = new List<SpriteRect>();
+                for (int r = 0; r < rows; r++)
+                for (int c = 0; c < columns; c++)
+                    rects.Add(new SpriteRect { name = Name(r * columns + c), rect = new Rect(c * 40, (rows - 1 - r) * 40, 40, 40), alignment = SpriteAlignment.Center, pivot = new Vector2(0.5f, 0.5f), spriteID = GUID.Generate() });
+                provider.SetSpriteRects(rects.ToArray());
+                if (provider.GetDataProvider<ISpriteNameFileIdDataProvider>() is { } ids)
+                    ids.SetNameFileIdPairs(rects.Select(r => new SpriteNameFileIdPair(r.name, r.spriteID)));
+                provider.Apply();
+                importer.SaveAndReimport();
+                existing = Load();
+            }
+            var byName = existing.ToDictionary(s => s.name);
+            return Enumerable.Range(0, columns * rows).Select(i => byName.TryGetValue(Name(i), out var s) ? s : null).ToArray();
+        }
+
+        private static Sprite Read(string path)
+        {
+            var sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToArray();
+            if (sprites.Length == 0) throw new InvalidDataException("Day5 art: no sprite at " + path);
+            return sprites[0];
+        }
+
+        private static Transform NewChild(Transform parent, string name)
+        {
+            var child = new GameObject(name).transform;
+            child.SetParent(parent, false);
+            return child;
+        }
+    }
+}

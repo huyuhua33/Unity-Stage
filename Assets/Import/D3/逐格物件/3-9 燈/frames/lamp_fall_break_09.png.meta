@@ -193,7 +193,7 @@ TextureImporter:
         width: 86
         height: 21
       alignment: 9
-      pivot: {x: 0.5, y: 0.0}
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -220,13 +220,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Day3_LampHead: 6651908019249411037
       lamp_fall_break_09_0: -4099123889464675229
       lamp_fall_break_09_1: -6114263204298079455
       lamp_fall_break_09_2: 6015410566118558214
-      Day3_LampHead: 6651908019249411037
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-

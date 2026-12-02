@@ -151,6 +151,7 @@ GameObject:
   - component: {fileID: 6833341712061868144}
   - component: {fileID: 4903078442302465551}
   - component: {fileID: 4782952622017831499}
+  - component: {fileID: 3062939050313154436}
   m_Layer: 0
   m_Name: Runner
   m_TagString: Untagged
@@ -303,6 +304,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.PlatformerMotor
   moveSpeed: 5.78125
   acceleration: 50
+  airAcceleration: 29.6875
+  airDrag: 0.35
+  airOverspeedDecel: 7.8125
+  groundFriction: 1
+  slickAcceleration: 6.5625
+  slickBraking: 12.5
   groundJumpSpeed: 10.3125
   airJumpSpeed: 11.5
   coyoteTime: 0.1
@@ -328,6 +335,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.CharacterAbilityController
   initialLoadout: {fileID: 11400000, guid: 90d9b830173b68744b3f222175e4ca0b, type: 2}
+  fartAction: Sober
+  fartHopSpeed: 8.75
 --- !u!114 &8772496054237948885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -380,6 +389,8 @@ MonoBehaviour:
   visual: {fileID: 9057356504080666014}
   electrocute: {fileID: 7400000, guid: 576a9cfdad5fe944eb27751009668ddc, type: 2}
   glassDeath: {fileID: 7400000, guid: fa8b03c8530b8e446b7cae5e2bee0084, type: 2}
+  fallPauseSeconds: 0.85
+  skippableAfter: 0.3
 --- !u!114 &4782952622017831499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -394,3 +405,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.CharacterAudioFx
   profile: {fileID: 11400000, guid: 736dcb21d841d064887ed42dbf34489d, type: 2}
   sourcePrefab: {fileID: 5756885653321582574, guid: 13bd469fc136ff04aba8cfda7f0ca368, type: 3}
+--- !u!114 &3062939050313154436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6549996341035015270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8808b34062f49b4e874946122748975, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.RunnerSquash
+  visual: {fileID: 4546502765584721068}
+  landSquash: 0.22
+  jumpStretch: 0.14
+  recoverSeconds: 0.14
+  softLanding: 5
+  hardLanding: 14

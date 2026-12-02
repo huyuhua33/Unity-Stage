@@ -264,15 +264,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      wood_break_07_0: 3796491686280832698
-      wood_break_07_1: 3773319610431767263
-      wood_break_07_2: 1869597435315401156
       Day3_Panel0: -8548231338173936326
       Day3_Panel1: -5955251685091983107
       Day3_Panel2: -3506173111994201352
+      wood_break_07_0: 3796491686280832698
+      wood_break_07_1: 3773319610431767263
+      wood_break_07_2: 1869597435315401156
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-

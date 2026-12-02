@@ -1,0 +1,134 @@
+{
+  "folder": "易碎地面_120x40",
+  "object_folder": "易碎地面_120x40",
+  "kind": "易碎地面",
+  "action": "碎裂消失",
+  "playback": "one_shot_hold_transparent",
+  "preview_only": false,
+  "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「落地碎屑特效_160x120」。",
+  "width": 120,
+  "height": 40,
+  "frames": 8,
+  "frame_duration_ms": 60,
+  "frame_width": 120,
+  "frame_height": 40,
+  "padding_each_side_px": 0,
+  "body_rect_px": [
+    0,
+    0,
+    120,
+    40
+  ],
+  "pivot_normalized": [
+    0.5,
+    0.5
+  ],
+  "pivot_px": [
+    60,
+    20
+  ],
+  "frames_dir": "frames",
+  "sheet": "sprite_sheet_4x2.png",
+  "sheet_cols": 4,
+  "sheet_rows": 2,
+  "body_sheet": "",
+  "strip": "sprite_strip_8x1.png",
+  "preview_background": "transparent",
+  "extra": {
+    "source_tiles": 3,
+    "particle_count": 59,
+    "visible_fragments": [
+      45,
+      44,
+      37,
+      31,
+      12,
+      6
+    ],
+    "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+    "companion_fx": "落地碎屑特效_160x120",
+    "first_release_area_ratio": 0.24541666666666667
+  },
+  "source": {
+    "level": "4-11",
+    "file": "objects/002_易碎地面_酒醉_120x40.png"
+  },
+  "usage_count": 5,
+  "usages": [
+    {
+      "level": "4-11",
+      "file": "objects/002_易碎地面_酒醉_120x40.png",
+      "state": "B",
+      "group": "crack_1",
+      "x": 520,
+      "y": 520,
+      "width": 120,
+      "height": 40,
+      "center_x": 580,
+      "center_y": 540,
+      "frame_x": 520,
+      "frame_y": 520,
+      "z": 2
+    },
+    {
+      "level": "4-16",
+      "file": "objects/002_易碎地面_清醒_120x40.png",
+      "state": "A",
+      "group": "crack_1",
+      "x": 720,
+      "y": 520,
+      "width": 120,
+      "height": 40,
+      "center_x": 780,
+      "center_y": 540,
+      "frame_x": 720,
+      "frame_y": 520,
+      "z": 2
+    },
+    {
+      "level": "4-19",
+      "file": "objects/002_易碎地面_共用_120x40.png",
+      "state": "A/B",
+      "group": "crack_1",
+      "x": 640,
+      "y": 280,
+      "width": 120,
+      "height": 40,
+      "center_x": 700,
+      "center_y": 300,
+      "frame_x": 640,
+      "frame_y": 280,
+      "z": 2
+    },
+    {
+      "level": "4-19",
+      "file": "objects/008_易碎地面_共用_120x40.png",
+      "state": "A/B",
+      "group": "crack_7",
+      "x": 640,
+      "y": 520,
+      "width": 120,
+      "height": 40,
+      "center_x": 700,
+      "center_y": 540,
+      "frame_x": 640,
+      "frame_y": 520,
+      "z": 2
+    },
+    {
+      "level": "4-19",
+      "file": "objects/009_易碎地面_酒醉_120x40.png",
+      "state": "B",
+      "group": "crack_8",
+      "x": 800,
+      "y": 520,
+      "width": 120,
+      "height": 40,
+      "center_x": 860,
+      "center_y": 540,
+      "frame_x": 800,
+      "frame_y": 520,
+      "z": 2
+    }
+  ]
+}

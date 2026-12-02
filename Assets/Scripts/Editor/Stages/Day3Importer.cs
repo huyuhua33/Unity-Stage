@@ -593,6 +593,7 @@ namespace OverMyDeadBody.Editor
                 root.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
                 var zone = new SerializedObject(root.AddComponent<LevelTrigger>()); // a moving hazard, like StageOne's chair
                 zone.FindProperty("kind").enumValueIndex = (int)ZoneKind.Hazard;
+                zone.FindProperty("showHazardOutline").boolValue = file == "chair.png";
                 zone.ApplyModifiedPropertiesWithoutUndo();
                 var box = root.GetComponent<BoxCollider2D>();
                 box.isTrigger = true;

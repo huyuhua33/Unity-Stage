@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
@@ -54,6 +55,7 @@ namespace OverMyDeadBody
         private Tween pan;
         private bool cutRequested = true;
         private int currentRoomIndex = -1;
+        private readonly HashSet<int> heardRooms = new();
 
         public Transform Target => target;
         public int RoomCount => frames.Length;
@@ -87,6 +89,7 @@ namespace OverMyDeadBody
             UnbindTarget();
             target = followTarget;
             frames = rooms ?? Array.Empty<RoomFrame>();
+            heardRooms.Clear();
             RefreshRooms();
             if (isActiveAndEnabled) BindTarget();
         }
@@ -147,8 +150,10 @@ namespace OverMyDeadBody
             bool neighbours = currentRoomIndex >= 0 &&
                 Mathf.Abs(frames[next].cell.x - frames[currentRoomIndex].cell.x) + Mathf.Abs(frames[next].cell.y - frames[currentRoomIndex].cell.y) == 1;
             bool cut = cutRequested || currentRoomIndex < 0 || !neighbours || panSeconds <= 0f;
+            bool entered = next != currentRoomIndex;
             currentRoomIndex = next;
             cutRequested = false;
+            if (entered && frames.Length > 1 && heardRooms.Add(next)) GameSfx.Play("room");
             StopPan();
             Vector3 destination = new Vector3(room.center.x, room.center.y, transform.position.z);
             if (cut) transform.position = destination;

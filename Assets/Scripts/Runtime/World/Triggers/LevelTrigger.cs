@@ -13,8 +13,8 @@ namespace OverMyDeadBody
         [SerializeField] private CharacterHazardKind hazard;
         [SerializeField, Tooltip("Highlight this obstacle with a matching danger outline.")]
         private bool showHazardOutline;
-        [SerializeField, Tooltip("Blink the danger outline on and off; the obstacle stays visible.")]
-        private bool pulseHazardOutline;
+        [SerializeField] private bool pulseHazardOutline;
+        [SerializeField] private bool outlineAnimatedVisual;
         [SerializeField] private Transform spawn;
         [SerializeField, Tooltip("Use the active room's checkpoint policy instead of the level's numbered sequence.")]
         private bool roomCheckpoint;
@@ -36,7 +36,7 @@ namespace OverMyDeadBody
             showHazardOutline = true;
             pulseHazardOutline = blink;
             HazardOutline.Attach(this, GetComponent<Collider2D>(), new Color(0.52f, 0.65f, 1f),
-                followHitbox: false, pulse: pulseHazardOutline);
+                followHitbox: false, pulse: pulseHazardOutline, includeAnimatedVisual: outlineAnimatedVisual);
         }
 
         private void OnTriggerEnter2D(Collider2D other)

@@ -38,6 +38,10 @@ namespace OverMyDeadBody.Abilities
         private float skillGravity;
         private string activeSkillId;
         private bool worldTimerPending;
+        // A skill press that is refused (not drunk yet, combo still running) is retried this long, like the jump buffer.
+        private const float SkillBuffer = 0.15f;
+        private string bufferedAction;
+        private float bufferLeft;
 
         public PlatformerMotor Motor { get; private set; }
         public Rigidbody2D Body { get; private set; }
@@ -88,7 +92,7 @@ namespace OverMyDeadBody.Abilities
             Initialize();
             Motor.Respawned += ResetRuntime;
             Motor.MotionInterrupted += InterruptSkill;
-            input.ActionPressed.Subscribe(action => HandleAction(action)).AddTo(subscriptions);
+            input.ActionPressed.Subscribe(action => { if (!HandleAction(action)) BufferSkill(action); }).AddTo(subscriptions);
             if (!loadoutApplied && initialLoadout != null)
             {
                 ApplyLoadout(initialLoadout);
@@ -115,7 +119,7 @@ namespace OverMyDeadBody.Abilities
                 slot.runtime?.Dispose();
                 slot.runtime = null;
             }
-            usedAirSkill = false;
+            usedAirSkill = false; bufferedAction = null;
             worldTimerPending = false;
             worldDeferrals.Clear();
             Motor.AirJumpEnabled = previousAirJump;
@@ -352,6 +356,12 @@ namespace OverMyDeadBody.Abilities
             return false;
         }
 
+        private void BufferSkill(string action)
+        {
+            foreach (SkillSlot slot in skills.Values)
+                if (slot.definition.InputAction == action) { bufferedAction = action; bufferLeft = SkillBuffer; return; }
+        }
+
         private void Fart()
         {
             // A skill that owns the body keeps its own motion; the bottle is still spent.
@@ -389,6 +399,12 @@ namespace OverMyDeadBody.Abilities
             execution?.Tick(seconds);
             if (execution != null && ReferenceEquals(execution, activeExecution) && execution.IsComplete)
                 EndSkill(false);
+
+            if (bufferedAction != null && (bufferLeft -= seconds) >= 0f)
+            {
+                if (HandleAction(bufferedAction)) bufferedAction = null;
+            }
+            else bufferedAction = null;
 
             if (activeExecution == null && Motor.IsGrounded && usedAirSkill)
             {
@@ -448,7 +464,7 @@ namespace OverMyDeadBody.Abilities
         public void ResetRuntime()
         {
             InterruptSkill();
-            usedAirSkill = false;
+            usedAirSkill = false; bufferedAction = null;
             worldDeferrals.Clear();
             foreach (MechanicSlot slot in mechanicSnapshot)
             {

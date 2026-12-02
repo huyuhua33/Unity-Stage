@@ -37,6 +37,12 @@ namespace OverMyDeadBody
             if (!IsOverridden || !isActiveAndEnabled) return;
             Direction = new Vector2(move, 0f); JumpHeld = jumpHeld;
         }
+        // Day5 autopilot also holds up/down to aim a throw.
+        public void Feed(Vector2 direction, bool jumpHeld)
+        {
+            if (!IsOverridden || !isActiveAndEnabled) return;
+            Direction = direction; JumpHeld = jumpHeld;
+        }
         public void Press(string action)
         {
             if (!IsOverridden || !isActiveAndEnabled) return;

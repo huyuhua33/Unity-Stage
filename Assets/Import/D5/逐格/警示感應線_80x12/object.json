@@ -1,0 +1,16 @@
+{
+  "object": "警示感應線_80x12",
+  "kind": "警示感應線",
+  "width": 80,
+  "height": 12,
+  "frame_width": 112,
+  "frame_height": 44,
+  "padding_each_side_px": 16,
+  "animations": [
+    "警示感應線_80x12"
+  ],
+  "used_in_levels": [
+    "4-17",
+    "4-19"
+  ]
+}

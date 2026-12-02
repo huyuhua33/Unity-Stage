@@ -1,0 +1,221 @@
+[
+  {
+    "level": "4-18",
+    "file": "objects/001_上軌短車_移動_320x120.png",
+    "kind": "上軌短車",
+    "variant": "移動",
+    "group": "train_upper",
+    "state": "A/B",
+    "x": 72,
+    "y": 437,
+    "width": 320,
+    "height": 120,
+    "center_x": 232,
+    "center_y": 497,
+    "z": 0,
+    "preview": true,
+    "animation": "上軌短車_320x120",
+    "source": "短車 320×120，上軌 y=556",
+    "note": "車體完整；由程式水平移動，軌道保留在背景。",
+    "cells": []
+  },
+  {
+    "level": "4-18",
+    "file": "objects/002_下軌四節列車_藍綠線_1100x120.png",
+    "kind": "下軌四節列車",
+    "variant": "藍綠線",
+    "group": "train_lower",
+    "state": "A/B",
+    "x": -696,
+    "y": 557,
+    "width": 1100,
+    "height": 120,
+    "center_x": -146,
+    "center_y": 617,
+    "z": 0,
+    "preview": true,
+    "animation": "下軌四節列車_藍綠線_1100x120",
+    "source": "長車 1100×120，下軌 y=676",
+    "note": "完整車身；X 為代表位置，列車由程式水平移動。",
+    "cells": []
+  },
+  {
+    "level": "4-18",
+    "file": "objects/003_可撞碎牆_清醒_40x120.png",
+    "kind": "可撞碎牆",
+    "variant": "清醒",
+    "group": "crack_1",
+    "state": "A",
+    "x": 1240,
+    "y": 120,
+    "width": 40,
+    "height": 120,
+    "center_x": 1260,
+    "center_y": 180,
+    "z": 2,
+    "preview": true,
+    "animation": "可撞碎牆_40x120",
+    "source": "x=1240, y=120, 40×120",
+    "note": "清醒：變動灰模牆／地面；酒醉：消失或其他機關。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        31,
+        3
+      ],
+      [
+        31,
+        4
+      ],
+      [
+        31,
+        5
+      ]
+    ]
+  },
+  {
+    "level": "4-18",
+    "file": "objects/004_可撞碎牆_共用_80x200.png",
+    "kind": "可撞碎牆",
+    "variant": "共用",
+    "group": "crack_2",
+    "state": "A/B",
+    "x": 1200,
+    "y": 240,
+    "width": 80,
+    "height": 200,
+    "center_x": 1240,
+    "center_y": 340,
+    "z": 2,
+    "preview": true,
+    "animation": "可撞碎牆_80x200",
+    "source": "x=1200, y=240, 80×200",
+    "note": "清醒：直立危險格（可撞碎牆）；酒醉：變動後實體地形。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        30,
+        6
+      ],
+      [
+        31,
+        6
+      ],
+      [
+        30,
+        7
+      ],
+      [
+        31,
+        7
+      ],
+      [
+        30,
+        8
+      ],
+      [
+        31,
+        8
+      ],
+      [
+        30,
+        9
+      ],
+      [
+        31,
+        9
+      ],
+      [
+        30,
+        10
+      ],
+      [
+        31,
+        10
+      ]
+    ]
+  },
+  {
+    "level": "4-18",
+    "file": "objects/005_施工路障_厚型警示柱_共用_40x48.png",
+    "kind": "施工路障",
+    "variant": "厚型警示柱_共用",
+    "group": "barrier_177",
+    "state": "A/B",
+    "x": 680,
+    "y": 192,
+    "width": 40,
+    "height": 48,
+    "center_x": 700,
+    "center_y": 216,
+    "z": 2,
+    "preview": true,
+    "animation": "施工路障_厚型警示柱_40x48",
+    "source": "x=680, y=200, 40×40",
+    "note": "連續相同狀態危險格合併為 40×48 之獨立路障。比例保持、底部對齊；碰撞沿用原始格位。",
+    "cells": [
+      [
+        17,
+        5
+      ]
+    ]
+  },
+  {
+    "level": "4-18",
+    "file": "objects/006_電動步道_藍綠線_共用_80x40.png",
+    "kind": "電動步道",
+    "variant": "藍綠線_共用",
+    "group": "walkway_600_240",
+    "state": "A/B",
+    "x": 600,
+    "y": 240,
+    "width": 80,
+    "height": 40,
+    "center_x": 640,
+    "center_y": 260,
+    "z": 2,
+    "preview": true,
+    "animation": "電動步道_藍綠線_80x40",
+    "source": "x=594, y=240, 86×40",
+    "note": "原生短版或等比例截取中段；滾輪與端件不壓扁。滾動方向由程式決定，素材可水平鏡像翻轉。",
+    "cells": []
+  },
+  {
+    "level": "4-18",
+    "file": "objects/007_候車椅_兩人_80x34.png",
+    "kind": "候車椅",
+    "variant": "兩人",
+    "group": "bench_0",
+    "state": "A/B",
+    "x": 600,
+    "y": 206,
+    "width": 80,
+    "height": 34,
+    "center_x": 640,
+    "center_y": 223,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=600, y=206, 120×34",
+    "note": "縮為兩格；不超出支撐地面或壓到旁邊路障。靜態圖；如需移動由程式平移，沒有逐格動畫。",
+    "cells": []
+  },
+  {
+    "level": "4-18",
+    "file": "objects/008_站內指示牌_共用_100x38.png",
+    "kind": "站內指示牌",
+    "variant": "共用",
+    "group": "sign_0",
+    "state": "A/B",
+    "x": 1030,
+    "y": 361,
+    "width": 100,
+    "height": 38,
+    "center_x": 1080,
+    "center_y": 380,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=1030, y=361, 100×38",
+    "note": "僅保留圖示／箭頭及文字佔位。",
+    "cells": []
+  }
+]

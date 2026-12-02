@@ -164,6 +164,15 @@ namespace OverMyDeadBody.Editor
 
         private void BindPatrol(Transform tile)
         {
+            if (number != 17 && tile.TryGetComponent(out LevelTrigger trigger))
+            {
+                var hazard = new SerializedObject(trigger);
+                hazard.FindProperty("showHazardOutline").boolValue = true;
+                hazard.FindProperty("outlineAnimatedVisual").boolValue = true;
+                hazard.ApplyModifiedPropertiesWithoutUndo();
+                PrefabUtility.RecordPrefabInstancePropertyModifications(trigger);
+            }
+
             var visual = tile.Find("Visual").GetComponent<SpriteRenderer>();
             if (visual.TryGetComponent<Animator>(out var oldAnimator))
             {

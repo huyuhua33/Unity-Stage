@@ -30,10 +30,14 @@ namespace OverMyDeadBody
         private Color neutralColour;
         private bool followHitbox;
         private bool useHitboxShape;
+        private float lethalBottom;
         private Material material;
 
+        public bool Suppressed { get; set; }
+
         public static HazardOutline Attach(Behaviour owner, Collider2D hitbox, Color neutralColour,
-            bool followHitbox = true, SpriteRenderer visual = null, bool pulse = false)
+            bool followHitbox = true, SpriteRenderer visual = null, bool pulse = false,
+            bool includeAnimatedVisual = false, float lethalBottom = 0f)
         {
             if (owner.TryGetComponent<HazardOutline>(out var existing))
             {
@@ -50,6 +54,7 @@ namespace OverMyDeadBody
             effect.neutralColour = neutralColour;
             effect.followHitbox = followHitbox;
             effect.pulse = pulse;
+            effect.lethalBottom = lethalBottom;
             effect.material = Resources.Load<Material>("Presentation/Hazard Outline");
             if (effect.material == null)
             {
@@ -60,8 +65,8 @@ namespace OverMyDeadBody
             bool hasAnimatedVisual = false;
             foreach (var source in sources)
             {
-                if (!source.enabled || source.sprite == null) continue;
-                if (source.TryGetComponent<StageSpriteLoop>(out _)) hasAnimatedVisual = true;
+                if ((!source.enabled && source != visual) || source.sprite == null) continue;
+                if (!includeAnimatedVisual && source.TryGetComponent<StageSpriteLoop>(out _)) hasAnimatedVisual = true;
                 else effect.Create(source, source.transform);
             }
 
@@ -93,7 +98,7 @@ namespace OverMyDeadBody
 
         private void LateUpdate()
         {
-            bool dangerous = owner != null && owner.isActiveAndEnabled &&
+            bool dangerous = !Suppressed && owner != null && owner.isActiveAndEnabled &&
                 (!followHitbox || (hitbox != null && hitbox.enabled));
             // All danger outlines share the same clock, including newly enabled obstacles.
             bool blinkOn = !pulse || Mathf.Repeat(Time.time / PulsePeriod, 1f) < 0.5f;
@@ -107,6 +112,7 @@ namespace OverMyDeadBody
 
                 Vector2 size, center;
                 Vector4 uv = new(0f, 0f, 1f, 1f);
+                float clipTop = 10f;
                 if (useHitboxShape)
                 {
                     if (hitbox is BoxCollider2D box)
@@ -135,6 +141,13 @@ namespace OverMyDeadBody
                     outline.renderer.forceRenderingOff = source.forceRenderingOff;
                     outline.properties.SetTexture("_MainTex", sprite.texture);
                     outline.properties.SetColor("_SourceTint", source.color);
+                    if (lethalBottom > 0f && hitbox != null)
+                    {
+                        Bounds bounds = hitbox.bounds;
+                        var top = new Vector3(bounds.center.x, bounds.min.y + lethalBottom, bounds.center.z);
+                        float localTop = outline.root.transform.InverseTransformPoint(top).y;
+                        clipTop = (localTop - center.y) / size.y + 0.5f;
+                    }
                 }
 
                 Vector3 scale = outline.root.transform.lossyScale;
@@ -155,6 +168,7 @@ namespace OverMyDeadBody
                     outline.lastMax = max;
                 }
                 outline.properties.SetVector("_UvRect", uv);
+                outline.properties.SetFloat("_ClipTop", clipTop);
                 outline.properties.SetVector("_Padding", new Vector4(padding.x / size.x, padding.y / size.y));
                 outline.properties.SetVector("_Radius", new Vector4(border.x / size.x, border.y / size.y));
                 outline.properties.SetColor("_NeutralColour", neutralColour);

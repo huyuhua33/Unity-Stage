@@ -1,0 +1,66 @@
+{
+  "folder": "電動步道_藍綠線_120x40",
+  "object_folder": "電動步道_藍綠線_120x40",
+  "kind": "電動步道",
+  "action": "履帶滾動",
+  "playback": "loop",
+  "preview_only": false,
+  "how_to_use": "持續循環。滾動方向由程式決定：素材畫的是向右滾，需要反方向時把圖水平鏡像翻轉即可。",
+  "width": 120,
+  "height": 40,
+  "frames": 8,
+  "frame_duration_ms": 55,
+  "frame_width": 168,
+  "frame_height": 88,
+  "padding_each_side_px": 24,
+  "body_rect_px": [
+    24,
+    24,
+    120,
+    40
+  ],
+  "pivot_normalized": [
+    0.5,
+    0.5
+  ],
+  "pivot_px": [
+    84,
+    44
+  ],
+  "frames_dir": "frames",
+  "sheet": "sprite_sheet_4x2.png",
+  "sheet_cols": 4,
+  "sheet_rows": 2,
+  "body_sheet": "body_sheet_4x2.png",
+  "strip": "sprite_strip_8x1.png",
+  "preview_background": "dark_violet",
+  "extra": {
+    "tread_period_px": 16,
+    "lights": "既有暖黃指示燈加強",
+    "outer_glow_peak_alpha": 130,
+    "outer_glow_min_alpha": 30,
+    "drawn_direction": "right"
+  },
+  "source": {
+    "level": "4-20",
+    "file": "objects/007_電動步道_藍綠線_共用_120x40.png"
+  },
+  "usage_count": 1,
+  "usages": [
+    {
+      "level": "4-20",
+      "file": "objects/007_電動步道_藍綠線_共用_120x40.png",
+      "state": "A/B",
+      "group": "walkway_160_480",
+      "x": 160,
+      "y": 480,
+      "width": 120,
+      "height": 40,
+      "center_x": 220,
+      "center_y": 500,
+      "frame_x": 136,
+      "frame_y": 456,
+      "z": 2
+    }
+  ]
+}

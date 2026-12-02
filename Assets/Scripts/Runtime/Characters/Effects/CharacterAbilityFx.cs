@@ -142,6 +142,26 @@ namespace OverMyDeadBody.Abilities
             }
         }
 
+        // Movement dust (jump, landing). Spreads sideways along the ground and drifts up a little.
+        public void PlayDust(Vector2 feet, int count, float speed, Color color)
+        {
+            if (!isActiveAndEnabled || intensity <= 0f || !EnsurePool()) return;
+            if (!particles.isPlaying) particles.Play();
+            count = Mathf.Clamp(Mathf.RoundToInt(count * intensity * (reducedMotion ? 0.35f : 1f)), 0, 16);
+            for (int i = 0; i < count; i++)
+            {
+                float side = i % 2 == 0 ? 1f : -1f;
+                particles.Emit(new ParticleSystem.EmitParams
+                {
+                    position = feet + new Vector2(side * VisualRange(0.05f, 0.25f), VisualRange(0f, 0.08f)),
+                    velocity = new Vector2(side * speed * VisualRange(0.5f, 1.1f), speed * VisualRange(0.1f, 0.4f)),
+                    startColor = color,
+                    startSize = 0.11f * VisualRange(0.7f, 1.3f),
+                    startLifetime = 0.32f * VisualRange(0.7f, 1.15f),
+                }, 1);
+            }
+        }
+
         private void Play(AbilityFxEvent cue)
         {
             if (!isActiveAndEnabled || intensity <= 0f || !EnsurePool()) return;

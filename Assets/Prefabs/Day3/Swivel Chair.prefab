@@ -214,6 +214,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageOneZone
   kind: 0
+  showHazardOutline: 1
   spawn: {fileID: 0}
   checkpointOrder: 1
   nextObjective: 
