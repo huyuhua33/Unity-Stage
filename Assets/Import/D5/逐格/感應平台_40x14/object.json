@@ -1,0 +1,15 @@
+{
+  "object": "感應平台_40x14",
+  "kind": "感應平台",
+  "width": 40,
+  "height": 14,
+  "frame_width": 72,
+  "frame_height": 46,
+  "padding_each_side_px": 16,
+  "animations": [
+    "感應平台_40x14"
+  ],
+  "used_in_levels": [
+    "4-2"
+  ]
+}

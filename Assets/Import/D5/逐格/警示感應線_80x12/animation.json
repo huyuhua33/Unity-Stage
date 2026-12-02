@@ -1,0 +1,79 @@
+{
+  "folder": "警示感應線_80x12",
+  "object_folder": "警示感應線_80x12",
+  "kind": "警示感應線",
+  "action": "感應線亮暗循環",
+  "playback": "loop",
+  "preview_only": false,
+  "how_to_use": "持續循環。清醒與酒醉共用這一套。",
+  "width": 80,
+  "height": 12,
+  "frames": 8,
+  "frame_duration_ms": 100,
+  "frame_width": 112,
+  "frame_height": 44,
+  "padding_each_side_px": 16,
+  "body_rect_px": [
+    16,
+    16,
+    80,
+    12
+  ],
+  "pivot_normalized": [
+    0.5,
+    0.5
+  ],
+  "pivot_px": [
+    56,
+    22
+  ],
+  "frames_dir": "frames",
+  "sheet": "sprite_sheet_4x2.png",
+  "sheet_cols": 4,
+  "sheet_rows": 2,
+  "body_sheet": "body_sheet_4x2.png",
+  "strip": "sprite_strip_8x1.png",
+  "preview_background": "dark_violet",
+  "extra": {
+    "lights": "原本感應線及端部指示燈",
+    "outer_glow_peak_alpha": 160,
+    "outer_glow_min_alpha": 17
+  },
+  "source": {
+    "level": "4-17",
+    "file": "objects/015_警示感應線_共用_80x12.png"
+  },
+  "usage_count": 2,
+  "usages": [
+    {
+      "level": "4-17",
+      "file": "objects/015_警示感應線_共用_80x12.png",
+      "state": "A/B",
+      "group": "laser_0",
+      "x": 640,
+      "y": 198,
+      "width": 80,
+      "height": 12,
+      "center_x": 680,
+      "center_y": 204,
+      "frame_x": 624,
+      "frame_y": 182,
+      "z": 2
+    },
+    {
+      "level": "4-19",
+      "file": "objects/019_警示感應線_共用_80x12.png",
+      "state": "A/B",
+      "group": "laser_0",
+      "x": 480,
+      "y": 398,
+      "width": 80,
+      "height": 12,
+      "center_x": 520,
+      "center_y": 404,
+      "frame_x": 464,
+      "frame_y": 382,
+      "z": 2
+    }
+  ]
+}

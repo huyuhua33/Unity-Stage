@@ -1,0 +1,102 @@
+{
+  "folder": "定時鐵捲門_直向_40x200/關到開",
+  "object_folder": "定時鐵捲門_直向_40x200",
+  "kind": "定時鐵捲門",
+  "action": "關到開",
+  "playback": "one_shot_hold_last",
+  "preview_only": false,
+  "how_to_use": "由程式計時。要開時播一次，從第 1 格（關閉）到第 8 格（開啟）後停住。",
+  "width": 40,
+  "height": 200,
+  "frames": 8,
+  "frame_duration_ms": 85,
+  "frame_width": 80,
+  "frame_height": 240,
+  "padding_each_side_px": 20,
+  "body_rect_px": [
+    20,
+    20,
+    40,
+    200
+  ],
+  "pivot_normalized": [
+    0.5,
+    0.5
+  ],
+  "pivot_px": [
+    40,
+    120
+  ],
+  "frames_dir": "frames",
+  "sheet": "sprite_sheet_4x2.png",
+  "sheet_cols": 4,
+  "sheet_rows": 2,
+  "body_sheet": "body_sheet_4x2.png",
+  "strip": "sprite_strip_8x1.png",
+  "preview_background": "dark_violet",
+  "extra": {
+    "head_px": 12,
+    "lights": "固定馬達頭上的原有警示燈加強",
+    "outer_glow_peak_alpha": 198,
+    "outer_glow_min_alpha": 85,
+    "retract_direction": "up"
+  },
+  "source": {
+    "level": "4-9",
+    "file": "objects/008_定時鐵捲門_關閉_40x200.png"
+  },
+  "usage_count": 3,
+  "usages": [
+    {
+      "level": "4-9",
+      "file": "objects/008_定時鐵捲門_關閉_40x200.png",
+      "end_file": "objects/009_定時鐵捲門_開啟_40x200.png",
+      "from_state": "timed_closed",
+      "to_state": "timed_open",
+      "group": "shutter_440",
+      "x": 440,
+      "y": 160,
+      "width": 40,
+      "height": 200,
+      "center_x": 460,
+      "center_y": 260,
+      "frame_x": 420,
+      "frame_y": 140,
+      "z": 2
+    },
+    {
+      "level": "4-9",
+      "file": "objects/010_定時鐵捲門_關閉_40x200.png",
+      "end_file": "objects/011_定時鐵捲門_開啟_40x200.png",
+      "from_state": "timed_closed",
+      "to_state": "timed_open",
+      "group": "shutter_600",
+      "x": 600,
+      "y": 160,
+      "width": 40,
+      "height": 200,
+      "center_x": 620,
+      "center_y": 260,
+      "frame_x": 580,
+      "frame_y": 140,
+      "z": 2
+    },
+    {
+      "level": "4-9",
+      "file": "objects/012_定時鐵捲門_關閉_40x200.png",
+      "end_file": "objects/013_定時鐵捲門_開啟_40x200.png",
+      "from_state": "timed_closed",
+      "to_state": "timed_open",
+      "group": "shutter_760",
+      "x": 760,
+      "y": 160,
+      "width": 40,
+      "height": 200,
+      "center_x": 780,
+      "center_y": 260,
+      "frame_x": 740,
+      "frame_y": 140,
+      "z": 2
+    }
+  ]
+}

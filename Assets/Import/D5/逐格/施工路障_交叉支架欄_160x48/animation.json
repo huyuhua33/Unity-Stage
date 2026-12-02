@@ -1,0 +1,64 @@
+{
+  "folder": "施工路障_交叉支架欄_160x48",
+  "object_folder": "施工路障_交叉支架欄_160x48",
+  "kind": "施工路障",
+  "action": "警示燈閃爍",
+  "playback": "loop",
+  "preview_only": false,
+  "how_to_use": "持續循環。",
+  "width": 160,
+  "height": 48,
+  "frames": 8,
+  "frame_duration_ms": 95,
+  "frame_width": 200,
+  "frame_height": 88,
+  "padding_each_side_px": 20,
+  "body_rect_px": [
+    20,
+    20,
+    160,
+    48
+  ],
+  "pivot_normalized": [
+    0.5,
+    0.5
+  ],
+  "pivot_px": [
+    100,
+    44
+  ],
+  "frames_dir": "frames",
+  "sheet": "sprite_sheet_4x2.png",
+  "sheet_cols": 4,
+  "sheet_rows": 2,
+  "body_sheet": "body_sheet_4x2.png",
+  "strip": "sprite_strip_8x1.png",
+  "preview_background": "dark_violet",
+  "extra": {
+    "lights": "既有上方暖黃警示燈",
+    "outer_glow_peak_alpha": 203,
+    "outer_glow_min_alpha": 8
+  },
+  "source": {
+    "level": "4-9",
+    "file": "objects/001_施工路障_交叉支架欄_清醒_160x48.png"
+  },
+  "usage_count": 1,
+  "usages": [
+    {
+      "level": "4-9",
+      "file": "objects/001_施工路障_交叉支架欄_清醒_160x48.png",
+      "state": "A",
+      "group": "barrier_312",
+      "x": 960,
+      "y": 352,
+      "width": 160,
+      "height": 48,
+      "center_x": 1040,
+      "center_y": 376,
+      "frame_x": 940,
+      "frame_y": 332,
+      "z": 2
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+[
+  {
+    "level": "4-15",
+    "file": "objects/001_下軌四節列車_藍綠線_1100x120.png",
+    "kind": "下軌四節列車",
+    "variant": "藍綠線",
+    "group": "train_lower",
+    "state": "A/B",
+    "x": 116,
+    "y": 557,
+    "width": 1100,
+    "height": 120,
+    "center_x": 666,
+    "center_y": 617,
+    "z": 0,
+    "preview": true,
+    "animation": "下軌四節列車_藍綠線_1100x120",
+    "source": "長車 1100×120，下軌 y=676",
+    "note": "完整車身；X 為代表位置，列車由程式水平移動。",
+    "cells": []
+  },
+  {
+    "level": "4-15",
+    "file": "objects/002_易碎地面_清醒_80x40.png",
+    "kind": "易碎地面",
+    "variant": "清醒",
+    "group": "crack_1",
+    "state": "A",
+    "x": 640,
+    "y": 400,
+    "width": 80,
+    "height": 40,
+    "center_x": 680,
+    "center_y": 420,
+    "z": 2,
+    "preview": true,
+    "animation": "易碎地面_80x40",
+    "source": "x=640, y=400, 80×40",
+    "note": "清醒：變動灰模牆／地面；酒醉：消失或其他機關。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        16,
+        10
+      ],
+      [
+        17,
+        10
+      ]
+    ]
+  },
+  {
+    "level": "4-15",
+    "file": "objects/003_可撞碎牆_共用_40x80.png",
+    "kind": "可撞碎牆",
+    "variant": "共用",
+    "group": "crack_2",
+    "state": "A/B",
+    "x": 1200,
+    "y": 440,
+    "width": 40,
+    "height": 80,
+    "center_x": 1220,
+    "center_y": 480,
+    "z": 2,
+    "preview": true,
+    "animation": "可撞碎牆_40x80",
+    "source": "x=1200, y=440, 40×80",
+    "note": "清醒：可破壞木牆（改裂紋牆面）；酒醉：可破壞木牆（改裂紋牆面）。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        30,
+        11
+      ],
+      [
+        30,
+        12
+      ]
+    ]
+  },
+  {
+    "level": "4-15",
+    "file": "objects/004_感應開關_共用_120x40.png",
+    "kind": "感應開關",
+    "variant": "共用",
+    "group": "sensor_313",
+    "state": "A/B",
+    "x": 1000,
+    "y": 360,
+    "width": 120,
+    "height": 40,
+    "center_x": 1060,
+    "center_y": 380,
+    "z": 2,
+    "preview": true,
+    "animation": "感應開關_120x40",
+    "source": "x=1000, y=360, 120×40",
+    "note": "感應區，非實體平台；與閘門、平台的連動由程式處理。本圖是靜態預設圖，遊戲中用逐格的亮暗循環（感應前後共用同一套）。",
+    "cells": [
+      [
+        25,
+        9
+      ],
+      [
+        26,
+        9
+      ],
+      [
+        27,
+        9
+      ]
+    ]
+  },
+  {
+    "level": "4-15",
+    "file": "objects/006_感應閘門_關閉_40x120.png",
+    "kind": "感應閘門",
+    "variant": "關閉",
+    "group": "gate_349",
+    "state": "sensor_off",
+    "x": 1160,
+    "y": 400,
+    "width": 40,
+    "height": 120,
+    "center_x": 1180,
+    "center_y": 460,
+    "z": 2,
+    "preview": true,
+    "animation": "感應閘門_直向_40x120/關到開",
+    "source": "x=1160, y=400, 40×120",
+    "note": "實體捷運閘門。沒感應到時一律是這張（關閉）；感應到才開啟。",
+    "cells": [
+      [
+        29,
+        10
+      ],
+      [
+        29,
+        11
+      ],
+      [
+        29,
+        12
+      ]
+    ]
+  },
+  {
+    "level": "4-15",
+    "file": "objects/007_感應閘門_開啟_40x120.png",
+    "kind": "感應閘門",
+    "variant": "開啟",
+    "group": "gate_349",
+    "state": "sensor_on",
+    "x": 1160,
+    "y": 400,
+    "width": 40,
+    "height": 120,
+    "center_x": 1180,
+    "center_y": 460,
+    "z": 2,
+    "preview": false,
+    "animation": "感應閘門_直向_40x120/開到關",
+    "source": "x=1160, y=400, 40×120",
+    "note": "感應到時的狀態：門片完全收起，只保留短馬達頭。感應結束就回到關閉。",
+    "cells": [
+      [
+        29,
+        10
+      ],
+      [
+        29,
+        11
+      ],
+      [
+        29,
+        12
+      ]
+    ]
+  },
+  {
+    "level": "4-15",
+    "file": "objects/008_候車椅_三人_120x34.png",
+    "kind": "候車椅",
+    "variant": "三人",
+    "group": "bench_0",
+    "state": "A/B",
+    "x": 0,
+    "y": 406,
+    "width": 120,
+    "height": 34,
+    "center_x": 60,
+    "center_y": 423,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=0, y=406, 120×34",
+    "note": "候車椅保持原比例。靜態圖；如需移動由程式平移，沒有逐格動畫。",
+    "cells": []
+  },
+  {
+    "level": "4-15",
+    "file": "objects/009_垃圾桶_清醒_42x38.png",
+    "kind": "垃圾桶",
+    "variant": "清醒",
+    "group": "bin_0",
+    "state": "A",
+    "x": 919,
+    "y": 362,
+    "width": 42,
+    "height": 38,
+    "center_x": 940,
+    "center_y": 381,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=919, y=362, 42×38",
+    "note": "平時為回收桶。",
+    "cells": []
+  },
+  {
+    "level": "4-15",
+    "file": "objects/010_垃圾桶_酒醉活動_42x38.png",
+    "kind": "垃圾桶",
+    "variant": "酒醉活動",
+    "group": "bin_0",
+    "state": "B",
+    "x": 919,
+    "y": 362,
+    "width": 42,
+    "height": 38,
+    "center_x": 940,
+    "center_y": 381,
+    "z": 2,
+    "preview": false,
+    "animation": "垃圾桶_42x38/酒醉活動",
+    "source": "x=919, y=362, 42×38",
+    "note": "酒醉後啟用；實際移動位置由遊戲控制。",
+    "cells": []
+  },
+  {
+    "level": "4-15",
+    "file": "objects/011_站內指示牌_共用_74x38.png",
+    "kind": "站內指示牌",
+    "variant": "共用",
+    "group": "sign_0",
+    "state": "A/B",
+    "x": 823,
+    "y": 280,
+    "width": 74,
+    "height": 38,
+    "center_x": 860,
+    "center_y": 299,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=823, y=280, 74×38",
+    "note": "僅保留圖示／箭頭及文字佔位。",
+    "cells": []
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "object": "感應階梯_40x94",
+  "kind": "感應階梯",
+  "width": 40,
+  "height": 94,
+  "frame_width": 72,
+  "frame_height": 126,
+  "padding_each_side_px": 16,
+  "animations": [
+    "感應階梯_40x94"
+  ],
+  "used_in_levels": [
+    "4-7"
+  ]
+}

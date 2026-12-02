@@ -1,0 +1,13 @@
+{
+  "object": "撞牆爆散特效_160x160",
+  "kind": "共用碎屑特效",
+  "width": 160,
+  "height": 160,
+  "frame_width": 160,
+  "frame_height": 160,
+  "padding_each_side_px": 0,
+  "animations": [
+    "撞牆爆散特效_160x160"
+  ],
+  "used_in_levels": []
+}

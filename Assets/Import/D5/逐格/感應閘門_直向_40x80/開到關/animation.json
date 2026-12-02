@@ -1,0 +1,85 @@
+{
+  "folder": "感應閘門_直向_40x80/開到關",
+  "object_folder": "感應閘門_直向_40x80",
+  "kind": "感應閘門",
+  "action": "開到關",
+  "playback": "one_shot_hold_last",
+  "preview_only": false,
+  "how_to_use": "感應結束時播一次，停在第 8 格（關閉）。",
+  "width": 40,
+  "height": 80,
+  "frames": 8,
+  "frame_duration_ms": 70,
+  "frame_width": 80,
+  "frame_height": 120,
+  "padding_each_side_px": 20,
+  "body_rect_px": [
+    20,
+    20,
+    40,
+    80
+  ],
+  "pivot_normalized": [
+    0.5,
+    0.5
+  ],
+  "pivot_px": [
+    40,
+    60
+  ],
+  "frames_dir": "frames",
+  "sheet": "sprite_sheet_4x2.png",
+  "sheet_cols": 4,
+  "sheet_rows": 2,
+  "body_sheet": "body_sheet_4x2.png",
+  "strip": "sprite_strip_8x1.png",
+  "preview_background": "dark_violet",
+  "extra": {
+    "head_px": 12,
+    "lights": "固定馬達頭上的原有警示燈加強",
+    "outer_glow_peak_alpha": 183,
+    "outer_glow_min_alpha": 78,
+    "retract_direction": "up"
+  },
+  "source": {
+    "level": "4-8",
+    "file": "objects/011_感應閘門_開啟_40x80.png"
+  },
+  "usage_count": 2,
+  "usages": [
+    {
+      "level": "4-8",
+      "file": "objects/011_感應閘門_開啟_40x80.png",
+      "end_file": "objects/010_感應閘門_關閉_40x80.png",
+      "from_state": "sensor_on",
+      "to_state": "sensor_off",
+      "group": "gate_312",
+      "x": 960,
+      "y": 360,
+      "width": 40,
+      "height": 80,
+      "center_x": 980,
+      "center_y": 400,
+      "frame_x": 940,
+      "frame_y": 340,
+      "z": 2
+    },
+    {
+      "level": "4-9",
+      "file": "objects/007_感應閘門_開啟_40x80.png",
+      "end_file": "objects/006_感應閘門_關閉_40x80.png",
+      "from_state": "sensor_on",
+      "to_state": "sensor_off",
+      "group": "gate_158",
+      "x": 1200,
+      "y": 160,
+      "width": 40,
+      "height": 80,
+      "center_x": 1220,
+      "center_y": 200,
+      "frame_x": 1180,
+      "frame_y": 140,
+      "z": 2
+    }
+  ]
+}

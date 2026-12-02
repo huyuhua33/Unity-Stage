@@ -1,0 +1,18 @@
+{
+  "object": "感應閘門_直向_40x80",
+  "kind": "感應閘門",
+  "width": 40,
+  "height": 80,
+  "frame_width": 80,
+  "frame_height": 120,
+  "padding_each_side_px": 20,
+  "animations": [
+    "感應閘門_直向_40x80/關到開",
+    "感應閘門_直向_40x80/開到關",
+    "感應閘門_直向_40x80/開關循環示意"
+  ],
+  "used_in_levels": [
+    "4-8",
+    "4-9"
+  ]
+}

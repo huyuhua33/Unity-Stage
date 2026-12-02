@@ -1,0 +1,15 @@
+{
+  "object": "電動步道_藍綠線_40x40",
+  "kind": "電動步道",
+  "width": 40,
+  "height": 40,
+  "frame_width": 88,
+  "frame_height": 88,
+  "padding_each_side_px": 24,
+  "animations": [
+    "電動步道_藍綠線_40x40"
+  ],
+  "used_in_levels": [
+    "4-19"
+  ]
+}

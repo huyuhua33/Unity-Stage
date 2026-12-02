@@ -1,0 +1,13 @@
+{
+  "object": "落地碎屑特效_160x120",
+  "kind": "共用碎屑特效",
+  "width": 160,
+  "height": 120,
+  "frame_width": 160,
+  "frame_height": 120,
+  "padding_each_side_px": 0,
+  "animations": [
+    "落地碎屑特效_160x120"
+  ],
+  "used_in_levels": []
+}

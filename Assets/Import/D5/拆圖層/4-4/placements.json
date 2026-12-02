@@ -1,0 +1,229 @@
+[
+  {
+    "level": "4-4",
+    "file": "objects/001_可撞碎牆_共用_80x360.png",
+    "kind": "可撞碎牆",
+    "variant": "共用",
+    "group": "crack_1",
+    "state": "A/B",
+    "x": 1000,
+    "y": 40,
+    "width": 80,
+    "height": 360,
+    "center_x": 1040,
+    "center_y": 220,
+    "z": 2,
+    "preview": true,
+    "animation": "可撞碎牆_80x360",
+    "source": "x=1000, y=40, 80×360",
+    "note": "清醒：變動灰模牆／地面；酒醉：直立危險格（可撞碎牆）。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        25,
+        1
+      ],
+      [
+        26,
+        1
+      ],
+      [
+        25,
+        2
+      ],
+      [
+        26,
+        2
+      ],
+      [
+        25,
+        3
+      ],
+      [
+        26,
+        3
+      ],
+      [
+        25,
+        4
+      ],
+      [
+        26,
+        4
+      ],
+      [
+        25,
+        5
+      ],
+      [
+        26,
+        5
+      ],
+      [
+        25,
+        6
+      ],
+      [
+        26,
+        6
+      ],
+      [
+        25,
+        7
+      ],
+      [
+        26,
+        7
+      ],
+      [
+        25,
+        8
+      ],
+      [
+        26,
+        8
+      ],
+      [
+        25,
+        9
+      ],
+      [
+        26,
+        9
+      ]
+    ]
+  },
+  {
+    "level": "4-4",
+    "file": "objects/002_施工路障_厚型警示柱_共用_40x48.png",
+    "kind": "施工路障",
+    "variant": "厚型警示柱_共用",
+    "group": "barrier_274",
+    "state": "A/B",
+    "x": 720,
+    "y": 312,
+    "width": 40,
+    "height": 48,
+    "center_x": 740,
+    "center_y": 336,
+    "z": 2,
+    "preview": true,
+    "animation": "施工路障_厚型警示柱_40x48",
+    "source": "x=720, y=320, 40×40",
+    "note": "連續相同狀態危險格合併為 40×48 之獨立路障。比例保持、底部對齊；碰撞沿用原始格位。",
+    "cells": [
+      [
+        18,
+        8
+      ]
+    ]
+  },
+  {
+    "level": "4-4",
+    "file": "objects/003_施工路障_加寬護欄_共用_80x48.png",
+    "kind": "施工路障",
+    "variant": "加寬護欄_共用",
+    "group": "barrier_300",
+    "state": "A/B",
+    "x": 480,
+    "y": 352,
+    "width": 80,
+    "height": 48,
+    "center_x": 520,
+    "center_y": 376,
+    "z": 2,
+    "preview": true,
+    "animation": "施工路障_加寬護欄_80x48",
+    "source": "x=480, y=360, 80×40",
+    "note": "連續相同狀態危險格合併為 80×48 之獨立路障。比例保持、底部對齊；碰撞沿用原始格位。",
+    "cells": [
+      [
+        12,
+        9
+      ],
+      [
+        13,
+        9
+      ]
+    ]
+  },
+  {
+    "level": "4-4",
+    "file": "objects/004_伸縮台車_收合_160x34.png",
+    "kind": "伸縮台車",
+    "variant": "收合",
+    "group": "cart",
+    "state": "timed",
+    "x": 920,
+    "y": 400,
+    "width": 160,
+    "height": 34,
+    "center_x": 1000,
+    "center_y": 417,
+    "z": 2,
+    "preview": false,
+    "animation": "",
+    "source": "x=920, y=400, 160×19",
+    "note": "收合長 160；上表面 y=400 與平台一致，車輪下緣是美術。伸縮切換與移動由程式處理，沒有逐格動畫。",
+    "cells": []
+  },
+  {
+    "level": "4-4",
+    "file": "objects/005_伸縮台車_伸展_280x34.png",
+    "kind": "伸縮台車",
+    "variant": "伸展",
+    "group": "cart",
+    "state": "timed",
+    "x": 576,
+    "y": 400,
+    "width": 280,
+    "height": 34,
+    "center_x": 716,
+    "center_y": 417,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "代表位置 x=576，伸展長約 280",
+    "note": "伸展長 280；輪組尺寸與收合相同。X 為代表位置。伸縮切換與移動由程式處理，沒有逐格動畫。",
+    "cells": []
+  },
+  {
+    "level": "4-4",
+    "file": "objects/006_候車椅_兩人_80x34.png",
+    "kind": "候車椅",
+    "variant": "兩人",
+    "group": "bench_0",
+    "state": "A/B",
+    "x": 40,
+    "y": 366,
+    "width": 80,
+    "height": 34,
+    "center_x": 80,
+    "center_y": 383,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=40, y=366, 120×34",
+    "note": "縮為兩格；不超出支撐地面或壓到旁邊路障。靜態圖；如需移動由程式平移，沒有逐格動畫。",
+    "cells": []
+  },
+  {
+    "level": "4-4",
+    "file": "objects/007_站內指示牌_共用_96x38.png",
+    "kind": "站內指示牌",
+    "variant": "共用",
+    "group": "sign_0",
+    "state": "A/B",
+    "x": 812,
+    "y": 200,
+    "width": 96,
+    "height": 38,
+    "center_x": 860,
+    "center_y": 219,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=812, y=200, 96×38",
+    "note": "僅保留圖示／箭頭及文字佔位。",
+    "cells": []
+  }
+]

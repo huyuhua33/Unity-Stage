@@ -1,0 +1,74 @@
+{
+  "folder": "可撞碎牆_80x360",
+  "object_folder": "可撞碎牆_80x360",
+  "kind": "可撞碎牆",
+  "action": "碎裂消失",
+  "playback": "one_shot_hold_transparent",
+  "preview_only": false,
+  "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「撞牆爆散特效_160x160」。",
+  "width": 80,
+  "height": 360,
+  "frames": 8,
+  "frame_duration_ms": 60,
+  "frame_width": 80,
+  "frame_height": 360,
+  "padding_each_side_px": 0,
+  "body_rect_px": [
+    0,
+    0,
+    80,
+    360
+  ],
+  "pivot_normalized": [
+    0.5,
+    0.5
+  ],
+  "pivot_px": [
+    40,
+    180
+  ],
+  "frames_dir": "frames",
+  "sheet": "sprite_sheet_4x2.png",
+  "sheet_cols": 4,
+  "sheet_rows": 2,
+  "body_sheet": "",
+  "strip": "sprite_strip_8x1.png",
+  "preview_background": "transparent",
+  "extra": {
+    "source_tiles": 18,
+    "particle_count": 367,
+    "visible_fragments": [
+      334,
+      308,
+      286,
+      234,
+      147,
+      61
+    ],
+    "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+    "companion_fx": "撞牆爆散特效_160x160",
+    "first_release_area_ratio": 0.2825
+  },
+  "source": {
+    "level": "4-4",
+    "file": "objects/001_可撞碎牆_共用_80x360.png"
+  },
+  "usage_count": 1,
+  "usages": [
+    {
+      "level": "4-4",
+      "file": "objects/001_可撞碎牆_共用_80x360.png",
+      "state": "A/B",
+      "group": "crack_1",
+      "x": 1000,
+      "y": 40,
+      "width": 80,
+      "height": 360,
+      "center_x": 1040,
+      "center_y": 220,
+      "frame_x": 1000,
+      "frame_y": 40,
+      "z": 2
+    }
+  ]
+}

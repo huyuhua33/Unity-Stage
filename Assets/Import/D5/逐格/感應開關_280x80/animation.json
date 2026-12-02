@@ -1,0 +1,64 @@
+{
+  "folder": "感應開關_280x80",
+  "object_folder": "感應開關_280x80",
+  "kind": "感應開關",
+  "action": "感應燈亮暗循環",
+  "playback": "loop",
+  "preview_only": false,
+  "how_to_use": "持續循環。感應前後共用這一套，不分待機和啟用。",
+  "width": 280,
+  "height": 80,
+  "frames": 8,
+  "frame_duration_ms": 110,
+  "frame_width": 336,
+  "frame_height": 136,
+  "padding_each_side_px": 28,
+  "body_rect_px": [
+    28,
+    28,
+    280,
+    80
+  ],
+  "pivot_normalized": [
+    0.5,
+    0.5
+  ],
+  "pivot_px": [
+    168,
+    68
+  ],
+  "frames_dir": "frames",
+  "sheet": "sprite_sheet_4x2.png",
+  "sheet_cols": 4,
+  "sheet_rows": 2,
+  "body_sheet": "body_sheet_4x2.png",
+  "strip": "sprite_strip_8x1.png",
+  "preview_background": "dark_violet",
+  "extra": {
+    "lights": "既有波紋感應圖示及左右指示燈",
+    "outer_glow_peak_alpha": 141,
+    "outer_glow_min_alpha": 15
+  },
+  "source": {
+    "level": "4-5",
+    "file": "objects/003_感應開關_共用_280x80.png"
+  },
+  "usage_count": 1,
+  "usages": [
+    {
+      "level": "4-5",
+      "file": "objects/003_感應開關_共用_280x80.png",
+      "state": "A/B",
+      "group": "sensor_51",
+      "x": 760,
+      "y": 40,
+      "width": 280,
+      "height": 80,
+      "center_x": 900,
+      "center_y": 80,
+      "frame_x": 732,
+      "frame_y": 12,
+      "z": 2
+    }
+  ]
+}

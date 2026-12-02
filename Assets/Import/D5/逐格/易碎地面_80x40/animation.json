@@ -1,0 +1,149 @@
+{
+  "folder": "易碎地面_80x40",
+  "object_folder": "易碎地面_80x40",
+  "kind": "易碎地面",
+  "action": "碎裂消失",
+  "playback": "one_shot_hold_transparent",
+  "preview_only": false,
+  "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「落地碎屑特效_160x120」。",
+  "width": 80,
+  "height": 40,
+  "frames": 8,
+  "frame_duration_ms": 60,
+  "frame_width": 80,
+  "frame_height": 40,
+  "padding_each_side_px": 0,
+  "body_rect_px": [
+    0,
+    0,
+    80,
+    40
+  ],
+  "pivot_normalized": [
+    0.5,
+    0.5
+  ],
+  "pivot_px": [
+    40,
+    20
+  ],
+  "frames_dir": "frames",
+  "sheet": "sprite_sheet_4x2.png",
+  "sheet_cols": 4,
+  "sheet_rows": 2,
+  "body_sheet": "",
+  "strip": "sprite_strip_8x1.png",
+  "preview_background": "transparent",
+  "extra": {
+    "source_tiles": 2,
+    "particle_count": 39,
+    "visible_fragments": [
+      33,
+      32,
+      25,
+      12,
+      3,
+      2
+    ],
+    "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+    "companion_fx": "落地碎屑特效_160x120",
+    "first_release_area_ratio": 0.2840625
+  },
+  "source": {
+    "level": "4-1",
+    "file": "objects/002_易碎地面_共用_80x40.png"
+  },
+  "usage_count": 6,
+  "usages": [
+    {
+      "level": "4-1",
+      "file": "objects/002_易碎地面_共用_80x40.png",
+      "state": "A/B",
+      "group": "crack_2",
+      "x": 1040,
+      "y": 520,
+      "width": 80,
+      "height": 40,
+      "center_x": 1080,
+      "center_y": 540,
+      "frame_x": 1040,
+      "frame_y": 520,
+      "z": 2
+    },
+    {
+      "level": "4-7",
+      "file": "objects/001_易碎地面_酒醉_80x40.png",
+      "state": "B",
+      "group": "crack_1",
+      "x": 440,
+      "y": 520,
+      "width": 80,
+      "height": 40,
+      "center_x": 480,
+      "center_y": 540,
+      "frame_x": 440,
+      "frame_y": 520,
+      "z": 2
+    },
+    {
+      "level": "4-8",
+      "file": "objects/002_易碎地面_酒醉_80x40.png",
+      "state": "B",
+      "group": "crack_2",
+      "x": 880,
+      "y": 480,
+      "width": 80,
+      "height": 40,
+      "center_x": 920,
+      "center_y": 500,
+      "frame_x": 880,
+      "frame_y": 480,
+      "z": 2
+    },
+    {
+      "level": "4-15",
+      "file": "objects/002_易碎地面_清醒_80x40.png",
+      "state": "A",
+      "group": "crack_1",
+      "x": 640,
+      "y": 400,
+      "width": 80,
+      "height": 40,
+      "center_x": 680,
+      "center_y": 420,
+      "frame_x": 640,
+      "frame_y": 400,
+      "z": 2
+    },
+    {
+      "level": "4-19",
+      "file": "objects/003_易碎地面_清醒_80x40.png",
+      "state": "A",
+      "group": "crack_2",
+      "x": 160,
+      "y": 400,
+      "width": 80,
+      "height": 40,
+      "center_x": 200,
+      "center_y": 420,
+      "frame_x": 160,
+      "frame_y": 400,
+      "z": 2
+    },
+    {
+      "level": "4-19",
+      "file": "objects/005_易碎地面_清醒_80x40.png",
+      "state": "A",
+      "group": "crack_4",
+      "x": 240,
+      "y": 480,
+      "width": 80,
+      "height": 40,
+      "center_x": 280,
+      "center_y": 500,
+      "frame_x": 240,
+      "frame_y": 480,
+      "z": 2
+    }
+  ]
+}
