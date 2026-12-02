@@ -1,0 +1,89 @@
+{
+  "folder": "易碎地面_200x40",
+  "object_folder": "易碎地面_200x40",
+  "kind": "易碎地面",
+  "action": "碎裂消失",
+  "playback": "one_shot_hold_transparent",
+  "preview_only": false,
+  "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「落地碎屑特效_160x120」。",
+  "width": 200,
+  "height": 40,
+  "frames": 8,
+  "frame_duration_ms": 60,
+  "frame_width": 200,
+  "frame_height": 40,
+  "padding_each_side_px": 0,
+  "body_rect_px": [
+    0,
+    0,
+    200,
+    40
+  ],
+  "pivot_normalized": [
+    0.5,
+    0.5
+  ],
+  "pivot_px": [
+    100,
+    20
+  ],
+  "frames_dir": "frames",
+  "sheet": "sprite_sheet_4x2.png",
+  "sheet_cols": 4,
+  "sheet_rows": 2,
+  "body_sheet": "",
+  "strip": "sprite_strip_8x1.png",
+  "preview_background": "transparent",
+  "extra": {
+    "source_tiles": 5,
+    "particle_count": 104,
+    "visible_fragments": [
+      91,
+      85,
+      86,
+      62,
+      22,
+      7
+    ],
+    "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+    "companion_fx": "落地碎屑特效_160x120",
+    "first_release_area_ratio": 0.28300000000000003
+  },
+  "source": {
+    "level": "4-2",
+    "file": "objects/003_易碎地面_共用_200x40.png"
+  },
+  "usage_count": 2,
+  "usages": [
+    {
+      "level": "4-2",
+      "file": "objects/003_易碎地面_共用_200x40.png",
+      "state": "A/B",
+      "group": "crack_3",
+      "x": 960,
+      "y": 360,
+      "width": 200,
+      "height": 40,
+      "center_x": 1060,
+      "center_y": 380,
+      "frame_x": 960,
+      "frame_y": 360,
+      "z": 2
+    },
+    {
+      "level": "4-12",
+      "file": "objects/004_易碎地面_清醒_200x40.png",
+      "state": "A",
+      "group": "crack_3",
+      "x": 840,
+      "y": 520,
+      "width": 200,
+      "height": 40,
+      "center_x": 940,
+      "center_y": 540,
+      "frame_x": 840,
+      "frame_y": 520,
+      "z": 2
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "object": "垃圾桶_42x38",
+  "kind": "垃圾桶",
+  "width": 42,
+  "height": 38,
+  "frame_width": 42,
+  "frame_height": 38,
+  "padding_each_side_px": 0,
+  "animations": [
+    "垃圾桶_42x38/酒醉活動"
+  ],
+  "static_file": "清醒.png",
+  "used_in_levels": [
+    "4-13",
+    "4-14",
+    "4-15",
+    "4-17",
+    "4-19"
+  ]
+}

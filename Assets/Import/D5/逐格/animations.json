@@ -1,0 +1,4784 @@
+[
+  {
+    "folder": "可撞碎牆_40x200",
+    "object_folder": "可撞碎牆_40x200",
+    "kind": "可撞碎牆",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「撞牆爆散特效_160x160」。",
+    "width": 40,
+    "height": 200,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 40,
+    "frame_height": 200,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      40,
+      200
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      20,
+      100
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 5,
+      "particle_count": 95,
+      "visible_fragments": [
+        84,
+        74,
+        57,
+        39,
+        18,
+        11
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "撞牆爆散特效_160x160",
+      "first_release_area_ratio": 0.288625
+    },
+    "source": {
+      "level": "4-1",
+      "file": "objects/001_可撞碎牆_共用_40x200.png"
+    },
+    "usage_count": 2,
+    "usages": [
+      {
+        "level": "4-1",
+        "file": "objects/001_可撞碎牆_共用_40x200.png",
+        "state": "A/B",
+        "group": "crack_1",
+        "x": 760,
+        "y": 320,
+        "width": 40,
+        "height": 200,
+        "center_x": 780,
+        "center_y": 420,
+        "frame_x": 760,
+        "frame_y": 320,
+        "z": 2
+      },
+      {
+        "level": "4-12",
+        "file": "objects/002_可撞碎牆_共用_40x200.png",
+        "state": "A/B",
+        "group": "crack_1",
+        "x": 1040,
+        "y": 360,
+        "width": 40,
+        "height": 200,
+        "center_x": 1060,
+        "center_y": 460,
+        "frame_x": 1040,
+        "frame_y": 360,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "易碎地面_80x40",
+    "object_folder": "易碎地面_80x40",
+    "kind": "易碎地面",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「落地碎屑特效_160x120」。",
+    "width": 80,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 80,
+    "frame_height": 40,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      80,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      20
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 2,
+      "particle_count": 39,
+      "visible_fragments": [
+        33,
+        32,
+        25,
+        12,
+        3,
+        2
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "落地碎屑特效_160x120",
+      "first_release_area_ratio": 0.2840625
+    },
+    "source": {
+      "level": "4-1",
+      "file": "objects/002_易碎地面_共用_80x40.png"
+    },
+    "usage_count": 6,
+    "usages": [
+      {
+        "level": "4-1",
+        "file": "objects/002_易碎地面_共用_80x40.png",
+        "state": "A/B",
+        "group": "crack_2",
+        "x": 1040,
+        "y": 520,
+        "width": 80,
+        "height": 40,
+        "center_x": 1080,
+        "center_y": 540,
+        "frame_x": 1040,
+        "frame_y": 520,
+        "z": 2
+      },
+      {
+        "level": "4-7",
+        "file": "objects/001_易碎地面_酒醉_80x40.png",
+        "state": "B",
+        "group": "crack_1",
+        "x": 440,
+        "y": 520,
+        "width": 80,
+        "height": 40,
+        "center_x": 480,
+        "center_y": 540,
+        "frame_x": 440,
+        "frame_y": 520,
+        "z": 2
+      },
+      {
+        "level": "4-8",
+        "file": "objects/002_易碎地面_酒醉_80x40.png",
+        "state": "B",
+        "group": "crack_2",
+        "x": 880,
+        "y": 480,
+        "width": 80,
+        "height": 40,
+        "center_x": 920,
+        "center_y": 500,
+        "frame_x": 880,
+        "frame_y": 480,
+        "z": 2
+      },
+      {
+        "level": "4-15",
+        "file": "objects/002_易碎地面_清醒_80x40.png",
+        "state": "A",
+        "group": "crack_1",
+        "x": 640,
+        "y": 400,
+        "width": 80,
+        "height": 40,
+        "center_x": 680,
+        "center_y": 420,
+        "frame_x": 640,
+        "frame_y": 400,
+        "z": 2
+      },
+      {
+        "level": "4-19",
+        "file": "objects/003_易碎地面_清醒_80x40.png",
+        "state": "A",
+        "group": "crack_2",
+        "x": 160,
+        "y": 400,
+        "width": 80,
+        "height": 40,
+        "center_x": 200,
+        "center_y": 420,
+        "frame_x": 160,
+        "frame_y": 400,
+        "z": 2
+      },
+      {
+        "level": "4-19",
+        "file": "objects/005_易碎地面_清醒_80x40.png",
+        "state": "A",
+        "group": "crack_4",
+        "x": 240,
+        "y": 480,
+        "width": 80,
+        "height": 40,
+        "center_x": 280,
+        "center_y": 500,
+        "frame_x": 240,
+        "frame_y": 480,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "可撞碎牆_40x280",
+    "object_folder": "可撞碎牆_40x280",
+    "kind": "可撞碎牆",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「撞牆爆散特效_160x160」。",
+    "width": 40,
+    "height": 280,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 40,
+    "frame_height": 280,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      40,
+      280
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      20,
+      140
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 7,
+      "particle_count": 150,
+      "visible_fragments": [
+        119,
+        102,
+        78,
+        46,
+        25,
+        14
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "撞牆爆散特效_160x160",
+      "first_release_area_ratio": 0.28866071428571427
+    },
+    "source": {
+      "level": "4-2",
+      "file": "objects/001_可撞碎牆_共用_40x280.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-2",
+        "file": "objects/001_可撞碎牆_共用_40x280.png",
+        "state": "A/B",
+        "group": "crack_1",
+        "x": 920,
+        "y": 40,
+        "width": 40,
+        "height": 280,
+        "center_x": 940,
+        "center_y": 180,
+        "frame_x": 920,
+        "frame_y": 40,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "可撞碎牆_40x120",
+    "object_folder": "可撞碎牆_40x120",
+    "kind": "可撞碎牆",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「撞牆爆散特效_160x160」。",
+    "width": 40,
+    "height": 120,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 40,
+    "frame_height": 120,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      40,
+      120
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      20,
+      60
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 3,
+      "particle_count": 59,
+      "visible_fragments": [
+        52,
+        43,
+        30,
+        19,
+        9,
+        6
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "撞牆爆散特效_160x160",
+      "first_release_area_ratio": 0.28125
+    },
+    "source": {
+      "level": "4-2",
+      "file": "objects/002_可撞碎牆_清醒_40x120.png"
+    },
+    "usage_count": 3,
+    "usages": [
+      {
+        "level": "4-2",
+        "file": "objects/002_可撞碎牆_清醒_40x120.png",
+        "state": "A",
+        "group": "crack_2",
+        "x": 1120,
+        "y": 240,
+        "width": 40,
+        "height": 120,
+        "center_x": 1140,
+        "center_y": 300,
+        "frame_x": 1120,
+        "frame_y": 240,
+        "z": 2
+      },
+      {
+        "level": "4-3",
+        "file": "objects/001_可撞碎牆_共用_40x120.png",
+        "state": "A/B",
+        "group": "crack_1",
+        "x": 1080,
+        "y": 40,
+        "width": 40,
+        "height": 120,
+        "center_x": 1100,
+        "center_y": 100,
+        "frame_x": 1080,
+        "frame_y": 40,
+        "z": 2
+      },
+      {
+        "level": "4-18",
+        "file": "objects/003_可撞碎牆_清醒_40x120.png",
+        "state": "A",
+        "group": "crack_1",
+        "x": 1240,
+        "y": 120,
+        "width": 40,
+        "height": 120,
+        "center_x": 1260,
+        "center_y": 180,
+        "frame_x": 1240,
+        "frame_y": 120,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "易碎地面_200x40",
+    "object_folder": "易碎地面_200x40",
+    "kind": "易碎地面",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「落地碎屑特效_160x120」。",
+    "width": 200,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 200,
+    "frame_height": 40,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      200,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      100,
+      20
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 5,
+      "particle_count": 104,
+      "visible_fragments": [
+        91,
+        85,
+        86,
+        62,
+        22,
+        7
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "落地碎屑特效_160x120",
+      "first_release_area_ratio": 0.28300000000000003
+    },
+    "source": {
+      "level": "4-2",
+      "file": "objects/003_易碎地面_共用_200x40.png"
+    },
+    "usage_count": 2,
+    "usages": [
+      {
+        "level": "4-2",
+        "file": "objects/003_易碎地面_共用_200x40.png",
+        "state": "A/B",
+        "group": "crack_3",
+        "x": 960,
+        "y": 360,
+        "width": 200,
+        "height": 40,
+        "center_x": 1060,
+        "center_y": 380,
+        "frame_x": 960,
+        "frame_y": 360,
+        "z": 2
+      },
+      {
+        "level": "4-12",
+        "file": "objects/004_易碎地面_清醒_200x40.png",
+        "state": "A",
+        "group": "crack_3",
+        "x": 840,
+        "y": 520,
+        "width": 200,
+        "height": 40,
+        "center_x": 940,
+        "center_y": 540,
+        "frame_x": 840,
+        "frame_y": 520,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應平台_40x14",
+    "object_folder": "感應平台_40x14",
+    "kind": "感應平台",
+    "action": "燈條亮暗循環",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "感應到時直接顯示並持續循環；沒感應到時直接隱藏。沒有伸出或收回的動作。",
+    "width": 40,
+    "height": 14,
+    "frames": 8,
+    "frame_duration_ms": 110,
+    "frame_width": 72,
+    "frame_height": 46,
+    "padding_each_side_px": 16,
+    "body_rect_px": [
+      16,
+      16,
+      40,
+      14
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      36,
+      23
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "lights": "既有平台頂端燈條",
+      "outer_glow_peak_alpha": 206,
+      "outer_glow_min_alpha": 29
+    },
+    "source": {
+      "level": "4-2",
+      "file": "objects/004_感應平台_40x14.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-2",
+        "file": "objects/004_感應平台_40x14.png",
+        "state": "sensor_on",
+        "group": "green_1120_240",
+        "x": 1120,
+        "y": 240,
+        "width": 40,
+        "height": 14,
+        "center_x": 1140,
+        "center_y": 247,
+        "frame_x": 1104,
+        "frame_y": 224,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "電動步道_藍綠線_200x40",
+    "object_folder": "電動步道_藍綠線_200x40",
+    "kind": "電動步道",
+    "action": "履帶滾動",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。滾動方向由程式決定：素材畫的是向右滾，需要反方向時把圖水平鏡像翻轉即可。",
+    "width": 200,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 55,
+    "frame_width": 248,
+    "frame_height": 88,
+    "padding_each_side_px": 24,
+    "body_rect_px": [
+      24,
+      24,
+      200,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      124,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "tread_period_px": 16,
+      "lights": "既有暖黃指示燈加強",
+      "outer_glow_peak_alpha": 136,
+      "outer_glow_min_alpha": 31,
+      "drawn_direction": "right"
+    },
+    "source": {
+      "level": "4-3",
+      "file": "objects/002_電動步道_藍綠線_共用_200x40.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-3",
+        "file": "objects/002_電動步道_藍綠線_共用_200x40.png",
+        "state": "A/B",
+        "group": "walkway_120_520",
+        "x": 120,
+        "y": 520,
+        "width": 200,
+        "height": 40,
+        "center_x": 220,
+        "center_y": 540,
+        "frame_x": 96,
+        "frame_y": 496,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "可撞碎牆_80x360",
+    "object_folder": "可撞碎牆_80x360",
+    "kind": "可撞碎牆",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「撞牆爆散特效_160x160」。",
+    "width": 80,
+    "height": 360,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 80,
+    "frame_height": 360,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      80,
+      360
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      180
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 18,
+      "particle_count": 367,
+      "visible_fragments": [
+        334,
+        308,
+        286,
+        234,
+        147,
+        61
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "撞牆爆散特效_160x160",
+      "first_release_area_ratio": 0.2825
+    },
+    "source": {
+      "level": "4-4",
+      "file": "objects/001_可撞碎牆_共用_80x360.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-4",
+        "file": "objects/001_可撞碎牆_共用_80x360.png",
+        "state": "A/B",
+        "group": "crack_1",
+        "x": 1000,
+        "y": 40,
+        "width": 80,
+        "height": 360,
+        "center_x": 1040,
+        "center_y": 220,
+        "frame_x": 1000,
+        "frame_y": 40,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "施工路障_厚型警示柱_40x48",
+    "object_folder": "施工路障_厚型警示柱_40x48",
+    "kind": "施工路障",
+    "action": "警示燈閃爍",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。",
+    "width": 40,
+    "height": 48,
+    "frames": 8,
+    "frame_duration_ms": 95,
+    "frame_width": 80,
+    "frame_height": 88,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      40,
+      48
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "lights": "既有上方暖黃警示燈",
+      "outer_glow_peak_alpha": 168,
+      "outer_glow_min_alpha": 7
+    },
+    "source": {
+      "level": "4-4",
+      "file": "objects/002_施工路障_厚型警示柱_共用_40x48.png"
+    },
+    "usage_count": 9,
+    "usages": [
+      {
+        "level": "4-4",
+        "file": "objects/002_施工路障_厚型警示柱_共用_40x48.png",
+        "state": "A/B",
+        "group": "barrier_274",
+        "x": 720,
+        "y": 312,
+        "width": 40,
+        "height": 48,
+        "center_x": 740,
+        "center_y": 336,
+        "frame_x": 700,
+        "frame_y": 292,
+        "z": 2
+      },
+      {
+        "level": "4-8",
+        "file": "objects/003_施工路障_厚型警示柱_共用_40x48.png",
+        "state": "A/B",
+        "group": "barrier_285",
+        "x": 1160,
+        "y": 312,
+        "width": 40,
+        "height": 48,
+        "center_x": 1180,
+        "center_y": 336,
+        "frame_x": 1140,
+        "frame_y": 292,
+        "z": 2
+      },
+      {
+        "level": "4-10",
+        "file": "objects/003_施工路障_厚型警示柱_清醒_40x48.png",
+        "state": "A",
+        "group": "barrier_343",
+        "x": 920,
+        "y": 392,
+        "width": 40,
+        "height": 48,
+        "center_x": 940,
+        "center_y": 416,
+        "frame_x": 900,
+        "frame_y": 372,
+        "z": 2
+      },
+      {
+        "level": "4-13",
+        "file": "objects/003_施工路障_厚型警示柱_清醒_40x48.png",
+        "state": "A",
+        "group": "barrier_285",
+        "x": 1160,
+        "y": 312,
+        "width": 40,
+        "height": 48,
+        "center_x": 1180,
+        "center_y": 336,
+        "frame_x": 1140,
+        "frame_y": 292,
+        "z": 2
+      },
+      {
+        "level": "4-16",
+        "file": "objects/003_施工路障_厚型警示柱_共用_40x48.png",
+        "state": "A/B",
+        "group": "barrier_388",
+        "x": 160,
+        "y": 472,
+        "width": 40,
+        "height": 48,
+        "center_x": 180,
+        "center_y": 496,
+        "frame_x": 140,
+        "frame_y": 452,
+        "z": 2
+      },
+      {
+        "level": "4-17",
+        "file": "objects/002_施工路障_厚型警示柱_共用_40x48.png",
+        "state": "A/B",
+        "group": "barrier_348",
+        "x": 1120,
+        "y": 392,
+        "width": 40,
+        "height": 48,
+        "center_x": 1140,
+        "center_y": 416,
+        "frame_x": 1100,
+        "frame_y": 372,
+        "z": 2
+      },
+      {
+        "level": "4-18",
+        "file": "objects/005_施工路障_厚型警示柱_共用_40x48.png",
+        "state": "A/B",
+        "group": "barrier_177",
+        "x": 680,
+        "y": 192,
+        "width": 40,
+        "height": 48,
+        "center_x": 700,
+        "center_y": 216,
+        "frame_x": 660,
+        "frame_y": 172,
+        "z": 2
+      },
+      {
+        "level": "4-19",
+        "file": "objects/010_施工路障_厚型警示柱_酒醉_40x48.png",
+        "state": "B",
+        "group": "barrier_371",
+        "x": 760,
+        "y": 432,
+        "width": 40,
+        "height": 48,
+        "center_x": 780,
+        "center_y": 456,
+        "frame_x": 740,
+        "frame_y": 412,
+        "z": 2
+      },
+      {
+        "level": "4-20",
+        "file": "objects/004_施工路障_厚型警示柱_共用_40x48.png",
+        "state": "A/B",
+        "group": "barrier_355",
+        "x": 120,
+        "y": 432,
+        "width": 40,
+        "height": 48,
+        "center_x": 140,
+        "center_y": 456,
+        "frame_x": 100,
+        "frame_y": 412,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "施工路障_加寬護欄_80x48",
+    "object_folder": "施工路障_加寬護欄_80x48",
+    "kind": "施工路障",
+    "action": "警示燈閃爍",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。",
+    "width": 80,
+    "height": 48,
+    "frames": 8,
+    "frame_duration_ms": 95,
+    "frame_width": 120,
+    "frame_height": 88,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      80,
+      48
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      60,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "lights": "既有上方暖黃警示燈",
+      "outer_glow_peak_alpha": 206,
+      "outer_glow_min_alpha": 8
+    },
+    "source": {
+      "level": "4-4",
+      "file": "objects/003_施工路障_加寬護欄_共用_80x48.png"
+    },
+    "usage_count": 4,
+    "usages": [
+      {
+        "level": "4-4",
+        "file": "objects/003_施工路障_加寬護欄_共用_80x48.png",
+        "state": "A/B",
+        "group": "barrier_300",
+        "x": 480,
+        "y": 352,
+        "width": 80,
+        "height": 48,
+        "center_x": 520,
+        "center_y": 376,
+        "frame_x": 460,
+        "frame_y": 332,
+        "z": 2
+      },
+      {
+        "level": "4-7",
+        "file": "objects/002_施工路障_加寬護欄_共用_80x48.png",
+        "state": "A/B",
+        "group": "barrier_145",
+        "x": 680,
+        "y": 152,
+        "width": 80,
+        "height": 48,
+        "center_x": 720,
+        "center_y": 176,
+        "frame_x": 660,
+        "frame_y": 132,
+        "z": 2
+      },
+      {
+        "level": "4-7",
+        "file": "objects/003_施工路障_加寬護欄_共用_80x48.png",
+        "state": "A/B",
+        "group": "barrier_152",
+        "x": 960,
+        "y": 152,
+        "width": 80,
+        "height": 48,
+        "center_x": 1000,
+        "center_y": 176,
+        "frame_x": 940,
+        "frame_y": 132,
+        "z": 2
+      },
+      {
+        "level": "4-8",
+        "file": "objects/005_施工路障_加寬護欄_共用_80x48.png",
+        "state": "A/B",
+        "group": "barrier_404",
+        "x": 800,
+        "y": 472,
+        "width": 80,
+        "height": 48,
+        "center_x": 840,
+        "center_y": 496,
+        "frame_x": 780,
+        "frame_y": 452,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "電動步道_粉線_120x40",
+    "object_folder": "電動步道_粉線_120x40",
+    "kind": "電動步道",
+    "action": "履帶滾動",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。滾動方向由程式決定：素材畫的是向左滾，需要反方向時把圖水平鏡像翻轉即可。",
+    "width": 120,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 55,
+    "frame_width": 168,
+    "frame_height": 88,
+    "padding_each_side_px": 24,
+    "body_rect_px": [
+      24,
+      24,
+      120,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      84,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "tread_period_px": 16,
+      "lights": "既有暖黃指示燈加強",
+      "outer_glow_peak_alpha": 130,
+      "outer_glow_min_alpha": 30,
+      "drawn_direction": "left"
+    },
+    "source": {
+      "level": "4-5",
+      "file": "objects/002_電動步道_粉線_酒醉_120x40.png"
+    },
+    "usage_count": 2,
+    "usages": [
+      {
+        "level": "4-5",
+        "file": "objects/002_電動步道_粉線_酒醉_120x40.png",
+        "state": "B",
+        "group": "walkway_760_520",
+        "x": 760,
+        "y": 520,
+        "width": 120,
+        "height": 40,
+        "center_x": 820,
+        "center_y": 540,
+        "frame_x": 736,
+        "frame_y": 496,
+        "z": 2
+      },
+      {
+        "level": "4-10",
+        "file": "objects/005_電動步道_粉線_酒醉_120x40.png",
+        "state": "B",
+        "group": "walkway_720_400",
+        "x": 720,
+        "y": 400,
+        "width": 120,
+        "height": 40,
+        "center_x": 780,
+        "center_y": 420,
+        "frame_x": 696,
+        "frame_y": 376,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應開關_280x80",
+    "object_folder": "感應開關_280x80",
+    "kind": "感應開關",
+    "action": "感應燈亮暗循環",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。感應前後共用這一套，不分待機和啟用。",
+    "width": 280,
+    "height": 80,
+    "frames": 8,
+    "frame_duration_ms": 110,
+    "frame_width": 336,
+    "frame_height": 136,
+    "padding_each_side_px": 28,
+    "body_rect_px": [
+      28,
+      28,
+      280,
+      80
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      168,
+      68
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "lights": "既有波紋感應圖示及左右指示燈",
+      "outer_glow_peak_alpha": 141,
+      "outer_glow_min_alpha": 15
+    },
+    "source": {
+      "level": "4-5",
+      "file": "objects/003_感應開關_共用_280x80.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-5",
+        "file": "objects/003_感應開關_共用_280x80.png",
+        "state": "A/B",
+        "group": "sensor_51",
+        "x": 760,
+        "y": 40,
+        "width": 280,
+        "height": 80,
+        "center_x": 900,
+        "center_y": 80,
+        "frame_x": 732,
+        "frame_y": 12,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應平台_160x16",
+    "object_folder": "感應平台_160x16",
+    "kind": "感應平台",
+    "action": "燈條亮暗循環",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "感應到時直接顯示並持續循環；沒感應到時直接隱藏。沒有伸出或收回的動作。",
+    "width": 160,
+    "height": 16,
+    "frames": 8,
+    "frame_duration_ms": 110,
+    "frame_width": 192,
+    "frame_height": 48,
+    "padding_each_side_px": 16,
+    "body_rect_px": [
+      16,
+      16,
+      160,
+      16
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      96,
+      24
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "lights": "既有平台頂端燈條",
+      "outer_glow_peak_alpha": 201,
+      "outer_glow_min_alpha": 28
+    },
+    "source": {
+      "level": "4-5",
+      "file": "objects/005_感應平台_160x16.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-5",
+        "file": "objects/005_感應平台_160x16.png",
+        "state": "sensor_on",
+        "group": "step_431",
+        "x": 600,
+        "y": 520,
+        "width": 160,
+        "height": 16,
+        "center_x": 680,
+        "center_y": 528,
+        "frame_x": 584,
+        "frame_y": 504,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應閘門_直向_40x120/關到開",
+    "object_folder": "感應閘門_直向_40x120",
+    "kind": "感應閘門",
+    "action": "關到開",
+    "playback": "one_shot_hold_last",
+    "preview_only": false,
+    "how_to_use": "沒感應到時停在第 1 格（關閉）。感應到時播一次，停在第 8 格（開啟）。",
+    "width": 40,
+    "height": 120,
+    "frames": 8,
+    "frame_duration_ms": 70,
+    "frame_width": 80,
+    "frame_height": 160,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      40,
+      120
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      80
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 183,
+      "outer_glow_min_alpha": 78,
+      "retract_direction": "up"
+    },
+    "source": {
+      "level": "4-5",
+      "file": "objects/006_感應閘門_關閉_40x120.png"
+    },
+    "usage_count": 2,
+    "usages": [
+      {
+        "level": "4-5",
+        "file": "objects/006_感應閘門_關閉_40x120.png",
+        "end_file": "objects/007_感應閘門_開啟_40x120.png",
+        "from_state": "sensor_off",
+        "to_state": "sensor_on",
+        "group": "gate_350",
+        "x": 1200,
+        "y": 400,
+        "width": 40,
+        "height": 120,
+        "center_x": 1220,
+        "center_y": 460,
+        "frame_x": 1180,
+        "frame_y": 380,
+        "z": 2
+      },
+      {
+        "level": "4-15",
+        "file": "objects/006_感應閘門_關閉_40x120.png",
+        "end_file": "objects/007_感應閘門_開啟_40x120.png",
+        "from_state": "sensor_off",
+        "to_state": "sensor_on",
+        "group": "gate_349",
+        "x": 1160,
+        "y": 400,
+        "width": 40,
+        "height": 120,
+        "center_x": 1180,
+        "center_y": 460,
+        "frame_x": 1140,
+        "frame_y": 380,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應閘門_直向_40x120/開到關",
+    "object_folder": "感應閘門_直向_40x120",
+    "kind": "感應閘門",
+    "action": "開到關",
+    "playback": "one_shot_hold_last",
+    "preview_only": false,
+    "how_to_use": "感應結束時播一次，停在第 8 格（關閉）。",
+    "width": 40,
+    "height": 120,
+    "frames": 8,
+    "frame_duration_ms": 70,
+    "frame_width": 80,
+    "frame_height": 160,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      40,
+      120
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      80
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 183,
+      "outer_glow_min_alpha": 78,
+      "retract_direction": "up"
+    },
+    "source": {
+      "level": "4-5",
+      "file": "objects/007_感應閘門_開啟_40x120.png"
+    },
+    "usage_count": 2,
+    "usages": [
+      {
+        "level": "4-5",
+        "file": "objects/007_感應閘門_開啟_40x120.png",
+        "end_file": "objects/006_感應閘門_關閉_40x120.png",
+        "from_state": "sensor_on",
+        "to_state": "sensor_off",
+        "group": "gate_350",
+        "x": 1200,
+        "y": 400,
+        "width": 40,
+        "height": 120,
+        "center_x": 1220,
+        "center_y": 460,
+        "frame_x": 1180,
+        "frame_y": 380,
+        "z": 2
+      },
+      {
+        "level": "4-15",
+        "file": "objects/007_感應閘門_開啟_40x120.png",
+        "end_file": "objects/006_感應閘門_關閉_40x120.png",
+        "from_state": "sensor_on",
+        "to_state": "sensor_off",
+        "group": "gate_349",
+        "x": 1160,
+        "y": 400,
+        "width": 40,
+        "height": 120,
+        "center_x": 1180,
+        "center_y": 460,
+        "frame_x": 1140,
+        "frame_y": 380,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應閘門_直向_40x120/開關循環示意",
+    "object_folder": "感應閘門_直向_40x120",
+    "kind": "感應閘門",
+    "action": "開關循環示意",
+    "playback": "loop",
+    "preview_only": true,
+    "how_to_use": "只是示意一開一關的樣子，遊戲不直接使用。實際開關時機由程式用「關到開」「開到關」兩套組合。",
+    "width": 40,
+    "height": 120,
+    "frames": 8,
+    "frame_duration_ms": 140,
+    "frame_width": 80,
+    "frame_height": 160,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      40,
+      120
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      80
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 171,
+      "outer_glow_min_alpha": 137,
+      "retract_direction": "up"
+    },
+    "source": null,
+    "usage_count": 0,
+    "usages": []
+  },
+  {
+    "folder": "可撞碎牆_40x160",
+    "object_folder": "可撞碎牆_40x160",
+    "kind": "可撞碎牆",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「撞牆爆散特效_160x160」。",
+    "width": 40,
+    "height": 160,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 40,
+    "frame_height": 160,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      40,
+      160
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      20,
+      80
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 4,
+      "particle_count": 78,
+      "visible_fragments": [
+        66,
+        51,
+        40,
+        21,
+        11,
+        6
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "撞牆爆散特效_160x160",
+      "first_release_area_ratio": 0.26671875
+    },
+    "source": {
+      "level": "4-6",
+      "file": "objects/001_可撞碎牆_共用_40x160.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-6",
+        "file": "objects/001_可撞碎牆_共用_40x160.png",
+        "state": "A/B",
+        "group": "crack_1",
+        "x": 800,
+        "y": 360,
+        "width": 40,
+        "height": 160,
+        "center_x": 820,
+        "center_y": 440,
+        "frame_x": 800,
+        "frame_y": 360,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "電動步道_藍綠線_400x40",
+    "object_folder": "電動步道_藍綠線_400x40",
+    "kind": "電動步道",
+    "action": "履帶滾動",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。滾動方向由程式決定：素材畫的是向右滾，需要反方向時把圖水平鏡像翻轉即可。",
+    "width": 400,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 55,
+    "frame_width": 448,
+    "frame_height": 88,
+    "padding_each_side_px": 24,
+    "body_rect_px": [
+      24,
+      24,
+      400,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      224,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "tread_period_px": 16,
+      "lights": "既有暖黃指示燈加強",
+      "outer_glow_peak_alpha": 136,
+      "outer_glow_min_alpha": 31,
+      "drawn_direction": "right"
+    },
+    "source": {
+      "level": "4-7",
+      "file": "objects/004_電動步道_藍綠線_共用_400x40.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-7",
+        "file": "objects/004_電動步道_藍綠線_共用_400x40.png",
+        "state": "A/B",
+        "group": "walkway_600_360",
+        "x": 600,
+        "y": 360,
+        "width": 400,
+        "height": 40,
+        "center_x": 800,
+        "center_y": 380,
+        "frame_x": 576,
+        "frame_y": 336,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應開關_40x40",
+    "object_folder": "感應開關_40x40",
+    "kind": "感應開關",
+    "action": "感應燈亮暗循環",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。感應前後共用這一套，不分待機和啟用。",
+    "width": 40,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 110,
+    "frame_width": 88,
+    "frame_height": 88,
+    "padding_each_side_px": 24,
+    "body_rect_px": [
+      24,
+      24,
+      40,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      44,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "lights": "中央青綠感應球",
+      "outer_glow_peak_alpha": 107,
+      "outer_glow_min_alpha": 14
+    },
+    "source": {
+      "level": "4-7",
+      "file": "objects/005_感應開關_共用_40x40.png"
+    },
+    "usage_count": 3,
+    "usages": [
+      {
+        "level": "4-7",
+        "file": "objects/005_感應開關_共用_40x40.png",
+        "state": "A/B",
+        "group": "sensor_412",
+        "x": 1120,
+        "y": 480,
+        "width": 40,
+        "height": 40,
+        "center_x": 1140,
+        "center_y": 500,
+        "frame_x": 1096,
+        "frame_y": 456,
+        "z": 2
+      },
+      {
+        "level": "4-8",
+        "file": "objects/006_感應開關_共用_40x40.png",
+        "state": "A/B",
+        "group": "sensor_374",
+        "x": 880,
+        "y": 440,
+        "width": 40,
+        "height": 40,
+        "center_x": 900,
+        "center_y": 460,
+        "frame_x": 856,
+        "frame_y": 416,
+        "z": 2
+      },
+      {
+        "level": "4-9",
+        "file": "objects/004_感應開關_共用_40x40.png",
+        "state": "A/B",
+        "group": "sensor_286",
+        "x": 1200,
+        "y": 320,
+        "width": 40,
+        "height": 40,
+        "center_x": 1220,
+        "center_y": 340,
+        "frame_x": 1176,
+        "frame_y": 296,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應階梯_40x94",
+    "object_folder": "感應階梯_40x94",
+    "kind": "感應階梯",
+    "action": "燈條亮暗循環",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "感應到時直接顯示並持續循環；沒感應到時直接隱藏。沒有伸出或收回的動作。",
+    "width": 40,
+    "height": 94,
+    "frames": 8,
+    "frame_duration_ms": 110,
+    "frame_width": 72,
+    "frame_height": 126,
+    "padding_each_side_px": 16,
+    "body_rect_px": [
+      16,
+      16,
+      40,
+      94
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      36,
+      63
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "lights": "既有平台頂端燈條",
+      "outer_glow_peak_alpha": 206,
+      "outer_glow_min_alpha": 29
+    },
+    "source": {
+      "level": "4-7",
+      "file": "objects/007_感應階梯_40x94.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-7",
+        "file": "objects/007_感應階梯_40x94.png",
+        "state": "sensor_on",
+        "group": "step_335",
+        "x": 600,
+        "y": 400,
+        "width": 40,
+        "height": 94,
+        "center_x": 620,
+        "center_y": 447,
+        "frame_x": 584,
+        "frame_y": 384,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應閘門_橫向_80x40/關到開",
+    "object_folder": "感應閘門_橫向_80x40",
+    "kind": "感應閘門",
+    "action": "關到開",
+    "playback": "one_shot_hold_last",
+    "preview_only": false,
+    "how_to_use": "沒感應到時停在第 1 格（關閉）。感應到時播一次，停在第 8 格（開啟）。",
+    "width": 80,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 70,
+    "frame_width": 120,
+    "frame_height": 80,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      80,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      60,
+      40
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 183,
+      "outer_glow_min_alpha": 78,
+      "retract_direction": "right"
+    },
+    "source": {
+      "level": "4-7",
+      "file": "objects/008_感應閘門_關閉_80x40.png"
+    },
+    "usage_count": 2,
+    "usages": [
+      {
+        "level": "4-7",
+        "file": "objects/008_感應閘門_關閉_80x40.png",
+        "end_file": "objects/009_感應閘門_開啟_80x40.png",
+        "from_state": "sensor_off",
+        "to_state": "sensor_on",
+        "group": "gate_173",
+        "x": 520,
+        "y": 200,
+        "width": 80,
+        "height": 40,
+        "center_x": 560,
+        "center_y": 220,
+        "frame_x": 500,
+        "frame_y": 180,
+        "z": 2
+      },
+      {
+        "level": "4-8",
+        "file": "objects/008_感應閘門_關閉_80x40.png",
+        "end_file": "objects/009_感應閘門_開啟_80x40.png",
+        "from_state": "sensor_off",
+        "to_state": "sensor_on",
+        "group": "gate_283",
+        "x": 1080,
+        "y": 320,
+        "width": 80,
+        "height": 40,
+        "center_x": 1120,
+        "center_y": 340,
+        "frame_x": 1060,
+        "frame_y": 300,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應閘門_橫向_80x40/開到關",
+    "object_folder": "感應閘門_橫向_80x40",
+    "kind": "感應閘門",
+    "action": "開到關",
+    "playback": "one_shot_hold_last",
+    "preview_only": false,
+    "how_to_use": "感應結束時播一次，停在第 8 格（關閉）。",
+    "width": 80,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 70,
+    "frame_width": 120,
+    "frame_height": 80,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      80,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      60,
+      40
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 183,
+      "outer_glow_min_alpha": 78,
+      "retract_direction": "right"
+    },
+    "source": {
+      "level": "4-7",
+      "file": "objects/009_感應閘門_開啟_80x40.png"
+    },
+    "usage_count": 2,
+    "usages": [
+      {
+        "level": "4-7",
+        "file": "objects/009_感應閘門_開啟_80x40.png",
+        "end_file": "objects/008_感應閘門_關閉_80x40.png",
+        "from_state": "sensor_on",
+        "to_state": "sensor_off",
+        "group": "gate_173",
+        "x": 520,
+        "y": 200,
+        "width": 80,
+        "height": 40,
+        "center_x": 560,
+        "center_y": 220,
+        "frame_x": 500,
+        "frame_y": 180,
+        "z": 2
+      },
+      {
+        "level": "4-8",
+        "file": "objects/009_感應閘門_開啟_80x40.png",
+        "end_file": "objects/008_感應閘門_關閉_80x40.png",
+        "from_state": "sensor_on",
+        "to_state": "sensor_off",
+        "group": "gate_283",
+        "x": 1080,
+        "y": 320,
+        "width": 80,
+        "height": 40,
+        "center_x": 1120,
+        "center_y": 340,
+        "frame_x": 1060,
+        "frame_y": 300,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應閘門_橫向_80x40/開關循環示意",
+    "object_folder": "感應閘門_橫向_80x40",
+    "kind": "感應閘門",
+    "action": "開關循環示意",
+    "playback": "loop",
+    "preview_only": true,
+    "how_to_use": "只是示意一開一關的樣子，遊戲不直接使用。實際開關時機由程式用「關到開」「開到關」兩套組合。",
+    "width": 80,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 140,
+    "frame_width": 120,
+    "frame_height": 80,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      80,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      60,
+      40
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 171,
+      "outer_glow_min_alpha": 137,
+      "retract_direction": "right"
+    },
+    "source": null,
+    "usage_count": 0,
+    "usages": []
+  },
+  {
+    "folder": "可撞碎牆_40x80",
+    "object_folder": "可撞碎牆_40x80",
+    "kind": "可撞碎牆",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「撞牆爆散特效_160x160」。",
+    "width": 40,
+    "height": 80,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 40,
+    "frame_height": 80,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      40,
+      80
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      20,
+      40
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 2,
+      "particle_count": 38,
+      "visible_fragments": [
+        31,
+        26,
+        18,
+        14,
+        6,
+        3
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "撞牆爆散特效_160x160",
+      "first_release_area_ratio": 0.3225
+    },
+    "source": {
+      "level": "4-8",
+      "file": "objects/001_可撞碎牆_清醒_40x80.png"
+    },
+    "usage_count": 5,
+    "usages": [
+      {
+        "level": "4-8",
+        "file": "objects/001_可撞碎牆_清醒_40x80.png",
+        "state": "A",
+        "group": "crack_1",
+        "x": 560,
+        "y": 360,
+        "width": 40,
+        "height": 80,
+        "center_x": 580,
+        "center_y": 400,
+        "frame_x": 560,
+        "frame_y": 360,
+        "z": 2
+      },
+      {
+        "level": "4-14",
+        "file": "objects/003_可撞碎牆_清醒_40x80.png",
+        "state": "A",
+        "group": "crack_2",
+        "x": 280,
+        "y": 480,
+        "width": 40,
+        "height": 80,
+        "center_x": 300,
+        "center_y": 520,
+        "frame_x": 280,
+        "frame_y": 480,
+        "z": 2
+      },
+      {
+        "level": "4-14",
+        "file": "objects/004_可撞碎牆_清醒_40x80.png",
+        "state": "A",
+        "group": "crack_3",
+        "x": 800,
+        "y": 480,
+        "width": 40,
+        "height": 80,
+        "center_x": 820,
+        "center_y": 520,
+        "frame_x": 800,
+        "frame_y": 480,
+        "z": 2
+      },
+      {
+        "level": "4-15",
+        "file": "objects/003_可撞碎牆_共用_40x80.png",
+        "state": "A/B",
+        "group": "crack_2",
+        "x": 1200,
+        "y": 440,
+        "width": 40,
+        "height": 80,
+        "center_x": 1220,
+        "center_y": 480,
+        "frame_x": 1200,
+        "frame_y": 440,
+        "z": 2
+      },
+      {
+        "level": "4-19",
+        "file": "objects/004_可撞碎牆_清醒_40x80.png",
+        "state": "A",
+        "group": "crack_3",
+        "x": 760,
+        "y": 440,
+        "width": 40,
+        "height": 80,
+        "center_x": 780,
+        "center_y": 480,
+        "frame_x": 760,
+        "frame_y": 440,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "施工路障_長型連接護欄_280x48",
+    "object_folder": "施工路障_長型連接護欄_280x48",
+    "kind": "施工路障",
+    "action": "警示燈閃爍",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。",
+    "width": 280,
+    "height": 48,
+    "frames": 8,
+    "frame_duration_ms": 95,
+    "frame_width": 320,
+    "frame_height": 88,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      280,
+      48
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      160,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "lights": "既有上方暖黃警示燈",
+      "outer_glow_peak_alpha": 196,
+      "outer_glow_min_alpha": 8
+    },
+    "source": {
+      "level": "4-8",
+      "file": "objects/004_施工路障_長型連接護欄_共用_280x48.png"
+    },
+    "usage_count": 2,
+    "usages": [
+      {
+        "level": "4-8",
+        "file": "objects/004_施工路障_長型連接護欄_共用_280x48.png",
+        "state": "A/B",
+        "group": "barrier_397",
+        "x": 520,
+        "y": 472,
+        "width": 280,
+        "height": 48,
+        "center_x": 660,
+        "center_y": 496,
+        "frame_x": 500,
+        "frame_y": 452,
+        "z": 2
+      },
+      {
+        "level": "4-20",
+        "file": "objects/005_施工路障_長型連接護欄_共用_280x48.png",
+        "state": "A/B",
+        "group": "barrier_423",
+        "x": 280,
+        "y": 512,
+        "width": 280,
+        "height": 48,
+        "center_x": 420,
+        "center_y": 536,
+        "frame_x": 260,
+        "frame_y": 492,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應閘門_直向_40x80/關到開",
+    "object_folder": "感應閘門_直向_40x80",
+    "kind": "感應閘門",
+    "action": "關到開",
+    "playback": "one_shot_hold_last",
+    "preview_only": false,
+    "how_to_use": "沒感應到時停在第 1 格（關閉）。感應到時播一次，停在第 8 格（開啟）。",
+    "width": 40,
+    "height": 80,
+    "frames": 8,
+    "frame_duration_ms": 70,
+    "frame_width": 80,
+    "frame_height": 120,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      40,
+      80
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      60
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 183,
+      "outer_glow_min_alpha": 78,
+      "retract_direction": "up"
+    },
+    "source": {
+      "level": "4-8",
+      "file": "objects/010_感應閘門_關閉_40x80.png"
+    },
+    "usage_count": 2,
+    "usages": [
+      {
+        "level": "4-8",
+        "file": "objects/010_感應閘門_關閉_40x80.png",
+        "end_file": "objects/011_感應閘門_開啟_40x80.png",
+        "from_state": "sensor_off",
+        "to_state": "sensor_on",
+        "group": "gate_312",
+        "x": 960,
+        "y": 360,
+        "width": 40,
+        "height": 80,
+        "center_x": 980,
+        "center_y": 400,
+        "frame_x": 940,
+        "frame_y": 340,
+        "z": 2
+      },
+      {
+        "level": "4-9",
+        "file": "objects/006_感應閘門_關閉_40x80.png",
+        "end_file": "objects/007_感應閘門_開啟_40x80.png",
+        "from_state": "sensor_off",
+        "to_state": "sensor_on",
+        "group": "gate_158",
+        "x": 1200,
+        "y": 160,
+        "width": 40,
+        "height": 80,
+        "center_x": 1220,
+        "center_y": 200,
+        "frame_x": 1180,
+        "frame_y": 140,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應閘門_直向_40x80/開到關",
+    "object_folder": "感應閘門_直向_40x80",
+    "kind": "感應閘門",
+    "action": "開到關",
+    "playback": "one_shot_hold_last",
+    "preview_only": false,
+    "how_to_use": "感應結束時播一次，停在第 8 格（關閉）。",
+    "width": 40,
+    "height": 80,
+    "frames": 8,
+    "frame_duration_ms": 70,
+    "frame_width": 80,
+    "frame_height": 120,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      40,
+      80
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      60
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 183,
+      "outer_glow_min_alpha": 78,
+      "retract_direction": "up"
+    },
+    "source": {
+      "level": "4-8",
+      "file": "objects/011_感應閘門_開啟_40x80.png"
+    },
+    "usage_count": 2,
+    "usages": [
+      {
+        "level": "4-8",
+        "file": "objects/011_感應閘門_開啟_40x80.png",
+        "end_file": "objects/010_感應閘門_關閉_40x80.png",
+        "from_state": "sensor_on",
+        "to_state": "sensor_off",
+        "group": "gate_312",
+        "x": 960,
+        "y": 360,
+        "width": 40,
+        "height": 80,
+        "center_x": 980,
+        "center_y": 400,
+        "frame_x": 940,
+        "frame_y": 340,
+        "z": 2
+      },
+      {
+        "level": "4-9",
+        "file": "objects/007_感應閘門_開啟_40x80.png",
+        "end_file": "objects/006_感應閘門_關閉_40x80.png",
+        "from_state": "sensor_on",
+        "to_state": "sensor_off",
+        "group": "gate_158",
+        "x": 1200,
+        "y": 160,
+        "width": 40,
+        "height": 80,
+        "center_x": 1220,
+        "center_y": 200,
+        "frame_x": 1180,
+        "frame_y": 140,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應閘門_直向_40x80/開關循環示意",
+    "object_folder": "感應閘門_直向_40x80",
+    "kind": "感應閘門",
+    "action": "開關循環示意",
+    "playback": "loop",
+    "preview_only": true,
+    "how_to_use": "只是示意一開一關的樣子，遊戲不直接使用。實際開關時機由程式用「關到開」「開到關」兩套組合。",
+    "width": 40,
+    "height": 80,
+    "frames": 8,
+    "frame_duration_ms": 140,
+    "frame_width": 80,
+    "frame_height": 120,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      40,
+      80
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      60
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 171,
+      "outer_glow_min_alpha": 137,
+      "retract_direction": "up"
+    },
+    "source": null,
+    "usage_count": 0,
+    "usages": []
+  },
+  {
+    "folder": "施工路障_交叉支架欄_160x48",
+    "object_folder": "施工路障_交叉支架欄_160x48",
+    "kind": "施工路障",
+    "action": "警示燈閃爍",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。",
+    "width": 160,
+    "height": 48,
+    "frames": 8,
+    "frame_duration_ms": 95,
+    "frame_width": 200,
+    "frame_height": 88,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      160,
+      48
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      100,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "lights": "既有上方暖黃警示燈",
+      "outer_glow_peak_alpha": 203,
+      "outer_glow_min_alpha": 8
+    },
+    "source": {
+      "level": "4-9",
+      "file": "objects/001_施工路障_交叉支架欄_清醒_160x48.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-9",
+        "file": "objects/001_施工路障_交叉支架欄_清醒_160x48.png",
+        "state": "A",
+        "group": "barrier_312",
+        "x": 960,
+        "y": 352,
+        "width": 160,
+        "height": 48,
+        "center_x": 1040,
+        "center_y": 376,
+        "frame_x": 940,
+        "frame_y": 332,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "電動步道_藍綠線_320x40",
+    "object_folder": "電動步道_藍綠線_320x40",
+    "kind": "電動步道",
+    "action": "履帶滾動",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。滾動方向由程式決定：素材畫的是向右滾，需要反方向時把圖水平鏡像翻轉即可。",
+    "width": 320,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 55,
+    "frame_width": 368,
+    "frame_height": 88,
+    "padding_each_side_px": 24,
+    "body_rect_px": [
+      24,
+      24,
+      320,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      184,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "tread_period_px": 16,
+      "lights": "既有暖黃指示燈加強",
+      "outer_glow_peak_alpha": 136,
+      "outer_glow_min_alpha": 31,
+      "drawn_direction": "right"
+    },
+    "source": {
+      "level": "4-9",
+      "file": "objects/002_電動步道_藍綠線_酒醉_320x40.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-9",
+        "file": "objects/002_電動步道_藍綠線_酒醉_320x40.png",
+        "state": "B",
+        "group": "walkway_800_360",
+        "x": 800,
+        "y": 360,
+        "width": 320,
+        "height": 40,
+        "center_x": 960,
+        "center_y": 380,
+        "frame_x": 776,
+        "frame_y": 336,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "電動步道_藍綠線_80x40",
+    "object_folder": "電動步道_藍綠線_80x40",
+    "kind": "電動步道",
+    "action": "履帶滾動",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。滾動方向由程式決定：素材畫的是向右滾，需要反方向時把圖水平鏡像翻轉即可。",
+    "width": 80,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 55,
+    "frame_width": 128,
+    "frame_height": 88,
+    "padding_each_side_px": 24,
+    "body_rect_px": [
+      24,
+      24,
+      80,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      64,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "tread_period_px": 16,
+      "lights": "既有暖黃指示燈加強",
+      "outer_glow_peak_alpha": 130,
+      "outer_glow_min_alpha": 30,
+      "drawn_direction": "right"
+    },
+    "source": {
+      "level": "4-9",
+      "file": "objects/003_電動步道_藍綠線_清醒_80x40.png"
+    },
+    "usage_count": 2,
+    "usages": [
+      {
+        "level": "4-9",
+        "file": "objects/003_電動步道_藍綠線_清醒_80x40.png",
+        "state": "A",
+        "group": "walkway_800_360",
+        "x": 800,
+        "y": 360,
+        "width": 80,
+        "height": 40,
+        "center_x": 840,
+        "center_y": 380,
+        "frame_x": 776,
+        "frame_y": 336,
+        "z": 2
+      },
+      {
+        "level": "4-18",
+        "file": "objects/006_電動步道_藍綠線_共用_80x40.png",
+        "state": "A/B",
+        "group": "walkway_600_240",
+        "x": 600,
+        "y": 240,
+        "width": 80,
+        "height": 40,
+        "center_x": 640,
+        "center_y": 260,
+        "frame_x": 576,
+        "frame_y": 216,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "定時鐵捲門_直向_40x200/關到開",
+    "object_folder": "定時鐵捲門_直向_40x200",
+    "kind": "定時鐵捲門",
+    "action": "關到開",
+    "playback": "one_shot_hold_last",
+    "preview_only": false,
+    "how_to_use": "由程式計時。要開時播一次，從第 1 格（關閉）到第 8 格（開啟）後停住。",
+    "width": 40,
+    "height": 200,
+    "frames": 8,
+    "frame_duration_ms": 85,
+    "frame_width": 80,
+    "frame_height": 240,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      40,
+      200
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      120
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 198,
+      "outer_glow_min_alpha": 85,
+      "retract_direction": "up"
+    },
+    "source": {
+      "level": "4-9",
+      "file": "objects/008_定時鐵捲門_關閉_40x200.png"
+    },
+    "usage_count": 3,
+    "usages": [
+      {
+        "level": "4-9",
+        "file": "objects/008_定時鐵捲門_關閉_40x200.png",
+        "end_file": "objects/009_定時鐵捲門_開啟_40x200.png",
+        "from_state": "timed_closed",
+        "to_state": "timed_open",
+        "group": "shutter_440",
+        "x": 440,
+        "y": 160,
+        "width": 40,
+        "height": 200,
+        "center_x": 460,
+        "center_y": 260,
+        "frame_x": 420,
+        "frame_y": 140,
+        "z": 2
+      },
+      {
+        "level": "4-9",
+        "file": "objects/010_定時鐵捲門_關閉_40x200.png",
+        "end_file": "objects/011_定時鐵捲門_開啟_40x200.png",
+        "from_state": "timed_closed",
+        "to_state": "timed_open",
+        "group": "shutter_600",
+        "x": 600,
+        "y": 160,
+        "width": 40,
+        "height": 200,
+        "center_x": 620,
+        "center_y": 260,
+        "frame_x": 580,
+        "frame_y": 140,
+        "z": 2
+      },
+      {
+        "level": "4-9",
+        "file": "objects/012_定時鐵捲門_關閉_40x200.png",
+        "end_file": "objects/013_定時鐵捲門_開啟_40x200.png",
+        "from_state": "timed_closed",
+        "to_state": "timed_open",
+        "group": "shutter_760",
+        "x": 760,
+        "y": 160,
+        "width": 40,
+        "height": 200,
+        "center_x": 780,
+        "center_y": 260,
+        "frame_x": 740,
+        "frame_y": 140,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "定時鐵捲門_直向_40x200/開到關",
+    "object_folder": "定時鐵捲門_直向_40x200",
+    "kind": "定時鐵捲門",
+    "action": "開到關",
+    "playback": "one_shot_hold_last",
+    "preview_only": false,
+    "how_to_use": "由程式計時。要關時播一次，從第 1 格（開啟）到第 8 格（關閉）後停住。",
+    "width": 40,
+    "height": 200,
+    "frames": 8,
+    "frame_duration_ms": 85,
+    "frame_width": 80,
+    "frame_height": 240,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      40,
+      200
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      120
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 198,
+      "outer_glow_min_alpha": 85,
+      "retract_direction": "up"
+    },
+    "source": {
+      "level": "4-9",
+      "file": "objects/009_定時鐵捲門_開啟_40x200.png"
+    },
+    "usage_count": 3,
+    "usages": [
+      {
+        "level": "4-9",
+        "file": "objects/009_定時鐵捲門_開啟_40x200.png",
+        "end_file": "objects/008_定時鐵捲門_關閉_40x200.png",
+        "from_state": "timed_open",
+        "to_state": "timed_closed",
+        "group": "shutter_440",
+        "x": 440,
+        "y": 160,
+        "width": 40,
+        "height": 200,
+        "center_x": 460,
+        "center_y": 260,
+        "frame_x": 420,
+        "frame_y": 140,
+        "z": 2
+      },
+      {
+        "level": "4-9",
+        "file": "objects/011_定時鐵捲門_開啟_40x200.png",
+        "end_file": "objects/010_定時鐵捲門_關閉_40x200.png",
+        "from_state": "timed_open",
+        "to_state": "timed_closed",
+        "group": "shutter_600",
+        "x": 600,
+        "y": 160,
+        "width": 40,
+        "height": 200,
+        "center_x": 620,
+        "center_y": 260,
+        "frame_x": 580,
+        "frame_y": 140,
+        "z": 2
+      },
+      {
+        "level": "4-9",
+        "file": "objects/013_定時鐵捲門_開啟_40x200.png",
+        "end_file": "objects/012_定時鐵捲門_關閉_40x200.png",
+        "from_state": "timed_open",
+        "to_state": "timed_closed",
+        "group": "shutter_760",
+        "x": 760,
+        "y": 160,
+        "width": 40,
+        "height": 200,
+        "center_x": 780,
+        "center_y": 260,
+        "frame_x": 740,
+        "frame_y": 140,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "定時鐵捲門_直向_40x200/開關循環示意",
+    "object_folder": "定時鐵捲門_直向_40x200",
+    "kind": "定時鐵捲門",
+    "action": "開關循環示意",
+    "playback": "loop",
+    "preview_only": true,
+    "how_to_use": "只是示意一開一關的樣子，遊戲不直接使用。實際開關時機由程式用「關到開」「開到關」兩套組合。",
+    "width": 40,
+    "height": 200,
+    "frames": 8,
+    "frame_duration_ms": 170,
+    "frame_width": 80,
+    "frame_height": 240,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      40,
+      200
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      120
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 186,
+      "outer_glow_min_alpha": 149,
+      "retract_direction": "up"
+    },
+    "source": null,
+    "usage_count": 0,
+    "usages": []
+  },
+  {
+    "folder": "定時鐵捲門_直向_40x80/關到開",
+    "object_folder": "定時鐵捲門_直向_40x80",
+    "kind": "定時鐵捲門",
+    "action": "關到開",
+    "playback": "one_shot_hold_last",
+    "preview_only": false,
+    "how_to_use": "由程式計時。要開時播一次，從第 1 格（關閉）到第 8 格（開啟）後停住。",
+    "width": 40,
+    "height": 80,
+    "frames": 8,
+    "frame_duration_ms": 85,
+    "frame_width": 80,
+    "frame_height": 120,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      40,
+      80
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      60
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 198,
+      "outer_glow_min_alpha": 85,
+      "retract_direction": "up"
+    },
+    "source": {
+      "level": "4-9",
+      "file": "objects/014_定時鐵捲門_關閉_40x80.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-9",
+        "file": "objects/014_定時鐵捲門_關閉_40x80.png",
+        "end_file": "objects/015_定時鐵捲門_開啟_40x80.png",
+        "from_state": "timed_closed",
+        "to_state": "timed_open",
+        "group": "shutter_1120",
+        "x": 1120,
+        "y": 280,
+        "width": 40,
+        "height": 80,
+        "center_x": 1140,
+        "center_y": 320,
+        "frame_x": 1100,
+        "frame_y": 260,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "定時鐵捲門_直向_40x80/開到關",
+    "object_folder": "定時鐵捲門_直向_40x80",
+    "kind": "定時鐵捲門",
+    "action": "開到關",
+    "playback": "one_shot_hold_last",
+    "preview_only": false,
+    "how_to_use": "由程式計時。要關時播一次，從第 1 格（開啟）到第 8 格（關閉）後停住。",
+    "width": 40,
+    "height": 80,
+    "frames": 8,
+    "frame_duration_ms": 85,
+    "frame_width": 80,
+    "frame_height": 120,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      40,
+      80
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      60
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 198,
+      "outer_glow_min_alpha": 85,
+      "retract_direction": "up"
+    },
+    "source": {
+      "level": "4-9",
+      "file": "objects/015_定時鐵捲門_開啟_40x80.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-9",
+        "file": "objects/015_定時鐵捲門_開啟_40x80.png",
+        "end_file": "objects/014_定時鐵捲門_關閉_40x80.png",
+        "from_state": "timed_open",
+        "to_state": "timed_closed",
+        "group": "shutter_1120",
+        "x": 1120,
+        "y": 280,
+        "width": 40,
+        "height": 80,
+        "center_x": 1140,
+        "center_y": 320,
+        "frame_x": 1100,
+        "frame_y": 260,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "定時鐵捲門_直向_40x80/開關循環示意",
+    "object_folder": "定時鐵捲門_直向_40x80",
+    "kind": "定時鐵捲門",
+    "action": "開關循環示意",
+    "playback": "loop",
+    "preview_only": true,
+    "how_to_use": "只是示意一開一關的樣子，遊戲不直接使用。實際開關時機由程式用「關到開」「開到關」兩套組合。",
+    "width": 40,
+    "height": 80,
+    "frames": 8,
+    "frame_duration_ms": 170,
+    "frame_width": 80,
+    "frame_height": 120,
+    "padding_each_side_px": 20,
+    "body_rect_px": [
+      20,
+      20,
+      40,
+      80
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      60
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "head_px": 12,
+      "lights": "固定馬達頭上的原有警示燈加強",
+      "outer_glow_peak_alpha": 186,
+      "outer_glow_min_alpha": 149,
+      "retract_direction": "up"
+    },
+    "source": null,
+    "usage_count": 0,
+    "usages": []
+  },
+  {
+    "folder": "可撞碎牆_120x120",
+    "object_folder": "可撞碎牆_120x120",
+    "kind": "可撞碎牆",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「撞牆爆散特效_160x160」。",
+    "width": 120,
+    "height": 120,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 120,
+    "frame_height": 120,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      120,
+      120
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      60,
+      60
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 8,
+      "particle_count": 186,
+      "visible_fragments": [
+        173,
+        158,
+        139,
+        120,
+        62,
+        26
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "撞牆爆散特效_160x160",
+      "first_release_area_ratio": 0.283828125
+    },
+    "source": {
+      "level": "4-10",
+      "file": "objects/001_可撞碎牆_共用_120x120.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-10",
+        "file": "objects/001_可撞碎牆_共用_120x120.png",
+        "state": "A/B",
+        "group": "crack_1",
+        "x": 1040,
+        "y": 200,
+        "width": 120,
+        "height": 120,
+        "center_x": 1100,
+        "center_y": 260,
+        "frame_x": 1040,
+        "frame_y": 200,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "電動步道_粉線_320x40",
+    "object_folder": "電動步道_粉線_320x40",
+    "kind": "電動步道",
+    "action": "履帶滾動",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。滾動方向由程式決定：素材畫的是向左滾，需要反方向時把圖水平鏡像翻轉即可。",
+    "width": 320,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 55,
+    "frame_width": 368,
+    "frame_height": 88,
+    "padding_each_side_px": 24,
+    "body_rect_px": [
+      24,
+      24,
+      320,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      184,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "tread_period_px": 16,
+      "lights": "既有暖黃指示燈加強",
+      "outer_glow_peak_alpha": 136,
+      "outer_glow_min_alpha": 31,
+      "drawn_direction": "left"
+    },
+    "source": {
+      "level": "4-10",
+      "file": "objects/004_電動步道_粉線_共用_320x40.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-10",
+        "file": "objects/004_電動步道_粉線_共用_320x40.png",
+        "state": "A/B",
+        "group": "walkway_40_400",
+        "x": 40,
+        "y": 400,
+        "width": 320,
+        "height": 40,
+        "center_x": 200,
+        "center_y": 420,
+        "frame_x": 16,
+        "frame_y": 376,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "電動步道_粉線_40x40",
+    "object_folder": "電動步道_粉線_40x40",
+    "kind": "電動步道",
+    "action": "履帶滾動",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。滾動方向由程式決定：素材畫的是向左滾，需要反方向時把圖水平鏡像翻轉即可。",
+    "width": 40,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 55,
+    "frame_width": 88,
+    "frame_height": 88,
+    "padding_each_side_px": 24,
+    "body_rect_px": [
+      24,
+      24,
+      40,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      44,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "tread_period_px": 16,
+      "lights": "既有暖黃指示燈加強",
+      "outer_glow_peak_alpha": 155,
+      "outer_glow_min_alpha": 36,
+      "drawn_direction": "left"
+    },
+    "source": {
+      "level": "4-10",
+      "file": "objects/006_電動步道_粉線_酒醉_40x40.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-10",
+        "file": "objects/006_電動步道_粉線_酒醉_40x40.png",
+        "state": "B",
+        "group": "walkway_920_400",
+        "x": 920,
+        "y": 400,
+        "width": 40,
+        "height": 40,
+        "center_x": 940,
+        "center_y": 420,
+        "frame_x": 896,
+        "frame_y": 376,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "下軌四節列車_藍綠線_1100x120",
+    "object_folder": "下軌四節列車_藍綠線_1100x120",
+    "kind": "下軌四節列車",
+    "action": "暖黃車窗反光、車燈與輪子滾動",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環（車窗反光、車燈、輪子）。位置由程式水平平移。",
+    "width": 1100,
+    "height": 120,
+    "frames": 8,
+    "frame_duration_ms": 95,
+    "frame_width": 1160,
+    "frame_height": 180,
+    "padding_each_side_px": 30,
+    "body_rect_px": [
+      30,
+      30,
+      1100,
+      120
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      580,
+      90
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_2x4.png",
+    "sheet_cols": 2,
+    "sheet_rows": 4,
+    "body_sheet": "body_sheet_2x4.png",
+    "strip": "",
+    "preview_background": "dark_violet",
+    "extra": {
+      "detected_windows": 20,
+      "wheel_count": 16,
+      "window_color": "暖黃車廂燈光",
+      "lights": "車窗反光、車頭燈加強、實際輪圈連續順時針滾動",
+      "outer_glow_peak_alpha": 208,
+      "outer_glow_min_alpha": 16
+    },
+    "source": {
+      "level": "4-11",
+      "file": "objects/001_下軌四節列車_藍綠線_1100x120.png"
+    },
+    "usage_count": 8,
+    "usages": [
+      {
+        "level": "4-11",
+        "file": "objects/001_下軌四節列車_藍綠線_1100x120.png",
+        "state": "A/B",
+        "group": "train_lower",
+        "x": 62,
+        "y": 557,
+        "width": 1100,
+        "height": 120,
+        "center_x": 612,
+        "center_y": 617,
+        "frame_x": 32,
+        "frame_y": 527,
+        "z": 0
+      },
+      {
+        "level": "4-12",
+        "file": "objects/001_下軌四節列車_藍綠線_1100x120.png",
+        "state": "A/B",
+        "group": "train_lower",
+        "x": 74,
+        "y": 557,
+        "width": 1100,
+        "height": 120,
+        "center_x": 624,
+        "center_y": 617,
+        "frame_x": 44,
+        "frame_y": 527,
+        "z": 0
+      },
+      {
+        "level": "4-13",
+        "file": "objects/001_下軌四節列車_藍綠線_1100x120.png",
+        "state": "A/B",
+        "group": "train_lower",
+        "x": 62,
+        "y": 557,
+        "width": 1100,
+        "height": 120,
+        "center_x": 612,
+        "center_y": 617,
+        "frame_x": 32,
+        "frame_y": 527,
+        "z": 0
+      },
+      {
+        "level": "4-14",
+        "file": "objects/001_下軌四節列車_藍綠線_1100x120.png",
+        "state": "A/B",
+        "group": "train_lower",
+        "x": 128,
+        "y": 557,
+        "width": 1100,
+        "height": 120,
+        "center_x": 678,
+        "center_y": 617,
+        "frame_x": 98,
+        "frame_y": 527,
+        "z": 0
+      },
+      {
+        "level": "4-15",
+        "file": "objects/001_下軌四節列車_藍綠線_1100x120.png",
+        "state": "A/B",
+        "group": "train_lower",
+        "x": 116,
+        "y": 557,
+        "width": 1100,
+        "height": 120,
+        "center_x": 666,
+        "center_y": 617,
+        "frame_x": 86,
+        "frame_y": 527,
+        "z": 0
+      },
+      {
+        "level": "4-17",
+        "file": "objects/001_下軌四節列車_藍綠線_1100x120.png",
+        "state": "A/B",
+        "group": "train_lower",
+        "x": 12,
+        "y": 557,
+        "width": 1100,
+        "height": 120,
+        "center_x": 562,
+        "center_y": 617,
+        "frame_x": -18,
+        "frame_y": 527,
+        "z": 0
+      },
+      {
+        "level": "4-18",
+        "file": "objects/002_下軌四節列車_藍綠線_1100x120.png",
+        "state": "A/B",
+        "group": "train_lower",
+        "x": -696,
+        "y": 557,
+        "width": 1100,
+        "height": 120,
+        "center_x": -146,
+        "center_y": 617,
+        "frame_x": -726,
+        "frame_y": 527,
+        "z": 0
+      },
+      {
+        "level": "4-20",
+        "file": "objects/001_下軌四節列車_藍綠線_1100x120.png",
+        "state": "A/B",
+        "group": "train_lower",
+        "x": 18,
+        "y": 557,
+        "width": 1100,
+        "height": 120,
+        "center_x": 568,
+        "center_y": 617,
+        "frame_x": -12,
+        "frame_y": 527,
+        "z": 0
+      }
+    ]
+  },
+  {
+    "folder": "易碎地面_120x40",
+    "object_folder": "易碎地面_120x40",
+    "kind": "易碎地面",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「落地碎屑特效_160x120」。",
+    "width": 120,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 120,
+    "frame_height": 40,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      120,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      60,
+      20
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 3,
+      "particle_count": 59,
+      "visible_fragments": [
+        45,
+        44,
+        37,
+        31,
+        12,
+        6
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "落地碎屑特效_160x120",
+      "first_release_area_ratio": 0.24541666666666667
+    },
+    "source": {
+      "level": "4-11",
+      "file": "objects/002_易碎地面_酒醉_120x40.png"
+    },
+    "usage_count": 5,
+    "usages": [
+      {
+        "level": "4-11",
+        "file": "objects/002_易碎地面_酒醉_120x40.png",
+        "state": "B",
+        "group": "crack_1",
+        "x": 520,
+        "y": 520,
+        "width": 120,
+        "height": 40,
+        "center_x": 580,
+        "center_y": 540,
+        "frame_x": 520,
+        "frame_y": 520,
+        "z": 2
+      },
+      {
+        "level": "4-16",
+        "file": "objects/002_易碎地面_清醒_120x40.png",
+        "state": "A",
+        "group": "crack_1",
+        "x": 720,
+        "y": 520,
+        "width": 120,
+        "height": 40,
+        "center_x": 780,
+        "center_y": 540,
+        "frame_x": 720,
+        "frame_y": 520,
+        "z": 2
+      },
+      {
+        "level": "4-19",
+        "file": "objects/002_易碎地面_共用_120x40.png",
+        "state": "A/B",
+        "group": "crack_1",
+        "x": 640,
+        "y": 280,
+        "width": 120,
+        "height": 40,
+        "center_x": 700,
+        "center_y": 300,
+        "frame_x": 640,
+        "frame_y": 280,
+        "z": 2
+      },
+      {
+        "level": "4-19",
+        "file": "objects/008_易碎地面_共用_120x40.png",
+        "state": "A/B",
+        "group": "crack_7",
+        "x": 640,
+        "y": 520,
+        "width": 120,
+        "height": 40,
+        "center_x": 700,
+        "center_y": 540,
+        "frame_x": 640,
+        "frame_y": 520,
+        "z": 2
+      },
+      {
+        "level": "4-19",
+        "file": "objects/009_易碎地面_酒醉_120x40.png",
+        "state": "B",
+        "group": "crack_8",
+        "x": 800,
+        "y": 520,
+        "width": 120,
+        "height": 40,
+        "center_x": 860,
+        "center_y": 540,
+        "frame_x": 800,
+        "frame_y": 520,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "易碎地面_560x40",
+    "object_folder": "易碎地面_560x40",
+    "kind": "易碎地面",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「落地碎屑特效_160x120」。",
+    "width": 560,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 560,
+    "frame_height": 40,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      560,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      280,
+      20
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 14,
+      "particle_count": 277,
+      "visible_fragments": [
+        232,
+        224,
+        200,
+        137,
+        51,
+        23
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "落地碎屑特效_160x120",
+      "first_release_area_ratio": 0.2864285714285714
+    },
+    "source": {
+      "level": "4-12",
+      "file": "objects/003_易碎地面_清醒_560x40.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-12",
+        "file": "objects/003_易碎地面_清醒_560x40.png",
+        "state": "A",
+        "group": "crack_2",
+        "x": 240,
+        "y": 520,
+        "width": 560,
+        "height": 40,
+        "center_x": 520,
+        "center_y": 540,
+        "frame_x": 240,
+        "frame_y": 520,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "易碎地面_40x40",
+    "object_folder": "易碎地面_40x40",
+    "kind": "易碎地面",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「落地碎屑特效_160x120」。",
+    "width": 40,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 40,
+    "frame_height": 40,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      40,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      20,
+      20
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 1,
+      "particle_count": 20,
+      "visible_fragments": [
+        14,
+        11,
+        9,
+        7,
+        3,
+        2
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "落地碎屑特效_160x120",
+      "first_release_area_ratio": 0.30625
+    },
+    "source": {
+      "level": "4-13",
+      "file": "objects/002_易碎地面_酒醉_40x40.png"
+    },
+    "usage_count": 3,
+    "usages": [
+      {
+        "level": "4-13",
+        "file": "objects/002_易碎地面_酒醉_40x40.png",
+        "state": "B",
+        "group": "crack_1",
+        "x": 1160,
+        "y": 320,
+        "width": 40,
+        "height": 40,
+        "center_x": 1180,
+        "center_y": 340,
+        "frame_x": 1160,
+        "frame_y": 320,
+        "z": 2
+      },
+      {
+        "level": "4-19",
+        "file": "objects/006_易碎地面_清醒_40x40.png",
+        "state": "A",
+        "group": "crack_5",
+        "x": 440,
+        "y": 480,
+        "width": 40,
+        "height": 40,
+        "center_x": 460,
+        "center_y": 500,
+        "frame_x": 440,
+        "frame_y": 480,
+        "z": 2
+      },
+      {
+        "level": "4-19",
+        "file": "objects/007_易碎地面_酒醉_40x40.png",
+        "state": "B",
+        "group": "crack_6",
+        "x": 760,
+        "y": 480,
+        "width": 40,
+        "height": 40,
+        "center_x": 780,
+        "center_y": 500,
+        "frame_x": 760,
+        "frame_y": 480,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "可撞碎牆_40x240",
+    "object_folder": "可撞碎牆_40x240",
+    "kind": "可撞碎牆",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「撞牆爆散特效_160x160」。",
+    "width": 40,
+    "height": 240,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 40,
+    "frame_height": 240,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      40,
+      240
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      20,
+      120
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 6,
+      "particle_count": 124,
+      "visible_fragments": [
+        100,
+        83,
+        60,
+        30,
+        16,
+        11
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "撞牆爆散特效_160x160",
+      "first_release_area_ratio": 0.2815625
+    },
+    "source": {
+      "level": "4-14",
+      "file": "objects/002_可撞碎牆_共用_40x240.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-14",
+        "file": "objects/002_可撞碎牆_共用_40x240.png",
+        "state": "A/B",
+        "group": "crack_1",
+        "x": 1080,
+        "y": 200,
+        "width": 40,
+        "height": 240,
+        "center_x": 1100,
+        "center_y": 320,
+        "frame_x": 1080,
+        "frame_y": 200,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "感應開關_120x40",
+    "object_folder": "感應開關_120x40",
+    "kind": "感應開關",
+    "action": "感應燈亮暗循環",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。感應前後共用這一套，不分待機和啟用。",
+    "width": 120,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 110,
+    "frame_width": 168,
+    "frame_height": 88,
+    "padding_each_side_px": 24,
+    "body_rect_px": [
+      24,
+      24,
+      120,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      84,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "lights": "既有波紋感應圖示及左右指示燈",
+      "outer_glow_peak_alpha": 170,
+      "outer_glow_min_alpha": 18
+    },
+    "source": {
+      "level": "4-15",
+      "file": "objects/004_感應開關_共用_120x40.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-15",
+        "file": "objects/004_感應開關_共用_120x40.png",
+        "state": "A/B",
+        "group": "sensor_313",
+        "x": 1000,
+        "y": 360,
+        "width": 120,
+        "height": 40,
+        "center_x": 1060,
+        "center_y": 380,
+        "frame_x": 976,
+        "frame_y": 336,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "下軌四節列車_粉線_1100x120",
+    "object_folder": "下軌四節列車_粉線_1100x120",
+    "kind": "下軌四節列車",
+    "action": "暖黃車窗反光、車燈與輪子滾動",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環（車窗反光、車燈、輪子）。位置由程式水平平移。",
+    "width": 1100,
+    "height": 120,
+    "frames": 8,
+    "frame_duration_ms": 95,
+    "frame_width": 1160,
+    "frame_height": 180,
+    "padding_each_side_px": 30,
+    "body_rect_px": [
+      30,
+      30,
+      1100,
+      120
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      580,
+      90
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_2x4.png",
+    "sheet_cols": 2,
+    "sheet_rows": 4,
+    "body_sheet": "body_sheet_2x4.png",
+    "strip": "",
+    "preview_background": "dark_violet",
+    "extra": {
+      "detected_windows": 20,
+      "wheel_count": 16,
+      "window_color": "暖黃車廂燈光",
+      "lights": "車窗反光、車頭燈加強、實際輪圈連續順時針滾動",
+      "outer_glow_peak_alpha": 208,
+      "outer_glow_min_alpha": 16
+    },
+    "source": {
+      "level": "4-16",
+      "file": "objects/001_下軌四節列車_粉線_1100x120.png"
+    },
+    "usage_count": 2,
+    "usages": [
+      {
+        "level": "4-16",
+        "file": "objects/001_下軌四節列車_粉線_1100x120.png",
+        "state": "A/B",
+        "group": "train_lower",
+        "x": 23,
+        "y": 557,
+        "width": 1100,
+        "height": 120,
+        "center_x": 573,
+        "center_y": 617,
+        "frame_x": -7,
+        "frame_y": 527,
+        "z": 0
+      },
+      {
+        "level": "4-19",
+        "file": "objects/001_下軌四節列車_粉線_1100x120.png",
+        "state": "A/B",
+        "group": "train_lower",
+        "x": 94,
+        "y": 557,
+        "width": 1100,
+        "height": 120,
+        "center_x": 644,
+        "center_y": 617,
+        "frame_x": 64,
+        "frame_y": 527,
+        "z": 0
+      }
+    ]
+  },
+  {
+    "folder": "電動步道_藍綠線_160x40",
+    "object_folder": "電動步道_藍綠線_160x40",
+    "kind": "電動步道",
+    "action": "履帶滾動",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。滾動方向由程式決定：素材畫的是向右滾，需要反方向時把圖水平鏡像翻轉即可。",
+    "width": 160,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 55,
+    "frame_width": 208,
+    "frame_height": 88,
+    "padding_each_side_px": 24,
+    "body_rect_px": [
+      24,
+      24,
+      160,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      104,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "tread_period_px": 16,
+      "lights": "既有暖黃指示燈加強",
+      "outer_glow_peak_alpha": 134,
+      "outer_glow_min_alpha": 31,
+      "drawn_direction": "right"
+    },
+    "source": {
+      "level": "4-16",
+      "file": "objects/005_電動步道_藍綠線_共用_160x40.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-16",
+        "file": "objects/005_電動步道_藍綠線_共用_160x40.png",
+        "state": "A/B",
+        "group": "walkway_0_520",
+        "x": 0,
+        "y": 520,
+        "width": 160,
+        "height": 40,
+        "center_x": 80,
+        "center_y": 540,
+        "frame_x": -24,
+        "frame_y": 496,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "警示感應線_80x12",
+    "object_folder": "警示感應線_80x12",
+    "kind": "警示感應線",
+    "action": "感應線亮暗循環",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。清醒與酒醉共用這一套。",
+    "width": 80,
+    "height": 12,
+    "frames": 8,
+    "frame_duration_ms": 100,
+    "frame_width": 112,
+    "frame_height": 44,
+    "padding_each_side_px": 16,
+    "body_rect_px": [
+      16,
+      16,
+      80,
+      12
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      56,
+      22
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "lights": "原本感應線及端部指示燈",
+      "outer_glow_peak_alpha": 160,
+      "outer_glow_min_alpha": 17
+    },
+    "source": {
+      "level": "4-17",
+      "file": "objects/015_警示感應線_共用_80x12.png"
+    },
+    "usage_count": 2,
+    "usages": [
+      {
+        "level": "4-17",
+        "file": "objects/015_警示感應線_共用_80x12.png",
+        "state": "A/B",
+        "group": "laser_0",
+        "x": 640,
+        "y": 198,
+        "width": 80,
+        "height": 12,
+        "center_x": 680,
+        "center_y": 204,
+        "frame_x": 624,
+        "frame_y": 182,
+        "z": 2
+      },
+      {
+        "level": "4-19",
+        "file": "objects/019_警示感應線_共用_80x12.png",
+        "state": "A/B",
+        "group": "laser_0",
+        "x": 480,
+        "y": 398,
+        "width": 80,
+        "height": 12,
+        "center_x": 520,
+        "center_y": 404,
+        "frame_x": 464,
+        "frame_y": 382,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "上軌短車_320x120",
+    "object_folder": "上軌短車_320x120",
+    "kind": "上軌短車",
+    "action": "暖黃車窗反光、車燈與輪子滾動",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環（車窗反光、車燈、輪子）。位置由程式水平平移。",
+    "width": 320,
+    "height": 120,
+    "frames": 8,
+    "frame_duration_ms": 95,
+    "frame_width": 380,
+    "frame_height": 180,
+    "padding_each_side_px": 30,
+    "body_rect_px": [
+      30,
+      30,
+      320,
+      120
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      190,
+      90
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "detected_windows": 4,
+      "wheel_count": 4,
+      "window_color": "暖黃車廂燈光",
+      "lights": "車窗反光、車頭燈加強、實際輪圈連續順時針滾動",
+      "outer_glow_peak_alpha": 199,
+      "outer_glow_min_alpha": 16
+    },
+    "source": {
+      "level": "4-18",
+      "file": "objects/001_上軌短車_移動_320x120.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-18",
+        "file": "objects/001_上軌短車_移動_320x120.png",
+        "state": "A/B",
+        "group": "train_upper",
+        "x": 72,
+        "y": 437,
+        "width": 320,
+        "height": 120,
+        "center_x": 232,
+        "center_y": 497,
+        "frame_x": 42,
+        "frame_y": 407,
+        "z": 0
+      }
+    ]
+  },
+  {
+    "folder": "可撞碎牆_80x200",
+    "object_folder": "可撞碎牆_80x200",
+    "kind": "可撞碎牆",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「撞牆爆散特效_160x160」。",
+    "width": 80,
+    "height": 200,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 80,
+    "frame_height": 200,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      80,
+      200
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      100
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 10,
+      "particle_count": 207,
+      "visible_fragments": [
+        187,
+        179,
+        162,
+        128,
+        74,
+        29
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "撞牆爆散特效_160x160",
+      "first_release_area_ratio": 0.28418750000000004
+    },
+    "source": {
+      "level": "4-18",
+      "file": "objects/004_可撞碎牆_共用_80x200.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-18",
+        "file": "objects/004_可撞碎牆_共用_80x200.png",
+        "state": "A/B",
+        "group": "crack_2",
+        "x": 1200,
+        "y": 240,
+        "width": 80,
+        "height": 200,
+        "center_x": 1240,
+        "center_y": 340,
+        "frame_x": 1200,
+        "frame_y": 240,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "電動步道_藍綠線_40x40",
+    "object_folder": "電動步道_藍綠線_40x40",
+    "kind": "電動步道",
+    "action": "履帶滾動",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。滾動方向由程式決定：素材畫的是向右滾，需要反方向時把圖水平鏡像翻轉即可。",
+    "width": 40,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 55,
+    "frame_width": 88,
+    "frame_height": 88,
+    "padding_each_side_px": 24,
+    "body_rect_px": [
+      24,
+      24,
+      40,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      44,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "tread_period_px": 16,
+      "lights": "既有暖黃指示燈加強",
+      "outer_glow_peak_alpha": 155,
+      "outer_glow_min_alpha": 36,
+      "drawn_direction": "right"
+    },
+    "source": {
+      "level": "4-19",
+      "file": "objects/011_電動步道_藍綠線_清醒_40x40.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-19",
+        "file": "objects/011_電動步道_藍綠線_清醒_40x40.png",
+        "state": "A",
+        "group": "walkway_800_520",
+        "x": 800,
+        "y": 520,
+        "width": 40,
+        "height": 40,
+        "center_x": 820,
+        "center_y": 540,
+        "frame_x": 776,
+        "frame_y": 496,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "可撞碎牆_80x120",
+    "object_folder": "可撞碎牆_80x120",
+    "kind": "可撞碎牆",
+    "action": "碎裂消失",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "平時停在第 1 格。被破壞時整塊播一次（不切片），停在第 8 格（全透明）。同時在撞擊點播放「撞牆爆散特效_160x160」。",
+    "width": 80,
+    "height": 120,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 80,
+    "frame_height": 120,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      80,
+      120
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      40,
+      60
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "source_tiles": 6,
+      "particle_count": 123,
+      "visible_fragments": [
+        112,
+        102,
+        95,
+        73,
+        34,
+        11
+      ],
+      "timing": "第2格局部沿裂紋鬆裂、保留大部分原牆體；第3格才全面爆散，之後落下消失。60ms/格。",
+      "companion_fx": "撞牆爆散特效_160x160",
+      "first_release_area_ratio": 0.3071875
+    },
+    "source": {
+      "level": "4-20",
+      "file": "objects/002_可撞碎牆_共用_80x120.png"
+    },
+    "usage_count": 2,
+    "usages": [
+      {
+        "level": "4-20",
+        "file": "objects/002_可撞碎牆_共用_80x120.png",
+        "state": "A/B",
+        "group": "crack_1",
+        "x": 240,
+        "y": 120,
+        "width": 80,
+        "height": 120,
+        "center_x": 280,
+        "center_y": 180,
+        "frame_x": 240,
+        "frame_y": 120,
+        "z": 2
+      },
+      {
+        "level": "4-20",
+        "file": "objects/003_可撞碎牆_共用_80x120.png",
+        "state": "A/B",
+        "group": "crack_2",
+        "x": 1120,
+        "y": 400,
+        "width": 80,
+        "height": 120,
+        "center_x": 1160,
+        "center_y": 460,
+        "frame_x": 1120,
+        "frame_y": 400,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "電動步道_藍綠線_120x40",
+    "object_folder": "電動步道_藍綠線_120x40",
+    "kind": "電動步道",
+    "action": "履帶滾動",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "持續循環。滾動方向由程式決定：素材畫的是向右滾，需要反方向時把圖水平鏡像翻轉即可。",
+    "width": 120,
+    "height": 40,
+    "frames": 8,
+    "frame_duration_ms": 55,
+    "frame_width": 168,
+    "frame_height": 88,
+    "padding_each_side_px": 24,
+    "body_rect_px": [
+      24,
+      24,
+      120,
+      40
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      84,
+      44
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "body_sheet_4x2.png",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "dark_violet",
+    "extra": {
+      "tread_period_px": 16,
+      "lights": "既有暖黃指示燈加強",
+      "outer_glow_peak_alpha": 130,
+      "outer_glow_min_alpha": 30,
+      "drawn_direction": "right"
+    },
+    "source": {
+      "level": "4-20",
+      "file": "objects/007_電動步道_藍綠線_共用_120x40.png"
+    },
+    "usage_count": 1,
+    "usages": [
+      {
+        "level": "4-20",
+        "file": "objects/007_電動步道_藍綠線_共用_120x40.png",
+        "state": "A/B",
+        "group": "walkway_160_480",
+        "x": 160,
+        "y": 480,
+        "width": 120,
+        "height": 40,
+        "center_x": 220,
+        "center_y": 500,
+        "frame_x": 136,
+        "frame_y": 456,
+        "z": 2
+      }
+    ]
+  },
+  {
+    "folder": "撞牆爆散特效_160x160",
+    "object_folder": "撞牆爆散特效_160x160",
+    "kind": "共用碎屑特效",
+    "action": "碎屑爆散",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "牆面或地面的碎裂動畫開始時，在撞擊點同步播一次，停在第 8 格（全透明）。",
+    "width": 160,
+    "height": 160,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 160,
+    "frame_height": 160,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      160,
+      160
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.425
+    ],
+    "pivot_px": [
+      80,
+      68
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "particle_count": 52,
+      "visible_fragments": [
+        52,
+        52,
+        52,
+        47,
+        34,
+        14
+      ],
+      "timing": "與牆面／地面碎裂同步；第2格先小幅碎裂、第三格全面爆散。"
+    },
+    "source": null,
+    "usage_count": 0,
+    "usages": []
+  },
+  {
+    "folder": "落地碎屑特效_160x120",
+    "object_folder": "落地碎屑特效_160x120",
+    "kind": "共用碎屑特效",
+    "action": "碎屑爆散",
+    "playback": "one_shot_hold_transparent",
+    "preview_only": false,
+    "how_to_use": "牆面或地面的碎裂動畫開始時，在撞擊點同步播一次，停在第 8 格（全透明）。",
+    "width": 160,
+    "height": 120,
+    "frames": 8,
+    "frame_duration_ms": 60,
+    "frame_width": 160,
+    "frame_height": 120,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      160,
+      120
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.35
+    ],
+    "pivot_px": [
+      80,
+      42
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "particle_count": 52,
+      "visible_fragments": [
+        52,
+        52,
+        52,
+        50,
+        39,
+        14
+      ],
+      "timing": "與牆面／地面碎裂同步；第2格先小幅碎裂、第三格全面爆散。"
+    },
+    "source": null,
+    "usage_count": 0,
+    "usages": []
+  },
+  {
+    "folder": "垃圾桶_42x38/酒醉活動",
+    "object_folder": "垃圾桶_42x38",
+    "kind": "垃圾桶",
+    "action": "酒醉步行循環",
+    "playback": "loop",
+    "preview_only": false,
+    "how_to_use": "酒醉時持續循環；清醒時用同資料夾的靜態圖「清醒.png」。移動與掉落由程式控制。",
+    "width": 42,
+    "height": 38,
+    "frames": 8,
+    "frame_duration_ms": 90,
+    "frame_width": 42,
+    "frame_height": 38,
+    "padding_each_side_px": 0,
+    "body_rect_px": [
+      0,
+      0,
+      42,
+      38
+    ],
+    "pivot_normalized": [
+      0.5,
+      0.5
+    ],
+    "pivot_px": [
+      21,
+      19
+    ],
+    "frames_dir": "frames",
+    "sheet": "sprite_sheet_4x2.png",
+    "sheet_cols": 4,
+    "sheet_rows": 2,
+    "body_sheet": "",
+    "strip": "sprite_strip_8x1.png",
+    "preview_background": "transparent",
+    "extra": {
+      "note": "固定 42×38 畫布；原角色圖案與材質、桶蓋微晃；交替抬腳，不包含實際位移。",
+      "retract_direction": "正面小碎步；程式控制左右方向及掉落。"
+    },
+    "source": {
+      "level": "4-13",
+      "file": "objects/006_垃圾桶_酒醉活動_42x38.png"
+    },
+    "usage_count": 13,
+    "usages": [
+      {
+        "level": "4-13",
+        "file": "objects/006_垃圾桶_酒醉活動_42x38.png",
+        "state": "B",
+        "group": "bin_0",
+        "x": 799,
+        "y": 322,
+        "width": 42,
+        "height": 38,
+        "center_x": 820,
+        "center_y": 341,
+        "frame_x": 799,
+        "frame_y": 322,
+        "z": 2
+      },
+      {
+        "level": "4-13",
+        "file": "objects/008_垃圾桶_酒醉活動_42x38.png",
+        "state": "B",
+        "group": "bin_1",
+        "x": 1039,
+        "y": 322,
+        "width": 42,
+        "height": 38,
+        "center_x": 1060,
+        "center_y": 341,
+        "frame_x": 1039,
+        "frame_y": 322,
+        "z": 2
+      },
+      {
+        "level": "4-13",
+        "file": "objects/010_垃圾桶_酒醉活動_42x38.png",
+        "state": "B",
+        "group": "bin_2",
+        "x": 439,
+        "y": 442,
+        "width": 42,
+        "height": 38,
+        "center_x": 460,
+        "center_y": 461,
+        "frame_x": 439,
+        "frame_y": 442,
+        "z": 2
+      },
+      {
+        "level": "4-14",
+        "file": "objects/007_垃圾桶_酒醉活動_42x38.png",
+        "state": "B",
+        "group": "bin_0",
+        "x": 279,
+        "y": 442,
+        "width": 42,
+        "height": 38,
+        "center_x": 300,
+        "center_y": 461,
+        "frame_x": 279,
+        "frame_y": 442,
+        "z": 2
+      },
+      {
+        "level": "4-14",
+        "file": "objects/009_垃圾桶_酒醉活動_42x38.png",
+        "state": "B",
+        "group": "bin_1",
+        "x": 799,
+        "y": 442,
+        "width": 42,
+        "height": 38,
+        "center_x": 820,
+        "center_y": 461,
+        "frame_x": 799,
+        "frame_y": 442,
+        "z": 2
+      },
+      {
+        "level": "4-15",
+        "file": "objects/010_垃圾桶_酒醉活動_42x38.png",
+        "state": "B",
+        "group": "bin_0",
+        "x": 919,
+        "y": 362,
+        "width": 42,
+        "height": 38,
+        "center_x": 940,
+        "center_y": 381,
+        "frame_x": 919,
+        "frame_y": 362,
+        "z": 2
+      },
+      {
+        "level": "4-17",
+        "file": "objects/005_垃圾桶_酒醉活動_42x38.png",
+        "state": "B",
+        "group": "bin_0",
+        "x": 239,
+        "y": 282,
+        "width": 42,
+        "height": 38,
+        "center_x": 260,
+        "center_y": 301,
+        "frame_x": 239,
+        "frame_y": 282,
+        "z": 2
+      },
+      {
+        "level": "4-17",
+        "file": "objects/007_垃圾桶_酒醉活動_42x38.png",
+        "state": "B",
+        "group": "bin_1",
+        "x": 359,
+        "y": 282,
+        "width": 42,
+        "height": 38,
+        "center_x": 380,
+        "center_y": 301,
+        "frame_x": 359,
+        "frame_y": 282,
+        "z": 2
+      },
+      {
+        "level": "4-17",
+        "file": "objects/009_垃圾桶_酒醉活動_42x38.png",
+        "state": "B",
+        "group": "bin_2",
+        "x": 479,
+        "y": 282,
+        "width": 42,
+        "height": 38,
+        "center_x": 500,
+        "center_y": 301,
+        "frame_x": 479,
+        "frame_y": 282,
+        "z": 2
+      },
+      {
+        "level": "4-17",
+        "file": "objects/011_垃圾桶_酒醉活動_42x38.png",
+        "state": "B",
+        "group": "bin_3",
+        "x": 839,
+        "y": 482,
+        "width": 42,
+        "height": 38,
+        "center_x": 860,
+        "center_y": 501,
+        "frame_x": 839,
+        "frame_y": 482,
+        "z": 2
+      },
+      {
+        "level": "4-17",
+        "file": "objects/013_垃圾桶_酒醉活動_42x38.png",
+        "state": "B",
+        "group": "bin_4",
+        "x": 919,
+        "y": 482,
+        "width": 42,
+        "height": 38,
+        "center_x": 940,
+        "center_y": 501,
+        "frame_x": 919,
+        "frame_y": 482,
+        "z": 2
+      },
+      {
+        "level": "4-19",
+        "file": "objects/015_垃圾桶_酒醉活動_42x38.png",
+        "state": "B",
+        "group": "bin_0",
+        "x": 639,
+        "y": 242,
+        "width": 42,
+        "height": 38,
+        "center_x": 660,
+        "center_y": 261,
+        "frame_x": 639,
+        "frame_y": 242,
+        "z": 2
+      },
+      {
+        "level": "4-19",
+        "file": "objects/017_垃圾桶_酒醉活動_42x38.png",
+        "state": "B",
+        "group": "bin_1",
+        "x": 799,
+        "y": 482,
+        "width": 42,
+        "height": 38,
+        "center_x": 820,
+        "center_y": 501,
+        "frame_x": 799,
+        "frame_y": 482,
+        "z": 2
+      }
+    ]
+  }
+]

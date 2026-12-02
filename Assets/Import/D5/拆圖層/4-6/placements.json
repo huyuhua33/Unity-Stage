@@ -1,0 +1,59 @@
+[
+  {
+    "level": "4-6",
+    "file": "objects/001_可撞碎牆_共用_40x160.png",
+    "kind": "可撞碎牆",
+    "variant": "共用",
+    "group": "crack_1",
+    "state": "A/B",
+    "x": 800,
+    "y": 360,
+    "width": 40,
+    "height": 160,
+    "center_x": 820,
+    "center_y": 440,
+    "z": 2,
+    "preview": true,
+    "animation": "可撞碎牆_40x160",
+    "source": "x=800, y=360, 40×160",
+    "note": "清醒：變動灰模牆／地面；酒醉：可破壞木牆（改裂紋牆面）。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        20,
+        9
+      ],
+      [
+        20,
+        10
+      ],
+      [
+        20,
+        11
+      ],
+      [
+        20,
+        12
+      ]
+    ]
+  },
+  {
+    "level": "4-6",
+    "file": "objects/002_壁掛踏板_共用_80x16.png",
+    "kind": "壁掛踏板",
+    "variant": "共用",
+    "group": "ledge_560_440",
+    "state": "A/B",
+    "x": 560,
+    "y": 440,
+    "width": 80,
+    "height": 16,
+    "center_x": 600,
+    "center_y": 448,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=560, y=440, 80×6",
+    "note": "實際站立高度保留，托架等比例，延伸中段。",
+    "cells": []
+  }
+]

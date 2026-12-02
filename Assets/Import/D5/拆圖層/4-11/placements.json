@@ -1,0 +1,128 @@
+[
+  {
+    "level": "4-11",
+    "file": "objects/001_下軌四節列車_藍綠線_1100x120.png",
+    "kind": "下軌四節列車",
+    "variant": "藍綠線",
+    "group": "train_lower",
+    "state": "A/B",
+    "x": 62,
+    "y": 557,
+    "width": 1100,
+    "height": 120,
+    "center_x": 612,
+    "center_y": 617,
+    "z": 0,
+    "preview": true,
+    "animation": "下軌四節列車_藍綠線_1100x120",
+    "source": "長車 1100×120，下軌 y=676",
+    "note": "完整車身；X 為代表位置，列車由程式水平移動。",
+    "cells": []
+  },
+  {
+    "level": "4-11",
+    "file": "objects/002_易碎地面_酒醉_120x40.png",
+    "kind": "易碎地面",
+    "variant": "酒醉",
+    "group": "crack_1",
+    "state": "B",
+    "x": 520,
+    "y": 520,
+    "width": 120,
+    "height": 40,
+    "center_x": 580,
+    "center_y": 540,
+    "z": 2,
+    "preview": false,
+    "animation": "易碎地面_120x40",
+    "source": "x=520, y=520, 120×40",
+    "note": "清醒：空白或其他機關；酒醉：變動後實體地形。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        13,
+        13
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        15,
+        13
+      ]
+    ]
+  },
+  {
+    "level": "4-11",
+    "file": "objects/003_施工路障_伸縮安全欄_清醒_120x48.png",
+    "kind": "施工路障",
+    "variant": "伸縮安全欄_清醒",
+    "group": "barrier_429",
+    "state": "A",
+    "x": 520,
+    "y": 512,
+    "width": 120,
+    "height": 48,
+    "center_x": 580,
+    "center_y": 536,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=520, y=520, 120×40",
+    "note": "連續相同狀態危險格合併為 120×48 之獨立路障。比例保持、底部對齊；碰撞沿用原始格位。目前沒有逐格動畫，使用靜態圖。",
+    "cells": [
+      [
+        13,
+        13
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        15,
+        13
+      ]
+    ]
+  },
+  {
+    "level": "4-11",
+    "file": "objects/004_候車椅_三人_120x34.png",
+    "kind": "候車椅",
+    "variant": "三人",
+    "group": "bench_0",
+    "state": "A/B",
+    "x": 20,
+    "y": 486,
+    "width": 120,
+    "height": 34,
+    "center_x": 80,
+    "center_y": 503,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=20, y=486, 120×34",
+    "note": "候車椅保持原比例。靜態圖；如需移動由程式平移，沒有逐格動畫。",
+    "cells": []
+  },
+  {
+    "level": "4-11",
+    "file": "objects/005_站內指示牌_共用_118x38.png",
+    "kind": "站內指示牌",
+    "variant": "共用",
+    "group": "sign_0",
+    "state": "A/B",
+    "x": 721,
+    "y": 280,
+    "width": 118,
+    "height": 38,
+    "center_x": 780,
+    "center_y": 299,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=721, y=280, 118×38",
+    "note": "僅保留圖示／箭頭及文字佔位。",
+    "cells": []
+  }
+]

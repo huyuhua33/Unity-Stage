@@ -1,0 +1,47 @@
+{
+  "folder": "感應閘門_直向_40x80/開關循環示意",
+  "object_folder": "感應閘門_直向_40x80",
+  "kind": "感應閘門",
+  "action": "開關循環示意",
+  "playback": "loop",
+  "preview_only": true,
+  "how_to_use": "只是示意一開一關的樣子，遊戲不直接使用。實際開關時機由程式用「關到開」「開到關」兩套組合。",
+  "width": 40,
+  "height": 80,
+  "frames": 8,
+  "frame_duration_ms": 140,
+  "frame_width": 80,
+  "frame_height": 120,
+  "padding_each_side_px": 20,
+  "body_rect_px": [
+    20,
+    20,
+    40,
+    80
+  ],
+  "pivot_normalized": [
+    0.5,
+    0.5
+  ],
+  "pivot_px": [
+    40,
+    60
+  ],
+  "frames_dir": "frames",
+  "sheet": "sprite_sheet_4x2.png",
+  "sheet_cols": 4,
+  "sheet_rows": 2,
+  "body_sheet": "body_sheet_4x2.png",
+  "strip": "sprite_strip_8x1.png",
+  "preview_background": "dark_violet",
+  "extra": {
+    "head_px": 12,
+    "lights": "固定馬達頭上的原有警示燈加強",
+    "outer_glow_peak_alpha": 171,
+    "outer_glow_min_alpha": 137,
+    "retract_direction": "up"
+  },
+  "source": null,
+  "usage_count": 0,
+  "usages": []
+}

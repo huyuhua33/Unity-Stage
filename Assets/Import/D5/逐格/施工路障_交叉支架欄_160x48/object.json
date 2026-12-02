@@ -1,0 +1,15 @@
+{
+  "object": "施工路障_交叉支架欄_160x48",
+  "kind": "施工路障",
+  "width": 160,
+  "height": 48,
+  "frame_width": 200,
+  "frame_height": 88,
+  "padding_each_side_px": 20,
+  "animations": [
+    "施工路障_交叉支架欄_160x48"
+  ],
+  "used_in_levels": [
+    "4-9"
+  ]
+}

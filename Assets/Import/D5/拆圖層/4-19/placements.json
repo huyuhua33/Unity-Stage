@@ -1,0 +1,463 @@
+[
+  {
+    "level": "4-19",
+    "file": "objects/001_下軌四節列車_粉線_1100x120.png",
+    "kind": "下軌四節列車",
+    "variant": "粉線",
+    "group": "train_lower",
+    "state": "A/B",
+    "x": 94,
+    "y": 557,
+    "width": 1100,
+    "height": 120,
+    "center_x": 644,
+    "center_y": 617,
+    "z": 0,
+    "preview": true,
+    "animation": "下軌四節列車_粉線_1100x120",
+    "source": "長車 1100×120，下軌 y=676",
+    "note": "完整車身；X 為代表位置，列車由程式水平移動。",
+    "cells": []
+  },
+  {
+    "level": "4-19",
+    "file": "objects/002_易碎地面_共用_120x40.png",
+    "kind": "易碎地面",
+    "variant": "共用",
+    "group": "crack_1",
+    "state": "A/B",
+    "x": 640,
+    "y": 280,
+    "width": 120,
+    "height": 40,
+    "center_x": 700,
+    "center_y": 300,
+    "z": 2,
+    "preview": true,
+    "animation": "易碎地面_120x40",
+    "source": "x=640, y=280, 120×40",
+    "note": "清醒：紙箱（改易碎地面）；酒醉：紙箱（改易碎地面）。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        16,
+        7
+      ],
+      [
+        17,
+        7
+      ],
+      [
+        18,
+        7
+      ]
+    ]
+  },
+  {
+    "level": "4-19",
+    "file": "objects/003_易碎地面_清醒_80x40.png",
+    "kind": "易碎地面",
+    "variant": "清醒",
+    "group": "crack_2",
+    "state": "A",
+    "x": 160,
+    "y": 400,
+    "width": 80,
+    "height": 40,
+    "center_x": 200,
+    "center_y": 420,
+    "z": 2,
+    "preview": true,
+    "animation": "易碎地面_80x40",
+    "source": "x=160, y=400, 80×40",
+    "note": "清醒：變動灰模牆／地面；酒醉：消失或其他機關。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        4,
+        10
+      ],
+      [
+        5,
+        10
+      ]
+    ]
+  },
+  {
+    "level": "4-19",
+    "file": "objects/004_可撞碎牆_清醒_40x80.png",
+    "kind": "可撞碎牆",
+    "variant": "清醒",
+    "group": "crack_3",
+    "state": "A",
+    "x": 760,
+    "y": 440,
+    "width": 40,
+    "height": 80,
+    "center_x": 780,
+    "center_y": 480,
+    "z": 2,
+    "preview": true,
+    "animation": "可撞碎牆_40x80",
+    "source": "x=760, y=440, 40×80",
+    "note": "清醒：直立危險格（可撞碎牆）；酒醉：消失或其他機關。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        19,
+        11
+      ],
+      [
+        19,
+        12
+      ]
+    ]
+  },
+  {
+    "level": "4-19",
+    "file": "objects/005_易碎地面_清醒_80x40.png",
+    "kind": "易碎地面",
+    "variant": "清醒",
+    "group": "crack_4",
+    "state": "A",
+    "x": 240,
+    "y": 480,
+    "width": 80,
+    "height": 40,
+    "center_x": 280,
+    "center_y": 500,
+    "z": 2,
+    "preview": true,
+    "animation": "易碎地面_80x40",
+    "source": "x=240, y=480, 80×40",
+    "note": "清醒：變動灰模牆／地面；酒醉：消失或其他機關。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        6,
+        12
+      ],
+      [
+        7,
+        12
+      ]
+    ]
+  },
+  {
+    "level": "4-19",
+    "file": "objects/006_易碎地面_清醒_40x40.png",
+    "kind": "易碎地面",
+    "variant": "清醒",
+    "group": "crack_5",
+    "state": "A",
+    "x": 440,
+    "y": 480,
+    "width": 40,
+    "height": 40,
+    "center_x": 460,
+    "center_y": 500,
+    "z": 2,
+    "preview": true,
+    "animation": "易碎地面_40x40",
+    "source": "x=440, y=480, 40×40",
+    "note": "清醒：變動灰模牆／地面；酒醉：消失或其他機關。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        11,
+        12
+      ]
+    ]
+  },
+  {
+    "level": "4-19",
+    "file": "objects/007_易碎地面_酒醉_40x40.png",
+    "kind": "易碎地面",
+    "variant": "酒醉",
+    "group": "crack_6",
+    "state": "B",
+    "x": 760,
+    "y": 480,
+    "width": 40,
+    "height": 40,
+    "center_x": 780,
+    "center_y": 500,
+    "z": 2,
+    "preview": false,
+    "animation": "易碎地面_40x40",
+    "source": "x=760, y=480, 40×40",
+    "note": "清醒：空白或其他機關；酒醉：變動後實體地形。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        19,
+        12
+      ]
+    ]
+  },
+  {
+    "level": "4-19",
+    "file": "objects/008_易碎地面_共用_120x40.png",
+    "kind": "易碎地面",
+    "variant": "共用",
+    "group": "crack_7",
+    "state": "A/B",
+    "x": 640,
+    "y": 520,
+    "width": 120,
+    "height": 40,
+    "center_x": 700,
+    "center_y": 540,
+    "z": 2,
+    "preview": true,
+    "animation": "易碎地面_120x40",
+    "source": "x=640, y=520, 120×40",
+    "note": "清醒：紙箱（改易碎地面）；酒醉：紙箱（改易碎地面）。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        16,
+        13
+      ],
+      [
+        17,
+        13
+      ],
+      [
+        18,
+        13
+      ]
+    ]
+  },
+  {
+    "level": "4-19",
+    "file": "objects/009_易碎地面_酒醉_120x40.png",
+    "kind": "易碎地面",
+    "variant": "酒醉",
+    "group": "crack_8",
+    "state": "B",
+    "x": 800,
+    "y": 520,
+    "width": 120,
+    "height": 40,
+    "center_x": 860,
+    "center_y": 540,
+    "z": 2,
+    "preview": false,
+    "animation": "易碎地面_120x40",
+    "source": "x=800, y=520, 120×40",
+    "note": "清醒：空白或其他機關；酒醉：變動後實體地形。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        20,
+        13
+      ],
+      [
+        21,
+        13
+      ],
+      [
+        22,
+        13
+      ]
+    ]
+  },
+  {
+    "level": "4-19",
+    "file": "objects/010_施工路障_厚型警示柱_酒醉_40x48.png",
+    "kind": "施工路障",
+    "variant": "厚型警示柱_酒醉",
+    "group": "barrier_371",
+    "state": "B",
+    "x": 760,
+    "y": 432,
+    "width": 40,
+    "height": 48,
+    "center_x": 780,
+    "center_y": 456,
+    "z": 2,
+    "preview": false,
+    "animation": "施工路障_厚型警示柱_40x48",
+    "source": "x=760, y=440, 40×40",
+    "note": "連續相同狀態危險格合併為 40×48 之獨立路障。比例保持、底部對齊；碰撞沿用原始格位。",
+    "cells": [
+      [
+        19,
+        11
+      ]
+    ]
+  },
+  {
+    "level": "4-19",
+    "file": "objects/011_電動步道_藍綠線_清醒_40x40.png",
+    "kind": "電動步道",
+    "variant": "藍綠線_清醒",
+    "group": "walkway_800_520",
+    "state": "A",
+    "x": 800,
+    "y": 520,
+    "width": 40,
+    "height": 40,
+    "center_x": 820,
+    "center_y": 540,
+    "z": 2,
+    "preview": true,
+    "animation": "電動步道_藍綠線_40x40",
+    "source": "x=800, y=520, 40×40",
+    "note": "原生短版或等比例截取中段；滾輪與端件不壓扁。滾動方向由程式決定，素材可水平鏡像翻轉。",
+    "cells": []
+  },
+  {
+    "level": "4-19",
+    "file": "objects/012_壁掛踏板_共用_200x20.png",
+    "kind": "壁掛踏板",
+    "variant": "共用",
+    "group": "ledge_1080_480",
+    "state": "A/B",
+    "x": 1080,
+    "y": 480,
+    "width": 200,
+    "height": 20,
+    "center_x": 1180,
+    "center_y": 490,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=1080, y=480, 200×6",
+    "note": "實際站立高度保留，托架等比例，延伸中段。",
+    "cells": []
+  },
+  {
+    "level": "4-19",
+    "file": "objects/013_候車椅_三人_120x34.png",
+    "kind": "候車椅",
+    "variant": "三人",
+    "group": "bench_0",
+    "state": "A/B",
+    "x": 40,
+    "y": 206,
+    "width": 120,
+    "height": 34,
+    "center_x": 100,
+    "center_y": 223,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=40, y=206, 120×34",
+    "note": "候車椅保持原比例。靜態圖；如需移動由程式平移，沒有逐格動畫。",
+    "cells": []
+  },
+  {
+    "level": "4-19",
+    "file": "objects/014_垃圾桶_清醒_42x38.png",
+    "kind": "垃圾桶",
+    "variant": "清醒",
+    "group": "bin_0",
+    "state": "A",
+    "x": 639,
+    "y": 242,
+    "width": 42,
+    "height": 38,
+    "center_x": 660,
+    "center_y": 261,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=639, y=242, 42×38",
+    "note": "平時為回收桶。",
+    "cells": []
+  },
+  {
+    "level": "4-19",
+    "file": "objects/015_垃圾桶_酒醉活動_42x38.png",
+    "kind": "垃圾桶",
+    "variant": "酒醉活動",
+    "group": "bin_0",
+    "state": "B",
+    "x": 639,
+    "y": 242,
+    "width": 42,
+    "height": 38,
+    "center_x": 660,
+    "center_y": 261,
+    "z": 2,
+    "preview": false,
+    "animation": "垃圾桶_42x38/酒醉活動",
+    "source": "x=639, y=242, 42×38",
+    "note": "酒醉後啟用；實際移動位置由遊戲控制。",
+    "cells": []
+  },
+  {
+    "level": "4-19",
+    "file": "objects/016_垃圾桶_清醒_42x38.png",
+    "kind": "垃圾桶",
+    "variant": "清醒",
+    "group": "bin_1",
+    "state": "A",
+    "x": 799,
+    "y": 482,
+    "width": 42,
+    "height": 38,
+    "center_x": 820,
+    "center_y": 501,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=799, y=482, 42×38",
+    "note": "平時為回收桶。",
+    "cells": []
+  },
+  {
+    "level": "4-19",
+    "file": "objects/017_垃圾桶_酒醉活動_42x38.png",
+    "kind": "垃圾桶",
+    "variant": "酒醉活動",
+    "group": "bin_1",
+    "state": "B",
+    "x": 799,
+    "y": 482,
+    "width": 42,
+    "height": 38,
+    "center_x": 820,
+    "center_y": 501,
+    "z": 2,
+    "preview": false,
+    "animation": "垃圾桶_42x38/酒醉活動",
+    "source": "x=799, y=482, 42×38",
+    "note": "酒醉後啟用；實際移動位置由遊戲控制。",
+    "cells": []
+  },
+  {
+    "level": "4-19",
+    "file": "objects/018_站內指示牌_共用_122x38.png",
+    "kind": "站內指示牌",
+    "variant": "共用",
+    "group": "sign_0",
+    "state": "A/B",
+    "x": 819,
+    "y": 400,
+    "width": 122,
+    "height": 38,
+    "center_x": 880,
+    "center_y": 419,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=819, y=400, 122×38",
+    "note": "僅保留圖示／箭頭及文字佔位。",
+    "cells": []
+  },
+  {
+    "level": "4-19",
+    "file": "objects/019_警示感應線_共用_80x12.png",
+    "kind": "警示感應線",
+    "variant": "共用",
+    "group": "laser_0",
+    "state": "A/B",
+    "x": 480,
+    "y": 398,
+    "width": 80,
+    "height": 12,
+    "center_x": 520,
+    "center_y": 404,
+    "z": 2,
+    "preview": true,
+    "animation": "警示感應線_80x12",
+    "source": "x=480, y=402, 80×4",
+    "note": "機關範圍 80px。本圖是靜態預設圖，遊戲中用逐格的亮暗循環（清醒與酒醉共用同一套）。",
+    "cells": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "object": "下軌四節列車_粉線_1100x120",
+  "kind": "下軌四節列車",
+  "width": 1100,
+  "height": 120,
+  "frame_width": 1160,
+  "frame_height": 180,
+  "padding_each_side_px": 30,
+  "animations": [
+    "下軌四節列車_粉線_1100x120"
+  ],
+  "used_in_levels": [
+    "4-16",
+    "4-19"
+  ]
+}

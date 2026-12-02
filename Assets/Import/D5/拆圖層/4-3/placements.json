@@ -1,0 +1,75 @@
+[
+  {
+    "level": "4-3",
+    "file": "objects/001_可撞碎牆_共用_40x120.png",
+    "kind": "可撞碎牆",
+    "variant": "共用",
+    "group": "crack_1",
+    "state": "A/B",
+    "x": 1080,
+    "y": 40,
+    "width": 40,
+    "height": 120,
+    "center_x": 1100,
+    "center_y": 100,
+    "z": 2,
+    "preview": true,
+    "animation": "可撞碎牆_40x120",
+    "source": "x=1080, y=40, 40×120",
+    "note": "清醒：變動灰模牆／地面；酒醉：直立危險格（可撞碎牆）。整塊連續的裂紋面；被破壞時整塊播放逐格的碎裂動畫，不切片。",
+    "cells": [
+      [
+        27,
+        1
+      ],
+      [
+        27,
+        2
+      ],
+      [
+        27,
+        3
+      ]
+    ]
+  },
+  {
+    "level": "4-3",
+    "file": "objects/002_電動步道_藍綠線_共用_200x40.png",
+    "kind": "電動步道",
+    "variant": "藍綠線_共用",
+    "group": "walkway_120_520",
+    "state": "A/B",
+    "x": 120,
+    "y": 520,
+    "width": 200,
+    "height": 40,
+    "center_x": 220,
+    "center_y": 540,
+    "z": 2,
+    "preview": true,
+    "animation": "電動步道_藍綠線_200x40",
+    "source": "x=115, y=520, 205×40",
+    "note": "原生短版或等比例截取中段；滾輪與端件不壓扁。滾動方向由程式決定，素材可水平鏡像翻轉。",
+    "cells": []
+  },
+  {
+    "level": "4-3",
+    "file": "objects/003_候車椅_三人_120x34.png",
+    "kind": "候車椅",
+    "variant": "三人",
+    "group": "bench_0",
+    "state": "A/B",
+    "x": 280,
+    "y": 486,
+    "width": 120,
+    "height": 34,
+    "center_x": 340,
+    "center_y": 503,
+    "z": 2,
+    "preview": true,
+    "animation": "",
+    "source": "x=280, y=486, 120×34",
+    "note": "候車椅保持原比例。靜態圖；如需移動由程式平移，沒有逐格動畫。",
+    "cells": []
+  }
+]

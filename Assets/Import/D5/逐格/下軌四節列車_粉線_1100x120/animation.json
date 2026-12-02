@@ -1,0 +1,82 @@
+{
+  "folder": "下軌四節列車_粉線_1100x120",
+  "object_folder": "下軌四節列車_粉線_1100x120",
+  "kind": "下軌四節列車",
+  "action": "暖黃車窗反光、車燈與輪子滾動",
+  "playback": "loop",
+  "preview_only": false,
+  "how_to_use": "持續循環（車窗反光、車燈、輪子）。位置由程式水平平移。",
+  "width": 1100,
+  "height": 120,
+  "frames": 8,
+  "frame_duration_ms": 95,
+  "frame_width": 1160,
+  "frame_height": 180,
+  "padding_each_side_px": 30,
+  "body_rect_px": [
+    30,
+    30,
+    1100,
+    120
+  ],
+  "pivot_normalized": [
+    0.5,
+    0.5
+  ],
+  "pivot_px": [
+    580,
+    90
+  ],
+  "frames_dir": "frames",
+  "sheet": "sprite_sheet_2x4.png",
+  "sheet_cols": 2,
+  "sheet_rows": 4,
+  "body_sheet": "body_sheet_2x4.png",
+  "strip": "",
+  "preview_background": "dark_violet",
+  "extra": {
+    "detected_windows": 20,
+    "wheel_count": 16,
+    "window_color": "暖黃車廂燈光",
+    "lights": "車窗反光、車頭燈加強、實際輪圈連續順時針滾動",
+    "outer_glow_peak_alpha": 208,
+    "outer_glow_min_alpha": 16
+  },
+  "source": {
+    "level": "4-16",
+    "file": "objects/001_下軌四節列車_粉線_1100x120.png"
+  },
+  "usage_count": 2,
+  "usages": [
+    {
+      "level": "4-16",
+      "file": "objects/001_下軌四節列車_粉線_1100x120.png",
+      "state": "A/B",
+      "group": "train_lower",
+      "x": 23,
+      "y": 557,
+      "width": 1100,
+      "height": 120,
+      "center_x": 573,
+      "center_y": 617,
+      "frame_x": -7,
+      "frame_y": 527,
+      "z": 0
+    },
+    {
+      "level": "4-19",
+      "file": "objects/001_下軌四節列車_粉線_1100x120.png",
+      "state": "A/B",
+      "group": "train_lower",
+      "x": 94,
+      "y": 557,
+      "width": 1100,
+      "height": 120,
+      "center_x": 644,
+      "center_y": 617,
+      "frame_x": 64,
+      "frame_y": 527,
+      "z": 0
+    }
+  ]
+}

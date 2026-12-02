@@ -356,6 +356,8 @@ namespace OverMyDeadBody.Editor
             }
             if (stage == GameStage.Day4)
                 new Day4RoomArt(material, int.Parse(id.Substring(3))).Apply(data);
+            else if (data.theme == "metro")
+                Day5RoomArt.Apply(data);
             else
                 Day3RoomArt.Apply(data);
             Day3CheckpointInstaller.Apply(root.transform.Find("Spawn"));

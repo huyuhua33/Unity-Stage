@@ -1,0 +1,17 @@
+{
+  "object": "定時鐵捲門_直向_40x200",
+  "kind": "定時鐵捲門",
+  "width": 40,
+  "height": 200,
+  "frame_width": 80,
+  "frame_height": 240,
+  "padding_each_side_px": 20,
+  "animations": [
+    "定時鐵捲門_直向_40x200/關到開",
+    "定時鐵捲門_直向_40x200/開到關",
+    "定時鐵捲門_直向_40x200/開關循環示意"
+  ],
+  "used_in_levels": [
+    "4-9"
+  ]
+}
