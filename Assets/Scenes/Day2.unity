@@ -798,8 +798,8 @@ RectTransform:
   - {fileID: 1996860713}
   m_Father: {fileID: 1550287032}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.18, y: 0.70}
-  m_AnchorMax: {x: 0.82, y: 0.70}
+  m_AnchorMin: {x: 0.18, y: 0.7}
+  m_AnchorMax: {x: 0.82, y: 0.7}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 128}
   m_Pivot: {x: 0.5, y: 0}
@@ -1136,6 +1136,7 @@ MonoBehaviour:
   hazard: 0
   showHazardOutline: 1
   pulseHazardOutline: 0
+  outlineAnimatedVisual: 0
   spawn: {fileID: 0}
   roomCheckpoint: 0
   checkpointOrder: 1

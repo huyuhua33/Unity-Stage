@@ -199,7 +199,7 @@ namespace OverMyDeadBody.Editor
             LevelMusicInstaller.EnsureScene(scene);
             SimpleGameMenuInstaller.EnsureScene(scene, stage.ToString());
             if (stage == GameStage.Day3) StoryNarrativeInstaller.InstallDay3InScene(scene);
-            if (stage == GameStage.Day4) GameFlowInstaller.ConfigureLink(scene, stage, GameStage.Intro);
+            if (stage == GameStage.Day4) GameFlowInstaller.ConfigureLink(scene, stage, GameStage.Day5);
             if (!EditorSceneManager.SaveScene(scene, path)) throw new IOException("Could not save " + path);
             return $"{stage} reference built: {roomEntries.Count} rooms, {mapRoot.GetComponentsInChildren<Day3AnchorBottle>(true).Length} bottle anchors, " +
                 $"{mapRoot.GetComponentsInChildren<Day3Collectible>(true).Length} collectibles. All visual sources already existed in Assets.";

@@ -81,13 +81,15 @@ namespace OverMyDeadBody.Editor
         public static void PlayDay3() => StagePlayMode.Play(GameStage.Day3);
         [MenuItem("Over My Dead Body/Stages/Play D4", false, 24)]
         public static void PlayDay4() => StagePlayMode.Play(GameStage.Day4);
+        [MenuItem("Over My Dead Body/Stages/Play D5", false, 25)]
+        public static void PlayDay5() => StagePlayMode.Play(GameStage.Day5);
 
         public void CreateGUI()
         {
             var root = rootVisualElement;
             root.style.paddingLeft = root.style.paddingRight = 12;
             root.style.paddingTop = root.style.paddingBottom = 12;
-            var title = new Label("Intro → D1 → D2 → D3 → D4");
+            var title = new Label("Intro → D1 → D2 → D3 → D4 → D5");
             title.style.fontSize = 18;
             title.style.unityFontStyleAndWeight = FontStyle.Bold;
             title.style.marginBottom = 12;
@@ -119,7 +121,7 @@ namespace OverMyDeadBody.Editor
                 root.Add(row);
             }
 
-            var hint = new Label("While playing (Editor / development builds):\nF1 Intro   ·   F2 D1   ·   F3 D2   ·   F4 D3   ·   F5 D4");
+            var hint = new Label("While playing (Editor / development builds):\nF1 Intro   ·   F2 D1   ·   F3 D2   ·   F4 D3   ·   F5 D4   ·   F6 D5");
             hint.style.whiteSpace = WhiteSpace.Normal;
             hint.style.marginTop = 8;
             root.Add(hint);

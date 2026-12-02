@@ -27,11 +27,11 @@ namespace OverMyDeadBody.Editor
             try
             {
                 for (int i = 0; i < stages.Length - 1; i++) Link(stages[i], stages[i + 1]);
-                Link(GameStage.Day4, GameStage.Intro);
+                Link(stages[^1], GameStage.Intro);
                 var extras = EditorBuildSettings.scenes.Where(s => !GameStages.IsGameScene(s.path) && s.path != "Assets/Scenes/StageOne.unity");
                 EditorBuildSettings.scenes = stages.Select(stage => new EditorBuildSettingsScene(GameStages.Path(stage), true)).Concat(extras).ToArray();
                 StagePlayMode.ApplyDefaultStart();
-                return "Linked Opening → Day1 → Day2 → Day3 → Day4 → Title and enabled the five story scenes.";
+                return $"Linked Opening → {string.Join(" → ", stages.Skip(1))} → Title and enabled the {stages.Length} story scenes.";
             }
             finally
             {
