@@ -15,7 +15,7 @@ using Object = UnityEngine.Object;
 
 public static class VerifyWorldFeedback
 {
-    private static readonly string[] Scenes = { "Day1", "Day2", "Day3", "JumpPractice", "SkillSandbox" };
+    private static readonly string[] Scenes = { "Day1", "Day2", "Day3", "Day4", "JumpPractice", "SkillSandbox" };
     private static readonly Color Sober = new(0.32f, 0.91f, 1f);
     private static readonly Color Drunk = new(0.94f, 0.38f, 1f);
     private static readonly Color Waiting = new(1f, 0.77f, 0.28f);
@@ -37,17 +37,30 @@ public static class VerifyWorldFeedback
                 var actor = Find<CharacterAbilityController>(scene).Single();
                 var target = new SerializedObject(hud).FindProperty("character").objectReferenceValue;
                 Require(target == null || target == actor, name + ": HUD actor override binds to a different actor.");
-                Require(hud.gameObject.activeSelf == (name != "Day1"), name + ": unexpected HUD visibility.");
+                Require(hud.gameObject.activeInHierarchy, name + ": shared HUD must be active.");
                 Require(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(hud) == SharedWorldInstaller.HudPrefab,
                     name + ": HUD is not an instance of the shared prefab.");
-                Require(hud.GetComponent<WorldStateFeedback>() != null && hud.GetComponentInChildren<WorldStateFrame>(true) != null &&
-                    hud.GetComponentInChildren<DrunkMeter>(true) != null, name + ": shared HUD widget is missing.");
+                var feedback = hud.GetComponent<WorldStateFeedback>();
+                var worldFrame = hud.GetComponentInChildren<WorldStateFrame>(true);
+                var meter = hud.GetComponentInChildren<DrunkMeter>(true);
+                Require(feedback != null && worldFrame != null && meter != null, name + ": shared HUD widget is missing.");
+                bool showWorldHud = name != "Day1";
+                Require(feedback.enabled == showWorldHud && worldFrame.gameObject.activeSelf == showWorldHud &&
+                    meter.gameObject.activeSelf == showWorldHud, name + ": unexpected world HUD visibility.");
+                var screen = ReadDrunkScreen(hud);
+                Require(screen.Frame.sprite != null && screen.Dimmer.color == new Color(0f, 0f, 0f, 0.12f) &&
+                    !screen.Frame.raycastTarget && !screen.Dimmer.raycastTarget, name + ": incorrect drunk screen graphics.");
+                Require(screen.Dimmer.transform.GetSiblingIndex() < screen.Frame.transform.GetSiblingIndex() &&
+                    screen.Frame.transform.GetSiblingIndex() < worldFrame.transform.GetSiblingIndex() &&
+                    screen.Frame.transform.GetSiblingIndex() < meter.transform.GetSiblingIndex(),
+                    name + ": drunk screen effect must appear below the HUD.");
+                ExpectDrunkScreen(screen, false);
                 Require(Find<Transform>(scene).All(t => GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject) == 0),
                     name + ": component has a missing script reference.");
             }
             finally { if (opened) EditorSceneManager.CloseScene(scene, true); }
         }
-        return "PASS: Five shared HUD instances have valid prefab and actor references. Day1's instance is disabled.";
+        return "PASS: Six shared HUD instances have valid prefab, actor, and drunk screen references.";
     }
 
     public static async Task<string> Run()
@@ -67,12 +80,17 @@ public static class VerifyWorldFeedback
                 var actor = Find<CharacterAbilityController>(scene).Single();
                 Freeze(actor);
                 var hud = Find<GameplayHud>(scene).Single();
+                var screen = ReadDrunkScreen(hud);
+                ExpectDrunkScreen(screen, false);
                 if (name == "Day1")
                 {
-                    Require(!hud.gameObject.activeInHierarchy, "Day1 HUD must be hidden.");
                     Require(actor.TrySetGrade(1), "Day1 character grade must still change.");
+                    ExpectDrunkScreen(screen, true);
                     await Until(() => actor.WorldGrade == 1 && !actor.IsWorldPending, "Day1 world state did not follow the character.");
-                    Require(!hud.gameObject.activeInHierarchy, "Day1 HUD appeared during a world transition.");
+                    Require(hud.GetComponentInChildren<WorldStateFrame>() == null && hud.GetComponentInChildren<DrunkMeter>() == null,
+                        "Day1 world frame or meter appeared during a world transition.");
+                    Require(actor.HandleAction("Sober"), "Day1 K was not accepted.");
+                    ExpectDrunkScreen(screen, false);
                     continue;
                 }
                 var frame = hud.GetComponentInChildren<WorldStateFrame>();
@@ -85,22 +103,27 @@ public static class VerifyWorldFeedback
                 {
                     Require(actor.TrySetGrade(grade), name + ": could not raise the character grade.");
                     ExpectGrade(meter, actor, grade);
+                    ExpectDrunkScreen(screen, true);
                 }
                 Require(actor.WorldGrade == 0 && actor.IsWorldDelayPending, name + ": world changed with the character.");
                 await Until(() => FrameColor(frame, Waiting), name + ": no pending frame.");
                 await Until(() => !actor.IsWorldPending && FrameColor(frame, Drunk), name + ": no committed drunk frame.");
                 Require(actor.HandleAction("Sober"), name + ": K was not accepted.");
                 ExpectGrade(meter, actor, actor.MaximumGrade - 1);
+                ExpectDrunkScreen(screen, actor.Grade > 0);
                 actor.ResetRuntime();
                 ExpectGrade(meter, actor, 0);
                 ExpectColor(frame, Sober);
+                ExpectDrunkScreen(screen, false);
 
                 hud.enabled = false;
                 Require(!frame.enabled && !meter.enabled, name + ": disabling the HUD left a widget active.");
                 Require(actor.TrySetGrade(1), name + ": disabled HUD changed gameplay.");
+                ExpectDrunkScreen(screen, false);
                 hud.enabled = true;
                 ExpectGrade(meter, actor, 1);
                 ExpectColor(frame, Waiting);
+                ExpectDrunkScreen(screen, true);
 
                 if (name == "JumpPractice") VerifyLoadoutAndRebinding(hud, actor, meter, frame);
             }
@@ -108,7 +131,7 @@ public static class VerifyWorldFeedback
             await VerifyDeferred();
             await VerifyDay3Queue();
             Require(errors.Count == 0, string.Join("\n", errors));
-            return "PASS: Day1 HUD hidden; four visible HUDs, immediate grade art, delayed world frame, K/reset, shared target rebinding, runtime Loadout swap, terrain deferral and Day3 queue.";
+            return "PASS: Drunk screen effect in six scenes, immediate grade art, delayed world frame, K/reset, shared target rebinding, runtime Loadout swap, terrain deferral and Day3 queue.";
         }
         finally { Application.logMessageReceived -= log; }
     }
@@ -224,7 +247,7 @@ public static class VerifyWorldFeedback
         var load = EditorSceneManager.LoadSceneAsyncInPlayMode($"Assets/Scenes/{name}.unity", new LoadSceneParameters(LoadSceneMode.Single));
         await Until(() => load.isDone, "Scene did not load: " + name);
         var scene = SceneManager.GetActiveScene();
-        if (name != "Day1") await Until(() => Find<GameplayHud>(scene).Single().Character != null, "HUD did not bind: " + name);
+        await Until(() => Find<GameplayHud>(scene).Single().Character != null, "HUD did not bind: " + name);
         return scene;
     }
 
@@ -239,6 +262,22 @@ public static class VerifyWorldFeedback
 
     private static T[] Find<T>(Scene scene) where T : Component =>
         scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<T>(true)).ToArray();
+
+    private static (Image Frame, Image Dimmer) ReadDrunkScreen(GameplayHud hud)
+    {
+        var effect = hud.GetComponentInChildren<DrunkScreenEffect>();
+        Require(effect != null && effect.enabled, "Drunk screen effect is missing or disabled.");
+        var frame = effect.GetComponent<Image>();
+        var dimmer = new SerializedObject(effect).FindProperty("dimmer").objectReferenceValue as Image;
+        Require(frame != null && dimmer != null, "Drunk screen frame or dimmer is missing.");
+        return (frame, dimmer);
+    }
+
+    private static void ExpectDrunkScreen((Image Frame, Image Dimmer) screen, bool visible)
+    {
+        Require(screen.Frame.enabled == visible && screen.Dimmer.enabled == visible,
+            visible ? "Drunk screen effect did not appear." : "Drunk screen effect did not clear.");
+    }
 
     private static void ExpectGrade(Image meter, CharacterAbilityController actor, int grade)
     {

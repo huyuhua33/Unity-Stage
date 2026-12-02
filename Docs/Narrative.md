@@ -33,7 +33,7 @@ Enter、Space、滑鼠左鍵、手把南鍵：先顯示目前頁面的完整文�
 
 ## 文件劇情與正式觸發
 
-來源為 [劇情 Google 文件](https://docs.google.com/document/d/1wMPNHDLEWhix77B8xtf9WIYeQPOjrIcKY_AsSl3X-YA)。保留 26 句引號台詞與念佛重複次數；開場最後一句依試玩回饋更新為「咦？奇怪⋯⋯」。擷取版本、原段落索引與來源 revision 保存在 `verification/story-dialogue/source-document.json`；可編輯資料為 `Assets/Settings/Narrative/Story/story-script.json`，每句 `story.<段落索引>` 可回查原稿。
+劇情來自 Google 文件。遊戲保留原稿的 26 句引號台詞，開場最後一句依試玩回饋更新為「咦？奇怪⋯⋯」，Day2 阿彌陀佛姐的碰撞台詞縮為六遍。擷取版本、原段落索引與來源 revision 保存在 `verification/story-dialogue/source-document.json`。可編輯資料為 `Assets/Settings/Narrative/Story/story-script.json`，每句 `story.<段落索引>` 可回查原稿。 [劇情 Google 文件](https://docs.google.com/document/d/1wMPNHDLEWhix77B8xtf9WIYeQPOjrIcKY_AsSl3X-YA)
 
 | 正式事件 | 實際接線 |
 | --- | --- |
@@ -42,16 +42,16 @@ Enter、Space、滑鼠左鍵、手把南鍵：先顯示目前頁面的完整文�
 | Day1 密道內部 | 入口 `Secret Tunnel Reveal` 只負責揭開密道；角色的完整碰撞體進入獨立 `Tunnel Dialogue Trigger` 後，才請求密道兩句對話 |
 | Day1 打牌者逃跑 | 觀察 `TunnelCardPlayers.HasTriggered`，逃跑動畫照常運作，同時接續三句對話 |
 | Day2 進入 | 兩句出公司台詞與喝酒動畫；此演出不額外改變醉度 |
-| Day2 首次撿酒 | 綁定地上的 `Beer 01.IsTaken`；鏡頭平滑聚焦 → 疑問台詞 → 喝酒、身體變化、持續用力 → 等待玩家新按一次 K → 真實放屁並引導飛上第一個 `Training Left` 平台 → 實際落地、鏡頭拉回 → 後續兩句與 K 提示 |
+| Day2 首次撿酒 | 綁定地上的 `Beer 01.IsTaken`。鏡頭平滑聚焦 → 疑問台詞 → 喝酒、身體變化、持續用力 → 等待玩家新按一次放屁鍵 → 飛上第一個 `Training Left` 平台 → 實際落地、鏡頭拉回 → 後續兩句 → 確認放屁技能圖卡 |
 | Day2 第一次改變地形 | 玩家在第一段可變路面附近、相機穩定且畫面內實際觀察到 `WorldStageObject.Content` 切換後，等待 0.8 秒才請求道路台詞；畫面外的切換不觸發。世界延遲為 0.8 秒，持酒上限由 `Day2Loadout` 的醉度資產決定 |
-| Day2 NPC 碰撞 | 醉漢、阿彌陀佛姐依既有關卡進度回到檢查點，同時顯示不鎖操作、會自動分頁的短台詞；阿彌陀佛姐仍循環顯示原稿指定泡泡 |
+| Day2 NPC 碰撞 | 醉漢、阿彌陀佛姐依既有關卡進度回到檢查點，同時顯示不鎖操作的短台詞。碰到阿彌陀佛姐時，接在吉姆台詞後的念佛只顯示一頁。頭頂泡泡循環顯示 |
 | Day3 3-0 首次撿酒 | `day3.first-bottle` 由教學酒瓶的成功拾取觸發。鏡頭沿用前兩關的 0.65 秒聚焦，跟著吉姆走到定位點。閃黑期間跟隨吉姆回到酒瓶，畫面恢復後先留 0.55 秒看清吉姆與殘像，再顯示醒來台詞。確認技能圖卡後，鏡頭用 0.65 秒拉回房間全景 |
 
-3-0 使用 `revealBeats` 指定每拍顯示的字數，`seconds` 指定拍間秒數。喘氣依序顯示「呼」和成對的「⋯⋯」，每拍相隔 0.28 秒。沉默的兩個「⋯」相隔 0.3 秒，繼續鍵在分拍結束後才可前進。技能圖卡沿用對話的確認操作，標示既有 J 鍵並使用身體平台美術。
+3-0 使用 `revealBeats` 指定每拍顯示的字數，`seconds` 指定拍間秒數。喘氣依序顯示「呼」和成對的「⋯⋯」，每拍相隔 0.28 秒。沉默的兩個「⋯」相隔 0.3 秒，繼續鍵在分拍結束後才可前進。Day2 放屁和 Day3 殘像共用置中的技能圖卡版型及對話確認操作。圖卡分別使用吉姆的放屁動作與身體平台美術，並顯示目前綁定的鍵盤按鍵。
 
-文件一處要求 NPC 不再開啟阻擋流程的對話，後面又列出碰撞台詞，因此採用自動消失／分頁的 `NarrativeCaption`。長串念佛仍完整保留。新的阻擋式對話開始時收起舊教學提示，避免重疊。
+NPC 碰撞台詞使用會自動消失的 `NarrativeCaption`。新的阻擋式對話開始時收起舊教學提示，避免重疊。
 
-試玩調整將 Day1／Day2 的對話框統一為 Intro 繪製區域的 202px 高度（1920×1080 參考畫布），文字依字形垂直置中；Day2 教學文字為「K　放屁（消耗一瓶酒）」。開場最後一句讀完並確認後才開始閉眼。Day1 隱藏常駐 HUD，Day2 顯示共用 HUD 的外框和醉意圖示。`PlaytestFeedbackUpdate.Apply()` 更新既有 Prefab 並重新接線；`Install Document Story` 也保留場景配置。驗證入口為 `verification/playtest-feedback/VerifyFeedback.cs`。
+試玩調整將 Day1／Day2 的一般對話框統一為 Intro 繪製區域的 202px 高度（1920×1080 參考畫布），文字依字形垂直置中。開場最後一句讀完並確認後才開始閉眼。Day1 隱藏常駐 HUD，Day2 顯示共用 HUD 的外框和醉意圖示。`PlaytestFeedbackUpdate.Apply()` 更新既有 Prefab 並重新接線。`Install Document Story` 也保留場景配置。驗證入口為 `verification/playtest-feedback/VerifyFeedback.cs`。
 
 `LevelNarrative` 只持有當前場景的請求佇列與完成標記，`Day1Narrative`／`Day2Narrative` 讀取各自關卡的真實條件。按 R 回檢查點會保留已完成的劇情記錄。按 X 或從暫停選單重開會重新載入場景與進場劇情。取消未完成的區域對話後，須離開並重新觸發。
 

@@ -240,16 +240,6 @@ namespace OverMyDeadBody.Editor
             }
             var caption = EnsureCaption(root);
             Set(story, "caption", caption);
-            settings = new SerializedObject(story);
-            var captions = settings.FindProperty("captions");
-            captions.arraySize = stage == "Day1" ? 0 : 1;
-            string hint = stage == "Day1" ? "hint.jump" : "hint.skill";
-            if (captions.arraySize > 0)
-            {
-                captions.GetArrayElementAtIndex(0).FindPropertyRelative("cue").stringValue = hint;
-                captions.GetArrayElementAtIndex(0).FindPropertyRelative("sequence").objectReferenceValue = AssetDatabase.LoadAssetAtPath<NarrativeSequence>(SequencePath(hint));
-            }
-            settings.ApplyModifiedPropertiesWithoutUndo();
             if (stage == "Day1")
             {
                 Set(cues, "roomCamera", Find<RoomCameraController>(scene).Single());
@@ -277,9 +267,9 @@ namespace OverMyDeadBody.Editor
                 settings.ApplyModifiedPropertiesWithoutUndo();
                 Set(cues, "exclamation", EnsureExclamation(actor));
             }
-            else
+            else if (story is Day2Narrative day2)
             {
-                ConfigureFirstDrinkTutorial(scene, root, actor);
+                ConfigureFirstDrinkTutorial(scene, day2);
                 Set(story, "firstBottle", Find<Day3Bottle>(scene).OrderBy(b => b.transform.position.x).First());
                 Set(story, "firstChangedGround", Find<WorldStageObject>(scene).Where(w => w.Content != null && w.Content.activeSelf)
                     .OrderBy(w => w.transform.position.x).First());
@@ -319,12 +309,19 @@ namespace OverMyDeadBody.Editor
             }
             Set(story, "blackout", blackout.gameObject);
 
-            Transform safeArea = canvas.Find("Safe Area");
-            var card = safeArea.Find("Shadow Skill Card");
+            var icon = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Day3/Body Platform.prefab")
+                .GetComponentInChildren<SpriteRenderer>().sprite;
+            ConfigureSkillCard(story.Player, "Shadow Skill Card", icon);
+        }
+
+        private static void ConfigureSkillCard(NarrativePlayer player, string name, Sprite art)
+        {
+            Transform safeArea = player.transform.Find("Dialogue Canvas/Safe Area");
+            var card = safeArea.Find(name);
             if (card == null)
             {
                 card = Object.Instantiate(safeArea.Find("Dialogue Panel").gameObject, safeArea).transform;
-                card.name = "Shadow Skill Card";
+                card.name = name;
                 card.GetComponent<CanvasGroup>().alpha = 0f;
                 FitRect((RectTransform)card, new Vector2(0.25f, 0.32f), new Vector2(0.75f, 0.68f));
                 var title = card.Find("Speaker").GetComponent<TMP_Text>();
@@ -334,14 +331,13 @@ namespace OverMyDeadBody.Editor
                 FitRect(instruction.rectTransform, new Vector2(0.26f, 0.20f), new Vector2(0.92f, 0.62f));
                 instruction.fontSize = 50;
                 FitRect((RectTransform)card.Find("Continue Arrow"), new Vector2(0.88f, 0.10f), new Vector2(0.93f, 0.22f));
-                var icon = Child("Shadow", card, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                var icon = Child("Skill Icon", card, typeof(RectTransform), typeof(UnityEngine.UI.Image)).GetComponent<UnityEngine.UI.Image>();
                 FitRect(icon.rectTransform, new Vector2(0.07f, 0.25f), new Vector2(0.24f, 0.75f));
-                icon.sprite = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Day3/Body Platform.prefab")
-                    .GetComponentInChildren<SpriteRenderer>().sprite;
+                icon.sprite = art;
                 icon.preserveAspect = true;
                 icon.raycastTarget = false;
             }
-            Set(story.Player, "cardView", card.GetComponent<DialogueView>());
+            Set(player, "cardView", card.GetComponent<DialogueView>());
         }
 
         private static void FitRect(RectTransform rect, Vector2 min, Vector2 max)
@@ -363,21 +359,33 @@ namespace OverMyDeadBody.Editor
             if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
             try
             {
-                var actor = Find<PlatformerMotor>(scene).Single();
                 var story = Find<Day2Narrative>(scene).Single();
-                ConfigureFirstDrinkTutorial(scene, story.gameObject, actor);
+                ConfigureFirstDrinkTutorial(scene, story);
                 EditorSceneManager.MarkSceneDirty(scene);
-                EditorSceneManager.SaveScene(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Could not save " + path);
             }
             finally { if (opened) EditorSceneManager.CloseScene(scene, true); }
             return "Installed the first-bottle K tutorial and Training Left landing target in Day2.";
         }
 
-        private static void ConfigureFirstDrinkTutorial(Scene scene, GameObject root, PlatformerMotor actor)
+        private static void ConfigureFirstDrinkTutorial(Scene scene, Day2Narrative story)
         {
+            var root = story.gameObject;
+            var actor = story.Actor;
+            var fartArt = AssetDatabase.LoadAllAssetsAtPath("Assets/Art/Characters/Protagonist/Fart/fart_5.PNG")
+                .OfType<Sprite>().Single();
+            ConfigureSkillCard(story.Player, "Fart Skill Card", fartArt);
+
+            var settings = new SerializedObject(story);
+            var captions = settings.FindProperty("captions");
+            for (int i = captions.arraySize - 1; i >= 0; i--)
+                if (captions.GetArrayElementAtIndex(i).FindPropertyRelative("cue").stringValue == "hint.skill")
+                    captions.DeleteArrayElementAtIndex(i);
+            settings.ApplyModifiedPropertiesWithoutUndo();
+
             var tutorial = root.GetComponent<FirstDrinkTutorial>();
             if (tutorial == null) tutorial = root.AddComponent<FirstDrinkTutorial>();
-            Set(tutorial, "player", root.GetComponent<NarrativePlayer>());
+            Set(tutorial, "player", story.Player);
             Set(tutorial, "sequence", AssetDatabase.LoadAssetAtPath<NarrativeSequence>(SequencePath("day2.first-bottle")));
             Set(tutorial, "actor", actor);
             Set(tutorial, "visual", actor.GetComponentInChildren<RunnerAnimator>(true));

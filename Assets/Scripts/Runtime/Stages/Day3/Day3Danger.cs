@@ -18,9 +18,16 @@ namespace OverMyDeadBody
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.attachedRigidbody == null) return;
-            if (other.attachedRigidbody.TryGetComponent<LevelProgressController>(out var progress)) progress.ReceiveHazard(hazard);
-            else if (other.attachedRigidbody.TryGetComponent<Day3Patrol>(out var patrol)) patrol.gameObject.SetActive(false);
+            OnTriggerStay2D(other);
+            if (other.attachedRigidbody != null && other.attachedRigidbody.TryGetComponent<Day3Patrol>(out var patrol))
+                patrol.gameObject.SetActive(false);
+        }
+
+        private void OnTriggerStay2D(Collider2D other)
+        {
+            if (isActiveAndEnabled && other.attachedRigidbody != null &&
+                other.attachedRigidbody.TryGetComponent<LevelProgressController>(out var progress))
+                progress.ReceiveHazard(hazard);
         }
     }
 }

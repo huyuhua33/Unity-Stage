@@ -261,8 +261,8 @@ namespace OverMyDeadBody.Editor
                         break;
                     case 6:
                         changed |= EnsureSolid("Pit floor", new Rect(960f, 600f, 120f, 40f));
-                        changed |= AlignGlass("Glass ^ (24,15)", 960f, 120f, 600f);
-                        changed |= DressBoxPit();
+                        AlignHazard("Glass ^ (24,15)", ReadSprite(SpritePath("垃圾120x40")),
+                            960, 560, 4, new Rect(972, 576, 96, 24), ref changed);
                         break;
                     case 7:
                         var oldLanding = Find("# (0,9)").GetComponent<BoxCollider2D>();
@@ -280,15 +280,22 @@ namespace OverMyDeadBody.Editor
                         }
                         for (int column = 9; column <= 11; column++)
                             changed |= SetBox($"= ({column},9)", new Rect(column * 40f, 352f, 40f, 5f));
+                        var frames = ReadFrames("3-7 廢水");
+                        var wastewater = AlignHazard("Glass ^ (5,15)", frames[0], 200, 529, -21,
+                            new Rect(212, 600, 1016, 40), ref changed);
+                        ConfigureLoop(wastewater, frames, playOnEnable: true, 1f / 0.15f, ref changed);
                         break;
                     case 9:
                         changed |= SetBox("# (4,17)", new Rect(160f, 650f, 1120f, 70f));
-                        changed |= AlignGlass("Glass ^ (4,16)", 160f, 440f, 650f);
-                        changed |= AlignGlass("Glass ^ (17,16)", 720f, 520f, 650f);
-                        changed |= SetBox("S (14,16)", new Rect(600f, 590f, 120f, 60f));
+                        var trash = ReadSprite(SpritePath("垃圾_480px"));
+                        AlignHazard("Glass ^ (4,16)", trash, 160, 602, 4,
+                            new Rect(172, 626, 456, 24), ref changed);
+                        AlignHazard("Glass ^ (17,16)", trash, 760, 602, 4,
+                            new Rect(772, 626, 456, 24), ref changed);
+                        changed |= SetBox("S (14,16)", new Rect(640f, 590f, 120f, 60f));
                         var sofa = Find("S (14,16)").Find("彈跳沙發 120x64").GetComponent<SpriteRenderer>();
                         var previousPosition = sofa.transform.position;
-                        SetSprite(sofa, sofa.sprite, 600, 586);
+                        SetSprite(sofa, sofa.sprite, 640, 586);
                         changed |= sofa.transform.position != previousPosition;
                         break;
                     case 10:
@@ -325,16 +332,6 @@ namespace OverMyDeadBody.Editor
                 return true;
             }
 
-            private bool DressBoxPit()
-            {
-                Transform hazard = Find("Glass ^ (24,15)");
-                if (hazard.Find("Pit scrap left") != null) return false;
-                hazard.Find("Existing Glass").GetComponent<SpriteRenderer>().enabled = false;
-                Paint("Pit scrap left", ReadSprite(SpritePath("小垃圾左")), 964, 569, hazard, 4);
-                Paint("Pit scrap right", ReadSprite(SpritePath("小垃圾右")), 1018, 571, hazard, 4);
-                return true;
-            }
-
             private bool AlignRoom5Belt()
             {
                 bool changed = false;
@@ -355,22 +352,32 @@ namespace OverMyDeadBody.Editor
                 return changed;
             }
 
-            private bool AlignGlass(string name, float x, float width, float floor)
+            private SpriteRenderer AlignHazard(string name, Sprite sprite, int x, int y, int order,
+                Rect collision, ref bool changed)
             {
-                const float inset = Day3ReferenceBuilder.GlassInset * PixelsPerUnit;
-                const float height = Day3ReferenceBuilder.GlassHeight * PixelsPerUnit;
-                bool changed = SetBox(name, new Rect(x + inset, floor - height, width - inset * 2f, height));
-                var renderer = Find(name).Find("Existing Glass").GetComponent<SpriteRenderer>();
-                var size = new Vector2(width / PixelsPerUnit, renderer.size.y);
-                if (renderer.size != size || renderer.drawMode != SpriteDrawMode.Tiled)
+                var hazard = Find(name);
+                changed |= SetBox(hazard.GetComponent<BoxCollider2D>(), collision);
+                var visual = hazard.Find("Hazard Art");
+                if (visual == null)
                 {
-                    renderer.drawMode = SpriteDrawMode.Tiled;
-                    renderer.size = size;
+                    visual = hazard.Find("Existing Glass");
+                    visual.name = "Hazard Art";
                     changed = true;
                 }
-                float pivot = renderer.sprite.pivot.y / renderer.sprite.rect.height;
-                changed |= SetPosition(renderer.transform, x + width * 0.5f, floor - size.y * pivot * PixelsPerUnit);
-                return changed;
+                var renderer = visual.GetComponent<SpriteRenderer>();
+                Vector3 position = visual.position;
+                Vector3 scale = visual.localScale;
+                if (renderer.sprite != sprite || renderer.drawMode != SpriteDrawMode.Simple ||
+                    renderer.sharedMaterial != material || renderer.sortingOrder != order || !renderer.enabled)
+                {
+                    renderer.sharedMaterial = material;
+                    renderer.sortingOrder = order;
+                    renderer.enabled = true;
+                    changed = true;
+                }
+                SetSprite(renderer, sprite, x, y);
+                changed |= visual.position != position || visual.localScale != scale;
+                return renderer;
             }
 
             private bool EnsureSolid(string name, Rect pixels)

@@ -12,6 +12,7 @@ namespace OverMyDeadBody
 
         private static AsyncOperation loading;
         private static LevelSelectionMap travelling;
+        private static bool titleRequested;
         public static bool IsLoading => (loading != null && !loading.isDone)
             || (travelling != null && travelling.IsTravelling);
 
@@ -20,6 +21,7 @@ namespace OverMyDeadBody
         {
             loading = null;
             travelling = null;
+            titleRequested = false;
         }
 
         public void LoadGameplay()
@@ -28,6 +30,19 @@ namespace OverMyDeadBody
             var map = transitionMap != null ? Instantiate(transitionMap) : null;
             TryLoadScene(gameplayScene, map);
             if (map != null && !map.IsTravelling) Destroy(map.gameObject);
+        }
+
+        public void LoadTitle()
+        {
+            if (TryLoadScene(GameStages.Path(GameStage.Intro)))
+                titleRequested = true;
+        }
+
+        internal static bool ConsumeTitleRequest()
+        {
+            bool requested = titleRequested;
+            titleRequested = false;
+            return requested;
         }
 
         public static bool TryLoadScene(string scenePath) => TryLoadScene(scenePath, null);

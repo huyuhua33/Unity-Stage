@@ -53,7 +53,7 @@ Assets/Scripts/
 | 特效管理 | `CharacterAbilityFx`、`AbilityFxPool` | 接收角色事件、播放與重用特效 | 每個角色獨立物件池 |
 | 玩家音效 FX | `CharacterAudioFx` | 共用 FX Profile 的跳躍、放屁、技能、死亡音效與 Mixer 路由 | 每個角色獨立的動作／死亡聲道；Runner 與開場角色 Prefab 共用設定 |
 | 場景音效服務 | `Day3Sfx` | 第三關酒瓶、機關與收集音效；不再訂閱玩家跳躍／二段跳／落地 | 場景服務，目前有 active 實例入口 |
-| 遊玩 HUD | `Gameplay HUD.prefab`、`GameplayHud`、`WorldStateFrame`、`DrunkMeter` | 根元件提供場景的角色參照。畫面外框與醉意圖示讀取同一位角色的世界狀態和當前醉度 | 隨各場景載入和卸載。角色控制器持有醉度與上限，HUD 持有角色參照、顯示設定與 Sprite |
+| 遊玩 HUD | `Gameplay HUD.prefab`、`GameplayHud`、`WorldStateFrame`、`DrunkMeter`、`DrunkScreenEffect` | 根元件提供場景的角色參照。細框反映世界狀態，醉意圖示、彩色邊框與暗化遮罩反映當前醉度 | 隨各場景載入和卸載。角色控制器持有醉度與上限，HUD 持有角色參照、顯示設定與 Sprite |
 | 畫面亮度 | `GameBrightness` | 共用選單的場景／警示框線亮度滑桿、URP 曝光與設定保存；見 [畫面亮度](DisplaySettings.md) | 玩家偏好存於 PlayerPrefs；每個選單實例持有執行期間的 Volume／Profile；警示亮度由呈現元件共用 |
 | 世界變化提示 | `WorldStateFeedback` | 驅動畫面外框顏色與可變地形輪廓 | 讀取角色狀態與地形實際顯示事件；只保存視覺暫態 |
 | 背景音樂 | `Background Music.prefab`／`AudioSource` | 七個開場／遊玩場景共用音軌、音量與循環設定 | 每個場景一個有效音源，隨場景卸載；Editor 接線工具為 `LevelMusicInstaller`，見 [關卡音樂](Audio.md) |

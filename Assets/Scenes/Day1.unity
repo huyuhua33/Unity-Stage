@@ -438,8 +438,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: Gameplay HUD
       objectReference: {fileID: 0}
-    - target: {fileID: 1931781156885753482, guid: 9211f756bcc19a24a99de98e1683e5b1, type: 3}
+    - target: {fileID: 1147710996283840506, guid: 9211f756bcc19a24a99de98e1683e5b1, type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8062860435275694636, guid: 9211f756bcc19a24a99de98e1683e5b1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 672578883225323292, guid: 9211f756bcc19a24a99de98e1683e5b1, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2994833271850441198, guid: 9211f756bcc19a24a99de98e1683e5b1, type: 3}

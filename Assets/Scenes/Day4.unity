@@ -457,7 +457,19 @@ MonoBehaviour:
         m_CallState: 2
   onCompleted:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1696348421}
+        m_TargetAssemblyTypeName: OverMyDeadBody.SceneFlowManager, Assembly-CSharp
+        m_MethodName: LoadTitle
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
   levelCamera: {fileID: 2067130731}
   flightSpeed: 20
   boostedFlightSpeed: 36
@@ -1668,7 +1680,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5929\u5FEB\u4EAE\u4E86\u3002\n\u7B2C\u56DB\u5929\u5B8C\u6210\n\nX \u518D\u8D70\u4E00\u6B21"
+  m_Text: "\u5929\u5FEB\u4EAE\u4E86\u3002\n\u7B2C\u56DB\u5929\u5B8C\u6210"
 --- !u!222 &1498201342
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1802,6 +1814,52 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cd873990d4cd04343b0e6ad1f50b4072, type: 3}
+--- !u!1 &1696348420
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1696348422}
+  - component: {fileID: 1696348421}
+  m_Layer: 0
+  m_Name: Scene Flow Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1696348421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696348420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58e3c3d39d011534ab4684cbf3dd9d02, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.SceneFlowManager
+  gameplayScene: Assets/Scenes/Opening.unity
+  transitionMap: {fileID: 0}
+--- !u!4 &1696348422
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696348420}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1853403331
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2225,3 +2283,4 @@ SceneRoots:
   - {fileID: 1853403331}
   - {fileID: 1579588469}
   - {fileID: 411969928}
+  - {fileID: 1696348422}

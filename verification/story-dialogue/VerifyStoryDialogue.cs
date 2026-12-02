@@ -22,6 +22,7 @@ using Object = UnityEngine.Object;
 public static class VerifyStoryDialogue
 {
     private const string Root = "verification/story-dialogue/";
+    private const string ShortChant = "阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛";
     private static readonly List<string> checks = new();
     private static void Check(bool value, string message)
     {
@@ -92,7 +93,15 @@ public static class VerifyStoryDialogue
         }
         var document = JObject.Parse(File.ReadAllText(Root + "source-document.json"));
         string[] quoted = document["paragraphs"].SelectMany(p => Regex.Matches((string)p["text"], "「([^」]*)」").Cast<Match>().Select(m => m.Groups[1].Value)).ToArray();
-        Check(quoted.Length == 26 && quoted.Select(s => s == "咦⋯⋯奇怪⋯⋯" ? "咦？奇怪⋯⋯" : s).OrderBy(s => s).SequenceEqual(imported.OrderBy(s => s)), "All 26 source lines are represented, with the user-revised final intro line and the complete repeated chant.");
+        string originalChant = string.Concat(Enumerable.Repeat("阿彌陀佛", 20));
+        var expected = quoted.Select(s => s switch
+        {
+            "咦⋯⋯奇怪⋯⋯" => "咦？奇怪⋯⋯",
+            _ when s == originalChant => ShortChant,
+            _ => s
+        });
+        Check(quoted.Length == 26 && expected.OrderBy(s => s).SequenceEqual(imported.OrderBy(s => s)),
+            "All 26 source lines are represented, including the revised final intro line and shortened chant.");
         var intro = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/OMDB_InteractiveIntro.prefab").GetComponent<IntroStage>();
         Check(intro.OpeningDialogue != null && Enumerable.Range(0, intro.OpeningDialogue.Count)
             .Count(i => intro.OpeningDialogue.GetStep(i).kind == NarrativeSequence.StepKind.Dialogue) == 4,
@@ -261,7 +270,9 @@ public static class VerifyStoryDialogue
                 if (npc == "Amitabha Sister")
                 {
                     await Until(() => caption.CurrentText.StartsWith("阿彌陀佛姐："), 5);
-                    Check(caption.CurrentText.Substring(caption.CurrentText.IndexOf('：') + 1).Count(c => c == '佛') == 20, "The complete repeated chant is retained and automatically paged.");
+                    var captionText = Read<TMP_Text>(caption, "text");
+                    Check(caption.CurrentText == "阿彌陀佛姐：" + ShortChant && captionText.textInfo.pageCount == 1,
+                        "The full in-game chant fits on one caption page.");
                 }
             }
             foreach (var exit in exits) exit.enabled = true;

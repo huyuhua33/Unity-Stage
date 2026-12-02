@@ -51,7 +51,8 @@ namespace OverMyDeadBody.Editor
         public static void ApplyStage(Scene scene)
         {
             var all = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Transform>(true)).ToArray();
-            foreach (var view in all.Select(t => t.GetComponent<DialogueView>()).Where(v => v != null)) Layout(view);
+            foreach (var view in all.SelectMany(t => t.GetComponents<NarrativePlayer>()).Select(p => p.View).Where(v => v != null))
+                Layout(view);
             if (scene.name == "Day1")
             {
                 foreach (var obstacle in all.Select(t => t.GetComponent<StageBreakaway>()).Where(o => o != null &&

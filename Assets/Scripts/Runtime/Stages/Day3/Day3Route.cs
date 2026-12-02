@@ -9,6 +9,8 @@ namespace OverMyDeadBody
     [DisallowMultipleComponent, RequireComponent(typeof(PlatformerMotor), typeof(LevelProgressController))]
     public sealed class Day3Route : MonoBehaviour
     {
+        private const float RoomTransitionSeconds = 0.5f;
+
         [Serializable] public struct Room
         {
             public Day3Room data;
@@ -66,12 +68,12 @@ namespace OverMyDeadBody
 
         public void EnterRoom(string id)
         {
-            if (progress.IsDebugFlightActive || Time.time < transitionUntil) return;
+            if (progress.IsDebugFlightActive || progress.IsReacting || Time.time < transitionUntil) return;
             if (string.IsNullOrEmpty(id)) { progress.Complete(); return; }
             foreach (Room room in rooms)
             {
                 if (room.data.id != id) continue;
-                transitionUntil = Time.time + 0.5f;
+                BeginRoomTransition();
                 motor.Respawn(room.spawn.position);
                 SetCurrent(room);
                 ResetObjects(room);
@@ -116,12 +118,18 @@ namespace OverMyDeadBody
                 }
             }
 
-            transitionUntil = Time.time + 0.5f;
+            BeginRoomTransition();
             motor.Relocate(destination);
             GetComponent<Rigidbody2D>().linearVelocity = velocity;
             SetCurrent(target);
             if (!returning) ResetObjects(target);
             if (cutCamera) roomCamera.RequestCut();
+        }
+
+        private void BeginRoomTransition()
+        {
+            transitionUntil = Time.time + RoomTransitionSeconds;
+            progress.SetContactHazardGraceUntil(transitionUntil);
         }
 
         private bool IsEntryClear(BoxCollider2D shape, Vector2 destination) =>

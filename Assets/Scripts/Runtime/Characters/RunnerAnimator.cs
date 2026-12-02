@@ -1,3 +1,4 @@
+using System.Collections;
 using UniRx;
 using OverMyDeadBody.Abilities;
 using UnityEngine;
@@ -17,6 +18,8 @@ namespace OverMyDeadBody
         private static readonly int HazardId = Animator.StringToHash("Hazard");
         private static readonly int VerticalSpeedId = Animator.StringToHash("VerticalSpeed");
         private static readonly int ActionId = Animator.StringToHash("Action");
+        private static readonly int ElectrocutedState = Animator.StringToHash("Base Layer.Electrocuted");
+        private static readonly int DeathState = Animator.StringToHash("Base Layer.Glass Death");
         private readonly CompositeDisposable subscriptions = new();
         private Animator animator;
         private SpriteRenderer spriteRenderer;
@@ -56,6 +59,33 @@ namespace OverMyDeadBody
         {
             ResetPresentation();
             animator.SetInteger(HazardId, (int)kind);
+        }
+
+        internal IEnumerator PlayHazardAnimation(CharacterHazardKind kind, float fallbackSeconds)
+        {
+            bool electric = kind == CharacterHazardKind.Electricity;
+            int stateId = electric ? ElectrocutedState : DeathState;
+            SetHazardState(electric ? CharacterHazardKind.Electricity : CharacterHazardKind.BrokenGlass);
+            if (animator.isActiveAndEnabled && animator.HasState(0, stateId))
+                animator.Play(stateId, 0, 0f);
+
+            float fallbackAt = Time.time + fallbackSeconds;
+            while (true)
+            {
+                yield return null;
+                if (animator != null && animator.isActiveAndEnabled && animator.isInitialized)
+                {
+                    AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+                    if (state.fullPathHash == stateId)
+                    {
+                        if (state.normalizedTime >= 1f) yield break;
+                        continue;
+                    }
+                }
+
+                // Preserve recovery if the visual has no playable hazard state.
+                if (Time.time >= fallbackAt) yield break;
+            }
         }
 
         private void OnGradeChanged(int grade)
@@ -103,7 +133,7 @@ namespace OverMyDeadBody
 
         private void Update()
         {
-            float speed = motor.Velocity.x;
+            float speed = motor.AnimationHorizontalSpeed;
             animator.SetFloat(SpeedId, Mathf.Abs(speed));
             animator.SetFloat(VerticalSpeedId, motor.Velocity.y);
             if (actionUntil > 0f && Time.time >= actionUntil) ResetPresentation();

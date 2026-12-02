@@ -46,7 +46,7 @@ public static class VerifyTutorial
     }
     private static void Advance(NarrativePlayer player)
     {
-        if (player.IsPlaying && player.StepIndex >= 0 && player.Sequence.GetStep(player.StepIndex).kind == NarrativeSequence.StepKind.Dialogue)
+        if (player.IsPlaying && player.StepIndex >= 0 && player.Sequence.GetStep(player.StepIndex).IsLine)
             player.Advance();
     }
     private static async Task Drain(NarrativePlayer player)
@@ -126,8 +126,12 @@ public static class VerifyTutorial
             input.SetOverride(false);
             Check(bottle.IsTaken && character.Grade == 1, "Walking into Beer 01 starts the tutorial through real pickup contact.");
             Check(!input.enabled && actor.HasMotionControl, "Tutorial holds normal gameplay input and movement.");
-            Advance(player); Advance(player);
-            await Until(() => tutorial.CurrentPhase == FirstDrinkTutorial.Phase.Drinking);
+            await Until(() =>
+            {
+                if (tutorial.CurrentPhase == FirstDrinkTutorial.Phase.Drinking) return true;
+                Advance(player);
+                return false;
+            });
             await Press(keyboard, Key.K);
             Check(launches == 0, "A K press during drinking does not launch or buffer a fart.");
             var phases = new HashSet<FirstDrinkTutorial.Phase>();
@@ -160,6 +164,26 @@ public static class VerifyTutorial
                 "Real 2D physics lands on top of Training Left.");
             Check(Mathf.Approximately(body.gravityScale, gravity) && character.Grade == 0, "Landing restores gravity and the normal K action spends one bottle.");
             await Until(() => tutorial.CurrentPhase == FirstDrinkTutorial.Phase.Idle);
+            await Until(() =>
+            {
+                if (!player.IsPlaying || player.Sequence.GetStep(player.StepIndex).kind == NarrativeSequence.StepKind.Card)
+                    return true;
+                Advance(player);
+                return false;
+            });
+            var card = player.View;
+            Check(player.IsPlaying && card.name == "Fart Skill Card" && card.GetComponent<CanvasGroup>().alpha == 1f,
+                "The first-bottle lesson ends on its visible skill card.");
+            var sober = InputSystem.actions.FindAction("Player/Sober", true);
+            int keyIndex = Enumerable.Range(0, sober.bindings.Count)
+                .First(i => sober.bindings[i].path.StartsWith("<Keyboard>", StringComparison.OrdinalIgnoreCase));
+            string keyLabel = sober.GetBindingDisplayString(keyIndex);
+            Check(!string.IsNullOrEmpty(keyLabel) && card.Body.text == $"有酒時按 {keyLabel} 放屁\n消耗一瓶酒，向上噴射",
+                "The card shows the current keyboard binding and the one-bottle cost.");
+            var illustration = card.transform.Find("Skill Icon").GetComponent<UnityEngine.UI.Image>();
+            Check(AssetDatabase.GetAssetPath(illustration.sprite) == "Assets/Art/Characters/Protagonist/Fart/fart_5.PNG",
+                "The skill card shows Jim's fart illustration.");
+            Check(actor.HasMotionControl && !input.enabled, "The card waits for confirmation before restoring movement.");
             await Drain(player);
             await Wait(0.1f);
             Check(story.HasCompleted("day2.first-bottle") && input.enabled && !actor.HasMotionControl && room.enabled,
@@ -172,14 +196,28 @@ public static class VerifyTutorial
             Check(!player.IsPlaying, "The completed first-bottle tutorial does not repeat on another request.");
 
             // Restart re-enables this lesson; cancellation and death must release every temporary owner.
-            input.SetOverride(true); input.Press("Restart"); input.SetOverride(false);
-            await Wait(0.2f);
+            character.FxRequested -= onFart;
+            Object.FindAnyObjectByType<SimpleGameMenu>(FindObjectsInactive.Include).RestartLevel();
+            await Until(() => story == null && !SceneFlowManager.IsLoading);
+            story = Object.FindAnyObjectByType<Day2Narrative>();
+            tutorial = Object.FindAnyObjectByType<FirstDrinkTutorial>();
+            player = story.Player;
+            actor = story.Actor;
+            body = actor.GetComponent<Rigidbody2D>();
+            input = actor.GetComponent<PlatformerInput>();
+            character = actor.GetComponent<CharacterAbilityController>();
+            device = actor.GetComponent<PlayerInput>();
+            device.SwitchCurrentControlScheme("Keyboard&Mouse", keyboard, mouse);
+            room = Camera.main.GetComponent<RoomCameraController>();
+            visual = actor.GetComponentInChildren<RunnerAnimator>();
+            character.FxRequested += onFart;
+            await Until(() => story.CurrentEntry == "day2.arrival");
             await Drain(player);
             Check(!story.HasCompleted("day2.first-bottle"), "Full-stage restart makes the first-bottle lesson available again.");
             input.SetOverride(true); input.Feed(1, false);
             await Until(() => story.CurrentEntry == "day2.first-bottle");
             input.SetOverride(false);
-            while (!tutorial.WaitingForPress) { Advance(player); await Wait(0.03f); }
+            await Until(() => { Advance(player); return tutorial.WaitingForPress; });
             player.Cancel();
             await Wait(0.1f);
             Check(input.enabled && !actor.HasMotionControl && room.enabled && tutorial.CurrentPhase == FirstDrinkTutorial.Phase.Idle,
@@ -189,7 +227,7 @@ public static class VerifyTutorial
 
             var sequence = AssetDatabase.LoadAssetAtPath<NarrativeSequence>(StoryNarrativeInstaller.SequencePath("day2.first-bottle"));
             Check(player.TryPlay(sequence, actor, tutorial), "An unfinished teaching sequence can be retried.");
-            while (!tutorial.WaitingForPress) { Advance(player); await Wait(0.03f); }
+            await Until(() => { Advance(player); return tutorial.WaitingForPress; });
             await Press(keyboard, Key.K);
             await Until(() => body.gravityScale < gravity - 0.1f);
             actor.Respawn(new Vector2(1.25f, 2.02f));
@@ -210,9 +248,9 @@ public static class VerifyTutorial
         }
         finally
         {
-            player.Cancel();
-            character.FxRequested -= onFart;
-            input.SetOverride(false);
+            if (player != null) player.Cancel();
+            if (character != null) character.FxRequested -= onFart;
+            if (input != null) input.SetOverride(false);
             InputSystem.settings.backgroundBehavior = background;
             InputSystem.settings.editorInputBehaviorInPlayMode = editorInput;
             if (keyboard != null && keyboard.added) InputSystem.RemoveDevice(keyboard);

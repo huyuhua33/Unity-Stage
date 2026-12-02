@@ -13,10 +13,11 @@ namespace OverMyDeadBody
         [SerializeField] private RunnerAnimator visual;
         [SerializeField] private AnimationClip electrocute;
         [SerializeField] private AnimationClip glassDeath;
-        [SerializeField, Min(0f)] private float fallPauseSeconds = 0.85f;
+        [SerializeField, Min(0f), Tooltip("Fall recovery delay when the Animator cannot play the death state.")]
+        private float fallPauseSeconds = 0.85f;
 
         public CharacterHazardKind CurrentState { get; private set; }
-        public bool IsReacting => CurrentState != CharacterHazardKind.Generic;
+        public bool IsReacting { get; private set; }
         public event Action StateChanged;
 
         private PlatformerMotor motor;
@@ -42,28 +43,29 @@ namespace OverMyDeadBody
         public bool TryReact(CharacterHazardKind kind, Action onFinished)
         {
             if (IsReacting) return true; // Overlapping hazards cannot restart or bypass a reaction.
-            AnimationClip clip = kind == CharacterHazardKind.Electricity ? electrocute
-                : kind == CharacterHazardKind.BrokenGlass ? glassDeath : null;
+            AnimationClip clip = kind == CharacterHazardKind.Electricity ? electrocute : glassDeath;
             if (!isActiveAndEnabled || !motor.isActiveAndEnabled || !body.simulated ||
                 visual == null || (clip == null && kind != CharacterHazardKind.Fall)) return false;
 
             restoreMotor = motor.enabled;
             restoreSimulation = body.simulated;
             CurrentState = kind;
+            IsReacting = true;
             // Motor.OnDisable interrupts active skills and restores their gravity before freezing.
             motor.enabled = false;
             body.linearVelocity = Vector2.zero;
             body.simulated = false;
-            if (kind != CharacterHazardKind.Fall) visual.SetHazardState(kind);
             character?.RequestFx(Abilities.AbilityFxCues.Death, body.position, Vector2.zero);
             StateChanged?.Invoke();
-            sequence = StartCoroutine(FinishAfter(kind == CharacterHazardKind.Fall ? fallPauseSeconds : clip.length, onFinished));
+            float fallbackSeconds = kind == CharacterHazardKind.Fall ? fallPauseSeconds : clip.length;
+            sequence = StartCoroutine(FinishReaction(kind, fallbackSeconds, onFinished));
             return true;
         }
 
-        private IEnumerator FinishAfter(float seconds, Action onFinished)
+        private IEnumerator FinishReaction(CharacterHazardKind kind, float fallbackSeconds, Action onFinished)
         {
-            yield return new WaitForSeconds(seconds);
+            yield return visual.PlayHazardAnimation(kind, fallbackSeconds);
+
             sequence = null;
             Restore();
             onFinished?.Invoke();
@@ -79,6 +81,7 @@ namespace OverMyDeadBody
         private void Restore()
         {
             if (!IsReacting) return;
+            IsReacting = false;
             CurrentState = CharacterHazardKind.Generic;
             body.simulated = restoreSimulation;
             motor.enabled = restoreMotor;

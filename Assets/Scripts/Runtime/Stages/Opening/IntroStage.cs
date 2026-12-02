@@ -79,7 +79,8 @@ namespace OverMyDeadBody
                 .Subscribe(text => help.text = text)
                 .AddTo(this);
             started = true;
-            Replay();
+            if (SceneFlowManager.ConsumeTitleRequest()) SkipToTitle();
+            else Replay();
         }
 
         public void Replay()

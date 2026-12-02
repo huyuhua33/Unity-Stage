@@ -48,6 +48,14 @@ namespace OverMyDeadBody
         public float Carry => carry;
         public IReadOnlyReactiveProperty<bool> Grounded => grounded;
         public Vector2 Velocity => body.linearVelocity;
+        internal float AnimationHorizontalSpeed
+        {
+            get
+            {
+                if (!IsGrounded || !onMovingSurface || HasMotionControl) return Velocity.x;
+                return input.Move == 0f ? 0f : Velocity.x - carry;
+            }
+        }
         public Vector2 Position => body.position;
         public IObservable<Unit> Jumped => jumped;
         public IObservable<Unit> AirJumped => airJumped;
@@ -76,6 +84,7 @@ namespace OverMyDeadBody
         // A fart, bounce or skill that pushes the body up is not a jump and keeps its full height.
         private bool jumpRising;
         private float carry;
+        private bool onMovingSurface;
         private bool slideMomentum;
         private IBounceSurface bounceUnder;
         private float writtenVy;
@@ -116,7 +125,7 @@ namespace OverMyDeadBody
             Vector2 velocity = body.linearVelocity;
             // Gravity only lowers vy between our writes; any rise means something else launched the body.
             if (velocity.y > writtenVy + 0.01f) jumpRising = false;
-            bool hasGround = TryGetGround(out Vector2 surfaceVelocity, out bool hasSlickGround);
+            bool hasGround = TryGetGround(out Vector2 surfaceVelocity, out bool hasSlickGround, out bool hasMovingSurface);
             // a body moving up fast (thrown by a sofa, a fart, a jump) is not standing on anything
             bool isGrounded = hasGround && velocity.y <= surfaceVelocity.y + (grounded.Value ? 1f : 0.1f);
             if (velocity.y <= 3f && motionOwner == null) bounceUnder = SofaUnderFeet(); // (3: a seam bump is not a bounce yet)
@@ -133,6 +142,7 @@ namespace OverMyDeadBody
             }
             if (!isGrounded)
                 surfaceVelocity = Vector2.zero;
+            onMovingSurface = isGrounded && hasMovingSurface;
 
             if (isGrounded)
             {
@@ -224,10 +234,10 @@ namespace OverMyDeadBody
             return null;
         }
 
-        private bool TryGetGround(out Vector2 surfaceVelocity, out bool slick)
+        private bool TryGetGround(out Vector2 surfaceVelocity, out bool slick, out bool foundMovingSurface)
         {
             surfaceVelocity = Vector2.zero;
-            bool foundMovingSurface = false;
+            foundMovingSurface = false;
             bool supported = false;
             bool slickUnderCenter = false, dryUnderCenter = false, touchingSlick = false;
             Bounds feet = shape.bounds;

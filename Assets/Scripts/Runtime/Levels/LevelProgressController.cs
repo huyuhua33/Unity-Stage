@@ -30,6 +30,7 @@ namespace OverMyDeadBody
         private const string FlightHint = "無敵飛行　Shift 加速　G 關閉　R 回存點";
         private readonly CompositeDisposable subscriptions = new();
         private PlatformerMotor player;
+        private Rigidbody2D body;
         private PlatformerInput input;
         private Transform checkpoint;
         private Transform checkpointArea;
@@ -37,6 +38,7 @@ namespace OverMyDeadBody
         private int checkpointOrder;
         private string checkpointObjective;
         private bool completed;
+        private float contactHazardGraceUntil;
         private CharacterDebugFlight debugFlight;
         private CharacterHazardResponse reaction;
         private Abilities.CharacterAbilityController character;
@@ -51,6 +53,7 @@ namespace OverMyDeadBody
         private void Awake()
         {
             player = GetComponent<PlatformerMotor>();
+            body = GetComponent<Rigidbody2D>();
             input = GetComponent<PlatformerInput>();
             reaction = GetComponent<CharacterHazardResponse>();
             character = GetComponent<Abilities.CharacterAbilityController>();
@@ -91,7 +94,14 @@ namespace OverMyDeadBody
 
         private void FixedUpdate()
         {
-            if (reaction != null && reaction.IsReacting) return;
+            if (IsReacting) return;
+            if (contactHazardGraceUntil > 0f && Time.time >= contactHazardGraceUntil)
+            {
+                contactHazardGraceUntil = 0f;
+                // Resume trigger checks even if the Runner settled and fell asleep in a trap.
+                body.WakeUp();
+            }
+
             if (player.Position.y < roomFloorY + fallLimit)
                 ReceiveHazard(CharacterHazardKind.Fall);
         }
@@ -151,8 +161,9 @@ namespace OverMyDeadBody
 
         public void Respawn()
         {
-            if (completed) return;
+            if (completed || IsReacting) return;
 
+            contactHazardGraceUntil = 0f;
             if (IsDebugFlightActive)
                 EndGodMode(checkpoint.position);
             else
@@ -162,11 +173,14 @@ namespace OverMyDeadBody
 
         public void ReceiveHazard(CharacterHazardKind kind)
         {
-            if (completed || IsDebugFlightActive || (reaction != null && reaction.IsReacting)) return;
+            if (completed || IsDebugFlightActive || IsReacting) return;
+            if (kind != CharacterHazardKind.Fall && Time.time < contactHazardGraceUntil) return;
             if (reaction != null && reaction.TryReact(kind, Respawn)) return;
             character?.RequestFx(Abilities.AbilityFxCues.Death, player.Position, Vector2.zero);
             Respawn();
         }
+
+        internal void SetContactHazardGraceUntil(float until) => contactHazardGraceUntil = until;
 
         private void RetryCheckpoint()
         {

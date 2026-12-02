@@ -11,14 +11,17 @@ namespace OverMyDeadBody
 
         [SerializeField] private Sprite[] fallingFrames = Array.Empty<Sprite>();
         [SerializeField] private GameObject hangingCables;
+        [SerializeField] private bool stopOnTerrain;
 
         private Vector3 home;
         private SpriteRenderer visual;
         private Sprite intactSprite;
         private Vector2 intactSize;
         private PlatformerMotor player;
+        private BoxCollider2D hitbox;
+        private RaycastHit2D[] terrainHits;
         private float warning, speed;
-        private bool triggered;
+        private bool triggered, landed;
         internal bool UsesSpriteFrames => fallingFrames.Length > 0;
         private void Awake()
         {
@@ -27,10 +30,20 @@ namespace OverMyDeadBody
             intactSprite = visual.sprite;
             intactSize = visual.size;
             player = FindAnyObjectByType<PlatformerMotor>();
+            if (stopOnTerrain)
+            {
+                hitbox = GetComponent<BoxCollider2D>();
+                terrainHits = new RaycastHit2D[8];
+            }
         }
         private void FixedUpdate()
         {
             if (player == null) return;
+            if (landed)
+            {
+                gameObject.SetActive(false);
+                return;
+            }
             if (!triggered && Mathf.Abs(player.Position.x - home.x) < 1.2f && player.Position.y < home.y)
                 triggered = true;
             if (!triggered) return;
@@ -39,7 +52,22 @@ namespace OverMyDeadBody
             visual.enabled = true;
             DrawFallingLamp();
             speed += 46.875f * Time.fixedDeltaTime;
-            transform.position += Vector3.down * speed * Time.fixedDeltaTime;
+            float distance = speed * Time.fixedDeltaTime;
+            if (stopOnTerrain)
+            {
+                Bounds bounds = hitbox.bounds;
+                var solid = new ContactFilter2D { useTriggers = false };
+                int count = Physics2D.BoxCast(bounds.center, bounds.size, 0f, Vector2.down, solid, terrainHits, distance);
+                for (int i = 0; i < count; i++)
+                {
+                    RaycastHit2D hit = terrainHits[i];
+                    if (!hit.transform.IsChildOf(transform.parent) || hit.normal.y < 0.5f)
+                        continue;
+                    distance = Mathf.Min(distance, hit.distance);
+                    landed = true;
+                }
+            }
+            transform.position += Vector3.down * distance;
             if (transform.position.y < home.y - 10f) gameObject.SetActive(false);
         }
 
@@ -62,7 +90,7 @@ namespace OverMyDeadBody
 
         public void ResetFaller()
         {
-            triggered = false;
+            triggered = landed = false;
             warning = speed = 0f;
             transform.position = home;
             visual.sprite = intactSprite;

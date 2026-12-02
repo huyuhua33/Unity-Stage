@@ -2169,8 +2169,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6717294565835240282}
   - component: {fileID: 5048357152293418029}
+  - component: {fileID: 8283339833635176341}
   m_Layer: 0
-  m_Name: Existing Glass
+  m_Name: Hazard Art
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2185,7 +2186,7 @@ Transform:
   m_GameObject: {fileID: 2450131414754478827}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.13, z: 0}
+  m_LocalPosition: {x: 0, y: 0.72375, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2238,19 +2239,43 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: -21
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4646811841207307364, guid: 448f16bcac1832740baa0704c25c3e99, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 464008b30fe892149a1638a789cfedfd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 1
+  m_DrawMode: 0
   m_Size: {x: 16.25, y: 0.32}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &8283339833635176341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2450131414754478827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ee0dd4849f7e53428484da0d05fab6c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageSpriteLoop
+  frames:
+  - {fileID: 21300000, guid: 464008b30fe892149a1638a789cfedfd, type: 3}
+  - {fileID: 21300000, guid: 6efabdbb115de5c48bb87333eac722ea, type: 3}
+  - {fileID: 21300000, guid: 177750f68520144499ea080f6162890d, type: 3}
+  - {fileID: 21300000, guid: 85eb7ae983d7dab46a04404aaf35ade5, type: 3}
+  - {fileID: 21300000, guid: 037718570502e1e41941d32a091cc6b0, type: 3}
+  - {fileID: 21300000, guid: 5f9ba74d45d9a714ab96cddf9ab3a917, type: 3}
+  - {fileID: 21300000, guid: 0c096f5caac3b4c47bbe0442fa69a132, type: 3}
+  - {fileID: 21300000, guid: edfdfbc236afdbb47b275535c3062a1a, type: 3}
+  framesPerSecond: 6.6666665
+  playOnEnable: 1
+  frameDurations: []
 --- !u!1 &2556163537668445175
 GameObject:
   m_ObjectHideFlags: 0
@@ -3253,7 +3278,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.0675}
+  m_Offset: {x: 0, y: 0.1925}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -3263,7 +3288,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 15.875, y: 0.375}
+  m_Size: {x: 15.875, y: 0.625}
   m_EdgeRadius: 0
 --- !u!114 &4001439528035090315
 MonoBehaviour:
@@ -3278,6 +3303,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3Danger
   hazard: 2
+  showOutline: 1
 --- !u!1 &3503695867427932729
 GameObject:
   m_ObjectHideFlags: 0

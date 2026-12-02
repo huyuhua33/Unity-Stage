@@ -135,16 +135,38 @@ public static class VerifyLevelProgress
                     Press(input.RestartPressed);
                     await Wait(0.1f);
                     Check(actor.TrySetGrade(1), stage + ": character status remains usable after flight cleanup.");
-                    progress.ReceiveHazard(CharacterHazardKind.Electricity);
-                    Check(!motor.enabled && !body.simulated, stage + ": injury presentation freezes control before respawn.");
-                    Press(input.RestartPressed);
-                    Check(motor.enabled && body.simulated && !progress.IsReacting && progress.Checkpoint == destination.CheckpointSpawn &&
-                        actor.Grade == 0 && !actor.IsWorldPending,
-                        stage + ": R can retry immediately during an injury.");
-                    progress.ReceiveHazard(CharacterHazardKind.Electricity);
-                    await Wait(1.2f);
-                    Check(motor.enabled && body.simulated && !progress.IsReacting && progress.Checkpoint == destination.CheckpointSpawn,
-                        stage + ": injury callback recovers at the saved checkpoint.");
+                    var animator = progress.GetComponentInChildren<RunnerAnimator>().GetComponent<Animator>();
+                    float originalSpeed = animator.speed;
+                    int respawns = 0;
+                    bool completedInjury = false;
+                    void RecordInjuryRespawn()
+                    {
+                        respawns++;
+                        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+                        completedInjury = state.IsName("Electrocuted") && state.normalizedTime >= 1f &&
+                            motor.enabled && body.simulated && actor.Grade == 0 && !actor.IsWorldPending;
+                    }
+
+                    motor.Respawned += RecordInjuryRespawn;
+                    try
+                    {
+                        animator.speed = 0.5f;
+                        progress.ReceiveHazard(CharacterHazardKind.Electricity);
+                        Check(!motor.enabled && !body.simulated, stage + ": injury presentation freezes control before respawn.");
+                        Press(input.RestartPressed);
+                        await Wait(1.1f);
+                        AnimatorStateInfo injury = animator.GetCurrentAnimatorStateInfo(0);
+                        Check(respawns == 0 && progress.IsReacting && !body.simulated && injury.IsName("Electrocuted") && injury.normalizedTime < 1f,
+                            stage + ": R and nominal clip length do not interrupt the playing injury.");
+                        await Wait(1.0f);
+                        Check(respawns == 1 && completedInjury && !progress.IsReacting && progress.Checkpoint == destination.CheckpointSpawn,
+                            stage + ": the completed injury restores control and clears status at the saved checkpoint.");
+                    }
+                    finally
+                    {
+                        motor.Respawned -= RecordInjuryRespawn;
+                        animator.speed = originalSpeed;
+                    }
 
                     var serialized = new SerializedObject(progress);
                     foreach (string field in new[] { "onRespawn", "onCompleted" })

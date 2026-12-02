@@ -216,9 +216,10 @@
           "text": "不管了，趕快回家吧"
         },
         {
-          "kind": "Cue",
-          "cue": "hint.skill",
-          "waitForCompletion": false
+          "kind": "Card",
+          "lineId": "tutorial.skill",
+          "speaker": "放屁",
+          "text": "有酒時按 {key:Sober} 放屁\n消耗一瓶酒，向上噴射"
         }
       ]
     },
@@ -330,7 +331,7 @@
           "kind": "Dialogue",
           "lineId": "story.763",
           "speaker": "阿彌陀佛姐",
-          "text": "阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛"
+          "text": "阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛阿彌陀佛"
         }
       ]
     },
@@ -354,17 +355,6 @@
           "kind": "Dialogue",
           "lineId": "tutorial.jump",
           "text": "{key:Jump}　跳躍"
-        }
-      ]
-    },
-    {
-      "id": "hint.skill",
-      "stage": "Caption",
-      "steps": [
-        {
-          "kind": "Dialogue",
-          "lineId": "tutorial.skill",
-          "text": "{key:Sober}　放屁（消耗一瓶酒）"
         }
       ]
     },

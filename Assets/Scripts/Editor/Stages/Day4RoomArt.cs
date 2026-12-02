@@ -42,8 +42,8 @@ namespace OverMyDeadBody.Editor
                     center.x += 1.5f;
                     size.x += 3f;
                 }
-                // The low passage in 3-17 can hide the edge of the Runner's sprite on contact.
-                int order = number == 17 && (sprite.name is "Factory_Foreground_Left" or "Factory_Foreground_Right") ? 16 : -20;
+                // The low passages can hide the edge of the Runner's sprite on contact.
+                int order = number is 17 or 18 && (sprite.name is "Factory_Foreground_Left" or "Factory_Foreground_Right") ? 16 : -20;
                 Draw(art, sprite.name, sprite, center / PixelsPerUnit, size / PixelsPerUnit, order);
             }
 
@@ -53,6 +53,9 @@ namespace OverMyDeadBody.Editor
             foreach (var tile in room.GetComponentsInChildren<BoxCollider2D>(true))
                 DecorateTile(tile, room);
 
+            if (number == 17)
+                AlignRoom17Waste(room);
+
             foreach (Day3Faller sign in room.GetComponentsInChildren<Day3Faller>(true))
             {
                 sign.transform.localPosition += Vector3.left * (Day3Room.TileSize * 0.5f);
@@ -60,6 +63,16 @@ namespace OverMyDeadBody.Editor
                 renderer.sprite = Prop("掉落警示牌_80x60");
                 renderer.color = Color.white;
                 renderer.size = renderer.sprite.rect.size / PixelsPerUnit;
+                if (number == 18)
+                {
+                    // The top 20 pixels are chains attached to the ceiling, above the metal panel.
+                    sign.transform.localPosition += Vector3.down * (10f / PixelsPerUnit);
+                    var hitbox = sign.GetComponent<BoxCollider2D>();
+                    hitbox.size = new Vector2(renderer.size.x, 40f / PixelsPerUnit);
+                    hitbox.offset = Vector2.down * (10f / PixelsPerUnit);
+                    Configure(sign, "stopOnTerrain", true);
+                    Configure(sign.GetComponent<Day3Danger>(), "showOutline", false);
+                }
             }
 
             BindCircuitArt(room, art);
@@ -167,6 +180,12 @@ namespace OverMyDeadBody.Editor
             };
             CenterProp(visual, Prop(sprite));
             BuildLoop(visual, frames);
+            if (number == 18)
+            {
+                var patrol = new SerializedObject(tile.GetComponent<Day3Patrol>());
+                patrol.FindProperty("wallProbeHalfWidth").floatValue = visual.sprite.rect.width / (2f * PixelsPerUnit);
+                patrol.ApplyModifiedPropertiesWithoutUndo();
+            }
             Vector3 position = visual.transform.localPosition;
             position.y = -visual.sprite.bounds.min.y * visual.transform.localScale.y;
             visual.transform.localPosition = position;
@@ -227,6 +246,8 @@ namespace OverMyDeadBody.Editor
                 var animation = new SerializedObject(visual);
                 SetFrames(animation, "loweringFrames", frames);
                 animation.FindProperty("alignToSourceCanvas").boolValue = true;
+                if (number == 18)
+                    animation.FindProperty("gateCollider").objectReferenceValue = content;
                 animation.ApplyModifiedPropertiesWithoutUndo();
                 gate.FindPropertyRelative("visual").objectReferenceValue = visual;
             }
@@ -270,6 +291,39 @@ namespace OverMyDeadBody.Editor
                 new Vector2(pixels / PixelsPerUnit, Day3Room.TileSize), 3);
         }
 
+        internal static void AlignRoom17Waste(Day3Room room)
+        {
+            var shared = room.staticLayers.transform.Find("Glass ^ (21,16)");
+            var left = room.drunkLayers.transform.Find("Drunk ^ (17,16)/Content/Glass ^ (17,16)");
+            var right = room.soberLayers.transform.Find("Sober ^ (22,16)/Content/Glass ^ (22,16)");
+            Sprite pile = Prop("工廠廢棄物_200x40");
+            PositionPile(left, 680);
+            PositionPile(right, 840);
+
+            // The central danger cell stays exposed while both platforms are raised.
+            var roomArt = room.transform.Find("Imported Room Art");
+            if (shared.Find("Factory waste") is Transform standalone)
+                UnityEngine.Object.DestroyImmediate(standalone.gameObject);
+            var centralWaste = roomArt.Find("Central waste") ?? NewChild(roomArt, "Central waste");
+            var centralSprite = Prop("工廠廢棄物_80x40");
+            if (!centralWaste.TryGetComponent(out SpriteRenderer centralRenderer))
+                centralRenderer = centralWaste.gameObject.AddComponent<SpriteRenderer>();
+            centralRenderer.sharedMaterial = left.Find("Factory waste").GetComponent<SpriteRenderer>().sharedMaterial;
+            PlaceSprite(centralRenderer, centralSprite, new Vector2(860f, 50f) / PixelsPerUnit,
+                new Vector2(40f, 20f) / PixelsPerUnit);
+            centralRenderer.sortingOrder = 2;
+            Configure(shared.GetComponent<Day3Danger>(), "showOutline", false);
+
+            void PositionPile(Transform tile, int x)
+            {
+                var renderer = tile.Find("Factory waste").GetComponent<SpriteRenderer>();
+                Vector2 size = pile.rect.size;
+                Vector2 center = (new Vector2(x, 40f) + size * 0.5f) / PixelsPerUnit;
+                Vector2 localCenter = tile.InverseTransformPoint(room.transform.TransformPoint(center));
+                PlaceSprite(renderer, pile, localCenter, size / PixelsPerUnit);
+            }
+        }
+
         private void DrawSpill(BoxCollider2D box, Day3Room room, int width)
         {
             if (number == 11 && (box.name is "~ (10,16)" or "~ (18,16)"))
@@ -307,11 +361,16 @@ namespace OverMyDeadBody.Editor
             var renderer = NewChild(parent, name).gameObject.AddComponent<SpriteRenderer>();
             renderer.sharedMaterial = material;
             renderer.sortingOrder = order;
+            PlaceSprite(renderer, sprite, center, size);
+            return renderer;
+        }
+
+        private static void PlaceSprite(SpriteRenderer renderer, Sprite sprite, Vector2 center, Vector2 size)
+        {
             renderer.sprite = sprite;
             Vector2 scale = size / sprite.bounds.size;
             renderer.transform.localPosition = center - (Vector2)sprite.bounds.center * scale;
             renderer.transform.localScale = new Vector3(scale.x, scale.y, 1f);
-            return renderer;
         }
 
         private static void CenterProp(SpriteRenderer renderer, Sprite sprite)

@@ -188,6 +188,7 @@ namespace OverMyDeadBody.Editor
             LevelMusicInstaller.EnsureScene(scene);
             SimpleGameMenuInstaller.EnsureScene(scene, stage.ToString());
             if (stage == GameStage.Day3) StoryNarrativeInstaller.InstallDay3InScene(scene);
+            if (stage == GameStage.Day4) GameFlowInstaller.ConfigureLink(scene, stage, GameStage.Intro);
             if (!EditorSceneManager.SaveScene(scene, path)) throw new IOException("Could not save " + path);
             return $"{stage} reference built: {roomEntries.Count} rooms, {mapRoot.GetComponentsInChildren<Day3AnchorBottle>(true).Length} bottle anchors, " +
                 $"{mapRoot.GetComponentsInChildren<Day3Collectible>(true).Length} collectibles. All visual sources already existed in Assets.";
@@ -524,7 +525,7 @@ namespace OverMyDeadBody.Editor
             var banner = new GameObject($"{stage} Clear", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)); banner.transform.SetParent(canvas.transform, false);
             var rect = (RectTransform)banner.transform; rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = rect.offsetMax = Vector2.zero;
             banner.GetComponent<Image>().color = new Color(0.04f, 0.04f, 0.09f, 0.88f);
-            string message = stage == GameStage.Day4 ? "天快亮了。\n第四天完成\n\nX 再走一次" : "第三天完成";
+            string message = stage == GameStage.Day4 ? "天快亮了。\n第四天完成" : "第三天完成";
             Label(banner.transform, font, "Finish", message, new Vector2(380f, -240f), new Vector2(600f, 240f), 42);
             banner.SetActive(false);
             return banner;

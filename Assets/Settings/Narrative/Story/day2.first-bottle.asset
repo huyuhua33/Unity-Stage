@@ -18,6 +18,7 @@ MonoBehaviour:
     speaker: "\u5409\u59C6"
     text: "\u54A6\u8DEF\u4E0A\u600E\u9EBC\u6709\u90A3\u9EBC\u591A\u9152\uFF1F"
     seconds: 1
+    revealBeats: 
     cue: 
     waitForCompletion: 0
   - kind: 2
@@ -25,6 +26,7 @@ MonoBehaviour:
     speaker: 
     text: 
     seconds: 1
+    revealBeats: 
     cue: actor.first-fart
     waitForCompletion: 1
   - kind: 0
@@ -32,6 +34,7 @@ MonoBehaviour:
     speaker: "\u5409\u59C6"
     text: "\u86E4\uFF1F\u559D\u4E86\u9152\u7ADF\u7136\u6703\u653E\u5C41\u5674\u5C04\u22EF\u22EF"
     seconds: 1
+    revealBeats: 
     cue: 
     waitForCompletion: 0
   - kind: 0
@@ -39,12 +42,14 @@ MonoBehaviour:
     speaker: "\u5409\u59C6"
     text: "\u4E0D\u7BA1\u4E86\uFF0C\u8D95\u5FEB\u56DE\u5BB6\u5427"
     seconds: 1
+    revealBeats: 
     cue: 
     waitForCompletion: 0
-  - kind: 2
-    lineId: 
-    speaker: 
-    text: 
+  - kind: 3
+    lineId: tutorial.skill
+    speaker: "\u653E\u5C41"
+    text: "\u6709\u9152\u6642\u6309 {key:Sober} \u653E\u5C41\n\u6D88\u8017\u4E00\u74F6\u9152\uFF0C\u5411\u4E0A\u5674\u5C04"
     seconds: 1
-    cue: hint.skill
+    revealBeats: 
+    cue: 
     waitForCompletion: 0

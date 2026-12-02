@@ -18,7 +18,8 @@ namespace OverMyDeadBody
             public void SetActive(bool active, bool immediate = false)
             {
                 if (content == null) return;
-                content.SetActive(active);
+                if (visual == null || !visual.ControlsCollision)
+                    content.SetActive(active);
                 if (visual != null) visual.SetClosed(active, immediate);
             }
         }

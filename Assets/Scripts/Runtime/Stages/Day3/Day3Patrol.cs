@@ -7,6 +7,7 @@ namespace OverMyDeadBody
     {
         [SerializeField] private Transform visual;
         [SerializeField] private float speed = 1.72f;
+        [SerializeField, Min(0f)] private float wallProbeHalfWidth = HalfWidth;
         private Rigidbody2D body;
         private Vector2 home;
         private float fallingSpeed;
@@ -27,7 +28,7 @@ namespace OverMyDeadBody
             float step = Time.fixedDeltaTime;
             // Web rule: turn when the leading edge after this step would enter a wall, leave the floor, or meet a body.
             float edge = position.x + direction * (HalfWidth + speed * step);
-            Vector2 ahead = new Vector2(position.x + direction * (HalfWidth - 0.01f), position.y + 0.16f);
+            Vector2 ahead = new Vector2(position.x + direction * (wallProbeHalfWidth - 0.01f), position.y + 0.16f);
             if (Wall(Physics2D.Raycast(ahead, Vector2.right * direction, filter, hits, speed * step + 0.01f)) || BodyAhead(position, edge)) direction = -direction;
             float groundDistance = float.PositiveInfinity;
             int count = Physics2D.Raycast(position + Vector2.up * 0.05f, Vector2.down, filter, hits, 0.3f);

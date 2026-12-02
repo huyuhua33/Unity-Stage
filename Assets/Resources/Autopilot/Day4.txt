@@ -96,8 +96,8 @@ right; until x>11.62; jump .46; until vy>4; land
 go 16.15; land; press Shadow; left; go -1.11; until y<-4.74
 right; until grade>0; go 4.19; until y<-7.28
 press Shadow; wait .23
-go 5.45; wait 1.55
-right; until x>13.0; jump .46; until vy>4; wait 3
+select Static/Falling Sign L (14,9); walk 5.46; until powered<.5
+right; until x>13.36; jump .46; until vy>4; wait 3
 
 [Room L3-19/Spawn]
 # Delay the second boost until the fixed ledge is within the world-change window.

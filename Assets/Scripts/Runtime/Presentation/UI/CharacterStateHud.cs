@@ -42,12 +42,17 @@ namespace OverMyDeadBody.Abilities
         {
             if (label == null || character == null) return;
             bool hurt = reaction != null && reaction.IsReacting;
+            string hazard = reaction?.CurrentState switch
+            {
+                CharacterHazardKind.Electricity => "觸電",
+                CharacterHazardKind.Fall => "失足墜落",
+                CharacterHazardKind.BrokenGlass => "踩到碎玻璃",
+                _ => "受傷"
+            };
             label.transform.parent.gameObject.SetActive(showDetails || hurt);
             if (!showDetails)
             {
-                label.text = !hurt ? string.Empty : reaction.CurrentState == CharacterHazardKind.Fall
-                    ? "失足墜落，返回檢查點⋯⋯" : reaction.CurrentState == CharacterHazardKind.Electricity
-                    ? "觸電，返回檢查點⋯⋯" : "踩到碎玻璃，返回檢查點⋯⋯";
+                label.text = hurt ? $"{hazard}，返回檢查點⋯⋯" : string.Empty;
                 label.color = Color.white;
                 return;
             }
@@ -58,9 +63,7 @@ namespace OverMyDeadBody.Abilities
             else if (character.Grade == 0) skill = "清醒時不可用";
             else if (character.ActiveSkillId != null) skill = "施展中";
             else skill = "已解鎖";
-            string actor = hurt ? (reaction.CurrentState == CharacterHazardKind.Electricity ? "觸電"
-                : reaction.CurrentState == CharacterHazardKind.Fall ? "失足墜落" : "踩到碎玻璃死亡")
-                : $"{StateName(character.Grade)} {character.Grade}/{character.MaximumGrade}";
+            string actor = hurt ? hazard : $"{StateName(character.Grade)} {character.Grade}/{character.MaximumGrade}";
             string skillName = character.Grade == 1 ? "放屁" : "醉影";
             label.text = $"角色：{actor}　世界：{world}\nJ {skillName}：{skill}　E 升醉度／K 降醉度";
             label.color = character.IsWorldPending ? new Color(1f, 0.82f, 0.4f) : new Color(0.88f, 0.94f, 1f);

@@ -9,6 +9,7 @@ namespace OverMyDeadBody
         [SerializeField] private Sprite[] loweringFrames = Array.Empty<Sprite>();
         [SerializeField] private Sprite[] warningFrames = Array.Empty<Sprite>();
         [SerializeField] private bool alignToSourceCanvas;
+        [SerializeField] private GameObject gateCollider;
 
         // Match the frame timing of the two imported previews.
         private const float LoweringFrameSeconds = 0.06f;
@@ -19,6 +20,7 @@ namespace OverMyDeadBody
         private Vector3 bottomLeft;
         private bool closed = true;
         private float loweringFrame, warningFrame;
+        internal bool ControlsCollision => gateCollider != null;
 
         private void Awake()
         {
@@ -39,6 +41,9 @@ namespace OverMyDeadBody
         {
             closed = value;
             warningFrame = 0f;
+            // Keep the passage blocked until the opening animation clears it.
+            if (gateCollider != null)
+                gateCollider.SetActive(closed || (!immediate && loweringFrame < loweringFrames.Length - 1));
             if (!immediate || visual == null)
                 return;
 
@@ -53,6 +58,8 @@ namespace OverMyDeadBody
             {
                 loweringFrame = Mathf.MoveTowards(loweringFrame, target, Time.deltaTime / LoweringFrameSeconds);
                 Draw(loweringFrames[Mathf.RoundToInt(loweringFrame)]);
+                if (!closed && loweringFrame == target && gateCollider != null)
+                    gateCollider.SetActive(false);
             }
             else if (closed && warningFrames.Length > 0)
             {
