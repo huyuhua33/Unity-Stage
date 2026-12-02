@@ -268,6 +268,8 @@ namespace OverMyDeadBody
             foreach (var faller in room.data.GetComponentsInChildren<Day3Faller>(true)) faller.ResetFaller();
             foreach (var cap in room.data.GetComponentsInChildren<Day3Collectible>(true)) cap.ResetPending();
             foreach (var shutter in room.data.GetComponentsInChildren<Day3Shutter>(true)) shutter.ResetShutter();
+            foreach (var bin in room.data.GetComponentsInChildren<Day5Bin>(true)) bin.ResetBin();
+            foreach (var train in room.data.GetComponentsInChildren<Day5Train>(true)) train.ResetTrain();
             foreach (var circuit in room.data.GetComponentsInChildren<Day3Circuit>(true)) circuit.ResetCircuit();
         }
         private void RefreshHud()

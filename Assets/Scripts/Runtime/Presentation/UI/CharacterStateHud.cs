@@ -55,6 +55,8 @@ namespace OverMyDeadBody.Abilities
                 CharacterHazardKind.Electricity => "觸電",
                 CharacterHazardKind.Fall => "失足墜落",
                 CharacterHazardKind.BrokenGlass => "踩到碎玻璃",
+                CharacterHazardKind.Train => "被列車撞到",
+                CharacterHazardKind.Bin => "被垃圾桶怪咬到",
                 _ => "受傷"
             };
             label.transform.parent.gameObject.SetActive(showDetails || hurt);

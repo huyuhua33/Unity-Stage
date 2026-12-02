@@ -14,7 +14,7 @@ using B = OverMyDeadBody.Editor.Day3ReferenceBuilder;
 namespace OverMyDeadBody.Editor
 {
     // Day 5: the web Day 4 metro rooms 4-1～4-20 (easy terrain), built with the Day3 room builder so the old mechanisms work,
-    // plus the tier-2 body throw, board walls and the third rail. Trains, bin monsters and route-map ledges are not in yet.
+    // plus the tier-2 body throw, board walls, the third rail, trains (Day5Train) and bin monsters (Day5Bin).
     // Where the web build and Unity disagree, Unity wins (Day3 bottle loop: 0.8 s world delay, a recalled body keeps its bottle spent).
     public static class Day5Builder
     {
@@ -32,7 +32,8 @@ namespace OverMyDeadBody.Editor
             if (runnerPrefab == null || loadout == null) throw new InvalidDataException("Runner.prefab or the Day3 loadout is missing.");
             BuildThrowBody(); BuildPlank(); BuildLoadout(loadout);
             var ids = Enumerable.Range(1, 20).Select(i => $"L4-{i}").ToArray();
-            var all = JArray.Parse(File.ReadAllText(DataPath)).Children<JObject>().ToDictionary(o => (string)o["id"]);
+            var order = JArray.Parse(File.ReadAllText(DataPath)).Children<JObject>().ToList();
+            var all = order.ToDictionary(o => (string)o["id"]);
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var mapRoot = new GameObject("Day5 · 捷運站 4-1～4-20");
@@ -43,6 +44,8 @@ namespace OverMyDeadBody.Editor
                 if (!all.TryGetValue(ids[i], out var web)) throw new InvalidDataException(DataPath + " has no " + ids[i]);
                 var room = B.BuildRoom(GameStage.Day3, Convert(web, i, i + 1 < ids.Length ? ids[i + 1] : null, i > 0 ? ids[i - 1] : null));
                 MergeCarts(room, web);
+                BuildTrains(room, web, order.TakeWhile(o => o != web).Count(o => o["boss"] == null));
+                Day5RoomArt.Apply(room.GetComponent<Day3Room>());
                 room.transform.SetParent(mapRoot.transform, false);
                 room.transform.position = new Vector3(i * Day3Room.Size.x, 0f, 0f);
                 entries.Add(new Day3Route.Room { data = room.GetComponent<Day3Room>(), spawn = room.transform.Find("Spawn") });
@@ -87,11 +90,60 @@ namespace OverMyDeadBody.Editor
             LevelMusicInstaller.EnsureScene(scene);
             SimpleGameMenuInstaller.EnsureScene(scene, "Day5");
             GameFlowInstaller.ConfigureLink(scene, GameStage.Day5, GameStage.Intro);
+            // The Unity runner stands 4 px above the floor (motor skin) and a launch lifts him 2 px more than the web's: the
+            // bottle's pickup box reaches 8 px higher so the web's flights over a bottle still pick it up.
+            foreach (var bottle in mapRoot.GetComponentsInChildren<Day3AnchorBottle>(true))
+                if (bottle.TryGetComponent(out BoxCollider2D box)) { box.size += new Vector2(0f, 0.125f); box.offset += new Vector2(0f, 0.0625f); }
             if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new IOException("Could not save " + ScenePath);
             string report = $"Day5 built: {entries.Count} rooms (4-1～4-20) from {DataPath} → {ScenePath}, " +
                 $"{mapRoot.GetComponentsInChildren<Day3AnchorBottle>(true).Length} bottles, {mapRoot.GetComponentsInChildren<Day5Breakable>(true).Length} breakables";
             Debug.Log(report);
             return report;
+        }
+
+        // Web trains: room.trains, then the room's stretch of the METRO line (rail row 17, 1100 px, 900 px/s, every 4.5 s,
+        // rightwards). The line keeps a day clock shifted by how far down the line the room is, so one train runs through.
+        private static void BuildTrains(GameObject room, JObject web, int lineIndex)
+        {
+            var list = (web["trains"] as JArray ?? new JArray()).Children<JObject>().Select(o => (JObject)o.DeepClone()).ToList();
+            JToken line = web["line"];
+            if (line != null && !(line.Type == JTokenType.Boolean && !(bool)line))
+            {
+                var metro = new JObject { ["rail"] = 17, ["len"] = 1100, ["speed"] = 900, ["period"] = 4.5, ["dir"] = 1 };
+                if (line is JObject custom) foreach (var p in custom.Properties()) metro[p.Name] = p.Value;
+                metro["global"] = true; metro["roof"] = !(line is JObject l && l["roof"]?.Type == JTokenType.Boolean && !(bool)l["roof"]);
+                metro["offset"] = lineIndex * 1280f / (float)metro["speed"];
+                list.Add(metro);
+            }
+            if (list.Count == 0) return;
+            var data = room.GetComponent<Day3Room>();
+            var holder = B.Child(room.transform, "Trains");
+            // The trains' pictures show only inside their own room (the neighbours sit right next to it).
+            var maskRenderer = B.Rectangle(holder.transform, "Room Mask", Day3Room.Size * 0.5f, Vector2.one, Color.white, 0);
+            Sprite white = maskRenderer.sprite; GameObject maskObject = maskRenderer.gameObject; UnityEngine.Object.DestroyImmediate(maskRenderer);
+            var mask = maskObject.AddComponent<SpriteMask>(); mask.sprite = white; mask.enabled = false;
+            maskObject.transform.localScale = new Vector3(Day3Room.Size.x / white.bounds.size.x, Day3Room.Size.y / white.bounds.size.y, 1f);
+            mask.isCustomRangeActive = true; mask.backSortingOrder = 25; mask.frontSortingOrder = 35;
+            for (int k = 0; k < list.Count; k++)
+            {
+                var o = list[k];
+                float rail = (float?)o["rail"] ?? 17f; bool roof = (bool?)o["roof"] ?? true;
+                var go = B.Child(holder.transform, $"Train {k}");
+                go.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+                var top = go.AddComponent<BoxCollider2D>(); top.size = new Vector2(1f, 0.12f);
+                if (roof) { top.usedByEffector = true; var effector = go.AddComponent<PlatformEffector2D>(); effector.useOneWay = true; effector.surfaceArc = 120f; }
+                var body = B.Rectangle(go.transform, "Train Body", Vector2.zero, Vector2.one, new Color(0.85f, 0.87f, 0.9f), 30);
+                var stripe = B.Rectangle(go.transform, "Train Stripe", Vector2.zero, Vector2.one, new Color(0f, 0.44f, 0.74f), 31);
+                var band = B.Rectangle(holder.transform, $"Train {k} Warning", new Vector2(10f, (720f - rail * 40f + 60f) / 64f), new Vector2(20f, 120f / 64f), new Color(1f, 0.3f, 0.23f, 0.18f), 29);
+                var lamp = B.Rectangle(holder.transform, $"Train {k} Lamp", Vector2.zero, Vector2.one * 0.375f, new Color(1f, 0.3f, 0.23f), 40);
+                foreach (var r in new[] { body, stripe, band, lamp }) r.enabled = false;
+                var train = go.AddComponent<Day5Train>();
+                B.Set(train, "room", data); B.Set(train, "rail", rail); B.Set(train, "length", (float?)o["len"] ?? 1100f);
+                B.Set(train, "speed", (float?)o["speed"] ?? 900f); B.Set(train, "period", (float?)o["period"] ?? 4.5f); B.Set(train, "offset", (float?)o["offset"] ?? 0f);
+                B.Set(train, "direction", (int?)o["dir"] ?? 1); B.Set(train, "drunkDirection", (int?)o["drunkDir"] ?? 0);
+                B.Set(train, "roof", roof); B.Set(train, "global", (bool?)o["global"] ?? false);
+                B.Set(train, "body", body); B.Set(train, "stripe", stripe); B.Set(train, "lamp", lamp); B.Set(train, "band", band); B.Set(train, "order", k); B.Set(train, "mask", mask);
+            }
         }
 
         // Web: a run of M is one cart that wide (4-4: four tiles, 185 px/s, heading left). The Day3 builder made a 2-tile cart per M.
@@ -136,6 +188,8 @@ namespace OverMyDeadBody.Editor
             };
             if (web["drunk"] is JArray drunk) def["stages"] = new JObject { ["1"] = drunk };
             if (web["cart"] != null) def["cartSpeed"] = web["cart"];
+            if (web["trashDir"] != null) def["trashDir"] = web["trashDir"]; // the way the bins first walk (web: left unless set)
+            // Web: shut for `closed` s in all; Unity's drop and lift come out of that, so the beat stays the same.
             if (web["shutter"] is JObject s)
             {
                 var offsets = new JObject();
@@ -144,7 +198,7 @@ namespace OverMyDeadBody.Editor
                     int x = int.Parse(p.Name);
                     for (int r = 0; r < 18; r++) if (rows[r][x] == 'Z') offsets[$"{x},{r}"] = p.Value;
                 }
-                def["shutter"] = new JObject { ["open"] = s["open"] ?? 1.4f, ["shut"] = s["closed"] ?? 0.9f, ["offsets"] = offsets };
+                def["shutter"] = new JObject { ["open"] = s["open"] ?? 1.4f, ["shut"] = Mathf.Max(0.05f, ((float?)s["closed"] ?? 0.9f) - Day3Shutter.Drop - Day3Shutter.Lift), ["offsets"] = offsets };
             }
             return def;
         }

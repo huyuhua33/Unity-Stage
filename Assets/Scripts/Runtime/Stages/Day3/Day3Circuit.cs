@@ -65,7 +65,8 @@ namespace OverMyDeadBody
                     int count = Physics2D.OverlapBox(sensor.field.bounds.center, sensor.field.bounds.size, 0f, senseFilter, hits);
                     for (int i = 0; i < count; i++)
                         if (hits[i] != null && (hits[i].GetComponentInParent<PlatformerMotor>() != null || hits[i].GetComponent<Day3BodyPlank>() != null ||
-                            (hits[i].GetComponentInParent<Day3Patrol>() is Day3Patrol p && p.isActiveAndEnabled))) sensed = true;
+                            (hits[i].GetComponentInParent<Day3Patrol>() is Day3Patrol p && p.isActiveAndEnabled) ||
+                            (hits[i].GetComponent<Day5Bin>() is Day5Bin bin && bin.Alive))) sensed = true;
                 }
                 if (!any || sensed == sensedBy[group]) continue;
                 bool blocked = false;

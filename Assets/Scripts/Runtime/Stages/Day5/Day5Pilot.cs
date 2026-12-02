@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using Newtonsoft.Json.Linq;
 using OverMyDeadBody.Abilities;
@@ -29,6 +30,7 @@ namespace OverMyDeadBody
         private float CartX(int k) => k < carts.Count ? (carts[k].transform.position.x - Origin.x) * U - carts[k].GetComponent<BoxCollider2D>().size.x * U * 0.5f : float.NaN;
         public string Status { get; private set; } = "";
         public static bool Trace;
+        public static string SampleRoom; public static float SampleFrom, SampleTo; private static int sampleN; // Trace: position every 2 steps in this window
         public static bool Braking { get; private set; }
         private static readonly Queue<string> recent = new();
         public static string Recent => string.Join(" | ", recent);
@@ -56,11 +58,23 @@ namespace OverMyDeadBody
             if (json != null) foreach (var p in JObject.Parse(json).Properties()) plans[p.Name] = (JObject)p.Value;
         }
         private const string EditorPath = "Assets/Resources/Autopilot/Day5Plans.json";
-        private void OnEnable() => motor.Respawned += Restart;
-        private void OnDisable() => motor.Respawned -= Restart;
+        private void OnEnable() { motor.Respawned += Restart; LevelProgressController.Hurt += Hurt; }
+        private void OnDisable() { motor.Respawned -= Restart; LevelProgressController.Hurt -= Hurt; }
+        private void Hurt(CharacterHazardKind kind)
+        {
+            if (room == null) return;
+            string by = "";
+            if (Trace) { var st = new System.Diagnostics.StackTrace(2, false); for (int f = 0; f < Mathf.Min(3, st.FrameCount); f++) by += " < " + st.GetFrame(f).GetMethod()?.DeclaringType?.Name + "." + st.GetFrame(f).GetMethod()?.Name; }
+            Note($"{room} HURT {kind}{by}");
+        }
         private void Restart()
         {
-            if (room != null) { deaths++; Note($"{room} DIED at step{i} t{roomT:F2} x{X:F0} y{Y:F0}"); }
+            if (room != null)
+            {
+                string by = "";
+                if (Trace) { var st = new System.Diagnostics.StackTrace(2, false); for (int f = 0; f < Mathf.Min(4, st.FrameCount); f++) by += " < " + st.GetFrame(f).GetMethod()?.DeclaringType?.Name + "." + st.GetFrame(f).GetMethod()?.Name; }
+                deaths++; Note($"{room} DIED at step{i} t{roomT:F2} x{X:F0} y{Y:F0}{by}");
+            }
             restarting = room; room = null;
         }
         private int deaths; private string restarting;
@@ -84,6 +98,12 @@ namespace OverMyDeadBody
                 Status = plan == null ? $"{room}: no plan" : $"{room}: plan";
             }
             roomT += dt;
+            if (Trace && room == SampleRoom && roomT >= SampleFrom && roomT <= SampleTo && (sampleN++ & 1) == 0)
+            {
+                var hits = new List<ContactPoint2D>(); var cf = new ContactFilter2D(); cf.SetLayerMask(1); cf.useTriggers = false; shape.attachedRigidbody.GetContacts(cf, hits);
+                string on = string.Join(",", hits.Select(c => $"{c.collider.name}/{c.normal.y:F1}/d{(shape.bounds.min.y - c.collider.bounds.max.y) * U:F1}/e{c.collider.usedByEffector}/L{c.collider.gameObject.layer}/v{(c.collider.GetComponent<IPlatformSurface>()?.Velocity.x ?? 0f) * U:F0}").Distinct());
+                Debug.Log($"[POS] {roomT:F2} x{X:F0} y{Y:F0} vx{motor.Velocity.x * U:F0} vy{Vy:F0} g{(motor.IsGrounded ? 1 : 0)} i{i}{(launcher != null && launcher.Launched ? " L" : "")}{(launcher != null && launcher.Stopped ? " S" : "")} en{(motor.isActiveAndEnabled ? 1 : 0)} mc{(motor.HasMotionControl ? 1 : 0)} {on} bins {string.Join(" ", Day5Bin.All.Where(b => b.RoomId == room && b.Alive).Select(b => $"{(b.Monster ? "m" : "b")}{b.WebX:F0},{H - (b.Bounds.yMin - Origin.y) * U:F0}"))}");
+            }
             var keys = new HashSet<string>();
             bool jumpPress = false;
             JArray steps = plan?["steps"] as JArray;
@@ -155,6 +175,26 @@ namespace OverMyDeadBody
         }
         private static void Add(HashSet<string> keys, JArray list) { if (list != null) foreach (var k in list) keys.Add((string)k); }
 
+        // Web order: a room's own trains, then its stretch of the line (Day5Train.Order); bins row by row, left to right.
+        private Day5Train Train(int k)
+        {
+            Day5Train found = null;
+            foreach (var t in Day5Train.All) if (t.RoomId == room && t.Order == k) found = t;
+            return found;
+        }
+        private Day5Bin Bin(int k)
+        {
+            var list = new List<Day5Bin>();
+            foreach (var b in Day5Bin.All) if (b.RoomId == room) list.Add(b);
+            list.Sort((a, c) => Mathf.Abs(a.Home.y - c.Home.y) > 0.01f ? c.Home.y.CompareTo(a.Home.y) : a.Home.x.CompareTo(c.Home.x));
+            return k < list.Count ? list[k] : null;
+        }
+        private bool Held()
+        {
+            if (route.CurrentRoomSpawn == null) return false;
+            var circuit = route.CurrentRoomSpawn.parent.GetComponent<Day3Circuit>();
+            return circuit != null && circuit.Sensed;
+        }
         private Vector2 Origin => route.CurrentRoomSpawn != null ? (Vector2)route.CurrentRoomSpawn.parent.position : Vector2.zero;
         private float X => (motor.Position.x - Origin.x) * U;
         private float Y => H - (shape.bounds.min.y - Origin.y) * U;
@@ -185,6 +225,14 @@ namespace OverMyDeadBody
                 case "tgt": return roomT > v;
                 case "cartxgt": return CartX((int)v) > B(b);
                 case "cartxlt": return CartX((int)v) < B(b);
+                case "held": return Held();
+                case "trainin": return Train((int)v) is Day5Train ti && ti.Passing;
+                case "trainout": return !(Train((int)v) is Day5Train to && to.Passing);
+                case "trainxgt": return Train((int)v) is Day5Train tg && tg.Passing && tg.PassX > B(b);
+                case "trainxlt": return Train((int)v) is Day5Train tl && tl.Passing && tl.PassX < B(b);
+                case "nextlt": return Train((int)v) is Day5Train tn && !tn.Passing && tn.NextIn < B(b);
+                case "monxgt": return Bin((int)v) is Day5Bin mg && mg.WebX > B(b);
+                case "monxlt": return Bin((int)v) is Day5Bin ml && ml.WebX < B(b);
                 default: Status = $"{room}: unsupported '{name}'"; return true; // trains, bins, carts, sensors: not in Unity yet
             }
         }

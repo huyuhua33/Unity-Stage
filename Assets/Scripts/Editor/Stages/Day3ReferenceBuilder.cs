@@ -363,13 +363,14 @@ namespace OverMyDeadBody.Editor
             if (stage == GameStage.Day4)
                 new Day4RoomArt(material, int.Parse(id.Substring(3))).Apply(data);
             else if (data.theme == "metro")
-                Day5RoomArt.Apply(data);
+                { } // Day5Builder dresses it once its carts and trains are in.
             else
                 Day3RoomArt.Apply(data);
             Day3CheckpointInstaller.Apply(root.transform.Find("Spawn"));
             return root;
         }
-        private static char Overlay(char sober, string[] overlay, int r, int x) => overlay == null || overlay[r][x] == '.' ? sober : overlay[r][x] == '_' ? '.' : overlay[r][x];
+        // '_' (web Day 4) takes the cell's terrain away while drunk; things standing there (bottles, bins, chairs, carts) stay.
+        private static char Overlay(char sober, string[] overlay, int r, int x) => overlay == null || overlay[r][x] == '.' ? sober : overlay[r][x] == '_' ? ("DBPRrME".IndexOf(sober) >= 0 ? sober : '.') : overlay[r][x];
         private static void PlaceVariant(Transform parent, char c, int x, int r, int width, bool drunk, bool painted, string[] rows, JObject definition, List<Day3Circuit.Sensor> sensors, List<Day3Circuit.Gate> gates)
         {
             if (c == '.') return;
@@ -391,12 +392,27 @@ namespace OverMyDeadBody.Editor
             string theme = (string)definition["theme"];
             // Web "groups": { "x,y": n } pairs sensors with doors; anything unlisted is group 0.
             int group = (int?)definition["groups"]?[$"{x},{r}"] ?? 0;
+            // Metro timed door (web Day 4 'Z'): a column of Z is one door, open (passable) then shut on its column's beat.
+            // Built as one shutter whose housing sits just above the column and whose steel spans the whole column.
+            if (c == 'Z' && theme == "metro")
+            {
+                if (r > 0 && rows[r - 1][x] == 'Z') return;
+                int span = 1; while (r + span < 18 && rows[r + span][x] == 'Z') span++;
+                var housing = Child(parent, name); housing.transform.localPosition = center + Vector2.up * T;
+                BuildShutter(housing.transform, rows, x, r, definition, span);
+                return;
+            }
             if ("#=<>SgG~Z".Contains(c))
             {
                 bool oneWay = c == '='; bool gate = c == 'G' || c == 'g';
                 var go = Child(parent, name); go.transform.localPosition = oneWay ? bottom + Vector2.up * T * 0.9f : center;
                 var box = go.AddComponent<BoxCollider2D>(); box.size = new Vector2(width * T, oneWay ? T * 0.12f : T);
-                if (oneWay) { box.usedByEffector = true; go.AddComponent<PlatformEffector2D>().useOneWay = true; }
+                if (oneWay)
+                {
+                    box.usedByEffector = true; var effector = go.AddComponent<PlatformEffector2D>(); effector.useOneWay = true;
+                    // Metro: a 180° arc still stops a runner riding a train roof into the ledge's edge (web ledges never block sideways).
+                    if (theme == "metro") effector.surfaceArc = 170f;
+                }
                 Color color = c == '~' ? new Color(0.91f, 0.66f, 0.23f) : c == 'Z' ? new Color(0.29f, 0.32f, 0.38f) : c == 'G' || c == 'g' ? new Color(0.3f, 0.82f, 0.75f) : c == 'S' ? new Color(0.66f, 0.38f, 0.73f) : c == '>' || c == '<' ? new Color(0.37f, 0.48f, 0.61f) : c == '=' ? new Color(0.75f, 0.8f, 0.88f) : new Color(0.44f, 0.47f, 0.52f);
                 if (!painted || gate || c == '~' || c == 'Z') Rectangle(go.transform, "Surface", Vector2.zero, box.size - Vector2.one * 0.014f, color, 0);
                 if (c == '>' || c == '<')
@@ -423,7 +439,8 @@ namespace OverMyDeadBody.Editor
                 }
                 var box = go.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = new Vector2(width * T - 0.04f, 0.2f);
                 // Web glass: only the lower 24 px of a tile, 6 px in from each side, against the body shrunk 6 px a side.
-                if (c == '^') { box.size = new Vector2(width * T - GlassInset * 2f, GlassHeight); box.offset = new Vector2(0f, GlassHeight * 0.5f - 0.12f); }
+                // (Metro: the runner's 6 px a side comes off the glass, since his own collider is not shrunk.)
+                if (c == '^') { box.size = new Vector2(width * T - (GlassInset + (theme == "metro" ? 6f / 64f : 0f)) * 2f, GlassHeight); box.offset = new Vector2(0f, GlassHeight * 0.5f - 0.12f); }
                 var visual = Sprite(go.transform, "Existing Glass", glass, new Vector2(0f, -0.13f), width * T);
                 visual.transform.localScale = Vector3.one;
                 visual.drawMode = SpriteDrawMode.Sliced;
@@ -499,12 +516,23 @@ namespace OverMyDeadBody.Editor
                     'R' or 'r' => "Swivel Chair",
                     _ => "Crumble Box"
                 };
-                // The metro bin is a solid box until the bin monster exists.
+                // The metro bin: a box while sober, a bin monster while drunk (Day5Bin). Its position is its feet.
                 if (c == 'B' && theme == "metro")
                 {
-                    var bin = Child(parent, "Bin " + name); bin.transform.localPosition = center;
-                    bin.AddComponent<BoxCollider2D>().size = Vector2.one * T;
-                    Rectangle(bin.transform, "Bin", Vector2.zero, Vector2.one * (T - 0.014f), new Color(0.36f, 0.42f, 0.33f), 2); return;
+                    var bin = Child(parent, "Bin " + name); bin.transform.localPosition = bottom;
+                    bin.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+                    var box = bin.AddComponent<BoxCollider2D>(); box.size = Vector2.one * T; box.offset = Vector2.up * T * 0.5f;
+                    var visual = Child(bin.transform, "Body");
+                    Rectangle(visual.transform, "Bin", Vector2.up * T * 0.5f, Vector2.one * (T - 0.014f), new Color(0.36f, 0.42f, 0.33f), 2);
+                    var legs = Child(visual.transform, "Legs");
+                    Rectangle(legs.transform, "Leg", new Vector2(-0.14f, -0.05f), new Vector2(0.06f, 0.12f), new Color(0.2f, 0.22f, 0.18f), 1);
+                    Rectangle(legs.transform, "Leg", new Vector2(0.14f, -0.05f), new Vector2(0.06f, 0.12f), new Color(0.2f, 0.22f, 0.18f), 1);
+                    Rectangle(legs.transform, "Eye", new Vector2(-0.1f, T * 0.62f), new Vector2(0.07f, 0.07f), new Color(1f, 0.3f, 0.25f), 4);
+                    Rectangle(legs.transform, "Eye", new Vector2(0.1f, T * 0.62f), new Vector2(0.07f, 0.07f), new Color(1f, 0.3f, 0.25f), 4);
+                    var monster = bin.AddComponent<Day5Bin>();
+                    Set(monster, "room", parent.GetComponentInParent<Day3Room>()); Set(monster, "startDirection", (int?)definition["trashDir"] ?? -1);
+                    Set(monster, "visual", visual.transform); Set(monster, "legs", legs);
+                    return;
                 }
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Day3/{prefab}.prefab"), parent);
                 instance.name = prefab + $" ({x},{r})"; instance.transform.localPosition = bottom;
@@ -533,9 +561,10 @@ namespace OverMyDeadBody.Editor
             throw new InvalidDataException($"Unsupported Day3 tile '{c}' in {definition["id"]}.");
         }
         // Web shutter: steel 6 px in from each side, hanging from the housing to the first solid tile below.
-        private static void BuildShutter(Transform housing, string[] rows, int x, int r, JObject definition)
+        private static void BuildShutter(Transform housing, string[] rows, int x, int r, JObject definition, int span = -1)
         {
             int below = r + 1; while (below < 18 && Solid.IndexOf(rows[below][x]) < 0) below++;
+            if (span > 0) below = r + span + 1; // metro door: the housing is the cell above, the steel spans the column
             var go = Child(housing, "Shutter"); go.transform.localPosition = Vector3.down * T * 0.5f;
             var slab = go.AddComponent<BoxCollider2D>(); slab.size = new Vector2(T - 12f / 64f, 0.01f);
             var steel = Rectangle(go.transform, "Steel", Vector2.zero, slab.size, new Color(0.6f, 0.64f, 0.7f), 6);
