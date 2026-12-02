@@ -194,7 +194,7 @@ namespace OverMyDeadBody
 
         internal void SetContactHazardGraceUntil(float until) => contactHazardGraceUntil = until;
 
-        private void RetryCheckpoint()
+        public void RetryCheckpoint()
         {
             if (SceneFlowManager.IsLoading) return;
 

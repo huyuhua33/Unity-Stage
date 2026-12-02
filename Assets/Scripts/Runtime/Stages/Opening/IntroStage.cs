@@ -46,8 +46,15 @@ namespace OverMyDeadBody
         InputAction moveAction, jumpAction, replayAction, resetAction, drinkAction, advanceAction, mapAction;
         private Abilities.CharacterAudioFx audioFx;
 
+        Vector2 defaultHelpPosition;
+        int defaultHelpSize;
+        float defaultHelpHeight;
+
         void Awake()
         {
+            defaultHelpPosition = help.rectTransform.anchoredPosition;
+            defaultHelpSize = help.fontSize;
+            defaultHelpHeight = help.rectTransform.rect.height;
             audioFx = GetComponent<Abilities.CharacterAudioFx>();
             if (narrativePlayer != null) narrativeInput = narrativePlayer.GetComponent<NarrativeInput>();
             moveAction = KeyboardBindings.Action("Player/Move");
@@ -63,7 +70,7 @@ namespace OverMyDeadBody
         {
             // The opening has a Canvas runner and no PlayerInput to activate the player map.
             moveAction.actionMap.Enable();
-            KeyboardBindings.Changed += RefreshHelp;
+            ControlPrompts.Changed += RefreshHelp;
             if (narrativePlayer != null)
             {
                 narrativePlayer.CueRequested += OnCue;
@@ -76,7 +83,7 @@ namespace OverMyDeadBody
         {
             phase.CombineLatest(nearExit, HelpFor)
                 .DistinctUntilChanged()
-                .Subscribe(text => help.text = text)
+                .Subscribe(_ => RefreshHelp())
                 .AddTo(this);
             started = true;
             if (SceneFlowManager.ConsumeTitleRequest()) SkipToTitle();
@@ -118,7 +125,7 @@ namespace OverMyDeadBody
             SetTitleLights(true); ResetShot(); SetAlpha(fade, 0);
             SetAlpha(topBar, 0); SetAlpha(bottomBar, 0);
             if (blinkFrame != null) blinkFrame.SetClosure(0);
-            prompt.gameObject.SetActive(true); actor.gameObject.SetActive(true);
+            RefreshHelp(); actor.gameObject.SetActive(true);
 
             RectTransform actorRect = actor.rectTransform;
             actorRect.anchoredPosition = new Vector2(540, -300);
@@ -234,7 +241,7 @@ namespace OverMyDeadBody
 
         void OnDisable()
         {
-            KeyboardBindings.Changed -= RefreshHelp;
+            ControlPrompts.Changed -= RefreshHelp;
             StopDialogue();
             KillPhaseTweens();
             if (narrativePlayer != null)
@@ -263,7 +270,7 @@ namespace OverMyDeadBody
             var k = keyboardControl ? Keyboard.current : null;
             bool click = keyboardControl && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
             bool jump = keyboardControl && jumpAction.WasPressedThisFrame();
-            bool advance = externalAdvance || click || (keyboardControl && !jump && advanceAction.WasPressedThisFrame());
+            bool advance = externalAdvance || click || (keyboardControl && (!jump || ControlPrompts.UsingGamepad) && advanceAction.WasPressedThisFrame());
             if (CurrentPhase != Phase.Title && keyboardControl
                 && (replayAction.WasPressedThisFrame() || resetAction.WasPressedThisFrame())) { Replay(); return; }
             switch (CurrentPhase)
@@ -278,8 +285,9 @@ namespace OverMyDeadBody
                         levelSelectionMap.Open();
                         break;
                     }
-                    if (Time.time - phaseStartedAt > TitleInputDelay && (advance || (k != null && k.anyKey.wasPressedThisFrame) ||
-                        (keyboardControl && Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame)))
+                    // The map button handles this click on release instead of starting the story on press.
+                    if (click && levelSelectionMap != null && levelSelectionMap.IsLaunchPosition(Mouse.current.position.ReadValue())) break;
+                    if (Time.time - phaseStartedAt > TitleInputDelay && (advance || (k != null && k.anyKey.wasPressedThisFrame)))
                         BeginGameplay();
                     break;
                 case Phase.Play:
@@ -314,14 +322,24 @@ namespace OverMyDeadBody
             if (nearExit.Value && (advance || (keyboardControl && drinkAction.WasPressedThisFrame()))) Complete();
         }
 
-        void RefreshHelp() => help.text = HelpFor(CurrentPhase, nearExit.Value);
+        void RefreshHelp()
+        {
+            bool titlePad = CurrentPhase == Phase.Title && ControlPrompts.UsingGamepad;
+            if (CurrentPhase == Phase.Title) prompt.gameObject.SetActive(!titlePad);
+            help.rectTransform.anchoredPosition = titlePad ? prompt.rectTransform.anchoredPosition : defaultHelpPosition;
+            help.fontSize = titlePad ? 66 : defaultHelpSize;
+            help.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, titlePad ? 96f : defaultHelpHeight);
+            help.text = HelpFor(CurrentPhase, nearExit.Value);
+        }
 
         string HelpFor(Phase current, bool atExit) => current switch
         {
-            Phase.Play when atExit => $"{KeyboardBindings.Label("Player/Drink")} / {KeyboardBindings.Label("Game/DialogueAdvance")} / click: leave office",
-            Phase.Play => $"{KeyboardBindings.Label("Player/Move", "left")} / {KeyboardBindings.Label("Player/Move", "right")}: move    "
-                + $"{KeyboardBindings.Label("Player/Jump")}: jump    {KeyboardBindings.Label("Player/Restart")}: replay",
-            Phase.Complete when showGameplayPreview => $"Stage complete. {KeyboardBindings.Label("Player/Restart")}: replay",
+            Phase.Play when ControlPrompts.UsingGamepad && atExit => $"按 {ControlPrompts.Label("Game/DialogueAdvance")} 離開辦公室",
+            Phase.Play when ControlPrompts.UsingGamepad => $"左搖桿或十字鍵移動　{ControlPrompts.Label("Player/Jump")} 跳躍　{ControlPrompts.Label("Player/Restart")} 重播",
+            Phase.Play when atExit => $"{ControlPrompts.Label("Player/Drink")} / {ControlPrompts.Label("Game/DialogueAdvance")} / click: leave office",
+            Phase.Play => $"{ControlPrompts.Label("Player/Move", "left")} / {ControlPrompts.Label("Player/Move", "right")}: move    "
+                + $"{ControlPrompts.Label("Player/Jump")}: jump    {ControlPrompts.Label("Player/Restart")}: replay",
+            Phase.Complete when showGameplayPreview => $"Stage complete. {ControlPrompts.Label("Player/Restart")}: replay",
             _ => string.Empty,
         };
 

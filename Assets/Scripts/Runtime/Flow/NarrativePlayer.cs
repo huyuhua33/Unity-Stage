@@ -99,7 +99,7 @@ namespace OverMyDeadBody
                 case NarrativeSequence.StepKind.Card:
                     currentView = step.kind == NarrativeSequence.StepKind.Card && cardView != null ? cardView : view;
                     string text = ResolveText?.Invoke(step.lineId, step.text) ?? step.text;
-                    currentView.Show(step.speaker, KeyboardBindings.ResolvePrompts(text), step.revealBeats, step.seconds);
+                    currentView.Show(step.speaker, text, step.revealBeats, step.seconds);
                     break;
                 case NarrativeSequence.StepKind.Delay:
                     remaining = Mathf.Max(0f, step.seconds);

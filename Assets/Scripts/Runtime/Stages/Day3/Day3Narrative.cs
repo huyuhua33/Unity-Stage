@@ -25,7 +25,9 @@ namespace OverMyDeadBody
 
         private void OnPickedUp(Day3BodyController collector)
         {
-            if (collector == bodies && !demonstrated) Request(BottleStory);
+            if (collector != bodies || demonstrated || HasCompleted(BottleStory)) return;
+            collector.GetComponent<Abilities.CharacterAbilityController>().CancelBufferedFart();
+            Request(BottleStory);
         }
 
         private void OnCue(string cue)

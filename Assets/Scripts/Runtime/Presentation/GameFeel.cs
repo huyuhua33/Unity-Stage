@@ -10,6 +10,16 @@ namespace OverMyDeadBody
     // Global hit-stop, camera shake and drunk sway. Camera offsets exist only while the main camera renders, so camera controllers never see them.
     public sealed class GameFeel : MonoBehaviour
     {
+        private const string ReducedMotionKey = "OMDB.ReducedMotion";
+        public static bool ReducedMotion { get; private set; }
+        public static void SetReducedMotion(bool value)
+        {
+            ReducedMotion = value;
+            PlayerPrefs.SetInt(ReducedMotionKey, value ? 1 : 0);
+            PlayerPrefs.Save();
+            if (value) { shakeLeft = 0f; DrunkAmount = 0f; }
+        }
+
         public static bool ShakeEnabled = true;
         public static bool DrunkSwayEnabled = true;
         private const float SwayDegrees = 0.7f, SwayDrift = 0.035f, DrunkVignette = 0.22f, SwayBlendSeconds = 0.6f, SwayZoom = 0.035f;
@@ -26,7 +36,7 @@ namespace OverMyDeadBody
         private static Camera shaken;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() { host = null; HitStopping = false; ScaleBeforeHitStop = 1f; shakeAmp = shakeLeft = shakeLength = 0f; shaken = null; DrunkAmount = 0f; }
+        private static void ResetStatics() { ReducedMotion = PlayerPrefs.GetInt(ReducedMotionKey, 0) != 0; host = null; HitStopping = false; ScaleBeforeHitStop = 1f; shakeAmp = shakeLeft = shakeLength = 0f; shaken = null; DrunkAmount = 0f; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Boot()
@@ -53,7 +63,7 @@ namespace OverMyDeadBody
 
         public static void Shake(float amplitude, float seconds)
         {
-            if (!ShakeEnabled || amplitude <= 0f || seconds <= 0f) return;
+            if (ReducedMotion || !ShakeEnabled || amplitude <= 0f || seconds <= 0f) return;
             Host();
             if (shakeLeft > 0f && shakeAmp * shakeLeft / shakeLength > amplitude) return; // A stronger shake is still running.
             shakeAmp = amplitude; shakeLeft = shakeLength = seconds;
@@ -85,7 +95,7 @@ namespace OverMyDeadBody
             {
                 character = LevelWorldState.FindSceneCharacter(active); characterScene = active; nextLookup = Time.unscaledTime + 1f;
             }
-            float target = DrunkSwayEnabled && character != null && character.isActiveAndEnabled && character.MaximumGrade > 0 ? (float)character.Grade / character.MaximumGrade : 0f;
+            float target = !ReducedMotion && DrunkSwayEnabled && character != null && character.isActiveAndEnabled && character.MaximumGrade > 0 ? (float)character.Grade / character.MaximumGrade : 0f;
             DrunkAmount = Mathf.MoveTowards(DrunkAmount, target, Time.unscaledDeltaTime / SwayBlendSeconds);
             if (DrunkAmount > 0f || vignette != null) Vignette().intensity.value = DrunkVignette * DrunkAmount;
         }

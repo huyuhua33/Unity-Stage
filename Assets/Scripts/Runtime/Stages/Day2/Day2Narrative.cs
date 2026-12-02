@@ -9,9 +9,28 @@ namespace OverMyDeadBody
         [SerializeField] private WorldStageObject firstChangedGround;
         [SerializeField] private float groundApproachDistance = 6f;
         [SerializeField, Min(0f)] private float observationSeconds = 0.8f;
-        private bool groundWasVisible, wasTaken;
+        private bool groundWasVisible;
         private float observedAt = float.PositiveInfinity;
         private Camera sceneCamera;
+
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            if (firstBottle != null) firstBottle.PickedUp += OnFirstBottle;
+        }
+
+        private void OnFirstBottle(CharacterAbilityController character)
+        {
+            if (HasCompleted("day2.first-bottle")) return;
+            character?.CancelBufferedFart();
+            Request("day2.first-bottle");
+        }
+
+        protected override void OnDisable()
+        {
+            if (firstBottle != null) firstBottle.PickedUp -= OnFirstBottle;
+            base.OnDisable();
+        }
 
         protected override void Start()
         {
@@ -21,9 +40,6 @@ namespace OverMyDeadBody
         }
         protected override void PollSignals()
         {
-            bool taken = firstBottle != null && firstBottle.IsTaken;
-            if (taken && !wasTaken) Request("day2.first-bottle");
-            wasTaken = taken;
             if (firstChangedGround == null || firstChangedGround.Content == null) return;
             bool visible = firstChangedGround.Content.activeSelf;
             bool nearby = Mathf.Abs(Actor.Position.x - firstChangedGround.transform.position.x) <= groundApproachDistance;
@@ -58,7 +74,6 @@ namespace OverMyDeadBody
         {
             base.OnRespawn();
             observedAt = float.PositiveInfinity;
-            wasTaken = firstBottle != null && firstBottle.IsTaken;
             groundWasVisible = firstChangedGround != null && firstChangedGround.Content != null && firstChangedGround.Content.activeSelf;
         }
     }

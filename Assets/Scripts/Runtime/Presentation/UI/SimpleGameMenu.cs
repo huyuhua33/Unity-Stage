@@ -16,12 +16,15 @@ namespace OverMyDeadBody
         [SerializeField] private UnityEngine.UI.Button controlsButton;
         [SerializeField] private UnityEngine.UI.Button backButton;
         [SerializeField] private TMP_Text unlimitedJumpsLabel;
+        [SerializeField] private TMP_Text reducedMotionLabel;
         [SerializeField] private Sprite keycapSprite;
+        [SerializeField] private TMP_FontAsset guideFont;
         [SerializeField] private PlayerInput playerInput;
         [SerializeField] private UnityEvent restartInPlace = new();
 
         private static SimpleGameMenu activeMenu;
         private InputAction menuAction;
+        private InputAction cancelAction;
         private KeyboardControlsPanel keyboardControls;
         private TMP_Text navigationHint;
         private bool restorePlayerInput;
@@ -39,6 +42,7 @@ namespace OverMyDeadBody
         private void Awake()
         {
             menuAction = KeyboardBindings.Action("Game/Pause");
+            cancelAction = KeyboardBindings.Action("Game/DialogueCancel");
             navigationHint = mainPanel.transform.Find("Content/Navigation Hint")?.GetComponent<TMP_Text>();
         }
 
@@ -46,7 +50,8 @@ namespace OverMyDeadBody
         {
             activeMenu = this;
             menuAction.performed += OnMenuPressed;
-            KeyboardBindings.Changed += RefreshNavigationHint;
+            cancelAction.performed += OnCancelPressed;
+            ControlPrompts.Changed += RefreshNavigationHint;
             RefreshNavigationHint();
             if (playerInput != null) playerInput.onActionTriggered += OnGameplayAction;
         }
@@ -55,20 +60,37 @@ namespace OverMyDeadBody
         {
             if (playerInput != null) playerInput.onActionTriggered -= OnGameplayAction;
             menuAction.performed -= OnMenuPressed;
-            KeyboardBindings.Changed -= RefreshNavigationHint;
+            cancelAction.performed -= OnCancelPressed;
+            ControlPrompts.Changed -= RefreshNavigationHint;
             CloseOverlay();
             if (activeMenu == this) activeMenu = null;
         }
 
         private void OnMenuPressed(InputAction.CallbackContext context)
         {
-            if (keyboardControls?.IsCapturing != true) Toggle();
+            if (keyboardControls?.IsCapturing == true)
+            {
+                if (context.control.device is Gamepad) keyboardControls.Cancel();
+                return;
+            }
+            Toggle();
+        }
+
+        private void OnCancelPressed(InputAction.CallbackContext context)
+        {
+            if (IsOpen && context.control.device is Gamepad) OnMenuPressed(context);
         }
 
         private void RefreshNavigationHint()
         {
             if (navigationHint != null)
-                navigationHint.text = $"{KeyboardBindings.Label("Game/Pause").ToUpperInvariant()} TO RESUME  /  ARROWS + ENTER TO SELECT";
+            {
+                navigationHint.font = guideFont;
+                navigationHint.text = ControlPrompts.UsingGamepad
+                    ? $"十字鍵選擇　{ControlPrompts.Label("Game/DialogueAdvance")} 確認　{ControlPrompts.Label("Game/DialogueCancel")} 返回"
+                    : $"方向鍵選擇　Enter 確認　{KeyboardBindings.Label("Game/Pause")} 返回";
+            }
+            keyboardControls?.RefreshGamepadGuide();
         }
 
         private void OnGameplayAction(InputAction.CallbackContext context)
@@ -98,6 +120,7 @@ namespace OverMyDeadBody
             controlsPanel.SetActive(false);
             FitPanels();
             RefreshJumpModeLabel();
+            RefreshMotionLabel();
             Select(continueButton);
         }
 
@@ -126,7 +149,7 @@ namespace OverMyDeadBody
         public void ShowControls()
         {
             GameSfx.Play("ui.confirm");
-            keyboardControls ??= new KeyboardControlsPanel(controlsPanel.transform.Find("Content"), backButton, keycapSprite);
+            keyboardControls ??= new KeyboardControlsPanel(controlsPanel.transform.Find("Content"), backButton, keycapSprite, guideFont);
             mainPanel.SetActive(false);
             controlsPanel.SetActive(true);
             keyboardControls.Open();
@@ -139,6 +162,25 @@ namespace OverMyDeadBody
             controlsPanel.SetActive(false);
             mainPanel.SetActive(true);
             Select(controlsButton);
+        }
+
+        public void ToggleReducedMotion()
+        {
+            GameFeel.SetReducedMotion(!GameFeel.ReducedMotion);
+            GameSfx.Play("ui.confirm");
+            RefreshMotionLabel();
+        }
+
+        private void RefreshMotionLabel()
+        {
+            if (reducedMotionLabel != null)
+                reducedMotionLabel.text = GameFeel.ReducedMotion ? "減少晃動　開" : "減少晃動　關";
+        }
+
+        internal static void RestoreSlowMotion(float slowScale, float normalScale)
+        {
+            if (AnyOpen && activeMenu.previousTimeScale == slowScale) activeMenu.previousTimeScale = normalScale;
+            else if (Time.timeScale == slowScale) Time.timeScale = normalScale;
         }
 
         public void ToggleUnlimitedJumps()
@@ -166,7 +208,7 @@ namespace OverMyDeadBody
         private void RefreshJumpModeLabel()
         {
             if (unlimitedJumpsLabel != null)
-                unlimitedJumpsLabel.text = PlatformerMotor.UnlimitedJumps ? "UNLIMITED JUMPS  /  ON" : "UNLIMITED JUMPS  /  OFF";
+                unlimitedJumpsLabel.text = PlatformerMotor.UnlimitedJumps ? "無限跳躍（作弊）　開" : "無限跳躍（作弊）　關";
         }
 
         private void OnRectTransformDimensionsChange()

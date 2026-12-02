@@ -14,15 +14,15 @@ namespace OverMyDeadBody
 
         private void OnEnable()
         {
-            KeyboardBindings.Changed += Refresh;
+            ControlPrompts.Changed += Refresh;
             Refresh();
         }
 
-        private void OnDisable() => KeyboardBindings.Changed -= Refresh;
+        private void OnDisable() => ControlPrompts.Changed -= Refresh;
 
         private void Refresh()
         {
-            string label = KeyboardBindings.Label(actionPath, string.IsNullOrEmpty(compositePart) ? null : compositePart);
+            string label = ControlPrompts.Label(actionPath, string.IsNullOrEmpty(compositePart) ? null : compositePart);
             if (!string.IsNullOrEmpty(label)) glyph.text = label;
         }
     }

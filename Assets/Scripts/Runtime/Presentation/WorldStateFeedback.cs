@@ -128,7 +128,7 @@ namespace OverMyDeadBody.Abilities
             if (terrain.Count == 0) return;
             Camera viewCamera = Camera.main;
             foreach (var outline in terrain)
-                outline.Tick(bound, viewCamera, dt, intensity, reducedMotion);
+                outline.Tick(bound, viewCamera, dt, intensity, reducedMotion || GameFeel.ReducedMotion);
         }
 
         private void RefreshFrame()
@@ -139,7 +139,7 @@ namespace OverMyDeadBody.Abilities
 
             bool pending = bound.IsWorldPending;
             Color tint = pending ? Waiting : bound.WorldGrade == 0 ? Sober : Drunk;
-            float pulse = reducedMotion ? 0f : transitionRemaining / TransitionSeconds;
+            float pulse = reducedMotion || GameFeel.ReducedMotion ? 0f : transitionRemaining / TransitionSeconds;
             tint.a = (pending ? 0.75f : 0.5f + 0.35f * pulse) * intensity;
             frame.color = tint;
         }
@@ -172,7 +172,8 @@ namespace OverMyDeadBody.Abilities
                 if (source == null || source.Content == null) return;
                 bool active = source.isActiveAndEnabled && source.Character == actor;
                 bool visible = active && source.Content.activeSelf;
-                bool waiting = active && (actor.IsWorldDelayPending || source.IsDeferred);
+                bool waiting = active && (source.IsDeferred || (actor.IsWorldDelayPending &&
+                    source.IsVisibleAtGrade(actor.NextWorldGrade) != visible));
                 float flash = reducedMotion ? 0f : changeRemaining / 0.85f;
                 float alpha = !active ? 0f : source.IsDeferred ? 0.9f : waiting ? 0.5f : visible ? 0.48f : flash * 0.7f;
                 if (alpha <= 0f || intensity <= 0f || !IsInView(viewCamera))
@@ -189,13 +190,16 @@ namespace OverMyDeadBody.Abilities
                 {
                     if (box == null) { line.enabled = false; continue; }
                     line.startColor = line.endColor = color;
-                    line.widthMultiplier = 0.035f + flash * 0.025f;
+                    // A disappearing ledge opens along its top edge; an incoming one has a complete rim.
+                    bool opening = waiting && visible;
+                    line.loop = !opening;
+                    line.widthMultiplier = (waiting && !visible ? 0.065f : 0.035f) + flash * 0.025f;
                     Vector2 half = box.size * 0.5f;
                     Vector2 center = box.offset;
-                    line.SetPosition(0, box.transform.TransformPoint(center + new Vector2(-half.x, -half.y)));
-                    line.SetPosition(1, box.transform.TransformPoint(center + new Vector2(-half.x, half.y)));
-                    line.SetPosition(2, box.transform.TransformPoint(center + new Vector2(half.x, half.y)));
-                    line.SetPosition(3, box.transform.TransformPoint(center + new Vector2(half.x, -half.y)));
+                    line.SetPosition(0, box.transform.TransformPoint(center + new Vector2(-half.x, half.y)));
+                    line.SetPosition(1, box.transform.TransformPoint(center + new Vector2(-half.x, -half.y)));
+                    line.SetPosition(2, box.transform.TransformPoint(center + new Vector2(half.x, -half.y)));
+                    line.SetPosition(3, box.transform.TransformPoint(center + new Vector2(half.x, half.y)));
                 }
             }
 

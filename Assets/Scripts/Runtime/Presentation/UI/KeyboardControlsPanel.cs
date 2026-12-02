@@ -9,17 +9,19 @@ namespace OverMyDeadBody
 {
     internal sealed class KeyboardControlsPanel
     {
-        private static readonly string[] PageTitles = { "MOVEMENT", "ACTIONS", "STORY & MENU" };
+        private static readonly string[] PageTitles = { "移動", "動作", "劇情與選單", "手把" };
         private static readonly Color Ink = new(0.13f, 0.09f, 0.19f);
         private static readonly Color Paper = new(0.98f, 0.93f, 0.85f);
         private static readonly Color Accent = new(1f, 0.79f, 0.47f);
         private static readonly Color ButtonColor = new(0.26f, 0.19f, 0.34f);
-        private const string Instructions = "Select a keycap to change it.";
+        private const string Instructions = "選擇鍵帽來更改按鍵。";
 
         private readonly Transform content;
         private readonly Sprite keycapSprite;
         private readonly TMP_FontAsset font;
         private readonly TMP_Text status;
+        private readonly TMP_Text gamepadGuide;
+        private readonly UnityEngine.UI.Button reset;
         private readonly UnityEngine.UI.Button[] tabs;
         private readonly GameObject[] pages;
         private readonly List<(InputAction action, int index, TMP_Text glyph)> glyphs = new();
@@ -29,13 +31,14 @@ namespace OverMyDeadBody
 
         internal bool IsCapturing => capture != null;
 
-        internal KeyboardControlsPanel(Transform content, UnityEngine.UI.Button back, Sprite keycapSprite)
+        internal KeyboardControlsPanel(Transform content, UnityEngine.UI.Button back, Sprite keycapSprite, TMP_FontAsset guideFont)
         {
             this.content = content;
             this.keycapSprite = keycapSprite;
             var title = content.Find("Title").GetComponent<TMP_Text>();
-            font = title.font;
-            title.text = "KEYBOARD CONTROLS";
+            font = guideFont != null ? guideFont : title.font;
+            title.font = font;
+            title.text = "操作設定";
             content.GetComponent<UnityEngine.UI.VerticalLayoutGroup>().spacing = 8f;
             foreach (Transform item in content)
                 if (item != title.transform && item != back.transform) item.gameObject.SetActive(false);
@@ -48,19 +51,26 @@ namespace OverMyDeadBody
                 int page = i;
                 tabs[i] = TextButton(PageTitles[i], tabBar, () => ShowPage(page));
                 tabs[i].GetComponent<UnityEngine.UI.LayoutElement>().flexibleWidth = 1f;
-                pages[i] = BuildPage(KeyboardBindings.Pages[i]);
+                if (i < KeyboardBindings.Pages.Length) pages[i] = BuildPage(KeyboardBindings.Pages[i]);
             }
 
+            tabs[^1].GetComponentInChildren<TMP_Text>().font = guideFont;
+            gamepadGuide = Text("手把操作", content, 32f, TextAlignmentOptions.MidlineLeft);
+            gamepadGuide.font = guideFont;
+            gamepadGuide.richText = true;
+            gamepadGuide.lineSpacing = 5f;
+            gamepadGuide.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().preferredHeight = 404f;
+            pages[^1] = gamepadGuide.gameObject;
             status = Text("Binding status", content, 19f, TextAlignmentOptions.Center);
             status.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().preferredHeight = 36f;
             status.color = Accent;
             var footer = Horizontal("Controls footer", content, 48f);
-            var reset = TextButton("RESTORE DEFAULTS", footer, () =>
+            reset = TextButton("還原預設按鍵", footer, () =>
             {
                 Cancel();
                 KeyboardBindings.RestoreDefaults();
                 RefreshGlyphs();
-                status.text = "Default keys restored.";
+                status.text = "已還原預設按鍵。";
             });
             reset.GetComponent<UnityEngine.UI.LayoutElement>().flexibleWidth = 1f;
             back.transform.SetParent(footer, false);
@@ -70,7 +80,23 @@ namespace OverMyDeadBody
         internal void Open()
         {
             RefreshGlyphs();
-            ShowPage(0);
+            ShowPage(ControlPrompts.UsingGamepad ? pages.Length - 1 : 0);
+        }
+
+        internal void RefreshGamepadGuide()
+        {
+            if (!gamepadGuide.isActiveAndEnabled) return;
+            string Keys(string path) => ControlPrompts.GamepadLabel(path, includeAlternates: true);
+            gamepadGuide.text = $"<line-height=124%>移動／拋射瞄準<pos=44%>左搖桿／十字鍵\n"
+                + $"跳躍<pos=44%>{Keys("Player/Jump")}\n"
+                + $"喝酒<pos=44%>{Keys("Player/Drink")}\n"
+                + $"放屁<pos=44%>{Keys("Player/Sober")}\n"
+                + $"留下／收回身體<pos=44%>{Keys("Player/Shadow")}\n"
+                + $"回到存檔點<pos=44%>{Keys("Player/Restart")}\n"
+                + $"和角色對話<pos=44%>{Keys("Game/NarrativeInteract")}\n"
+                + $"繼續／跳過對話<pos=44%>{Keys("Game/DialogueAdvance")} ／ {Keys("Game/DialogueCancel")}\n"
+                + $"標題畫面選關<pos=44%>{Keys("Game/LevelMap")}\n"
+                + $"暫停／繼續<pos=44%>{Keys("Game/Pause")}</line-height>";
         }
 
         internal void Cancel() => capture?.Cancel();
@@ -125,7 +151,10 @@ namespace OverMyDeadBody
                 pages[i].SetActive(i == selected);
                 Style(tabs[i], i == selected ? new Color(0.44f, 0.30f, 0.37f) : ButtonColor);
             }
-            status.text = Instructions;
+            bool isGuide = selected == pages.Length - 1;
+            reset.gameObject.SetActive(!isGuide);
+            status.text = isGuide ? "" : Instructions;
+            RefreshGamepadGuide();
             EventSystem.current?.SetSelectedGameObject(tabs[selected].gameObject);
         }
 
@@ -138,7 +167,7 @@ namespace OverMyDeadBody
         private void BeginCapture(InputAction action, int index, string label)
         {
             Cancel();
-            status.text = $"Press a key for {label}  ·  Esc cancels";
+            status.text = $"按下「{label}」的新按鍵，Esc 取消";
             captureEvents = EventSystem.current;
             restoreNavigation = captureEvents != null && captureEvents.sendNavigationEvents;
             if (captureEvents != null) captureEvents.sendNavigationEvents = false;
@@ -154,7 +183,7 @@ namespace OverMyDeadBody
                 {
                     FinishCapture(operation);
                     RefreshGlyphs();
-                    status.text = string.IsNullOrEmpty(result) ? $"{label} updated." : result;
+                    status.text = string.IsNullOrEmpty(result) ? $"已更新「{label}」。" : result;
                 })
                 .OnCancel(operation =>
                 {
@@ -192,7 +221,7 @@ namespace OverMyDeadBody
             button.targetGraphic = image;
             Style(button, ButtonColor);
             button.onClick.AddListener(clicked);
-            var text = Text("Label", root, 20f, TextAlignmentOptions.Center);
+            var text = Text("Label", root, 27f, TextAlignmentOptions.Center);
             text.text = label;
             Stretch(text.rectTransform, Vector2.zero, Vector2.zero);
             return button;

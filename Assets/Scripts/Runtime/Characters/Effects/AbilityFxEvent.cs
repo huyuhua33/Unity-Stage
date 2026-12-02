@@ -19,6 +19,7 @@ namespace OverMyDeadBody.Abilities
     {
         public const string Jump = "jump", AirJump = "jump.air", Land = "land", Death = "death";
         public const string BodyLeave = "body.leave", BodyRecall = "body.recall", Teleport = "body.teleport";
+        public const string BreakChips = "terrain.chips";
         public const string Fart = "fart.start";
         public const string Lift = "throw.lift", Throw = "throw.release";
         public const string Charge = "charge.start", ChargeEnd = "charge.end", Ascend = "ascend.start";

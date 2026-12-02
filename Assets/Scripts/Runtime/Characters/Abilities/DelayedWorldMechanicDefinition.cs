@@ -31,7 +31,7 @@ namespace OverMyDeadBody.Abilities
                 target = grade;
                 remaining = delay;
                 pending = true;
-                Character.SetWorldPending(true);
+                Character.SetWorldPending(true, target);
                 if (delay == 0f)
                     Commit();
             }

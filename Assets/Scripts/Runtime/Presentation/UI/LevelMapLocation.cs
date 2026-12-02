@@ -18,7 +18,7 @@ namespace OverMyDeadBody
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            if (!SceneFlowManager.IsLoading && eventData.selectedObject != gameObject)
+            if (!string.IsNullOrEmpty(scenePath) && !SceneFlowManager.IsLoading && eventData.selectedObject != gameObject)
                 eventData.selectedObject = gameObject;
         }
 

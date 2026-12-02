@@ -25,6 +25,7 @@ namespace OverMyDeadBody
         private int step;
         private readonly System.Text.StringBuilder path = new();
         private Coroutine stopping;
+        private float scaleBeforeStop = 1f;
         private readonly List<RaycastHit2D> hits = new();
         private readonly List<Collider2D> overlaps = new();
         private ContactFilter2D everything;
@@ -80,9 +81,16 @@ namespace OverMyDeadBody
         private IEnumerator Stop(Day5ThrowBody from)
         {
             body.linearVelocity = Vector2.zero;
-            float scale = Time.timeScale; Time.timeScale = StopScale;
-            yield return new WaitForSecondsRealtime(StopTime);
-            if (Time.timeScale == StopScale) Time.timeScale = scale > 0f ? scale : 1f;
+            scaleBeforeStop = Time.timeScale;
+            Time.timeScale = StopScale;
+            float remaining = StopTime;
+            while (remaining > 0f)
+            {
+                yield return null;
+                if (!SimpleGameMenu.BlocksGameplayInput && Time.timeScale > 0f)
+                    remaining -= Time.unscaledDeltaTime;
+            }
+            SimpleGameMenu.RestoreSlowMotion(StopScale, scaleBeforeStop);
             stopping = null;
             Launch(from);
         }
@@ -90,7 +98,7 @@ namespace OverMyDeadBody
         {
             if (stopping == null) return;
             StopCoroutine(stopping); stopping = null;
-            if (Time.timeScale == StopScale) Time.timeScale = 1f;
+            SimpleGameMenu.RestoreSlowMotion(StopScale, scaleBeforeStop);
         }
 
         // Web Day 4 has no way back: x never goes left of half a body from the room's left edge.
@@ -157,11 +165,14 @@ namespace OverMyDeadBody
             if (Time.time - lastSmash > 0.2f) GameFeel.HitStop(0.03f); // one freeze per burst
             lastSmash = Time.time;
         }
-        private static int Hit(Collider2D c)
+        private int Hit(Collider2D c)
         {
             var b = c != null ? c.GetComponentInParent<Day5Breakable>() : null;
             if (b == null || b.Broken) return 0;
-            b.Break(); return 1;
+            Vector2 contact = c.ClosestPoint(Shape.bounds.center);
+            b.Break();
+            actor.RequestFx(AbilityFxCues.BreakChips, contact, velocity.normalized);
+            return 1;
         }
         private void OnCollisionEnter2D(Collision2D collision)
         {

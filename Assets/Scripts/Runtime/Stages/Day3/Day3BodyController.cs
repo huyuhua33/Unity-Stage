@@ -60,7 +60,7 @@ namespace OverMyDeadBody
             bodies.Add((bottle, plank));
             bottle.HoldBody();
             Warp(bottle.WakePosition, from);
-            actor.RequestFx(AbilityFxCues.BodyLeave, actor.Body.position, Vector2.zero);
+            actor.RequestFx(AbilityFxCues.BodyLeave, from, Vector2.zero);
             return true;
         }
         public bool RecallLast()

@@ -38,7 +38,7 @@ namespace OverMyDeadBody.Abilities
                 if (grade == Character.Grade) return true;
                 Character.SetGrade(grade, capacity);
                 changes.Enqueue((clock + delay, grade > 0 ? 1 : 0));
-                Character.SetWorldPending(true);
+                Character.SetWorldPending(true, changes.Peek().grade);
                 return true;
             }
             public override bool HandleAction(string action)
@@ -52,7 +52,7 @@ namespace OverMyDeadBody.Abilities
                 clock += seconds;
                 while (changes.Count > 0 && changes.Peek().at <= clock)
                     Character.PublishWorldStage(changes.Dequeue().grade);
-                Character.SetWorldPending(changes.Count > 0);
+                Character.SetWorldPending(changes.TryPeek(out var next), next.grade);
             }
             public override void Dispose()
             {

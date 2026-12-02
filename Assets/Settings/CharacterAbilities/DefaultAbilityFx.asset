@@ -149,6 +149,20 @@ MonoBehaviour:
     afterimageSeconds: 0
     soundClips: []
     soundGainDb: -6
+  - cue: terrain.chips
+    color: {r: 0.98, g: 0.79, b: 0.58, a: 1}
+    particles: 5
+    speed: 2.4
+    lifetime: 0.24
+    size: 0.10
+    directionBias: 0.9
+    ringRadius: 0
+    flowSeconds: 0
+    flowRate: 0
+    trailSeconds: 0
+    afterimageSeconds: 0
+    soundClips: []
+    soundGainDb: 0
   - cue: impact
     color: {r: 1, g: 0.8, b: 0.3, a: 1}
     particles: 32

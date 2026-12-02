@@ -308,7 +308,7 @@
           "kind": "Card",
           "lineId": "day3.outside.shadow-skill",
           "speaker": "殘像",
-          "text": "有酒時按 {key:Shadow} 留下殘像\n踩著殘像繼續前進"
+          "text": "有酒按 {key:Shadow} 留下身體，回到酒瓶。\n踩身體前進。清醒時再按可收回。"
         },
         {
           "kind": "Cue",

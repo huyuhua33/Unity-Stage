@@ -21,6 +21,7 @@ namespace OverMyDeadBody
 
         public CharacterHazardKind CurrentState { get; private set; }
         public bool IsReacting { get; private set; }
+        public bool CanSkip { get; private set; }
         public event Action StateChanged;
 
         private PlatformerMotor motor;
@@ -81,7 +82,12 @@ namespace OverMyDeadBody
                 });
             }
 
-            yield return visual.PlayHazardAnimation(kind, fallbackSeconds, () => skipPressed);
+            // Polled every frame; also flips CanSkip so the HUD can show the skip hint.
+            yield return visual.PlayHazardAnimation(kind, fallbackSeconds, () =>
+            {
+                if (!CanSkip && Time.time >= skipAt) { CanSkip = true; StateChanged?.Invoke(); }
+                return skipPressed;
+            });
 
             ClearSkipListener();
             sequence = null;
@@ -107,6 +113,7 @@ namespace OverMyDeadBody
         {
             if (!IsReacting) return;
             IsReacting = false;
+            CanSkip = false;
             CurrentState = CharacterHazardKind.Generic;
             body.simulated = restoreSimulation;
             motor.enabled = restoreMotor;

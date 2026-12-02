@@ -68,6 +68,7 @@ namespace OverMyDeadBody
             player.CueRequested += OnCue;
             player.Finished += OnFinished;
             deviceInput.onActionTriggered += OnSkillPressed;
+            ControlPrompts.Changed += RefreshKeyPrompt;
         }
 
         private void OnStarted()
@@ -117,11 +118,8 @@ namespace OverMyDeadBody
             skillPressed = false;
             CurrentPhase = Phase.WaitingForSkill;
             StylePrompt(thought: false);
-            while (!skillPressed)
-            {
-                ShowKeyPrompt();
-                yield return null;
-            }
+            RefreshKeyPrompt();
+            while (!skillPressed) yield return null;
             RestoreVisual();
             HidePrompt();
             int gradeBefore = character.Grade;
@@ -180,32 +178,18 @@ namespace OverMyDeadBody
             player.CompleteCue(Cue);
         }
 
-        private string BindingLabel()
-        {
-            var skillAction = deviceInput.actions.FindAction(SkillAction, true);
-            string group = deviceInput.currentControlScheme;
-            for (int i = 0; i < skillAction.bindings.Count; i++)
-            {
-                var binding = skillAction.bindings[i];
-                if (!binding.isComposite && !binding.isPartOfComposite &&
-                    binding.groups.Contains(string.IsNullOrEmpty(group) ? "Keyboard&Mouse" : group))
-                    return skillAction.GetBindingDisplayString(i);
-            }
-            return skillAction.GetBindingDisplayString();
-        }
-
         private void LateUpdate()
         {
             if (!cameraFocus.IsActive) return;
             cameraFocus.Update();
             bool strain = CurrentPhase == Phase.Straining || WaitingForPress;
             if (CurrentPhase != Phase.Changing && !strain) return;
-            float pulse = Mathf.Sin(Time.time * (strain ? 28f : 9f));
+            float pulse = GameFeel.ReducedMotion ? 0f : Mathf.Sin(Time.time * (strain ? 28f : 9f));
             visual.transform.localScale = Vector3.Scale(visualScale, new Vector3(1f + pulse * (strain ? 0.065f : 0.025f), 1f - pulse * (strain ? 0.065f : 0.025f), 1f));
             visual.transform.localRotation = visualRotation * Quaternion.Euler(0, 0, strain ? pulse * 1.5f : pulse * 4f);
             visual.transform.localPosition = visualPosition + Vector3.right * (strain ? pulse * 0.012f : 0f);
             sprite.color = Color.Lerp(visualColor, new Color(1f, 0.6f, 0.65f, visualColor.a), strain ? 0.5f : 0.25f);
-            if (WaitingForPress && prompt != null) prompt.alpha = 0.88f + Mathf.Sin(Time.unscaledTime * 5f) * 0.12f;
+            if (!GameFeel.ReducedMotion && WaitingForPress && prompt != null) prompt.alpha = 0.88f + Mathf.Sin(Time.unscaledTime * 5f) * 0.12f;
         }
 
         private void StylePrompt(bool thought)
@@ -229,16 +213,18 @@ namespace OverMyDeadBody
             if (promptText != null) promptText.text = message;
             if (prompt != null) prompt.alpha = 1f;
         }
-        private void ShowKeyPrompt()
+        private void RefreshKeyPrompt()
         {
+            if (!WaitingForPress) return;
+            string label = ControlPrompts.Label("Player/Sober");
             if (keyPrompt == null || keyGlyph == null)
             {
-                ShowPrompt("按一下  [ " + BindingLabel() + " ]  放屁！");
+                ShowPrompt("按一下  [ " + label + " ]  放屁！");
                 return;
             }
             promptText.gameObject.SetActive(false);
             if (!keyPrompt.activeSelf) keyPrompt.SetActive(true);
-            keyGlyph.text = BindingLabel();
+            keyGlyph.text = label;
             if (prompt != null) prompt.alpha = 1f;
         }
         private void HidePrompt()
@@ -288,6 +274,7 @@ namespace OverMyDeadBody
             player.CueRequested -= OnCue;
             player.Finished -= OnFinished;
             deviceInput.onActionTriggered -= OnSkillPressed;
+            ControlPrompts.Changed -= RefreshKeyPrompt;
             bool interrupted = cameraFocus.IsActive;
             OnFinished(false);
             if (interrupted) player.Cancel();

@@ -13,6 +13,7 @@ namespace OverMyDeadBody.Abilities
         [SerializeField] private bool showAfterimages = true;
         [SerializeField, Tooltip("Reduces particle counts and ring size, and disables trails and afterimages.")]
         private bool reducedMotion;
+        private bool ReduceEffects => reducedMotion || GameFeel.ReducedMotion;
 
         private sealed class Ring
         {
@@ -147,7 +148,7 @@ namespace OverMyDeadBody.Abilities
         {
             if (!isActiveAndEnabled || intensity <= 0f || !EnsurePool()) return;
             if (!particles.isPlaying) particles.Play();
-            count = Mathf.Clamp(Mathf.RoundToInt(count * intensity * (reducedMotion ? 0.35f : 1f)), 0, 16);
+            count = Mathf.Clamp(Mathf.RoundToInt(count * intensity * (ReduceEffects ? 0.35f : 1f)), 0, 16);
             for (int i = 0; i < count; i++)
             {
                 float side = i % 2 == 0 ? 1f : -1f;
@@ -175,7 +176,7 @@ namespace OverMyDeadBody.Abilities
                 Ring ring = rings[ringCursor++ % rings.Length];
                 ring.position = cue.Position;
                 ring.color = style.color;
-                ring.radius = style.ringRadius * (reducedMotion ? 0.55f : 1f);
+                ring.radius = style.ringRadius * (ReduceEffects ? 0.55f : 1f);
                 ring.lifetime = Mathf.Max(0.15f, style.lifetime);
                 ring.age = 0f;
                 ring.visual.enabled = true;
@@ -188,7 +189,7 @@ namespace OverMyDeadBody.Abilities
                 flowRemaining = style.flowSeconds;
                 flowBudget = 0f;
             }
-            if (showTrails && !reducedMotion && style.trailSeconds > 0f)
+            if (showTrails && !ReduceEffects && style.trailSeconds > 0f)
             {
                 Color start = style.color; start.a = 0.65f * intensity;
                 Color end = start; end.a = 0f;
@@ -197,7 +198,7 @@ namespace OverMyDeadBody.Abilities
                 trail.emitting = true;
                 trailRemaining = style.trailSeconds;
             }
-            if (showAfterimages && !reducedMotion && style.afterimageSeconds > 0f)
+            if (showAfterimages && !ReduceEffects && style.afterimageSeconds > 0f)
             {
                 ghostRemaining = style.afterimageSeconds;
                 ghostColor = style.color;
@@ -209,7 +210,7 @@ namespace OverMyDeadBody.Abilities
         private void Burst(AbilityFxProfile.Style style, Vector2 position, Vector2 direction, int count)
         {
             if (!particles.isPlaying) particles.Play();
-            count = Mathf.Clamp(Mathf.RoundToInt(count * intensity * (reducedMotion ? 0.35f : 1f)), 0, 64);
+            count = Mathf.Clamp(Mathf.RoundToInt(count * intensity * (ReduceEffects ? 0.35f : 1f)), 0, 64);
             for (int i = 0; i < count; i++)
             {
                 Vector2 velocity = RandomCircle() * style.speed + direction * (style.speed * style.directionBias);

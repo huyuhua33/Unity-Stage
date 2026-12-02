@@ -140,10 +140,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DAY 4
+  m_text: "\u7B2C\u56DB\u5929"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -226,7 +226,7 @@ GameObject:
   - component: {fileID: 7464660688238733882}
   - component: {fileID: 5267297063653095045}
   m_Layer: 0
-  m_Name: Metro
+  m_Name: "\u6377\u904B\u7AD9"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -332,7 +332,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 7589250856977019019}
   m_OnClick:
     m_PersistentCalls:
@@ -578,10 +578,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Metro
+  m_text: "\u6377\u904B\u7AD9"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -684,8 +684,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 197, y: -0}
-  m_SizeDelta: {x: 47, y: 65}
+  m_AnchoredPosition: {x: 168, y: 0}
+  m_SizeDelta: {x: 209, y: 76}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &952177002589283893
 CanvasRenderer:
@@ -717,8 +717,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: '[M]'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -742,8 +742,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 21
-  m_fontSizeBase: 21
+  m_fontSize: 27
+  m_fontSizeBase: 27
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -927,10 +927,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Night Street
+  m_text: "\u591C\u6B78\u8857\u9053"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1064,10 +1064,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Night Office
+  m_text: "\u591C\u9593\u8FA6\u516C\u5BA4"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1276,10 +1276,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DAY 2
+  m_text: "\u7B2C\u4E8C\u5929"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1413,10 +1413,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: <  Back
+  m_text: "\u8FD4\u56DE"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1550,10 +1550,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Warehouse
+  m_text: "\u5009\u5EAB"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1636,7 +1636,7 @@ GameObject:
   - component: {fileID: 1237658193113309946}
   - component: {fileID: 3822407121968232617}
   m_Layer: 0
-  m_Name: Warehouse
+  m_Name: "\u5009\u5EAB"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1841,10 +1841,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: COMING SOON
+  m_text: "\u5C1A\u672A\u958B\u653E"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1927,7 +1927,7 @@ GameObject:
   - component: {fileID: 3205579968746370882}
   - component: {fileID: 4133339582394955039}
   m_Layer: 0
-  m_Name: Night Street
+  m_Name: "\u591C\u6B78\u8857\u9053"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2207,10 +2207,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DAY 3
+  m_text: "\u7B2C\u4E09\u5929"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2344,10 +2344,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Factory
+  m_text: "\u5DE5\u5EE0"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2430,7 +2430,7 @@ GameObject:
   - component: {fileID: 3890158966732234645}
   - component: {fileID: 5352699621835019816}
   m_Layer: 0
-  m_Name: Factory
+  m_Name: "\u5DE5\u5EE0"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2515,7 +2515,7 @@ MonoBehaviour:
     m_SelectOnUp: {fileID: 7795124740555453433}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 1237658193113309946}
-    m_SelectOnRight: {fileID: 7464660688238733882}
+    m_SelectOnRight: {fileID: 5216078792220779807}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.05490196, g: 0.08235294, b: 0.18039216, a: 0.94509804}
@@ -2753,10 +2753,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DAY 1
+  m_text: "\u7B2C\u4E00\u5929"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3668,10 +3668,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Level Map
+  m_text: "\u9078\u64C7\u95DC\u5361"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4010,10 +4010,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Choose a location
+  m_text: "\u9078\u64C7\u8981\u524D\u5F80\u7684\u5730\u9EDE"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4270,7 +4270,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 48, y: 49}
-  m_SizeDelta: {x: 260, y: 65}
+  m_SizeDelta: {x: 385, y: 76}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &5387871311009991450
 CanvasRenderer:
@@ -4380,7 +4380,7 @@ GameObject:
   - component: {fileID: 5216078792220779807}
   - component: {fileID: 8407384520355207443}
   m_Layer: 0
-  m_Name: Night Office
+  m_Name: "\u591C\u9593\u8FA6\u516C\u5BA4"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4464,7 +4464,7 @@ MonoBehaviour:
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 7795124740555453433}
     m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 7464660688238733882}
+    m_SelectOnLeft: {fileID: 3890158966732234645}
     m_SelectOnRight: {fileID: 3205579968746370882}
   m_Transition: 1
   m_Colors:
@@ -4629,8 +4629,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 23, y: -0}
-  m_SizeDelta: {x: 166, y: 65}
+  m_AnchoredPosition: {x: 20, y: 0}
+  m_SizeDelta: {x: 145, y: 76}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &9093585988121636153
 CanvasRenderer:
@@ -4660,10 +4660,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Level Map
+  m_text: "\u9078\u64C7\u95DC\u5361"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
+  m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

@@ -18,12 +18,28 @@ namespace OverMyDeadBody
         private float beatInterval, beatRemaining;
         private int pageEnd, blipAt;
         private bool showing;
+        private string promptTemplate;
         private const int CharactersPerBlip = 2;
         public TMP_Text Body => body;
         public bool IsRevealed => showing && body.maxVisibleCharacters >= pageEnd;
         public bool HasNextPage => showing && body.pageToDisplay < body.textInfo.pageCount;
 
         private void Awake() => Hide();
+        private void OnEnable() => ControlPrompts.Changed += RefreshPrompt;
+        private void OnDisable() => ControlPrompts.Changed -= RefreshPrompt;
+
+        private void RefreshPrompt()
+        {
+            if (!showing || promptTemplate == null) return;
+            bool revealed = IsRevealed;
+            body.text = ControlPrompts.Resolve(promptTemplate);
+            body.ForceMeshUpdate();
+            int page = Mathf.Clamp(body.pageToDisplay, 1, Mathf.Max(1, body.textInfo.pageCount));
+            body.pageToDisplay = page;
+            pageEnd = body.textInfo.characterCount == 0 ? 0 : body.textInfo.pageInfo[page - 1].lastCharacterIndex + 1;
+            visibleCharacters = revealed ? pageEnd : Mathf.Min(visibleCharacters, pageEnd);
+            body.maxVisibleCharacters = (int)visibleCharacters;
+        }
 
         private void Update()
         {
@@ -68,7 +84,8 @@ namespace OverMyDeadBody
             group.interactable = group.blocksRaycasts = false;
             speaker.text = name ?? string.Empty;
             speaker.gameObject.SetActive(!string.IsNullOrWhiteSpace(name));
-            body.text = text ?? string.Empty;
+            promptTemplate = text?.Contains("{key:") == true ? text : null;
+            body.text = ControlPrompts.Resolve(text) ?? string.Empty;
             body.pageToDisplay = 1;
             body.maxVisibleCharacters = int.MaxValue;
             body.ForceMeshUpdate();

@@ -10,6 +10,7 @@ namespace OverMyDeadBody
         [SerializeField] private SpriteRenderer visual;
         [SerializeField] private Sprite fullSprite;
         private bool taken;
+        private void Start() => Refresh();
         public bool HoldsBody { get; private set; }
         public Vector2 WakePosition => (Vector2)transform.position + Vector2.up * 0.82f;
         public event Action<Day3BodyController> PickedUp;
@@ -26,6 +27,7 @@ namespace OverMyDeadBody
             Refresh();
             Day3Sfx.Play("drink");
             PickedUp?.Invoke(body);
+            actor.CompleteBottlePickup();
         }
         public void HoldBody()
         {

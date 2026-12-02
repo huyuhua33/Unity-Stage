@@ -85,6 +85,7 @@ namespace OverMyDeadBody.Editor
             B.Set(level, "character", actor);
             B.BuildAudio(runner.GetComponent<PlatformerMotor>());
             LevelMusicInstaller.EnsureScene(scene);
+            SimpleGameMenuInstaller.EnsureScene(scene, "Day5");
             if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new IOException("Could not save " + ScenePath);
             string report = $"Day5 built: {entries.Count} rooms (4-1～4-20) from {DataPath} → {ScenePath}, " +
                 $"{mapRoot.GetComponentsInChildren<Day3AnchorBottle>(true).Length} bottles, {mapRoot.GetComponentsInChildren<Day5Breakable>(true).Length} breakables";

@@ -12,15 +12,17 @@ Each prefab contains a world-space Canvas, initially 0.8 world units across with
 
 `UI Key Hint.prefab` is the same animation without its own Canvas; place it under an existing HUD Canvas at 128 x 128 reference pixels and edit `Glyph`. All graphics have raycast targeting disabled.
 
-The pause menu's `Controls` screen uses the existing raised keycap sprite with labels drawn from the current keyboard bindings. Select a keycap to change that binding. Escape cancels capture, and `Restore Defaults` clears the saved overrides. A new assignment that conflicts with another action is rejected. The default shared keys, such as W for Jump and Fly up, can still be restored.
+The 操作設定 screen opens its 手把 guide when opened with a controller. The guide shows the connected controller’s button names. Opening, map shortcuts, story cards and tutorial prompts follow the last keyboard, mouse click or deliberate gamepad input.
 
-Day2's first-drink tutorial reuses this linked UI prefab under `Day2 Story > Dialogue Canvas > Safe Area > First Drink Prompt > Key Press`. The sprite loops its press/release animation while waiting for K; its glyph follows the actor's current input binding. The key row appears only at the input prompt and hides when the player presses the key or the tutorial ends.
+The pause menu's keyboard pages use the existing raised keycap sprite with labels drawn from the current keyboard bindings. Select a keycap to change that binding. Escape cancels capture, and `還原預設按鍵` clears the saved overrides. A new assignment that conflicts with another action is rejected. The default shared keys, such as W for Jump and Fly up, can still be restored.
+
+Day2's first-drink tutorial reuses this linked UI prefab under `Day2 Story > Dialogue Canvas > Safe Area > First Drink Prompt > Key Press`. The sprite loops its press/release animation while waiting for the Fart action. Its glyph follows the current keyboard or gamepad binding. The key row appears only at the input prompt and hides when the player presses the key or the tutorial ends.
 
 The Animator uses unscaled time and loops automatically in Play mode. `Assets/Animation/KeyHints/KeyPressLoop.anim` contains the four sprite phases and synchronized glyph positions. The loop lasts about 0.8 seconds: raised pause, half press, pressed pause, release. Adjust Animator speed for another tempo.
 
 The 128 x 128 transparent frame PNGs and 2 x 2 sheet are in `Assets/Art/UI/KeyHints/`. Source generation, exact prompt, cleanup metadata, transparent GIF, and labeled preview GIF are in `_Reference/UI/KeyPressHint/`.
 
-`Day1.unity` inherits four looping jump hints from `Night Office.prefab` under `01 - Night Office > Jump Hints`. Their positions match the supplied office screenshot. The nested `Office Jump Hints.prefab` contains four linked `Key Hint Jump` instances. Each glyph reads the primary keyboard binding for `Player/Jump`, which defaults to Space. Edit an individual hint's Transform in the group prefab to adjust placement. [Office Jump Hints](../Assets/Prefabs/Day1/Presentation/Office%20Jump%20Hints.prefab)
+`Day1.unity` shows two looping jump hints from `Night Office.prefab` under `01 - Night Office > Jump Hints`. The first reads 點按 and the last reads 按住. The nested `Office Jump Hints.prefab` keeps two inactive and two visible linked `Key Hint Jump` instances. Each glyph shows the active device’s primary binding for `Player/Jump` (Space on the default keyboard or the south face button on a gamepad). Edit an individual hint's Transform in the group prefab to adjust placement. [Office Jump Hints](../Assets/Prefabs/Day1/Presentation/Office%20Jump%20Hints.prefab)
 
 Verified in Unity 6000.5.5f1: native asset import, font and sprite references, loop flag, two Animator playback cycles, glyph alignment, and isolated preview rendering. Sprite cleanup passed strict edge, empty-frame, and clipping checks. Reports and repeatable build/export scripts are in `verification/key-press-hints/`. The active Day2 scene remained open, outside Play mode.
 

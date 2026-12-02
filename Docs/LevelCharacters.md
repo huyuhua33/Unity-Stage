@@ -30,7 +30,7 @@
 | 滑面加速度／反向煞車減速度 | 6.5625／12.5 單位／秒² |
 | 無輸入空中減速比例／空中超速減速度 | 0.35；7.8125 單位／秒²，放開方向滑出滑面邊緣時保留速度，直到重新落地或在空中輸入方向 |
 | 地面起跳／作弊空中跳速度 | 10.3125／11.5 單位／秒 |
-| 離地後仍可起跳／跳躍輸入緩衝 | 0.1／0.12 秒 |
+| 離地後仍可起跳／跳躍輸入緩衝 | 0.15／0.12 秒 |
 | 跳躍重力 | 按住跳躍且垂直速率小於 1.71875 時減去 0.5 倍基礎重力；起跳上升途中放開時加上 1.4 倍；下落時額外加上 0.5 倍 |
 | 基礎重力／下落速度上限 | Rigidbody2D 重力倍率 3.185525，乘專案重力 −9.81，約 −31.25 單位／秒²；Motor 在物理步進前以 14.84375 單位／秒限制下落 |
 | Rigidbody2D／碰撞盒 | Dynamic，質量 1，鎖定 Z 旋轉，連續碰撞。BoxCollider2D 為 0.6075 × 1.045，偏移 (0, −0.1775)，圓角 0.04，物理材質摩擦與彈性皆為 0 |
@@ -40,7 +40,7 @@
 
 2026-11-30 核對共用輸入資產與暫停選單的鍵盤自訂操作。本文件提到的鍵名皆為預設值。玩家可在暫停選單的 `Controls` 點選按鍵圖示，分別修改各動作的主鍵與備用鍵。設定保存後會套用至各關，並可用 `Restore Defaults` 恢復。
 
-預設移動為 A／D、左右方向鍵或手把左搖桿。跳躍為 Space、W、↑ 或手把南鍵。E／J／K 分別綁定 `Drink`／`Shadow`／`Sober`，手把分別使用方向鍵上／右肩鍵／方向鍵下。四個正式關卡使用 R 回到目前存檔點，X 重開關卡。除錯飛行以 G 切換，速度為 20，按住 Shift 加速至 36。飛行碰到存檔點會登記，按 R 會退出飛行並在該點恢復正常移動。 [輸入資產](../Assets/Settings/InputSystem_Actions.inputactions) · [移動程式](../Assets/Scripts/Runtime/Characters/PlatformerMotor.cs) · [技能控制器](../Assets/Scripts/Runtime/Characters/Abilities/CharacterAbilityController.cs) · [受傷與動畫](CharacterHazards.md)
+2026-12-02 核對跑跳、接瓶、重試和手把操作。空中沒酒時最多可提前 0.08 秒按放屁；實際撿到才消耗一瓶並推進。第二、三天首次教學保留用酒。受傷可略過時，畫面會標示目前的跳躍鍵。左搖桿或十字鍵左右移動，下方鍵（Xbox A）跳躍。E 喝酒對應左扳機。K 放屁對應左方鍵（Xbox X），備用鍵為右扳機。十字鍵四向也用於第五天拋射瞄準。J 留下／收回身體對應右肩鍵（Xbox RB）。Select 回存檔點，Start 暫停。標題畫面按下右搖桿可選關。鍵盤預設仍以 A／D 或左右方向鍵移動，Space、W 或 ↑ 跳躍。四個正式關卡使用 R 回到目前存檔點，X 重開關卡。除錯飛行以 G 切換，速度為 20，按住 Shift 加速至 36。飛行碰到存檔點會登記，按 R 會退出飛行並在該點恢復正常移動。 [輸入資產](../Assets/Settings/InputSystem_Actions.inputactions) · [移動程式](../Assets/Scripts/Runtime/Characters/PlatformerMotor.cs) · [技能控制器](../Assets/Scripts/Runtime/Characters/Abilities/CharacterAbilityController.cs) · [受傷與動畫](CharacterHazards.md)
 
 手把方向鍵左右也可移動，西鍵也可觸發 `Shadow`，Start 可暫停。 [輸入資產](../Assets/Settings/InputSystem_Actions.inputactions)
 
@@ -63,7 +63,7 @@
 ## Day2 · 夜歸街道
 
 - `Day2Loadout` 使用獨立的 `Day2DrunkGrade`，最多持有 1 瓶。滿額時保留原地的酒，按 K 花掉後可立即拾取下一瓶。最後一次醉度變更後 0.8 秒更新世界，階段 0 使用清醒路面，階段 1 使用酒醉路面與橋。死亡或按 R 重生會還原 18 瓶酒。初始檢查點是 `Start` (1.25, 2.02)。低於世界座標 y = −3 觸發跌落。2026-11-28 以預設單跳與既有酒瓶核對西側高櫃、窄櫃及終點櫃。 [Day2Loadout](../Assets/Settings/Day2/Day2Loadout.asset) · [醉度資產](../Assets/Settings/Day2/Day2DrunkGrade.asset) · [Day2 場景](../Assets/Scenes/Day2.unity)
-- 第一次碰 `Beer 01` 會進入放屁教學。鏡頭聚焦 0.65 秒、角色變化 1.1 秒、用力演出 1.8 秒，之後等待新按一次放屁鍵，預設為 K。蓄力時以角色變形和色彩呈現。按下後扣掉 1 瓶，播放放屁動畫並顯示「消耗 1 瓶酒」。教學暫時調整重力和水平移動，引導角色落到 `Training Left`，落腳餘量 0.9 單位，鏡頭拉回 0.65 秒。2026-12-02 核對結尾圖卡，顯示目前綁定的鍵盤按鍵，確認後恢復操作。 [Day2 場景](../Assets/Scenes/Day2.unity) · [教學程式](../Assets/Scripts/Runtime/Presentation/Animation/FirstDrinkTutorial.cs)
+- 第一次碰 `Beer 01` 會進入放屁教學。鏡頭聚焦 0.65 秒、角色變化 1.1 秒、用力演出 1.8 秒，前兩段台詞用思考泡泡框，之後等待新按一次放屁鍵：鍵盤預設為 K，用手把時提示改成 Xbox X。蓄力時以角色變形和色彩呈現。按下後扣掉 1 瓶，播放放屁動畫並顯示「消耗 1 瓶酒」。教學暫時調整重力和水平移動，引導角色落到 `Training Left`，落腳餘量 0.9 單位，鏡頭拉回 0.65 秒。2026-12-02 核對結尾圖卡，顯示目前綁定的按鍵，確認後恢復操作。 [Day2 場景](../Assets/Scenes/Day2.unity) · [教學程式](../Assets/Scripts/Runtime/Presentation/Animation/FirstDrinkTutorial.cs)
 - 第 5 段醉漢的接觸區為 0.7 × 1.72，會跟隨醉步移動。以放置位置為基準，範圍約為左 1.1 至右 1.05 單位，20 秒一輪。第 8 段阿彌陀佛姐在原點向右 3.75 單位內騎車折返，場景接觸區為 0.8 × 1.7；泡泡顯示 2 秒、停 3 秒，出現與消失各淡化 0.15 秒。兩位 NPC 都以觸發區讓角色重生，並顯示短台詞。 [Day2 關卡指南](Day2.md) · [Day2 場景](../Assets/Scenes/Day2.unity)
 
 | 區段 | 啤酒 | 檢查點 `(x, y)` | 角色相關配置 |

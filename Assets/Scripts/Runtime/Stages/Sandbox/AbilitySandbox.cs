@@ -32,11 +32,11 @@ namespace OverMyDeadBody.Abilities
             label ??= new GUIStyle(GUI.skin.label) { wordWrap = true, normal = { textColor = Color.white } };
             label.fontSize = Mathf.Clamp(Screen.height / 45, 12, 18);
             GUILayout.BeginArea(new Rect(16, 16, Mathf.Min(720, Screen.width - 32), 140), GUI.skin.box);
-            string drink = KeyboardBindings.Label("Player/Drink");
-            string sober = KeyboardBindings.Label("Player/Sober");
-            string shadowKey = KeyboardBindings.Label("Player/Shadow");
-            GUILayout.Label($"技能試驗場   {KeyboardBindings.Label("Player/Move", "left")}/{KeyboardBindings.Label("Player/Move", "right")} 移動 · "
-                + $"{KeyboardBindings.Label("Player/Jump")} 跳 · {drink} 升階 · {sober} 降階 · {shadowKey} 一階放屁／高階醉影", label);
+            string drink = ControlPrompts.Label("Player/Drink");
+            string sober = ControlPrompts.Label("Player/Sober");
+            string shadowKey = ControlPrompts.Label("Player/Shadow");
+            GUILayout.Label($"技能試驗場   {ControlPrompts.Label("Player/Move", "left")}/{ControlPrompts.Label("Player/Move", "right")} 移動 · "
+                + $"{ControlPrompts.Label("Player/Jump")} 跳 · {drink} 升階 · {sober} 降階 · {shadowKey} 一階放屁／高階醉影", label);
             GUILayout.Label($"醉階 {character.Grade}/{character.MaximumGrade}   世界 {character.WorldGrade} {(character.IsWorldPending ? "（切換中）" : "")}   技能 {character.ActiveSkillId ?? "待命"}", label);
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("新增醉影")) character.GrantSkill(shadow);

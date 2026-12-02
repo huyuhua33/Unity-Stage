@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -29,9 +30,27 @@ namespace OverMyDeadBody
         public void SetTitleAvailable(bool available)
         {
             titleAvailable = available;
-            if (launchButton != null) launchButton.gameObject.SetActive(false);
             if (!available) Close();
+            if (launchButton == null) return;
+            if (available) RefreshShortcut();
+            launchButton.gameObject.SetActive(available && isActiveAndEnabled && !IsOpen);
         }
+
+        private void OnEnable() => ControlPrompts.Changed += RefreshShortcut;
+
+        private void RefreshShortcut()
+        {
+            var label = launchButton?.Find("Shortcut")?.GetComponent<TMP_Text>();
+            if (label == null) return;
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 22f;
+            label.fontSizeMax = 27f;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.text = $"[{ControlPrompts.Label("Game/LevelMap")}]";
+        }
+
+        public bool IsLaunchPosition(Vector2 position) => launchButton.gameObject.activeInHierarchy
+            && RectTransformUtility.RectangleContainsScreenPoint(launchButton, position);
 
         public void Open()
         {
@@ -50,6 +69,7 @@ namespace OverMyDeadBody
         {
             if (!IsOpen || SceneFlowManager.IsLoading) return;
             Dismiss();
+            if (titleAvailable && launchButton != null) launchButton.gameObject.SetActive(true);
         }
 
         internal void Preview(LevelMapLocation location)
@@ -102,6 +122,7 @@ namespace OverMyDeadBody
 
         private void OnDisable()
         {
+            ControlPrompts.Changed -= RefreshShortcut;
             if (panel != null && IsOpen) Dismiss();
         }
 

@@ -10,6 +10,7 @@ namespace OverMyDeadBody
         [SerializeField] private SpriteRenderer visual;
         private bool taken;
         public bool IsTaken => taken;
+        public event System.Action<Abilities.CharacterAbilityController> PickedUp;
 
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -23,6 +24,8 @@ namespace OverMyDeadBody
             taken = true;
             visual.enabled = false;
             Day3Sfx.Play("drink");
+            PickedUp?.Invoke(abilities);
+            abilities?.CompleteBottlePickup();
         }
 
         public void ResetBottle()

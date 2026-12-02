@@ -404,8 +404,8 @@ namespace OverMyDeadBody.Editor
             var panel = Child("First Drink Prompt", root.transform.Find("Dialogue Canvas/Safe Area"),
                 typeof(RectTransform), typeof(CanvasGroup), typeof(Image));
             var rect = panel.GetComponent<RectTransform>();
-            rect.anchorMin = new Vector2(0.12f, 0.25f);
-            rect.anchorMax = new Vector2(0.88f, 0.25f);
+            rect.anchorMin = new Vector2(0.18f, 0.70f);
+            rect.anchorMax = new Vector2(0.82f, 0.70f);
             rect.pivot = new Vector2(0.5f, 0f);
             rect.sizeDelta = new Vector2(0, 128);
             rect.anchoredPosition = Vector2.zero;

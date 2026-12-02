@@ -35,6 +35,8 @@ namespace OverMyDeadBody.Abilities
         private SkillExecution activeExecution;
         private PlatformerInput input;
         [NonSerialized] private bool initialized, previousAirJump, usedAirSkill, loadoutApplied, manageAirJump;
+        [SerializeField, Range(0f, 0.15f)] private float airbornePickupBuffer = 0.08f;
+        private double pickupPressUntil = double.NegativeInfinity;
         private float skillGravity;
         private string activeSkillId;
         private bool worldTimerPending;
@@ -53,6 +55,7 @@ namespace OverMyDeadBody.Abilities
         public int MaximumGrade { get; private set; }
         public int WorldGrade { get; private set; }
         public bool IsWorldDelayPending => worldTimerPending;
+        public int NextWorldGrade { get; private set; }
         public bool IsWorldPending => worldTimerPending || worldDeferrals.Count > 0;
         public string ActiveSkillId => activeSkillId;
         public bool IsGradeChangeBlocked => activeExecution?.BlocksGradeChange ?? false;
@@ -92,7 +95,7 @@ namespace OverMyDeadBody.Abilities
             Initialize();
             Motor.Respawned += ResetRuntime;
             Motor.MotionInterrupted += InterruptSkill;
-            input.ActionPressed.Subscribe(action => { if (!HandleAction(action)) BufferSkill(action); }).AddTo(subscriptions);
+            input.ActionPressed.Subscribe(OnActionPressed).AddTo(subscriptions);
             if (!loadoutApplied && initialLoadout != null)
             {
                 ApplyLoadout(initialLoadout);
@@ -119,6 +122,7 @@ namespace OverMyDeadBody.Abilities
                 slot.runtime?.Dispose();
                 slot.runtime = null;
             }
+            pickupPressUntil = double.NegativeInfinity;
             usedAirSkill = false; bufferedAction = null;
             worldTimerPending = false;
             worldDeferrals.Clear();
@@ -356,6 +360,31 @@ namespace OverMyDeadBody.Abilities
             return false;
         }
 
+        private void OnActionPressed(string action)
+        {
+            if (action == fartAction || action == "Shadow")
+            {
+                pickupPressUntil = double.NegativeInfinity;
+                bufferedAction = null;
+            }
+            if (action == fartAction && Grade == 0 && CanUsePickupBuffer())
+                pickupPressUntil = Time.timeAsDouble + airbornePickupBuffer;
+            if (!HandleAction(action)) BufferSkill(action);
+        }
+
+        private bool CanUsePickupBuffer() => Motor.isActiveAndEnabled && Body.simulated &&
+            !Motor.IsGrounded && !Motor.HasMotionControl && !SimpleGameMenu.BlocksGameplayInput;
+
+        public void CancelBufferedFart() => pickupPressUntil = double.NegativeInfinity;
+
+        // Called only after a real pickup has committed its grade, anchor and story callbacks.
+        public void CompleteBottlePickup()
+        {
+            bool spend = Time.timeAsDouble <= pickupPressUntil && Grade > 0 && CanUsePickupBuffer();
+            pickupPressUntil = double.NegativeInfinity;
+            if (spend) HandleAction(fartAction);
+        }
+
         private void BufferSkill(string action)
         {
             foreach (SkillSlot slot in skills.Values)
@@ -386,6 +415,7 @@ namespace OverMyDeadBody.Abilities
                 return;
             }
 
+            if (Motor.IsGrounded || Motor.HasMotionControl) pickupPressUntil = double.NegativeInfinity;
             UpdateFacing();
 
             foreach (MechanicSlot slot in mechanicSnapshot)
@@ -437,7 +467,11 @@ namespace OverMyDeadBody.Abilities
             mechanics.Values.CopyTo(mechanicSnapshot, 0);
         }
 
-        public void InterruptSkill() => EndSkill(true);
+        public void InterruptSkill()
+        {
+            pickupPressUntil = double.NegativeInfinity;
+            EndSkill(true);
+        }
 
         private void EndSkill(bool cancelled)
         {
@@ -464,6 +498,7 @@ namespace OverMyDeadBody.Abilities
         public void ResetRuntime()
         {
             InterruptSkill();
+            pickupPressUntil = double.NegativeInfinity;
             usedAirSkill = false; bufferedAction = null;
             worldDeferrals.Clear();
             foreach (MechanicSlot slot in mechanicSnapshot)
@@ -480,6 +515,8 @@ namespace OverMyDeadBody.Abilities
         {
             InterruptSkill();
             MechanicSlot[] previousMechanics = mechanicSnapshot;
+            bufferedAction = null;
+            pickupPressUntil = double.NegativeInfinity;
             mechanics.Clear();
             skills.Clear();
             RefreshSnapshot();
@@ -503,9 +540,10 @@ namespace OverMyDeadBody.Abilities
             Changed?.Invoke();
         }
 
-        internal void SetWorldPending(bool value)
+        internal void SetWorldPending(bool value, int nextGrade = 0)
         {
-            if (worldTimerPending == value) return;
+            if (worldTimerPending == value && (!value || NextWorldGrade == nextGrade)) return;
+            NextWorldGrade = nextGrade;
             worldTimerPending = value;
             Changed?.Invoke();
         }

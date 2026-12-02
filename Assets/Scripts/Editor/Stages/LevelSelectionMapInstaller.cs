@@ -17,7 +17,7 @@ namespace OverMyDeadBody.Editor
     {
         private const string ImportFolder = "Assets/Import/關卡地圖";
         internal const string PrefabPath = "Assets/Prefabs/Presentation/Level Selection Map.prefab";
-        private const string FontPath = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset";
+        private const string FontPath = "Assets/Fonts/Naikai/Naikai SemiBold SDF.asset";
         private static readonly Vector2 DesignSize = new Vector2(1920, 1080);
         private static readonly Color Ink = new Color32(14, 21, 46, 241);
         private static readonly Color Paper = new Color32(255, 242, 219, 255);
@@ -44,11 +44,11 @@ namespace OverMyDeadBody.Editor
         // Marker and click areas sit over each building. Artwork placement comes from Placement.csv.
         private static readonly Location[] Locations =
         {
-            new Location("01_Office", "Night Office", "DAY 1", GameStage.Day1, new Vector2(169, 610), new Rect(43, 650, 284, 337)),
-            new Location("02_Street", "Night Street", "DAY 2", GameStage.Day2, new Vector2(499, 492), new Rect(337, 533, 365, 218)),
-            new Location("03_Warehouse", "Warehouse", "DAY 3", GameStage.Day3, new Vector2(793, 322), new Rect(706, 364, 283, 254)),
-            new Location("04_Factory_Bridge", "Factory", "DAY 4", GameStage.Day4, new Vector2(1140, 208), new Rect(998, 251, 338, 349)),
-            new Location("05_Metro", "Metro", "COMING SOON", null, new Vector2(1515, 407), new Rect(1368, 449, 301, 225))
+            new Location("01_Office", "夜間辦公室", "第一天", GameStage.Day1, new Vector2(169, 610), new Rect(43, 650, 284, 337)),
+            new Location("02_Street", "夜歸街道", "第二天", GameStage.Day2, new Vector2(499, 492), new Rect(337, 533, 365, 218)),
+            new Location("03_Warehouse", "倉庫", "第三天", GameStage.Day3, new Vector2(793, 322), new Rect(706, 364, 283, 254)),
+            new Location("04_Factory_Bridge", "工廠", "第四天", GameStage.Day4, new Vector2(1140, 208), new Rect(998, 251, 338, 349)),
+            new Location("05_Metro", "捷運站", "尚未開放", null, new Vector2(1515, 407), new Rect(1368, 449, 301, 225))
         };
 
         // Each section ends at its destination's entrance. The next section continues from that point.
@@ -215,12 +215,12 @@ namespace OverMyDeadBody.Editor
                 var launchRect = (RectTransform)launch.transform;
                 launchRect.anchorMin = launchRect.anchorMax = launchRect.pivot = Vector2.zero;
                 launchRect.anchoredPosition = new Vector2(48, 49);
-                launchRect.sizeDelta = new Vector2(260, 65);
+                launchRect.sizeDelta = new Vector2(385, 76);
                 var launchNavigation = launch.navigation;
                 launchNavigation.mode = UI.Navigation.Mode.None;
                 launch.navigation = launchNavigation;
-                Text("Level Map", launchRect, font, "Level Map", 30, Paper, new Rect(23, 0, 166, 65));
-                Text("Shortcut", launchRect, font, "[M]", 21, Gold, new Rect(197, 0, 47, 65));
+                Text("Level Map", launchRect, font, "選擇關卡", 30, Paper, new Rect(20, 0, 145, 76));
+                Text("Shortcut", launchRect, font, "[M]", 27, Gold, new Rect(168, 0, 209, 76));
                 UnityEventTools.AddPersistentListener(launch.onClick, map.Open);
 
                 var panel = Child("Map Panel", root.transform);
@@ -251,17 +251,21 @@ namespace OverMyDeadBody.Editor
                 var heading = Child("Heading", controls);
                 Place(heading, new Rect(48, 48, 410, 137));
                 AddImage(heading, Ink);
-                Text("Title", heading, font, "Level Map", 61, Paper, new Rect(26, 12, 358, 71));
-                Text("Instruction", heading, font, "Choose a location", 27, Muted, new Rect(29, 82, 352, 43));
+                Text("Title", heading, font, "選擇關卡", 61, Paper, new Rect(26, 12, 358, 71));
+                Text("Instruction", heading, font, "選擇要前往的地點", 27, Muted, new Rect(29, 82, 352, 43));
 
                 var back = CreateButton("Back", controls);
                 Place((RectTransform)back.transform, new Rect(1697, 48, 175, 63));
-                Text("Label", back.transform, font, "<  Back", 29, Paper, new Rect(25, 0, 126, 63));
+                Text("Label", back.transform, font, "返回", 29, Paper, new Rect(25, 0, 126, 63));
                 UnityEventTools.AddPersistentListener(back.onClick, map.Close);
 
                 var buttons = new List<UI.Button>();
                 foreach (var location in Locations)
-                    buttons.Add(CreateLocation(location, controls, map, art[location.Art], font));
+                {
+                    var locationButton = CreateLocation(location, controls, map, art[location.Art], font);
+                    locationButton.interactable = !string.IsNullOrEmpty(location.Scene);
+                    if (locationButton.interactable) buttons.Add(locationButton);
+                }
 
                 for (int index = 0; index < buttons.Count; index++)
                 {

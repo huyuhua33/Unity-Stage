@@ -30,30 +30,30 @@ namespace OverMyDeadBody
         {
             new Row[]
             {
-                new("Move left", "Player/Move", "left"),
-                new("Move right", "Player/Move", "right"),
-                new("Jump", "Player/Jump"),
-                new("Fly up", "Player/Move", "up"),
-                new("Fly down", "Player/Move", "down"),
-                new("Fly faster", "Player/Sprint"),
-                new("Toggle flight", "Player/ToggleGodMode")
+                new("向左移動", "Player/Move", "left"),
+                new("向右移動", "Player/Move", "right"),
+                new("跳躍", "Player/Jump"),
+                new("向上瞄準／飛行", "Player/Move", "up"),
+                new("向下瞄準／飛行", "Player/Move", "down"),
+                new("飛行加速", "Player/Sprint"),
+                new("切換除錯飛行", "Player/ToggleGodMode")
             },
             new Row[]
             {
-                new("Drink / exit intro corridor", "Player/Drink"),
-                new("Fart", "Player/Sober"),
-                new("Leave / recall body", "Player/Shadow"),
-                new("Return to checkpoint", "Player/Restart"),
-                new("Restart level", "Player/ResetLevel"),
-                new("Autopilot", "Game/Autopilot")
+                new("喝酒／離開走廊", "Player/Drink"),
+                new("放屁", "Player/Sober"),
+                new("留下／收回身體", "Player/Shadow"),
+                new("回檢查點", "Player/Restart"),
+                new("重試關卡", "Player/ResetLevel"),
+                new("自動通關", "Game/Autopilot")
             },
             new Row[]
             {
-                new("Pause / resume", "Game/Pause"),
-                new("Advance dialogue", "Game/DialogueAdvance"),
-                new("Skip dialogue", "Game/DialogueCancel"),
-                new("Interact", "Game/NarrativeInteract"),
-                new("Open level map", "Game/LevelMap")
+                new("暫停／繼續", "Game/Pause"),
+                new("繼續對話", "Game/DialogueAdvance"),
+                new("跳過對話", "Game/DialogueCancel"),
+                new("互動", "Game/NarrativeInteract"),
+                new("開啟選關地圖", "Game/LevelMap")
             }
         };
 
@@ -130,14 +130,6 @@ namespace OverMyDeadBody
             return labels == null ? "" : string.Join(" / ", labels);
         }
 
-        internal static string ResolvePrompts(string text)
-        {
-            if (text == null || !text.Contains("{key:")) return text;
-            return text.Replace("{key:Jump}", Label("Player/Jump"))
-                .Replace("{key:Sober}", Label("Player/Sober"))
-                .Replace("{key:Shadow}", Label("Player/Shadow"));
-        }
-
         // PlayerInput can clone the project asset when multiple Runner objects are enabled.
         internal static void SyncPlayer(PlayerInput player)
         {
@@ -161,7 +153,7 @@ namespace OverMyDeadBody
         internal static string Rebind(InputAction action, int index, KeyControl key)
         {
             if (key.keyCode == Key.Escape || key.keyCode is >= Key.F1 and <= Key.F5)
-                return $"{key.displayName} is reserved";
+                return $"{key.displayName} 是保留鍵";
 
             string path = KeyboardPath + key.name;
             string defaultPath = action.bindings[index].path;
@@ -177,7 +169,7 @@ namespace OverMyDeadBody
                     // Preserve shared defaults such as W for jumping and flying up.
                     if (string.Equals(defaultPath, binding.path, StringComparison.OrdinalIgnoreCase)
                         && string.Equals(path, defaultPath, StringComparison.OrdinalIgnoreCase)) continue;
-                    return $"{key.displayName} is assigned to {row.Label}";
+                    return $"{key.displayName} 已用於「{row.Label}」";
                 }
             }
 

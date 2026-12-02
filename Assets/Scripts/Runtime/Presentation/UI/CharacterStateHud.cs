@@ -11,9 +11,17 @@ namespace OverMyDeadBody.Abilities
         private CharacterAbilityController bound;
         private CharacterHazardResponse reaction;
 
-        private void OnEnable() => BindTarget(character != null ? character : LevelWorldState.FindSceneCharacter(gameObject.scene));
+        private void OnEnable()
+        {
+            ControlPrompts.Changed += Refresh;
+            BindTarget(character != null ? character : LevelWorldState.FindSceneCharacter(gameObject.scene));
+        }
         private void Start() { if (bound == null) BindTarget(LevelWorldState.FindSceneCharacter(gameObject.scene)); }
-        private void OnDisable() => Unsubscribe();
+        private void OnDisable()
+        {
+            ControlPrompts.Changed -= Refresh;
+            Unsubscribe();
+        }
 
         public void BindTarget(CharacterAbilityController target)
         {
@@ -50,6 +58,12 @@ namespace OverMyDeadBody.Abilities
                 _ => "受傷"
             };
             label.transform.parent.gameObject.SetActive(showDetails || hurt);
+            if (hurt && reaction.CanSkip)
+            {
+                label.text = $"按 {ControlPrompts.Label("Player/Jump")} 回檢查點";
+                label.color = Color.white;
+                return;
+            }
             if (!showDetails)
             {
                 label.text = hurt ? $"{hazard}，返回檢查點⋯⋯" : string.Empty;
@@ -65,7 +79,7 @@ namespace OverMyDeadBody.Abilities
             else skill = "已解鎖";
             string actor = hurt ? hazard : $"{StateName(character.Grade)} {character.Grade}/{character.MaximumGrade}";
             string skillName = character.Grade == 1 ? "放屁" : "醉影";
-            label.text = $"角色：{actor}　世界：{world}\nJ {skillName}：{skill}　E 升醉度／K 降醉度";
+            label.text = $"角色：{actor}　世界：{world}\n{ControlPrompts.Label("Player/Shadow")} {skillName}：{skill}　{ControlPrompts.Label("Player/Sober")} 放屁";
             label.color = character.IsWorldPending ? new Color(1f, 0.82f, 0.4f) : new Color(0.88f, 0.94f, 1f);
         }
 
