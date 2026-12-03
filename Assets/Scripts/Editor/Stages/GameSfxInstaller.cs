@@ -37,6 +37,8 @@ namespace OverMyDeadBody.Editor
             ("drink", "drink", 1f, 0f, .1f, null), ("gulp", "gulp", 1f, 0f, .1f, null), ("bounce", "bounce", 1f, .04f, .08f, null),
             ("cap", "cap", 1f, 0f, .1f, null), ("crumble", "crumble", 1f, .05f, .08f, null), ("crash", "crash", 1f, 0f, .1f, null),
             ("reveal", "reveal", 1f, 0f, .1f, null), ("warn", "warn", 1f, 0f, .1f, null), ("tick", "tick", 1f, 0f, .05f, null),
+            // Day 5 metro (synthesised with ffmpeg, 2026-12-03).
+            ("train.warn", "train-warn", .55f, 0f, .8f, null), ("train.pass", "train-pass", .7f, .03f, 1f, null), ("launch", "launch", .7f, .05f, .1f, null),
             ("ready", "ready", 1f, 0f, .1f, null), ("deny", "deny", 1f, 0f, .1f, null), ("break", "break", 1f, .05f, .05f, null),
         };
 

@@ -18,16 +18,16 @@ MonoBehaviour:
   styles:
   - cue: fart.start
     color: {r: 0.55, g: 0.9, b: 0.35, a: 1}
-    particles: 18
+    particles: 24
     speed: 3
     lifetime: 0.4
     size: 0.16
     directionBias: 1
-    ringRadius: 0.8
+    ringRadius: 1.15
     flowSeconds: 0
     flowRate: 45
     trailSeconds: 0
-    afterimageSeconds: 0
+    afterimageSeconds: 0.28
     soundClips:
     - {fileID: 8300000, guid: b1e768d05f6792b40842bfaa9aa89844, type: 3}
     - {fileID: 8300000, guid: 57f5e0a526e136b4e8e7925c1174cac2, type: 3}
@@ -109,7 +109,7 @@ MonoBehaviour:
     soundGainDb: -6
   - cue: grade.up
     color: {r: 0.75, g: 0.45, b: 1, a: 1}
-    particles: 16
+    particles: 24
     speed: 2.5
     lifetime: 0.4
     size: 0.16
@@ -151,7 +151,7 @@ MonoBehaviour:
     soundGainDb: -6
   - cue: terrain.chips
     color: {r: 0.98, g: 0.79, b: 0.58, a: 1}
-    particles: 5
+    particles: 14
     speed: 2.4
     lifetime: 0.24
     size: 0.10
@@ -258,13 +258,13 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 187d968ad56271140b3368c9f3b17ed9, type: 3}
     soundGainDb: -6
   - cue: death
-    color: {r: 1, g: 1, b: 1, a: 1}
-    particles: 0
-    speed: 0
+    color: {r: 1, g: 0.35, b: 0.3, a: 1}
+    particles: 26
+    speed: 4.5
     lifetime: 0.4
     size: 0.16
     directionBias: 0
-    ringRadius: 0
+    ringRadius: 1.4
     flowSeconds: 0
     flowRate: 0
     trailSeconds: 0
@@ -283,6 +283,6 @@ MonoBehaviour:
     flowSeconds: 0
     flowRate: 0
     trailSeconds: 0
-    afterimageSeconds: 0
+    afterimageSeconds: 0.55
     soundClips: []
     soundGainDb: -6

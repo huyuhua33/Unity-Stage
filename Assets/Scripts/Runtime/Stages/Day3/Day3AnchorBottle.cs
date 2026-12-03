@@ -10,7 +10,7 @@ namespace OverMyDeadBody
         [SerializeField] private SpriteRenderer visual;
         [SerializeField] private Sprite fullSprite;
         private bool taken;
-        private void Start() => Refresh();
+        private void Start() { Refresh(); PickupBob.Attach(visual, this); }
         public bool HoldsBody { get; private set; }
         public Vector2 WakePosition => (Vector2)transform.position + Vector2.up * 0.82f;
         public event Action<Day3BodyController> PickedUp;
@@ -25,6 +25,8 @@ namespace OverMyDeadBody
             body.SetAnchor(this);
             taken = true;
             Refresh();
+            // A burst of sparkles where the bottle was.
+            if (other.attachedRigidbody.TryGetComponent<Abilities.CharacterAbilityFx>(out var fx)) fx.PlayDust(transform.position, 12, 2.4f, new Color(1f, 0.9f, 0.45f, 0.95f));
             Day3Sfx.Play("drink");
             PickedUp?.Invoke(body);
             actor.CompleteBottlePickup();

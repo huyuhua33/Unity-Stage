@@ -17,9 +17,14 @@ namespace OverMyDeadBody
         [SerializeField] private AnimationClip impactDeath;
         [SerializeField] private AnimationClip drown;
         [SerializeField, Min(0f), Tooltip("Fall recovery delay when the Animator cannot play the death state.")]
-        private float fallPauseSeconds = 0.85f;
+        private float fallPauseSeconds = 0.2f;
         [SerializeField, Min(0f), Tooltip("After this, Jump or a skill key respawns without waiting for the whole animation.")]
-        private float skippableAfter = 0.3f;
+        private float skippableAfter = 0.08f;
+        // 小仔 2026-12-03: dying must not hold the player up. The animation is cut here and the runner respawns by itself.
+        [SerializeField, Min(0.05f), Tooltip("Longest a hit death may hold the player before respawning by itself.")]
+        private float maxHitSeconds = 0.4f;
+        [SerializeField, Min(0.05f), Tooltip("Longest a fall death may hold the player.")]
+        private float maxFallSeconds = 0.2f;
 
         public CharacterHazardKind CurrentState { get; private set; }
         public bool IsReacting { get; private set; }
@@ -82,6 +87,7 @@ namespace OverMyDeadBody
         {
             bool skipPressed = false;
             float skipAt = Time.time + skippableAfter;
+            float endAt = Time.time + (kind == CharacterHazardKind.Fall ? maxFallSeconds : maxHitSeconds);
             if (input != null)
             {
                 skipListener = input.ActionPressed.Subscribe(action =>
@@ -95,7 +101,7 @@ namespace OverMyDeadBody
             yield return visual.PlayHazardAnimation(kind, fallbackSeconds, () =>
             {
                 if (!CanSkip && Time.time >= skipAt) { CanSkip = true; StateChanged?.Invoke(); }
-                return skipPressed;
+                return skipPressed || Time.time >= endAt;
             });
 
             ClearSkipListener();

@@ -22,6 +22,7 @@ namespace OverMyDeadBody
         private readonly Dictionary<string, GameSfxLibrary.Cue> cues = new();
         private readonly Dictionary<string, float> lastPlayed = new();
         private readonly Dictionary<string, int> lastClip = new();
+        private readonly Dictionary<string, (float at, int step)> combo = new();
         private int nextVoice;
         private GameObject lastSelected;
         private CharacterAbilityController character;
@@ -85,6 +86,13 @@ namespace OverMyDeadBody
             lastClip[name] = pick;
             var v = voices[nextVoice]; nextVoice = (nextVoice + 1) % Voices;
             v.pitch = 1f + UnityEngine.Random.Range(-cue.pitchJitter, cue.pitchJitter);
+            // Chains climb: each quick repeat of these cues plays a semitone higher (up to 7), then resets after a pause.
+            if (name is "break" or "drink" or "gulp" or "bounce")
+            {
+                combo.TryGetValue(name, out var c);
+                c.step = now - c.at < 1.4f ? Mathf.Min(c.step + 1, 7) : 0; c.at = now; combo[name] = c;
+                v.pitch *= Mathf.Pow(1.0594631f, c.step);
+            }
             v.clip = cue.clips[pick]; v.volume = Mathf.Clamp01(cue.volume * volumeScale);
             v.Play();
         }

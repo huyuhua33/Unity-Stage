@@ -76,7 +76,7 @@ namespace OverMyDeadBody.Editor
             // Reference GIF timings, including their final holds.
             var electric = Clip("Electrocute", "Electrocute/electrocute", 1, new[] { .14f, .09f, .08f, .08f, .08f, .08f, .08f, .25f });
             var glass = Clip("GlassDeath", "GlassDeath/step_death", 1, new[] { .08f, .06f, .07f, .08f, .10f, .10f, .10f, .90f });
-            var drown = Clip("Drown", "Drown/bubble_fall", 1, new[] { .14f, .14f, .14f, .14f, .14f, .14f, .14f, .65f });
+            var drown = BuildDrownClip();
             // Descending poses from Jump and the solid-body portion of the collapse sequence.
             var fall = Clip("FallDeath", "Jump/jump", 5, new[] { .10f, .10f, 1.29f });
             var impact = Clip("ImpactDeath", "Fall/fall", 1, new[] { .09f, .08f, .10f, .11f, 1.11f });
@@ -95,6 +95,9 @@ namespace OverMyDeadBody.Editor
             return $"Installed Runner death clips: electricity {electric.length:F2}s, glass {glass.length:F2}s, " +
                 $"fall {fall.length:F2}s, impact {impact.length:F2}s, drowning {drown.length:F2}s.";
         }
+
+        internal static AnimationClip BuildDrownClip() =>
+            Clip("Drown", "Drown/bubble_fall", 1, new[] { .14f, .14f, .14f, .14f, .14f, .14f, .14f, .65f });
 
         private static void ImportArt(string family)
         {

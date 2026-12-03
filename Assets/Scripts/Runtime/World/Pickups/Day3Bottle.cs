@@ -23,10 +23,14 @@ namespace OverMyDeadBody
             }
             taken = true;
             visual.enabled = false;
+            // A burst of sparkles where the bottle was.
+            if (other.attachedRigidbody.TryGetComponent<Abilities.CharacterAbilityFx>(out var fx)) fx.PlayDust(transform.position, 12, 2.4f, new Color(1f, 0.9f, 0.45f, 0.95f));
             Day3Sfx.Play("drink");
             PickedUp?.Invoke(abilities);
             abilities?.CompleteBottlePickup();
         }
+
+        private void Start() => PickupBob.Attach(visual, this);
 
         public void ResetBottle()
         {

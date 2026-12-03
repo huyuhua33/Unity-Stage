@@ -22,8 +22,12 @@ namespace OverMyDeadBody
         private CharacterHazardResponse reaction;
         private PlatformerInput input;
         private float stepLeft;
+        private int lastRunSign;
         private readonly CompositeDisposable subscriptions = new();
         private Vector3 homePos, homeScale;
+        private Quaternion homeRotation = Quaternion.identity;
+        private const float LeanDegrees = 5f;
+        private float lean, airStretch;
         private float amount, left, fallSpeed; // amount > 0 squashes, < 0 stretches.
 
         public float CurrentAmount => left > 0f ? amount * (left / recoverSeconds) : 0f;
@@ -36,7 +40,7 @@ namespace OverMyDeadBody
             reaction = GetComponent<CharacterHazardResponse>();
             input = GetComponent<PlatformerInput>();
             if (visual == null) visual = GetComponentInChildren<SpriteRenderer>();
-            if (visual != null && visual.transform != transform) { homePos = visual.transform.localPosition; homeScale = visual.transform.localScale; }
+            if (visual != null && visual.transform != transform) { homePos = visual.transform.localPosition; homeScale = visual.transform.localScale; homeRotation = visual.transform.localRotation; }
             else visual = null; // Scaling the root would scale the collider.
         }
 
@@ -45,17 +49,25 @@ namespace OverMyDeadBody
             if (visual == null) return;
             motor.Jumped.Subscribe(_ => OnJump()).AddTo(subscriptions);
             motor.Grounded.Skip(1).Where(g => g).Subscribe(_ => OnLand()).AddTo(subscriptions);
-            motor.Respawned += Clear;
+            motor.Respawned += OnRespawn;
         }
 
         private void OnDisable()
         {
             subscriptions.Clear();
-            motor.Respawned -= Clear;
-            Clear(); Apply(0f);
+            motor.Respawned -= OnRespawn;
+            Clear(); Apply(0f); lean = airStretch = 0f; if (visual != null) visual.transform.localRotation = homeRotation;
         }
 
         private void Clear() { left = 0f; fallSpeed = 0f; }
+        // Respawn pops in: a quick stretch and a puff, so the eye finds the runner at once.
+        private void OnRespawn()
+        {
+            Clear();
+            if (Time.timeSinceLevelLoad < 0.5f) return;
+            amount = -0.2f; left = recoverSeconds;
+            Puff(6, 1.1f);
+        }
 
         private Vector2 Feet => shape != null ? new Vector2(shape.bounds.center.x, shape.bounds.min.y) : motor.Position;
 
@@ -72,6 +84,8 @@ namespace OverMyDeadBody
             if (k <= 0f) return;
             amount = landSquash * Mathf.Lerp(0.35f, 1f, k); left = recoverSeconds;
             Puff(Mathf.RoundToInt(Mathf.Lerp(4f, 10f, k)), Mathf.Lerp(0.8f, 1.6f, k));
+            if (k > 0.35f && input != null && input.isActiveAndEnabled) GameFeel.Rumble(0.5f * k, 0.2f * k, 0.09f);
+            if (k > 0.7f && input != null && input.isActiveAndEnabled) GameFeel.Shake(0.05f * k, 0.1f); // a heavy landing has weight
         }
 
         private void Puff(int count, float speed)
@@ -88,6 +102,15 @@ namespace OverMyDeadBody
         // Only the player walks audibly; NPC runners share this prefab but have no active input.
         private void Update()
         {
+            // Skid: a puff when the runner reverses at speed on the ground.
+            float sx = motor.Velocity.x;
+            if (motor.IsGrounded && Mathf.Abs(sx) > 2.5f)
+            {
+                int sign = sx > 0f ? 1 : -1;
+                if (lastRunSign != 0 && sign != lastRunSign) Puff(4, 1.1f);
+                lastRunSign = sign;
+            }
+            else if (!motor.IsGrounded) lastRunSign = 0;
             float vx = Mathf.Abs(motor.Velocity.x);
             bool walking = input != null && input.isActiveAndEnabled && motor.IsGrounded && vx > 1.5f && (reaction == null || !reaction.IsReacting);
             if (!walking) { stepLeft = 0.08f; return; }
@@ -102,7 +125,14 @@ namespace OverMyDeadBody
             if (visual == null) return;
             if (reaction != null && reaction.IsReacting) left = 0f;
             if (left > 0f) left = Mathf.Max(0f, left - Time.deltaTime);
-            Apply(CurrentAmount);
+            bool busy = reaction != null && reaction.IsReacting;
+            // Falling or rising fast stretches a little; running leans into the run. Both ease in and out.
+            float air = !busy && !motor.IsGrounded && left <= 0f ? -0.08f * Mathf.Clamp01((Mathf.Abs(motor.Velocity.y) - 4f) / 12f) : 0f;
+            airStretch = Mathf.MoveTowards(airStretch, GameFeel.ReducedMotion ? 0f : air, Time.deltaTime * 0.8f);
+            float want = !busy && motor.IsGrounded && !GameFeel.ReducedMotion ? -LeanDegrees * Mathf.Clamp(motor.Velocity.x / 5.8f, -1f, 1f) : 0f;
+            lean = Mathf.MoveTowards(lean, want, Time.deltaTime * 60f);
+            Apply(left > 0f ? CurrentAmount : airStretch);
+            visual.transform.localRotation = homeRotation * Quaternion.Euler(0f, 0f, lean);
         }
 
         private void Apply(float a)

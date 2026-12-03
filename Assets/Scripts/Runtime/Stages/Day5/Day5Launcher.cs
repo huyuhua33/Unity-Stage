@@ -58,6 +58,7 @@ namespace OverMyDeadBody
         {
             float dt = Time.fixedDeltaTime;
             ClampLeft();
+            StoryBreak();
             if (Launched) Fly(dt);
             if (Stopped) { body.linearVelocity = Vector2.up * Lift(dt); return; }
             if (!motor.isActiveAndEnabled) return;
@@ -87,14 +88,17 @@ namespace OverMyDeadBody
         private IEnumerator Stop(Day5ThrowBody from)
         {
             body.linearVelocity = Vector2.zero;
-            scaleBeforeStop = Time.timeScale;
+            scaleBeforeStop = GameFeel.HitStopping ? GameFeel.ScaleBeforeHitStop : Time.timeScale; // never remember a hit-stop's 0
             Time.timeScale = StopScale;
             float remaining = StopTime;
-            while (remaining > 0f)
+            // At least 3 frames: one slow frame (a hitch, a frame capture) used to eat the whole freeze, and the throw then
+            // read the aim before the keys held during the freeze had arrived (P took the default aim and died in 4-7).
+            int frames = 0;
+            while (remaining > 0f || frames < 3)
             {
                 yield return null;
                 if (!SimpleGameMenu.BlocksGameplayInput && Time.timeScale > 0f)
-                    remaining -= Time.unscaledDeltaTime;
+                { remaining -= Time.unscaledDeltaTime; frames++; }
             }
             SimpleGameMenu.RestoreSlowMotion(StopScale, scaleBeforeStop);
             stopping = null;
@@ -119,6 +123,22 @@ namespace OverMyDeadBody
             if (velocity.x < 0f) velocity.x = 0f;
         }
 
+        // 企劃：4-15 和 4-16 之間有一段劇情「三十年」（Unity 還沒做），所以衝出 4-15 的拋射不該帶進 4-16。
+        // 沒有這段時，4-15 破板用的地面衝刺會衝過 4-16 入口的小月台，直接掉上第三軌。劇情房做好後這段可以拿掉。
+        private string lastRoom;
+        private void StoryBreak()
+        {
+            if (route == null) return;
+            string now = route.CurrentRoom;
+            if (now == lastRoom) return;
+            bool afterStory = lastRoom == "L4-15" && now == "L4-16";
+            lastRoom = now;
+            if (!afterStory || !Launched) return;
+            End();
+            Vector2 v = body.linearVelocity;
+            body.linearVelocity = new Vector2(Mathf.Clamp(v.x, -motor.MoveSpeed, motor.MoveSpeed), Mathf.Min(v.y, 0f));
+        }
+
         // Nothing held: forward and up. Side: low and long. Up: nearly straight up. Up+side: 45°. Down: ground dash.
         public static Vector2 Aim(Vector2 held, int face)
         {
@@ -134,7 +154,7 @@ namespace OverMyDeadBody
             velocity = d * Speed; dash = d.y < 0.1f; t = 0f; Launched = true;
             Day5Pilot.Note($"launch held{input.Direction} aim({d.x:F2},{d.y:F2})");
             body.position += Vector2.up * (2f / 64f); body.linearVelocity = velocity;
-            GameFeel.Shake(0.22f, 0.25f);
+            GameFeel.Shake(0.22f, 0.25f); GameSfx.Play("launch"); GameFeel.Pulse(0.6f, 0.06f, new Color(0.6f, 0.35f, 0.1f), 0.25f); GameFeel.ZoomPunch(0.045f, 0.35f);
             actor.RequestFx(AbilityFxCues.Teleport, body.position, d);
         }
         private void Fly(float dt)
@@ -168,7 +188,7 @@ namespace OverMyDeadBody
             Physics2D.OverlapBox(Shape.bounds.center, Shape.bounds.size, 0f, everything, overlaps);
             foreach (var c in overlaps) n += Hit(c);
             if (n == 0) return;
-            velocity.x *= 0.96f; GameFeel.Shake(0.16f, 0.2f);
+            velocity.x *= 0.96f; GameFeel.Shake(0.16f, 0.2f); GameSfx.Play("break");
             if (Time.time - lastSmash > 0.2f) GameFeel.HitStop(0.03f); // one freeze per burst
             lastSmash = Time.time;
         }

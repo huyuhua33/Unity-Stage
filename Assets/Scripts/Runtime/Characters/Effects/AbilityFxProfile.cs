@@ -42,6 +42,16 @@ namespace OverMyDeadBody.Abilities
             new() { cue = AbilityFxCues.WorldShift, color = new Color(0.8f, 0.55f, 1f), particles = 28, speed = 3.5f, lifetime = 0.6f, ringRadius = 2f },
             new() { cue = AbilityFxCues.Impact, color = new Color(1f, 0.8f, 0.3f), particles = 32, speed = 5.5f, size = 0.2f, ringRadius = 1.5f },
         };
+        // Drunk grade colours sampled from Jimmy's palettes (Variants/Teal, Variants/Purple). Grade FX use these so the burst
+        // matches the body colour: going up shows the new grade, going down (fart) shows the grade just lost.
+        [SerializeField, Tooltip("Index 0 = 1 bottle (teal), 1 = 2 bottles (purple)")]
+        private Color[] gradeColors = { new(0.16f, 0.82f, 0.82f), new(0.75f, 0.56f, 1f) };
+        public bool TryGradeColor(int grade, out Color color)
+        {
+            bool ok = grade >= 1 && grade <= gradeColors.Length;
+            color = ok ? gradeColors[grade - 1] : default;
+            return ok;
+        }
         public Material ParticleMaterial => particleMaterial;
         public Material RibbonMaterial => ribbonMaterial;
         public AudioMixerGroup SoundOutput => soundOutput;
