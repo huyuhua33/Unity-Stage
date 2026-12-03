@@ -40,7 +40,7 @@ namespace OverMyDeadBody
         private static Camera shaken;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() { ReducedMotion = PlayerPrefs.GetInt(ReducedMotionKey, 0) != 0; host = null; HitStopping = false; ScaleBeforeHitStop = 1f; shakeAmp = shakeLeft = shakeLength = 0f; shaken = null; DrunkAmount = 0f; rumbleLeft = 0f; rumbling = null; }
+        private static void ResetStatics() { ReducedMotion = PlayerPrefs.GetInt(ReducedMotionKey, 0) != 0; host = null; HitStopping = false; ScaleBeforeHitStop = 1f; shakeAmp = shakeLeft = shakeLength = 0f; shaken = null; DrunkAmount = 0f; rumbleLeft = 0f; rumbling = null; pulseLeft = 0f; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Boot()
@@ -56,6 +56,25 @@ namespace OverMyDeadBody
         private Scene characterScene;
         private float nextLookup;
         private Vignette vignette;
+        private ChromaticAberration chroma;
+        private static readonly Color DrunkTint = new(0.16f, 0.04f, 0.2f);
+        private static float pulseChroma, pulseVignette, pulseLeft, pulseLength;
+        private static Color pulseTint;
+
+        // A short full-screen kick: colour fringing plus a tinted vignette that fades out. Adds no delay to play.
+        public static void Pulse(float chromatic, float vignetteBoost, Color tint, float seconds)
+        {
+            if (ReducedMotion || seconds <= 0f) return;
+            Host();
+            pulseChroma = chromatic; pulseVignette = vignetteBoost; pulseTint = tint; pulseLeft = pulseLength = seconds;
+        }
+        private static readonly Color ToDrunk = new(0.55f, 0.16f, 0.75f), ToSober = new(0.10f, 0.45f, 0.55f);
+        private int lastWorld;
+        private void OnWorld(int grade)
+        {
+            if (grade != lastWorld && Time.timeSinceLevelLoad > 0.5f) { Pulse(0.9f, 0.16f, grade > lastWorld ? ToDrunk : ToSober, 0.32f); Rumble(0.3f, 0.3f, 0.12f); }
+            lastWorld = grade;
+        }
 
         private static GameFeel Host()
         {
@@ -112,9 +131,9 @@ namespace OverMyDeadBody
         }
         private void Bind(CharacterAbilityController next)
         {
-            if (character != null) { character.FxRequested -= OnFx; character.GradeChanged -= OnGrade; }
+            if (character != null) { character.FxRequested -= OnFx; character.GradeChanged -= OnGrade; character.WorldStageChanged -= OnWorld; }
             character = next;
-            if (character != null) { character.FxRequested += OnFx; character.GradeChanged += OnGrade; lastGrade = character.Grade; }
+            if (character != null) { character.FxRequested += OnFx; character.GradeChanged += OnGrade; character.WorldStageChanged += OnWorld; lastGrade = character.Grade; lastWorld = character.WorldGrade; }
         }
         private void OnDestroy() { Bind(null); StopRumble(); }
 
@@ -147,7 +166,14 @@ namespace OverMyDeadBody
             }
             float target = !ReducedMotion && DrunkSwayEnabled && character != null && character.isActiveAndEnabled && character.MaximumGrade > 0 ? (float)character.Grade / character.MaximumGrade : 0f;
             DrunkAmount = Mathf.MoveTowards(DrunkAmount, target, Time.unscaledDeltaTime / SwayBlendSeconds);
-            if (DrunkAmount > 0f || vignette != null) Vignette().intensity.value = DrunkVignette * DrunkAmount;
+            float k = 0f;
+            if (pulseLeft > 0f) { pulseLeft = Mathf.Max(0f, pulseLeft - Time.unscaledDeltaTime); k = pulseLeft / pulseLength; k *= k; }
+            if (DrunkAmount > 0f || k > 0f || vignette != null)
+            {
+                Vignette().intensity.value = DrunkVignette * DrunkAmount + pulseVignette * k;
+                vignette.color.value = Color.Lerp(DrunkTint, pulseTint, k);
+                chroma.intensity.value = pulseChroma * k;
+            }
         }
 
         private Vignette Vignette()
@@ -158,7 +184,8 @@ namespace OverMyDeadBody
             var volume = go.AddComponent<Volume>(); volume.isGlobal = true; volume.priority = 9000f;
             var profile = ScriptableObject.CreateInstance<VolumeProfile>(); profile.hideFlags = HideFlags.DontSave;
             vignette = profile.Add<Vignette>(true);
-            vignette.color.value = new Color(0.16f, 0.04f, 0.2f); vignette.smoothness.value = 0.45f; vignette.intensity.value = 0f;
+            vignette.color.value = DrunkTint; vignette.smoothness.value = 0.45f; vignette.intensity.value = 0f;
+            chroma = profile.Add<ChromaticAberration>(true); chroma.intensity.value = 0f;
             volume.sharedProfile = profile;
             return vignette;
         }

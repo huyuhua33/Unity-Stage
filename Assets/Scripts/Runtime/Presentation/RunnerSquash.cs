@@ -22,6 +22,7 @@ namespace OverMyDeadBody
         private CharacterHazardResponse reaction;
         private PlatformerInput input;
         private float stepLeft;
+        private int lastRunSign;
         private readonly CompositeDisposable subscriptions = new();
         private Vector3 homePos, homeScale;
         private float amount, left, fallSpeed; // amount > 0 squashes, < 0 stretches.
@@ -97,6 +98,15 @@ namespace OverMyDeadBody
         // Only the player walks audibly; NPC runners share this prefab but have no active input.
         private void Update()
         {
+            // Skid: a puff when the runner reverses at speed on the ground.
+            float sx = motor.Velocity.x;
+            if (motor.IsGrounded && Mathf.Abs(sx) > 2.5f)
+            {
+                int sign = sx > 0f ? 1 : -1;
+                if (lastRunSign != 0 && sign != lastRunSign) Puff(4, 1.1f);
+                lastRunSign = sign;
+            }
+            else if (!motor.IsGrounded) lastRunSign = 0;
             float vx = Mathf.Abs(motor.Velocity.x);
             bool walking = input != null && input.isActiveAndEnabled && motor.IsGrounded && vx > 1.5f && (reaction == null || !reaction.IsReacting);
             if (!walking) { stepLeft = 0.08f; return; }
