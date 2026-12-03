@@ -16,19 +16,34 @@ namespace OverMyDeadBody
 
         private SpriteRenderer spriteRenderer;
         private Dictionary<Sprite, int> index;
+        private int fixedGrade = -1; // >= 0: a DeathCorpse copy keeps the grade the runner died with
 
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
             if (character == null) character = GetComponentInParent<CharacterAbilityController>();
+            BuildIndex();
+        }
+
+        private void BuildIndex()
+        {
             index = new Dictionary<Sprite, int>(normal.Length);
             for (int i = 0; i < normal.Length; i++) if (normal[i] != null) index[normal[i]] = i;
         }
 
+        internal int CurrentGrade => fixedGrade >= 0 ? fixedGrade : character != null ? character.Grade : 0;
+
+        internal void CopyFrom(RunnerPalette source, int grade)
+        {
+            normal = source.normal; teal = source.teal; purple = source.purple;
+            fixedGrade = grade;
+            BuildIndex();
+        }
+
         private void LateUpdate()
         {
-            if (character == null || spriteRenderer.sprite == null) return;
-            var palette = character.Grade switch { 1 => teal, >= 2 => purple, _ => null };
+            if ((character == null && fixedGrade < 0) || spriteRenderer.sprite == null) return;
+            var palette = CurrentGrade switch { 1 => teal, >= 2 => purple, _ => null };
             if (palette == null || !index.TryGetValue(spriteRenderer.sprite, out int i) || i >= palette.Length || palette[i] == null) return;
             spriteRenderer.sprite = palette[i];
         }

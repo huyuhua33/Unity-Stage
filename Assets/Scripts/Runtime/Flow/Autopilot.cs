@@ -119,7 +119,7 @@ namespace OverMyDeadBody
 
             if (respawnPending) JudgeRespawn();
             if (!Active) return;
-            if (progress.IsReacting || !input.isActiveAndEnabled || (talking && motor.HasMotionControl))
+            if (!input.isActiveAndEnabled || (talking && motor.HasMotionControl))
             {
                 input.Feed(0f, false);
                 return;

@@ -48,7 +48,6 @@ namespace OverMyDeadBody
         public static System.Func<CharacterHazardKind, bool> HazardShield;
         public bool IsCompleted => completed;
         public Transform Checkpoint => checkpoint;
-        public bool IsReacting => reaction != null && reaction.IsReacting;
         public event Action<Transform> CheckpointChanged;
         internal event Action<Transform> FlightCheckpointOutsideRoom;
 
@@ -96,7 +95,6 @@ namespace OverMyDeadBody
 
         private void FixedUpdate()
         {
-            if (IsReacting) return;
             if (contactHazardGraceUntil > 0f && Time.time >= contactHazardGraceUntil)
             {
                 contactHazardGraceUntil = 0f;
@@ -110,7 +108,7 @@ namespace OverMyDeadBody
 
         public void SetCheckpoint(int order, Transform spawn, string nextObjective)
         {
-            if (!isActiveAndEnabled || completed || IsReacting || spawn == null || order <= checkpointOrder)
+            if (!isActiveAndEnabled || completed || spawn == null || order <= checkpointOrder)
                 return;
 
             checkpointOrder = order;
@@ -121,7 +119,7 @@ namespace OverMyDeadBody
 
         public void Complete()
         {
-            if (completed || IsDebugFlightActive || (reaction != null && reaction.IsReacting))
+            if (completed || IsDebugFlightActive)
                 return;
 
             completed = true;
@@ -144,7 +142,7 @@ namespace OverMyDeadBody
 
         public void ActivateRoomCheckpoint(Transform spawn)
         {
-            if (!isActiveAndEnabled || completed || IsReacting || spawn == null || checkpointArea == null)
+            if (!isActiveAndEnabled || completed || spawn == null || checkpointArea == null)
                 return;
 
             if (spawn.IsChildOf(checkpointArea))
@@ -166,7 +164,7 @@ namespace OverMyDeadBody
 
         public void Respawn()
         {
-            if (completed || IsReacting) return;
+            if (completed) return;
 
             contactHazardGraceUntil = 0f;
             if (IsDebugFlightActive)
@@ -179,7 +177,7 @@ namespace OverMyDeadBody
 
         public void ReceiveHazard(CharacterHazardKind kind)
         {
-            if (completed || IsDebugFlightActive || IsReacting) return;
+            if (completed || IsDebugFlightActive) return;
             if (kind != CharacterHazardKind.Fall && Time.time < contactHazardGraceUntil) return;
             if (HazardShield?.Invoke(kind) == true) return;
             Hurt?.Invoke(kind);
@@ -189,8 +187,9 @@ namespace OverMyDeadBody
             GameSfx.Play(kind switch { CharacterHazardKind.Electricity => "death.zap", CharacterHazardKind.BrokenGlass => "death.glass", CharacterHazardKind.Fall => "death.fall", _ => "death.hit" });
             LevelMusic.Duck(0.35f, 0.9f);
             if (reaction != null && reaction.TryReact(kind, Respawn)) return;
-            character?.RequestFx(Abilities.AbilityFxCues.Death, player.Position, Vector2.zero);
+            Vector2 at = player.Position;
             Respawn();
+            character?.RequestFx(Abilities.AbilityFxCues.Death, at, Vector2.zero);
         }
 
         /// Debug hook (autopilot traces): what just killed the runner.
@@ -213,7 +212,7 @@ namespace OverMyDeadBody
 
         private void ToggleGodMode()
         {
-            if (completed || (reaction != null && reaction.IsReacting))
+            if (completed)
                 return;
 
             if (IsDebugFlightActive)

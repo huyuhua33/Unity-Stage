@@ -19,7 +19,6 @@ namespace OverMyDeadBody
         private PlatformerMotor motor;
         private Collider2D shape;
         private CharacterAbilityFx fx;
-        private CharacterHazardResponse reaction;
         private PlatformerInput input;
         private float stepLeft;
         private int lastRunSign;
@@ -37,7 +36,6 @@ namespace OverMyDeadBody
             motor = GetComponent<PlatformerMotor>();
             shape = GetComponent<Collider2D>();
             fx = GetComponent<CharacterAbilityFx>();
-            reaction = GetComponent<CharacterHazardResponse>();
             input = GetComponent<PlatformerInput>();
             if (visual == null) visual = GetComponentInChildren<SpriteRenderer>();
             if (visual != null && visual.transform != transform) { homePos = visual.transform.localPosition; homeScale = visual.transform.localScale; homeRotation = visual.transform.localRotation; }
@@ -112,7 +110,7 @@ namespace OverMyDeadBody
             }
             else if (!motor.IsGrounded) lastRunSign = 0;
             float vx = Mathf.Abs(motor.Velocity.x);
-            bool walking = input != null && input.isActiveAndEnabled && motor.IsGrounded && vx > 1.5f && (reaction == null || !reaction.IsReacting);
+            bool walking = input != null && input.isActiveAndEnabled && motor.IsGrounded && vx > 1.5f;
             if (!walking) { stepLeft = 0.08f; return; }
             stepLeft -= Time.deltaTime;
             if (stepLeft > 0f) return;
@@ -123,13 +121,11 @@ namespace OverMyDeadBody
         private void LateUpdate()
         {
             if (visual == null) return;
-            if (reaction != null && reaction.IsReacting) left = 0f;
             if (left > 0f) left = Mathf.Max(0f, left - Time.deltaTime);
-            bool busy = reaction != null && reaction.IsReacting;
             // Falling or rising fast stretches a little; running leans into the run. Both ease in and out.
-            float air = !busy && !motor.IsGrounded && left <= 0f ? -0.08f * Mathf.Clamp01((Mathf.Abs(motor.Velocity.y) - 4f) / 12f) : 0f;
+            float air = !motor.IsGrounded && left <= 0f ? -0.08f * Mathf.Clamp01((Mathf.Abs(motor.Velocity.y) - 4f) / 12f) : 0f;
             airStretch = Mathf.MoveTowards(airStretch, GameFeel.ReducedMotion ? 0f : air, Time.deltaTime * 0.8f);
-            float want = !busy && motor.IsGrounded && !GameFeel.ReducedMotion ? -LeanDegrees * Mathf.Clamp(motor.Velocity.x / 5.8f, -1f, 1f) : 0f;
+            float want = motor.IsGrounded && !GameFeel.ReducedMotion ? -LeanDegrees * Mathf.Clamp(motor.Velocity.x / 5.8f, -1f, 1f) : 0f;
             lean = Mathf.MoveTowards(lean, want, Time.deltaTime * 60f);
             Apply(left > 0f ? CurrentAmount : airStretch);
             visual.transform.localRotation = homeRotation * Quaternion.Euler(0f, 0f, lean);

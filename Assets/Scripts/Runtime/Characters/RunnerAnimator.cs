@@ -60,13 +60,8 @@ namespace OverMyDeadBody
             ResetPresentation();
         }
 
-        internal void ClearHazardState()
-        {
-            ResetPresentation();
-            animator.SetInteger(HazardId, 0);
-        }
-
-        internal IEnumerator PlayHazardAnimation(CharacterHazardKind kind, float fallbackSeconds, System.Func<bool> skipRequested)
+        // The runner itself respawns at once; a corpse copy plays the death where it happened.
+        internal DeathCorpse SpawnCorpse(CharacterHazardKind kind, float fallbackSeconds)
         {
             var (stateId, hazard) = kind switch
             {
@@ -76,16 +71,14 @@ namespace OverMyDeadBody
                 CharacterHazardKind.Drown => (DrownState, 5),
                 _ => (ImpactDeathState, 4)
             };
-            ResetPresentation();
-            animator.SetInteger(HazardId, hazard);
-            return PlayState(stateId, fallbackSeconds, skipRequested);
+            return DeathCorpse.Spawn(spriteRenderer, animator, stateId, hazard, fallbackSeconds);
         }
 
         internal IEnumerator PlayCollapseAnimation()
         {
             ResetPresentation();
             animator.SetInteger(ActionId, CollapseAction);
-            return PlayState(FallState, 0.15f, null);
+            return PlayState(FallState, 0.15f);
         }
 
         internal void EndCollapseAnimation()
@@ -93,7 +86,7 @@ namespace OverMyDeadBody
             if (animator != null && animator.GetInteger(ActionId) == CollapseAction) ResetPresentation();
         }
 
-        private IEnumerator PlayState(int stateId, float fallbackSeconds, System.Func<bool> skipRequested)
+        private IEnumerator PlayState(int stateId, float fallbackSeconds)
         {
             if (animator.isActiveAndEnabled && animator.HasState(0, stateId))
                 animator.Play(stateId, 0, 0f);
@@ -102,7 +95,6 @@ namespace OverMyDeadBody
             while (true)
             {
                 yield return null;
-                if (skipRequested?.Invoke() == true) yield break;
                 if (animator != null && animator.isActiveAndEnabled && animator.isInitialized)
                 {
                     AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);

@@ -54,7 +54,7 @@ namespace OverMyDeadBody
 
         private void FixedUpdate()
         {
-            if (CurrentRoomSpawn == null || progress.IsDebugFlightActive || progress.IsReacting || progress.IsCompleted)
+            if (CurrentRoomSpawn == null || progress.IsDebugFlightActive || progress.IsCompleted)
                 return;
 
             Vector2 position = motor.Position;
@@ -68,7 +68,7 @@ namespace OverMyDeadBody
 
         public void EnterRoom(string id)
         {
-            if (progress.IsDebugFlightActive || progress.IsReacting || Time.time < transitionUntil) return;
+            if (progress.IsDebugFlightActive || Time.time < transitionUntil) return;
             if (string.IsNullOrEmpty(id)) { progress.Complete(); return; }
             foreach (Room room in rooms)
             {
@@ -83,7 +83,7 @@ namespace OverMyDeadBody
         }
         public void TraverseRoom(string id, string side, bool cutCamera = false)
         {
-            if (progress.IsDebugFlightActive || progress.IsReacting || Time.time < transitionUntil) return;
+            if (progress.IsDebugFlightActive || Time.time < transitionUntil) return;
             if (string.IsNullOrEmpty(id)) { progress.Complete(); return; }
             Room source = Array.Find(rooms, r => r.data.id == CurrentRoom);
             Room target = Array.Find(rooms, r => r.data.id == id);
