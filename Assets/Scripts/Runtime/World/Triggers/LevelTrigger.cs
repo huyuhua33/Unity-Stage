@@ -14,6 +14,7 @@ namespace OverMyDeadBody
         [SerializeField, Tooltip("Highlight this obstacle with a matching danger outline.")]
         private bool showHazardOutline;
         [SerializeField] private bool pulseHazardOutline;
+        [SerializeField, Tooltip("A character (NPC): never gets the danger outline.")] private bool character;
         [SerializeField] private Transform spawn;
         [SerializeField, Tooltip("Use the active room's checkpoint policy instead of the level's numbered sequence.")]
         private bool roomCheckpoint;
@@ -21,18 +22,24 @@ namespace OverMyDeadBody
         [SerializeField] private string nextObjective;
 
         public Transform CheckpointSpawn => spawn;
-        internal bool HasAnimatedWarning { private get; set; }
+        // NPCs you can bump into carry a contact caption; they are characters, not obstacles.
+        private bool IsCharacter => character || TryGetComponent<NarrativeContactCaption>(out _);
 
+        // Every hazard except characters and invisible fall zones is outlined; showHazardOutline also allows hitbox shapes.
         private void Start()
         {
-            if (kind != Kind.Hazard || !showHazardOutline) return;
-            EnableHazardOutline(pulseHazardOutline);
+            if (kind != Kind.Hazard || IsCharacter) return;
+            if (showHazardOutline) { EnableHazardOutline(pulseHazardOutline); return; }
+            if (hazard == CharacterHazardKind.Fall) return;
+            // A hanging tube light only arms its hitbox as it drops; outline it while it hangs.
+            HazardOutline.Attach(this, GetComponent<Collider2D>(), followHitbox: !TryGetComponent<StageFallingLight>(out _),
+                pulse: pulseHazardOutline, hitboxFallback: false);
         }
 
         // Stage-specific composition can opt hazards in without changing shared prefab defaults.
         public void EnableHazardOutline(bool blink)
         {
-            if (kind != Kind.Hazard || HasAnimatedWarning || hazard == CharacterHazardKind.Electricity) return;
+            if (kind != Kind.Hazard || IsCharacter) return;
             showHazardOutline = true;
             pulseHazardOutline = blink;
             HazardOutline.Attach(this, GetComponent<Collider2D>(),

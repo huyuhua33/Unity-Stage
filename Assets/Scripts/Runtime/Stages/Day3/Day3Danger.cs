@@ -11,7 +11,7 @@ namespace OverMyDeadBody
 
         private void Start()
         {
-            if (!showOutline || TryGetComponent<Day3Faller>(out _)) return;
+            if (!showOutline) return;
             HazardOutline.Attach(this, GetComponent<Collider2D>(), visual: outlineVisual, pulse: true);
         }
 

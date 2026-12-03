@@ -10,6 +10,7 @@ namespace OverMyDeadBody
         [SerializeField] private float phase;
         private BoxCollider2D trigger;
         private void Awake() => trigger = GetComponent<BoxCollider2D>();
+        private void Start() => HazardOutline.Attach(this, trigger, visual: visual, pulse: true);
         private void FixedUpdate()
         {
             bool burning = Mathf.Repeat(Time.time + phase, period) < period * 0.55f;

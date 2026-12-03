@@ -26,6 +26,8 @@ namespace OverMyDeadBody
         private float Phase => Mathf.Repeat(clock + offset, open + Drop + shut + Lift);
 
         private void Awake() { filter.useTriggers = false; ResetShutter(); }
+        // Outlined only while the steel is down, i.e. while the slab can hurt.
+        private void Start() => HazardOutline.Attach(this, slab, visual: frameVisual != null ? frameVisual : steel, pulse: true, hitboxFallback: false);
         private void OnEnable() => Active.Add(this);
         private void OnDisable() => Active.Remove(this);
         public void ResetShutter() { clock = 0f; Apply(); }

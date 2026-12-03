@@ -72,8 +72,13 @@ namespace OverMyDeadBody
             SetMonster(true);
         }
 
+        private HazardOutline outline;
+        // Only the drunk bin monster bites, so only it is outlined.
+        private void Start() { if (art != null) outline = HazardOutline.Attach(this, null, followHitbox: false, visual: art, pulse: true); }
+
         private void Update()
         {
+            if (outline != null) outline.enabled = Monster;
             if (art == null) return;
             if (monster && drunk.Length > 0) { art.sprite = drunk[(int)(Time.time * framesPerSecond) % drunk.Length]; }
             else if (sober != null) art.sprite = sober;

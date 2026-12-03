@@ -5,6 +5,7 @@ using UnityEngine.Sprites;
 namespace OverMyDeadBody
 {
     // Presentation only: reads the obstacle's pose and enabled state, never changes its hitbox.
+    // 2026-12-04: animated obstacles are outlined too; the outline follows the current frame.
     [DisallowMultipleComponent]
     public sealed class HazardOutline : MonoBehaviour
     {
@@ -30,7 +31,7 @@ namespace OverMyDeadBody
         private Material material;
 
         public static HazardOutline Attach(Behaviour owner, Collider2D hitbox,
-            bool followHitbox = true, SpriteRenderer visual = null, bool pulse = false)
+            bool followHitbox = true, SpriteRenderer visual = null, bool pulse = false, bool hitboxFallback = true)
         {
             if (owner.TryGetComponent<HazardOutline>(out var existing))
             {
@@ -41,9 +42,6 @@ namespace OverMyDeadBody
             SpriteRenderer[] sources = visual != null
                 ? new[] { visual }
                 : owner.GetComponentsInChildren<SpriteRenderer>(true);
-            foreach (var source in sources)
-                if (HasAnimation(source)) return null;
-
             var effect = owner.gameObject.AddComponent<HazardOutline>();
             effect.owner = owner;
             effect.hitbox = hitbox;
@@ -64,25 +62,11 @@ namespace OverMyDeadBody
 
             // Some reference rooms bake glass into the room painting and disable its separate sprite.
             // Mark the real danger area there, rather than outlining the entire room painting.
-            effect.useHitboxShape = effect.outlines.Count == 0 && hitbox != null;
+            effect.useHitboxShape = hitboxFallback && effect.outlines.Count == 0 && hitbox != null;
             if (effect.useHitboxShape) effect.Create(null, hitbox.transform);
             if (effect.outlines.Count == 0) effect.enabled = false;
             effect.LateUpdate();
             return effect;
-        }
-
-        private static bool HasAnimation(SpriteRenderer source)
-        {
-            if (source.TryGetComponent(out StageSpriteLoop loop) && loop.enabled && loop.HasAnimation)
-                return true;
-
-            // An Animator on the obstacle root can drive a sprite on a child object.
-            for (Transform parent = source.transform; parent != null; parent = parent.parent)
-                if (parent.TryGetComponent(out Animator animator) && animator.enabled &&
-                    animator.runtimeAnimatorController != null)
-                    return true;
-
-            return false;
         }
 
         private void Create(SpriteRenderer source, Transform parent)

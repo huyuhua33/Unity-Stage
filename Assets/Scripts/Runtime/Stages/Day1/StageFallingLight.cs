@@ -29,9 +29,6 @@ namespace OverMyDeadBody
 
         private void Awake()
         {
-            if (TryGetComponent(out LevelTrigger zone))
-                zone.HasAnimatedWarning = true;
-
             body = GetComponent<Rigidbody2D>();
             visual = GetComponent<SpriteRenderer>();
             hitbox = GetComponent<BoxCollider2D>();

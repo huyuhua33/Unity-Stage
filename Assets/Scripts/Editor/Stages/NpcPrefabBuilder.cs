@@ -245,6 +245,7 @@ namespace OverMyDeadBody.Editor
             if (zone == null) zone = visual.gameObject.AddComponent<LevelTrigger>();
             var settings = new SerializedObject(zone);
             settings.FindProperty("kind").enumValueIndex = (int)LevelTrigger.Kind.Hazard;
+            settings.FindProperty("character").boolValue = true;
             settings.ApplyModifiedPropertiesWithoutUndo();
             var trigger = visual.GetComponent<BoxCollider2D>();
             trigger.isTrigger = true;

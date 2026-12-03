@@ -12,6 +12,7 @@ namespace OverMyDeadBody
         private ContactFilter2D filter;
         public float Length { get; private set; }
         private void Awake() => filter.useTriggers = false;
+        private void Start() => HazardOutline.Attach(this, null, followHitbox: false, visual: ray, pulse: true);
         private void FixedUpdate()
         {
             Vector2 origin = transform.position;

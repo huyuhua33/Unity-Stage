@@ -2632,7 +2632,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3Danger
   hazard: 0
-  showOutline: 0
+  showOutline: 1
 --- !u!114 &3426536918233271652
 MonoBehaviour:
   m_ObjectHideFlags: 0
