@@ -43,8 +43,9 @@ namespace OverMyDeadBody.Editor
         private const float T = Day3Room.TileSize, H = 720f;
         private static readonly string[] Placeholders = { "Surface", "Boards", "Seam", "Bin", "Visual", "Existing Glass", "Sensor Field", "Fixture", "Red LED", "Rail", "Live Edge", "Belt" };
         private static readonly string[] Sliced = { "可撞碎牆", "易碎地面" };
-        // Story rooms drawn by Jimmy (Drive 拆圖層): 4-0 before 4-1 is S1, 4-21 after 4-20 is S5; S2～S4 have no painting yet.
-        private static readonly Dictionary<string, string> StoryArt = new() { ["L4-S1"] = "4-0", ["L4-S5"] = "4-21" };
+        // Story rooms drawn by Jimmy (Drive 拆圖層): 4-0 before 4-1 is S1, 4-21 after 4-20 is S5.
+        // S2～S4 have no painting yet and borrow 4-0 (Chris 2026-12-04).
+        private static readonly Dictionary<string, string> StoryArt = new() { ["L4-S1"] = "4-0", ["L4-S2"] = "4-0", ["L4-S3"] = "4-0", ["L4-S4"] = "4-0", ["L4-S5"] = "4-21" };
         private static readonly HashSet<JObject> handled = new();
         private static readonly Regex CellName = new(@"\((\d+),(\d+)\)");
         private static JArray placements;
