@@ -123,9 +123,11 @@ namespace OverMyDeadBody.Abilities
         private void OnGradeChanged(int grade)
         {
             if (grade == lastGrade) return;
-            string cue = grade > lastGrade ? AbilityFxCues.GradeUp : AbilityFxCues.GradeDown;
+            bool up = grade > lastGrade;
+            int shown = up ? grade : lastGrade;
             lastGrade = grade;
-            Play(new AbilityFxEvent(cue, character.Body.position, Vector2.up));
+            Color? tint = profile != null && profile.TryGradeColor(shown, out Color c) ? c : null;
+            Play(new AbilityFxEvent(up ? AbilityFxCues.GradeUp : AbilityFxCues.GradeDown, character.Body.position, Vector2.up), tint);
         }
         private void OnWorldChanged(int grade)
         {
@@ -163,19 +165,21 @@ namespace OverMyDeadBody.Abilities
             }
         }
 
-        private void Play(AbilityFxEvent cue)
+        private void Play(AbilityFxEvent cue) => Play(cue, null);
+        private void Play(AbilityFxEvent cue, Color? tint)
         {
             if (!isActiveAndEnabled || intensity <= 0f || !EnsurePool()) return;
             AbilityFxProfile.Style style = profile.Find(cue.Cue);
             if (style == null) return;
             ReceivedCueCount++;
             LastCue = cue.Cue;
-            Burst(style, cue.Position, cue.Direction, style.particles);
+            Color color = tint ?? style.color;
+            Burst(style, color, cue.Position, cue.Direction, style.particles);
             if (style.ringRadius > 0f)
             {
                 Ring ring = rings[ringCursor++ % rings.Length];
                 ring.position = cue.Position;
-                ring.color = style.color;
+                ring.color = color;
                 ring.radius = style.ringRadius * (ReduceEffects ? 0.55f : 1f);
                 ring.lifetime = Mathf.Max(0.15f, style.lifetime);
                 ring.age = 0f;
@@ -191,7 +195,7 @@ namespace OverMyDeadBody.Abilities
             }
             if (showTrails && !ReduceEffects && style.trailSeconds > 0f)
             {
-                Color start = style.color; start.a = 0.65f * intensity;
+                Color start = color; start.a = 0.65f * intensity;
                 Color end = start; end.a = 0f;
                 trail.startColor = start;
                 trail.endColor = end;
@@ -201,13 +205,13 @@ namespace OverMyDeadBody.Abilities
             if (showAfterimages && !ReduceEffects && style.afterimageSeconds > 0f)
             {
                 ghostRemaining = style.afterimageSeconds;
-                ghostColor = style.color;
+                ghostColor = color;
                 ghostClock = 0f;
                 SpawnGhost();
             }
         }
 
-        private void Burst(AbilityFxProfile.Style style, Vector2 position, Vector2 direction, int count)
+        private void Burst(AbilityFxProfile.Style style, Color color, Vector2 position, Vector2 direction, int count)
         {
             if (!particles.isPlaying) particles.Play();
             count = Mathf.Clamp(Mathf.RoundToInt(count * intensity * (ReduceEffects ? 0.35f : 1f)), 0, 64);
@@ -218,7 +222,7 @@ namespace OverMyDeadBody.Abilities
                 {
                     position = position + RandomCircle() * 0.22f,
                     velocity = velocity,
-                    startColor = style.color,
+                    startColor = color,
                     startSize = style.size * VisualRange(0.6f, 1.3f),
                     startLifetime = style.lifetime * VisualRange(0.7f, 1.15f),
                 };
@@ -243,7 +247,7 @@ namespace OverMyDeadBody.Abilities
                 flowBudget += flowStyle.flowRate * dt;
                 int count = Mathf.FloorToInt(flowBudget);
                 flowBudget -= count;
-                if (count > 0) Burst(flowStyle, character.Body.position + flowDirection * 0.35f, flowDirection, count);
+                if (count > 0) Burst(flowStyle, flowStyle.color, character.Body.position + flowDirection * 0.35f, flowDirection, count);
             }
             trailRemaining = Mathf.Max(0f, trailRemaining - dt);
             if (trailRemaining == 0f) trail.emitting = false;
