@@ -56,6 +56,7 @@ namespace OverMyDeadBody
             if (actor.Grade == 0) return RecallLast();
             if (!HasAnchor || bodyPrefab == null) return false;
             Day3AnchorBottle bottle = LatestAnchor;
+            int leftAt = actor.Grade; // the body keeps the colour Jimmy had when he left it
             bool thrower = throwBodyPrefab != null && actor.Grade >= 2;
             GameObject prefab = thrower ? throwBodyPrefab : bodyPrefab;
             Vector2 from = actor.Body.position;
@@ -70,12 +71,31 @@ namespace OverMyDeadBody
             Vector3 scale = plank.transform.localScale;
             scale.x = Mathf.Abs(scale.x) * actor.Facing;
             plank.transform.localScale = scale;
+            ApplyShadowArt(plank, leftAt);
             bodies.Add((bottle, plank));
             bottle.HoldBody();
             Warp(bottle.WakePosition, from);
             PassThroughOverlaps();
             actor.RequestFx(AbilityFxCues.BodyLeave, from, Vector2.zero);
             return true;
+        }
+
+        // Art (Jimmy 2026-12-04): a left body is the 醉影, the last Fall frame. Normal colours give a blue 醉影,
+        // teal and purple give a lighter shade of their own colour. Visual only: placement still measures the prefab.
+        private const string ShadowFrame = "fall_8";
+        private static readonly Vector3 ShadowScale = Vector3.one * 0.46666667f; // Day5 Throw Body's fit to the 1.31 × 0.34 plank
+        private const float ShadowY = -0.17f;
+
+        private void ApplyShadowArt(GameObject plank, int grade)
+        {
+            var palette = actor.GetComponentInChildren<RunnerPalette>();
+            Sprite art = palette != null ? palette.Find(ShadowFrame, grade) : null;
+            var visual = plank.GetComponentInChildren<SpriteRenderer>();
+            if (art == null || visual == null) return;
+            visual.sprite = art;
+            visual.color = Color.white;
+            visual.transform.localScale = ShadowScale;
+            visual.transform.localPosition = new Vector3(visual.transform.localPosition.x, ShadowY, visual.transform.localPosition.z);
         }
 
         internal bool TryGetCollapsePosition(out Vector2 position)

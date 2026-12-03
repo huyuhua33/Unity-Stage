@@ -33,6 +33,18 @@ namespace OverMyDeadBody
 
         internal int CurrentGrade => fixedGrade >= 0 ? fixedGrade : character != null ? character.Grade : 0;
 
+        // A normal frame by file name, in the palette for this many bottles (0 = normal).
+        internal Sprite Find(string frame, int grade)
+        {
+            for (int i = 0; i < normal.Length; i++)
+            {
+                if (normal[i] == null || normal[i].name != frame) continue;
+                var palette = grade switch { 1 => teal, >= 2 => purple, _ => normal };
+                return i < palette.Length && palette[i] != null ? palette[i] : normal[i];
+            }
+            return null;
+        }
+
         internal void CopyFrom(RunnerPalette source, int grade)
         {
             normal = source.normal; teal = source.teal; purple = source.purple;
