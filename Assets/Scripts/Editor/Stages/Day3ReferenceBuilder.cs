@@ -239,7 +239,8 @@ namespace OverMyDeadBody.Editor
             var box = body.AddComponent<BoxCollider2D>(); box.size = new Vector2(1.3125f, 0.34375f); box.usedByEffector = true;
             body.AddComponent<PlatformEffector2D>().useOneWay = true;
             var fallen = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Characters/Protagonist/Fall/fall_8.png");
-            var visual = Sprite(body.transform, "Visual", fallen, new Vector2(0f, -0.10f), 1.75f);
+            // The last frame keeps the source canvas padding below Jim's visible silhouette.
+            var visual = Sprite(body.transform, "Visual", fallen, new Vector2(0f, 0.47f), 1.75f);
             visual.sortingOrder = 25;
             bodyPrefab = PrefabUtility.SaveAsPrefabAsset(body, "Assets/Prefabs/Day3/Body Platform.prefab");
             UnityEngine.Object.DestroyImmediate(body);

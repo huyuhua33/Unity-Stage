@@ -22,7 +22,6 @@ namespace OverMyDeadBody
         private RaycastHit2D[] terrainHits;
         private float warning, speed;
         private bool triggered, landed;
-        internal bool UsesSpriteFrames => fallingFrames.Length > 0;
         private void Awake()
         {
             home = transform.position;

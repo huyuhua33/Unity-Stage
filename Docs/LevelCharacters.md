@@ -64,6 +64,7 @@
 
 - `Day2Loadout` 使用獨立的 `Day2DrunkGrade`，最多持有 1 瓶。滿額時保留原地的酒，按 K 花掉後可立即拾取下一瓶。最後一次醉度變更後 0.8 秒更新世界，階段 0 使用清醒路面，階段 1 使用酒醉路面與橋。死亡或按 R 重生會還原 18 瓶酒。初始檢查點是 `Start` (1.25, 2.02)。低於世界座標 y = −3 觸發跌落。2026-11-28 以預設單跳與既有酒瓶核對西側高櫃、窄櫃及終點櫃。 [Day2Loadout](../Assets/Settings/Day2/Day2Loadout.asset) · [醉度資產](../Assets/Settings/Day2/Day2DrunkGrade.asset) · [Day2 場景](../Assets/Scenes/Day2.unity)
 - 第一次碰 `Beer 01` 會進入放屁教學。鏡頭聚焦 0.65 秒、角色變化 1.1 秒、用力演出 1.8 秒，前兩段台詞用思考泡泡框，之後等待新按一次放屁鍵：鍵盤預設為 K，用手把時提示改成 Xbox X。蓄力時以角色變形和色彩呈現。按下後扣掉 1 瓶，播放放屁動畫並顯示「消耗 1 瓶酒」。教學暫時調整重力和水平移動，引導角色落到 `Training Left`，落腳餘量 0.9 單位，鏡頭拉回 0.65 秒。2026-12-02 核對結尾圖卡，顯示目前綁定的按鍵，確認後恢復操作。 [Day2 場景](../Assets/Scenes/Day2.unity) · [教學程式](../Assets/Scripts/Runtime/Presentation/Animation/FirstDrinkTutorial.cs)
+- 2026-12-03 核對首瓶酒教學的結尾圖卡，插圖循環播放吉姆的放屁動畫。 [劇情接線](Narrative.md)
 - 第 5 段醉漢的接觸區為 0.7 × 1.72，會跟隨醉步移動。以放置位置為基準，範圍約為左 1.1 至右 1.05 單位，20 秒一輪。第 8 段阿彌陀佛姐在原點向右 3.75 單位內騎車折返，場景接觸區為 0.8 × 1.7；泡泡顯示 2 秒、停 3 秒，出現與消失各淡化 0.15 秒。兩位 NPC 都以觸發區讓角色重生，並顯示短台詞。 [Day2 關卡指南](Day2.md) · [Day2 場景](../Assets/Scenes/Day2.unity)
 
 | 區段 | 啤酒 | 檢查點 `(x, y)` | 角色相關配置 |
@@ -83,13 +84,20 @@
 
 - 每個房間進入時從 0 瓶開始，碰到酒瓶即拾取並記住返回位置，最多 2 瓶。K 放屁和 J 留身體都先花最後撿到的一瓶；E 為共用輸入綁定，本關補充由碰酒瓶觸發。角色有酒即對應微醺世界，0 瓶對應清醒。每次酒量變更各自排入 0.8 秒的世界切換佇列。 [Day3Loadout](../Assets/Settings/Day3/Day3Loadout.asset) · [BottleLoop 資產](../Assets/Settings/Day3/BottleLoop.asset) · [佇列實作](../Assets/Scripts/Runtime/Stages/Day3/Day3LoopMechanicDefinition.cs)
 - 有酒和對應錨點時按 J，在角色腳底上方 0.17 單位放置身體，再回到錨點上方 0.82 單位。身體的單向碰撞盒為 1.3125 × 0.34375，可站上、壓感應區、擋光束及擋巡邏者。酒醒、世界切回清醒時，身體仍留在原地。清醒時主動按 J 可收回最後一具身體並返回其酒瓶，保留待處理的世界切換及已撿取狀態。 [身體控制器](../Assets/Scripts/Runtime/Stages/Day3/Day3BodyController.cs) · [酒瓶錨點](../Assets/Scripts/Runtime/Stages/Day3/Day3AnchorBottle.cs) · [身體 Prefab](../Assets/Prefabs/Day3/Body%20Platform.prefab)
+- 2026-12-03 在 Unity 核對工廠 3-14 的貼牆放置。倉庫與工廠放置時會檢查身體碰撞及圖像的寬度，最近的可用位置最多左右挪一格（0.625 單位）。3-14 的身體移開牆面後仍能壓住感應區。附近放不下時保留酒瓶與角色位置。捷運站允許在狹窄處留身體，供二階連續拋射使用。關閉 `Unlimited Jumps` 後，P 路線通過工廠全部 10 房，零重試。 [身體控制器](../Assets/Scripts/Runtime/Stages/Day3/Day3BodyController.cs)
 - 換房清除持酒、身體與世界排程，已撿取的酒瓶維持隱藏。死亡或按 R 回當前房間的存檔點並恢復酒瓶。X 在 Day3 回 3-0，在 Day4 回 3-11。巡邏者跑速為 1.72 單位／秒，遇牆、平台邊緣或身體會轉向。雞尾酒接觸後先跟隨角色，接地後才計入。 [房間流程](../Assets/Scripts/Runtime/Stages/Day3/Day3Route.cs) · [巡邏程式](../Assets/Scripts/Runtime/Stages/Day3/Day3Patrol.cs) · [收集程式](../Assets/Scripts/Runtime/Stages/Day3/Day3Collectible.cs)
-- 2026-11-30 核對 3-0 新增的教學酒瓶，房間座標為 (9.6875, 0.625)，在中點左側。首次撿取後，吉姆往前走到 x = 11.2375 開始喘氣。閃黑時用既有留身體技能消耗這瓶酒、回到酒瓶位置，並在原地留下可踩的殘像。圖卡使用 J 留殘像。 [3-0 房間 Prefab](../Assets/Prefabs/Day3/ReferenceRooms/Room%20L3-0.prefab) · [劇情接線](Narrative.md)
+- 2026-12-03 核對 3-0 教學演出。酒瓶的房間座標為 (9.6875, 0.625)。首次撿取後，吉姆走到 x = 11.2375 喘氣。醉倒前沿用留身體的放置檢查，確定牆邊有空間。閃黑時耗掉這瓶酒並回到酒瓶位置。留下的殘像圖像貼齊步道，可踩的碰撞高度維持原有設定。圖卡播放倒下動畫並顯示留殘像的按鍵。 [3-0 房間 Prefab](../Assets/Prefabs/Day3/ReferenceRooms/Room%20L3-0.prefab) · [劇情接線](Narrative.md)
 - 2026-11-30 在 Unity 核對 Day3 的 3-4、3-6、3-10 共用警衛 Prefab。8 格步行動畫每 0.96 秒循環，手電筒隨巡邏方向翻轉。Day4 的 3-14、3-17、3-18、3-20 分別使用直立機器人、轉椅、輪式機器人和機械手臂的 8 格動畫。四房的巡邏起點依序為房間座標 (7.1875, 1.25)、(12.1875, 5)、(7.8125, 1.25)、(9.6875, 1.25)。 [警衛 Prefab](../Assets/Prefabs/Day3/Guard.prefab) · [步行動畫](../Assets/Animation/NPCs/GuardWalk.anim) · [工廠美術接線](../Assets/Scripts/Editor/Stages/Day4RoomArt.cs)
 - 2026-11-30 在 Unity 核對 Day4 的嘔吐 OL。她位於 3-11 右下平台，房間座標為 (15.3125, 1.25)。Runner 進入 5.5 × 3.125 的演出觸發區時，播放 2.62 秒的嘔吐與向右跑離動畫，離場後於場景重載時重新出現。演出觸發區可穿過。 [嘔吐 OL Prefab](../Assets/Prefabs/NPCs/Vomit%20Office%20Worker.prefab) · [3-11 房間 Prefab](../Assets/Prefabs/Day3/ReferenceRooms/Room%20L3-11.prefab)
 - 2026-11-30 核對 Day4 嘔吐物的雙向滑行、滑出邊緣與重生。踩上嘔吐物後，放開方向會維持水平速度。按反方向時先以 12.5 單位／秒² 減速，再以 6.5625 單位／秒² 向反方向加速。滑出邊緣會帶著速度落下，踩回乾地時恢復抓地。橘色嘔吐物的圖像跟隨各自的可踩碰撞，清醒／微醺切換時一併更換。觸發受傷的區域顯示工廠廢棄物。3-11 的底板與廢棄物跟隨原圖切換，3-16 的滑道右端在房間座標 x = 11.25。 [移動程式](../Assets/Scripts/Runtime/Characters/PlatformerMotor.cs) · [工廠美術接線](../Assets/Scripts/Editor/Stages/Day4RoomArt.cs)
 
 ### 兩關的 21 間房
+
+2026-12-03 核對倉庫與工廠的障礙物描邊設定。靜態致死機關保留紅色描邊。3-11、3-12、3-17 共用美術的廢棄物隨各自的圖片顯示描邊。 [危險物描邊規則](企劃/關卡世界.md#六畫面上的字)
+
+2026-12-02 在 Unity Play Mode 核對倉庫與工廠的 10 個感應按鈕。3-8、3-10 的待機燈效每 3 秒循環一次，工廠每 2 秒循環一次。感應生效時常亮，解除或重生後恢復慢閃。 [感應機關規則](企劃/關卡世界.md#五機關清單)
+
+2026-12-03 在 Unity 核對 3-12（D4-2）的新版前景與出口。右側出口碰撞頂面在房間本地 y = 6.25，與圖面 y = 320 像素對齊。出口前走道頂面在 y = 5，清醒時一次地面跳跨上 1.25 單位高的出口。關閉 `Unlimited Jumps` 後，P 自動路線約 7.6 秒從 3-12 進入 3-13，零重試。 [房間配置 JSON](../Assets/Settings/Day3/Day3Reference.json) · [新版前景](../Assets/Import/D4/前景/3-12.png)
 
 2026-12-01 在 Unity 從 3-20 搭升降梯實測左上出口，目前會直接回到 `Opening` 的主選單。從主選單開始遊戲會進入 Day1，正常開啟 `Opening` 仍播放開場。Day5 日後由此出口接續。 [關卡流程](Day3.md)
 

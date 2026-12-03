@@ -309,12 +309,11 @@ namespace OverMyDeadBody.Editor
             }
             Set(story, "blackout", blackout.gameObject);
 
-            var icon = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Day3/Body Platform.prefab")
-                .GetComponentInChildren<SpriteRenderer>().sprite;
-            ConfigureSkillCard(story.Player, "Shadow Skill Card", icon);
+            var collapse = AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/Animation/RunnerFall.anim");
+            ConfigureSkillCard(story.Player, "Shadow Skill Card", collapse);
         }
 
-        private static void ConfigureSkillCard(NarrativePlayer player, string name, Sprite art)
+        private static void ConfigureSkillCard(NarrativePlayer player, string name, AnimationClip animation)
         {
             Transform safeArea = player.transform.Find("Dialogue Canvas/Safe Area");
             var card = safeArea.Find(name);
@@ -331,13 +330,32 @@ namespace OverMyDeadBody.Editor
                 FitRect(instruction.rectTransform, new Vector2(0.26f, 0.20f), new Vector2(0.92f, 0.62f));
                 instruction.fontSize = 50;
                 FitRect((RectTransform)card.Find("Continue Arrow"), new Vector2(0.88f, 0.10f), new Vector2(0.93f, 0.22f));
-                var icon = Child("Skill Icon", card, typeof(RectTransform), typeof(UnityEngine.UI.Image)).GetComponent<UnityEngine.UI.Image>();
+            }
+            var icon = (card.Find("Skill Icon") ?? card.Find("Shadow"))?.GetComponent<UnityEngine.UI.Image>();
+            if (icon == null)
+            {
+                icon = Child("Skill Icon", card, typeof(RectTransform), typeof(UnityEngine.UI.Image)).GetComponent<UnityEngine.UI.Image>();
                 FitRect(icon.rectTransform, new Vector2(0.07f, 0.25f), new Vector2(0.24f, 0.75f));
-                icon.sprite = art;
                 icon.preserveAspect = true;
                 icon.raycastTarget = false;
             }
-            Set(player, "cardView", card.GetComponent<DialogueView>());
+            var view = card.GetComponent<DialogueView>();
+            var binding = EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite");
+            var frames = AnimationUtility.GetObjectReferenceCurve(animation, binding);
+            icon.sprite = (Sprite)frames[0].value;
+            var settings = new SerializedObject(view);
+            settings.FindProperty("illustration").objectReferenceValue = icon;
+            settings.FindProperty("illustrationDuration").floatValue = animation.length;
+            var timeline = settings.FindProperty("illustrationFrames");
+            timeline.arraySize = frames.Length;
+            for (int i = 0; i < frames.Length; i++)
+            {
+                var frame = timeline.GetArrayElementAtIndex(i);
+                frame.FindPropertyRelative("sprite").objectReferenceValue = frames[i].value;
+                frame.FindPropertyRelative("time").floatValue = frames[i].time;
+            }
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            Set(player, "cardView", view);
         }
 
         private static void FitRect(RectTransform rect, Vector2 min, Vector2 max)
@@ -372,9 +390,8 @@ namespace OverMyDeadBody.Editor
         {
             var root = story.gameObject;
             var actor = story.Actor;
-            var fartArt = AssetDatabase.LoadAllAssetsAtPath("Assets/Art/Characters/Protagonist/Fart/fart_5.PNG")
-                .OfType<Sprite>().Single();
-            ConfigureSkillCard(story.Player, "Fart Skill Card", fartArt);
+            var fart = AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/Animation/RunnerFart.anim");
+            ConfigureSkillCard(story.Player, "Fart Skill Card", fart);
 
             var settings = new SerializedObject(story);
             var captions = settings.FindProperty("captions");

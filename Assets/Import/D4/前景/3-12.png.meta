@@ -1,7 +1,19 @@
 fileFormatVersion: 2
-guid: ab74d9ee625f8684ebd2b8bc70260d4a
+guid: 6163ba6bb4809824d8dca8c46bc7b59e
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: -5302511613709534348
+    second: 3-12 1_0
+  - first:
+      213: 3521281613011266756
+    second: 3-12 1_1
+  - first:
+      213: -529571243353789267
+    second: 3-12 1_2
+  - first:
+      213: -6899970242334220916
+    second: 3-12 1_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -110,14 +122,14 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Factory_Foreground_Left
+      name: Factory_Foreground
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1240
+        width: 1280
         height: 720
-      alignment: 9
+      alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -125,52 +137,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4439a6e318555fdbaf6e04f07c2e8fc6
-      internalID: 307258997659227645
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Factory_Foreground_RightTop
-      rect:
-        serializedVersion: 2
-        x: 1240
-        y: 440
-        width: 40
-        height: 280
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 002200c2694d54bf96378a2485159e32
-      internalID: 598186512405835
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Factory_Foreground_RightBottom
-      rect:
-        serializedVersion: 2
-        x: 1240
-        y: 0
-        width: 40
-        height: 400
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3d6c42e0dc2458acbc6389cec63116da
-      internalID: 276624129208239498
+      spriteID: 47bb57ff7c1b966b0800000000000000
+      internalID: -5302511613709534348
       vertices: []
       indices: 
       edges: []
@@ -179,7 +147,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: e18331ec4afd10e418c9a2bb7034f540
     internalID: 0
     vertices: []
     indices: 
@@ -189,9 +157,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Factory_Foreground_Left: 307258997659227645
-      Factory_Foreground_RightBottom: 276624129208239498
-      Factory_Foreground_RightTop: 598186512405835
+      Factory_Foreground: -5302511613709534348
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

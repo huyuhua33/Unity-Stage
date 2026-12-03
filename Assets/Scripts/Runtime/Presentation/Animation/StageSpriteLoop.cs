@@ -15,6 +15,7 @@ namespace OverMyDeadBody
         private float elapsed;
         private int frame;
         private bool playing, looping;
+        internal bool HasAnimation => frames.Length > 1;
 
         private void OnEnable()
         {
@@ -24,8 +25,9 @@ namespace OverMyDeadBody
 
         public void SetLoopPlaying(bool value) => Restart(value, loop: true);
         public void PlayOnce() => Restart(play: true, loop: false);
+        public void HoldFrame(int index) => Restart(play: false, loop: false, startFrame: index);
 
-        private void Restart(bool play, bool loop)
+        private void Restart(bool play, bool loop, int startFrame = 0)
         {
             if (visual == null)
                 visual = GetComponent<SpriteRenderer>();
@@ -33,9 +35,9 @@ namespace OverMyDeadBody
             looping = loop;
             playing = play && frames.Length > 1;
             elapsed = 0f;
-            frame = 0;
+            frame = Mathf.Clamp(startFrame, 0, Mathf.Max(0, frames.Length - 1));
             if (frames.Length > 0)
-                visual.sprite = frames[0];
+                visual.sprite = frames[frame];
         }
 
         private void Update()

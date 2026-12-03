@@ -28,11 +28,16 @@ namespace OverMyDeadBody
             public BoxCollider2D field;
             public int group;
             public StageSpriteLoop indicator;
+            [Min(0)] public int litFrame;
 
             public void SetIndicator(bool active)
             {
-                if (indicator != null)
-                    indicator.SetLoopPlaying(active);
+                if (indicator == null) return;
+
+                if (active)
+                    indicator.HoldFrame(litFrame);
+                else
+                    indicator.SetLoopPlaying(true);
             }
         }
         [SerializeField] private Sensor[] sensors = Array.Empty<Sensor>();

@@ -1288,6 +1288,27 @@ MonoBehaviour:
   speaker: {fileID: 160399251}
   continueIndicator: {fileID: 1787778943}
   charactersPerSecond: 32
+  illustration: {fileID: 1271854099}
+  illustrationFrames:
+  - sprite: {fileID: 21300000, guid: 8ca6c3cf93413aa499f0695c60409609, type: 3}
+    time: 0
+  - sprite: {fileID: 21300000, guid: 2e6ac468a6b38974897f655e9c4385a3, type: 3}
+    time: 0.086666666
+  - sprite: {fileID: 21300000, guid: 55a5652a92cbeab4092d687040ebfd40, type: 3}
+    time: 0.17333333
+  - sprite: {fileID: 21300000, guid: 764f836bacf8768469c6ba4d67158dda, type: 3}
+    time: 0.26
+  - sprite: {fileID: 21300000, guid: 12f645b0b8e8ae944939f03bf8ba0581, type: 3}
+    time: 0.34666666
+  - sprite: {fileID: 21300000, guid: ebf0706bf8f96e544a6fcd6144b1479e, type: 3}
+    time: 0.43333334
+  - sprite: {fileID: 21300000, guid: 4971f61cc511f994d96e210cdf9e839b, type: 3}
+    time: 0.52
+  - sprite: {fileID: 21300000, guid: 7ee0da65d68f48240a69bcb664cd2987, type: 3}
+    time: 0.6066667
+  - sprite: {fileID: 21300000, guid: 7ee0da65d68f48240a69bcb664cd2987, type: 3}
+    time: 0.68666667
+  illustrationDuration: 0.6933333
 --- !u!114 &895319248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1956,7 +1977,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 12f645b0b8e8ae944939f03bf8ba0581, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8ca6c3cf93413aa499f0695c60409609, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

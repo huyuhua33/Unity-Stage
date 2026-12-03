@@ -20,6 +20,8 @@ namespace OverMyDeadBody
         private static readonly int ActionId = Animator.StringToHash("Action");
         private static readonly int ElectrocutedState = Animator.StringToHash("Base Layer.Electrocuted");
         private static readonly int DeathState = Animator.StringToHash("Base Layer.Glass Death");
+        private static readonly int FallState = Animator.StringToHash("Base Layer.Fall");
+        private const int CollapseAction = 3;
         private readonly CompositeDisposable subscriptions = new();
         private Animator animator;
         private SpriteRenderer spriteRenderer;
@@ -66,6 +68,23 @@ namespace OverMyDeadBody
             bool electric = kind == CharacterHazardKind.Electricity;
             int stateId = electric ? ElectrocutedState : DeathState;
             SetHazardState(electric ? CharacterHazardKind.Electricity : CharacterHazardKind.BrokenGlass);
+            return PlayState(stateId, fallbackSeconds, skipRequested);
+        }
+
+        internal IEnumerator PlayCollapseAnimation()
+        {
+            ResetPresentation();
+            animator.SetInteger(ActionId, CollapseAction);
+            return PlayState(FallState, 0.15f, null);
+        }
+
+        internal void EndCollapseAnimation()
+        {
+            if (animator != null && animator.GetInteger(ActionId) == CollapseAction) ResetPresentation();
+        }
+
+        private IEnumerator PlayState(int stateId, float fallbackSeconds, System.Func<bool> skipRequested)
+        {
             if (animator.isActiveAndEnabled && animator.HasState(0, stateId))
                 animator.Play(stateId, 0, 0f);
 
@@ -73,7 +92,7 @@ namespace OverMyDeadBody
             while (true)
             {
                 yield return null;
-                if (skipRequested()) yield break;
+                if (skipRequested?.Invoke() == true) yield break;
                 if (animator != null && animator.isActiveAndEnabled && animator.isInitialized)
                 {
                     AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
@@ -84,7 +103,7 @@ namespace OverMyDeadBody
                     }
                 }
 
-                // Preserve recovery if the visual has no playable hazard state.
+                // Continue the sequence if the visual has no playable state.
                 if (Time.time >= fallbackAt) yield break;
             }
         }

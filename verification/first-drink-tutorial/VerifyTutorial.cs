@@ -181,8 +181,10 @@ public static class VerifyTutorial
             Check(!string.IsNullOrEmpty(keyLabel) && card.Body.text == $"有酒時按 {keyLabel} 放屁\n消耗一瓶酒，向上噴射",
                 "The card shows the current keyboard binding and the one-bottle cost.");
             var illustration = card.transform.Find("Skill Icon").GetComponent<UnityEngine.UI.Image>();
-            Check(AssetDatabase.GetAssetPath(illustration.sprite) == "Assets/Art/Characters/Protagonist/Fart/fart_5.PNG",
-                "The skill card shows Jim's fart illustration.");
+            Sprite firstFrame = illustration.sprite;
+            await Until(() => illustration.sprite != firstFrame);
+            Check(AssetDatabase.GetAssetPath(illustration.sprite).StartsWith("Assets/Art/Characters/Protagonist/Fart/"),
+                "The skill card animates Jim's fart frames.");
             Check(actor.HasMotionControl && !input.enabled, "The card waits for confirmation before restoring movement.");
             await Drain(player);
             await Wait(0.1f);

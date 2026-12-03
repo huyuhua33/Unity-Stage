@@ -71,7 +71,6 @@ namespace OverMyDeadBody.Editor
                     hitbox.size = new Vector2(renderer.size.x, 40f / PixelsPerUnit);
                     hitbox.offset = Vector2.down * (10f / PixelsPerUnit);
                     Configure(sign, "stopOnTerrain", true);
-                    Configure(sign.GetComponent<Day3Danger>(), "showOutline", false);
                 }
             }
 
@@ -94,8 +93,8 @@ namespace OverMyDeadBody.Editor
                 DrawTop(box, Prop($"地形變化平台_{width}x40"), Day3Room.TileSize);
                 if (number == 12 && tile.name == "# (7,10)")
                 {
-                    DrawPixels(room, tile, "Factory waste", Prop("工廠廢棄物_160x40"), 440, 400);
-                    DrawPixels(room, tile, "Factory waste", Prop("工廠廢棄物_80x40"), 840, 400);
+                    DrawSharedWaste(room, tile, "160x40", 440, 400);
+                    DrawSharedWaste(room, tile, "80x40", 840, 400);
                 }
             }
             else if (number == 19 && tile.name == "= (1,6)")
@@ -164,15 +163,6 @@ namespace OverMyDeadBody.Editor
 
         private void BindPatrol(Transform tile)
         {
-            if (number != 17 && tile.TryGetComponent(out LevelTrigger trigger))
-            {
-                var hazard = new SerializedObject(trigger);
-                hazard.FindProperty("showHazardOutline").boolValue = true;
-                hazard.FindProperty("outlineAnimatedVisual").boolValue = true;
-                hazard.ApplyModifiedPropertiesWithoutUndo();
-                PrefabUtility.RecordPrefabInstancePropertyModifications(trigger);
-            }
-
             var visual = tile.Find("Visual").GetComponent<SpriteRenderer>();
             if (visual.TryGetComponent<Animator>(out var oldAnimator))
             {
@@ -230,7 +220,8 @@ namespace OverMyDeadBody.Editor
                 if (size == null) continue;
                 var renderer = DrawPixels(room, field.transform, "Factory switch", Prop($"感應開關_{size}"), x, y);
                 sensor.FindPropertyRelative("indicator").objectReferenceValue =
-                    BuildLoop(renderer, $"感應開關/Switch_{size}", false);
+                    BuildLoop(renderer, $"感應開關/Switch_{size}", framesPerSecond: 4f);
+                sensor.FindPropertyRelative("litFrame").intValue = 2;
             }
 
             SerializedProperty gates = settings.FindProperty("gates");
@@ -271,7 +262,7 @@ namespace OverMyDeadBody.Editor
             {
                 if (box.name == "Glass ^ (10,16)")
                     DrawPixels(room, box.transform, "Factory waste", Prop("工廠廢棄物_640x40"), 280, 640);
-                else
+                else if (box.transform.parent != room.staticLayers.transform)
                     Configure(box.GetComponent<Day3Danger>(), "showOutline", false);
                 return;
             }
@@ -279,7 +270,7 @@ namespace OverMyDeadBody.Editor
             {
                 if (box.name == "Glass ^ (7,10)")
                     DrawPixels(room, box.transform, "Factory waste", Prop("工廠廢棄物_640x40"), 280, 400);
-                else
+                else if (box.transform.parent != room.staticLayers.transform)
                     Configure(box.GetComponent<Day3Danger>(), "showOutline", false);
                 return;
             }
@@ -321,7 +312,7 @@ namespace OverMyDeadBody.Editor
             PlaceSprite(centralRenderer, centralSprite, new Vector2(860f, 50f) / PixelsPerUnit,
                 new Vector2(40f, 20f) / PixelsPerUnit);
             centralRenderer.sortingOrder = 2;
-            Configure(shared.GetComponent<Day3Danger>(), "showOutline", false);
+            BindWasteOutline(shared.GetComponent<Day3Danger>(), centralRenderer);
 
             void PositionPile(Transform tile, int x)
             {
@@ -340,9 +331,9 @@ namespace OverMyDeadBody.Editor
                 DrawTop(box, Prop("地形變化平台_120x40"), Day3Room.TileSize);
                 if (box.name == "~ (10,16)")
                 {
-                    DrawPixels(room, box.transform, "Factory waste", Prop("工廠廢棄物_120x40"), 280, 640);
-                    DrawPixels(room, box.transform, "Factory waste", Prop("工廠廢棄物_200x40"), 520, 640);
-                    DrawPixels(room, box.transform, "Factory waste", Prop("工廠廢棄物_80x40"), 840, 640);
+                    DrawSharedWaste(room, box.transform, "120x40", 280, 640);
+                    DrawSharedWaste(room, box.transform, "200x40", 520, 640);
+                    DrawSharedWaste(room, box.transform, "80x40", 840, 640);
                 }
             }
 
@@ -352,6 +343,21 @@ namespace OverMyDeadBody.Editor
                 box.offset + Vector2.up * (box.size.y * 0.5f - sprite.rect.height / (2 * PixelsPerUnit)),
                 new Vector2(box.size.x, sprite.rect.height / PixelsPerUnit), 4);
             BuildLoop(visual, $"嘔吐物/Vomit_Drip_{pixels}x20");
+        }
+
+        private void DrawSharedWaste(Day3Room room, Transform parent, string size, int x, int y)
+        {
+            var sprite = Prop($"工廠廢棄物_{size}");
+            var visual = DrawPixels(room, parent, "Factory waste", sprite, x, y);
+            var hazard = room.staticLayers.transform.Find($"Glass ^ ({x / 40},{y / 40})");
+            if (hazard != null)
+                BindWasteOutline(hazard.GetComponent<Day3Danger>(), visual);
+        }
+
+        private static void BindWasteOutline(Day3Danger hazard, SpriteRenderer visual)
+        {
+            Configure(hazard, "showOutline", true);
+            Configure(hazard, "outlineVisual", visual);
         }
 
         private SpriteRenderer DrawTop(BoxCollider2D box, Sprite sprite, float height) =>
@@ -392,7 +398,8 @@ namespace OverMyDeadBody.Editor
             PrefabUtility.RecordPrefabInstancePropertyModifications(renderer.transform);
         }
 
-        private static StageSpriteLoop BuildLoop(SpriteRenderer renderer, string folder, bool playOnEnable = true)
+        private static StageSpriteLoop BuildLoop(SpriteRenderer renderer, string folder, bool playOnEnable = true,
+            float framesPerSecond = 10f)
         {
             Sprite[] frames = ReadFrames(folder);
             renderer.sprite = frames[0];
@@ -400,6 +407,7 @@ namespace OverMyDeadBody.Editor
             var loop = renderer.gameObject.AddComponent<StageSpriteLoop>();
             var settings = new SerializedObject(loop);
             settings.FindProperty("playOnEnable").boolValue = playOnEnable;
+            settings.FindProperty("framesPerSecond").floatValue = framesPerSecond;
             SetFrames(settings, "frames", frames);
             settings.ApplyModifiedPropertiesWithoutUndo();
             return loop;
