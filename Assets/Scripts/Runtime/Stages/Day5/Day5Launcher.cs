@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using OverMyDeadBody.Abilities;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace OverMyDeadBody
 {
@@ -34,6 +35,17 @@ namespace OverMyDeadBody
         public bool Stopped => stopping != null;
         public bool Shielded => Launched || Stopped;
 
+        // ── Prototype: bash aim (F8 toggles, to compare with the original 0.1 s freeze) ──
+        // Hitting a tier-2 body holds him at StopScale with an arrow that follows the held direction (same five throws as
+        // Aim). Jump throws him (W, itself a jump, throws up); a jump pressed up to BashEarly before the hit throws at once;
+        // after BashMax he goes the arrow's way. The autopilot keeps the original freeze.
+        public static bool BashAim = true;
+        public const float BashMax = 0.6f, BashEarly = 0.1f;
+        private float jumpAt = -1f, toastUntil;
+        private System.IDisposable jumpSub;
+        private LineRenderer aimArrow;
+        private static Material arrowMaterial;
+
         private void Awake()
         {
             motor = GetComponent<PlatformerMotor>(); input = GetComponent<PlatformerInput>();
@@ -43,11 +55,13 @@ namespace OverMyDeadBody
         private void OnEnable()
         {
             motor.Respawned += OnRespawned; actor.GradeChanged += OnGrade;
+            jumpSub = UniRx.ObservableExtensions.Subscribe(input.JumpPressed, _ => jumpAt = Time.unscaledTime);
             LevelProgressController.HazardShield = kind => Shielded && kind is not (CharacterHazardKind.Electricity or CharacterHazardKind.Fall or CharacterHazardKind.Train);
         }
         private void OnDisable()
         {
             motor.Respawned -= OnRespawned; actor.GradeChanged -= OnGrade;
+            jumpSub?.Dispose(); jumpSub = null;
             LevelProgressController.HazardShield = null; End(); CancelStop();
         }
         private int lastGrade;
@@ -79,7 +93,7 @@ namespace OverMyDeadBody
                     // Web: dropped onto it, he is on the lid when he is thrown (not still in the contact gap above it).
                     float gap = Shape.bounds.min.y - bb.max.y;
                     if (landed && gap > 0f) body.position += Vector2.down * gap;
-                    End(); stopping = StartCoroutine(Stop(b)); return;
+                    End(); stopping = StartCoroutine(BashAim && !input.IsOverridden ? Bash(b) : Stop(b)); return;
                 }
             }
         }
@@ -107,6 +121,8 @@ namespace OverMyDeadBody
         {
             if (stopping == null) return;
             StopCoroutine(stopping); stopping = null;
+            if (aimArrow != null) aimArrow.enabled = false;
+            motor.ReleaseMotion(this);
             SimpleGameMenu.RestoreSlowMotion(StopScale, scaleBeforeStop);
         }
 
@@ -205,6 +221,72 @@ namespace OverMyDeadBody
                 else if (n.y < -0.6f && velocity.y > 0f) velocity.y = 0f;
             }
         }
+        private void Update()
+        {
+            if (Keyboard.current == null || !Keyboard.current.f8Key.wasPressedThisFrame) return;
+            BashAim = !BashAim; toastUntil = Time.unscaledTime + 2.5f; GameSfx.Play("ui.confirm");
+        }
+        private void OnGUI()
+        {
+            if (Time.unscaledTime > toastUntil) return;
+            GUI.Label(new Rect(20f, Screen.height - 50f, 600f, 30f), BashAim ? "Throw aim: BASH (hit, aim, Jump to throw)  [F8]" : "Throw aim: ORIGINAL 0.1 s freeze  [F8]",
+                new GUIStyle(GUI.skin.label) { fontSize = 22, normal = { textColor = Color.yellow } });
+        }
+
+        private IEnumerator Bash(Day5ThrowBody from)
+        {
+            body.linearVelocity = Vector2.zero;
+            bool owned = motor.TryAcquireMotion(this); // no jump of his own while held: Jump only throws
+            scaleBeforeStop = GameFeel.HitStopping ? GameFeel.ScaleBeforeHitStop : Time.timeScale;
+            Time.timeScale = StopScale;
+            bool early = Time.unscaledTime - jumpAt <= BashEarly;
+            float since = Time.unscaledTime, held = 0f;
+            Vector2 center = from.Bounds.center;
+            DrawArrow(Arrow(), center, Aim(input.Direction, actor.Facing), 1f);
+            int frames = 0;
+            while (true)
+            {
+                yield return null;
+                DrawArrow(aimArrow, center, Aim(input.Direction, actor.Facing), 1f);
+                if (SimpleGameMenu.BlocksGameplayInput || Time.timeScale == 0f) continue;
+                held += Time.unscaledDeltaTime; frames++;
+                if (frames < 2) continue; // let directions pressed with the hit arrive
+                if (early || jumpAt > since || held >= BashMax) break;
+            }
+            aimArrow.enabled = false;
+            if (owned) motor.ReleaseMotion(this);
+            SimpleGameMenu.RestoreSlowMotion(StopScale, scaleBeforeStop);
+            stopping = null;
+            Launch(from);
+        }
+        private LineRenderer Arrow()
+        {
+            if (aimArrow == null) aimArrow = Style(new GameObject("ThrowAimArrow").AddComponent<LineRenderer>());
+            aimArrow.enabled = true;
+            return aimArrow;
+        }
+        private static LineRenderer Style(LineRenderer lr)
+        {
+            if (arrowMaterial == null)
+            {
+                Shader sh = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+                arrowMaterial = new Material(sh);
+            }
+            lr.sharedMaterial = arrowMaterial; lr.useWorldSpace = true; lr.positionCount = 5;
+            lr.widthMultiplier = 0.09f; lr.numCapVertices = 2; lr.numCornerVertices = 2;
+            var layers = SortingLayer.layers; if (layers.Length > 0) lr.sortingLayerID = layers[^1].id;
+            lr.sortingOrder = 1000;
+            return lr;
+        }
+        private static void DrawArrow(LineRenderer lr, Vector2 from, Vector2 d, float alpha)
+        {
+            const float length = 1.7f, head = 0.4f;
+            Vector2 tip = from + d * length, back = -d * head, side = new Vector2(-d.y, d.x) * head * 0.6f;
+            lr.SetPosition(0, from); lr.SetPosition(1, tip); lr.SetPosition(2, tip + back + side);
+            lr.SetPosition(3, tip); lr.SetPosition(4, tip + back - side);
+            Color c = new(1f, 0.6f, 0.15f, alpha); lr.startColor = lr.endColor = c;
+        }
+
         public void End()
         {
             if (!Launched) return;
