@@ -100,9 +100,13 @@ namespace OverMyDeadBody
 
         private static bool IsGameAction(string path) => path.StartsWith("Game/", StringComparison.Ordinal);
 
-        internal static InputAction Action(string path) => IsGameAction(path)
-            ? gameActions?.FindAction(path.Substring("Game/".Length))
-            : InputSystem.actions?.FindAction(path);
+        internal static InputAction Action(string path)
+        {
+            if (!IsGameAction(path)) return InputSystem.actions?.FindAction(path);
+            // Recompiling during Play reloads the domain and clears gameActions without re-running Load.
+            if (gameActions == null && Application.isPlaying) Load();
+            return gameActions?.FindAction(path.Substring("Game/".Length));
+        }
 
         internal static IEnumerable<int> Slots(InputAction action, string part = null)
         {

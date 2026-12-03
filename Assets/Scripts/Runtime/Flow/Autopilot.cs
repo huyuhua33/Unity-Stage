@@ -90,12 +90,12 @@ namespace OverMyDeadBody
         private void OnEnable()
         {
             toggle = KeyboardBindings.Action("Game/Autopilot");
-            toggle.performed += Toggle;
+            if (toggle != null) toggle.performed += Toggle;
         }
 
         private void OnDisable()
         {
-            toggle.performed -= Toggle;
+            if (toggle != null) toggle.performed -= Toggle;
         }
 
         private void Toggle(InputAction.CallbackContext context)
