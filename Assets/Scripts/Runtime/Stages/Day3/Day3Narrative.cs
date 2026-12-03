@@ -12,8 +12,11 @@ namespace OverMyDeadBody
         [SerializeField] private Day3BodyController bodies;
         [SerializeField] private GameObject blackout;
         [SerializeField, Min(0.1f)] private float blackoutSeconds = 0.32f;
+        private RunnerAnimator visual;
         private Coroutine blackoutRoutine;
         private bool demonstrated;
+
+        private void Awake() => visual = Actor.GetComponentInChildren<RunnerAnimator>(true);
 
         protected override void OnEnable()
         {
@@ -38,9 +41,15 @@ namespace OverMyDeadBody
 
         private IEnumerator Blackout()
         {
+            if (visual != null && bodies.TryGetCollapsePosition(out Vector2 collapsePosition))
+            {
+                if (Actor.Position.x != collapsePosition.x) Actor.Relocate(collapsePosition);
+                yield return visual.PlayCollapseAnimation();
+            }
             blackout.SetActive(true);
             // Render a black frame before changing the player's position.
             yield return null;
+            if (visual != null) visual.EndCollapseAnimation();
             demonstrated = bodies.HasAnchor && bodies.UseBody();
             yield return new WaitForSeconds(blackoutSeconds);
             blackoutRoutine = null;
@@ -54,6 +63,7 @@ namespace OverMyDeadBody
         {
             if (blackoutRoutine != null) StopCoroutine(blackoutRoutine);
             blackoutRoutine = null;
+            if (visual != null) visual.EndCollapseAnimation();
             blackout.SetActive(false);
         }
 

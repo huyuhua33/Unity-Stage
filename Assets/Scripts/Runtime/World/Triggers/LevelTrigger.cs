@@ -14,7 +14,6 @@ namespace OverMyDeadBody
         [SerializeField, Tooltip("Highlight this obstacle with a matching danger outline.")]
         private bool showHazardOutline;
         [SerializeField] private bool pulseHazardOutline;
-        [SerializeField] private bool outlineAnimatedVisual;
         [SerializeField] private Transform spawn;
         [SerializeField, Tooltip("Use the active room's checkpoint policy instead of the level's numbered sequence.")]
         private bool roomCheckpoint;
@@ -22,6 +21,7 @@ namespace OverMyDeadBody
         [SerializeField] private string nextObjective;
 
         public Transform CheckpointSpawn => spawn;
+        internal bool HasAnimatedWarning { private get; set; }
 
         private void Start()
         {
@@ -32,11 +32,11 @@ namespace OverMyDeadBody
         // Stage-specific composition can opt hazards in without changing shared prefab defaults.
         public void EnableHazardOutline(bool blink)
         {
-            if (kind != Kind.Hazard || hazard == CharacterHazardKind.Electricity) return;
+            if (kind != Kind.Hazard || HasAnimatedWarning || hazard == CharacterHazardKind.Electricity) return;
             showHazardOutline = true;
             pulseHazardOutline = blink;
             HazardOutline.Attach(this, GetComponent<Collider2D>(),
-                followHitbox: false, pulse: pulseHazardOutline, includeAnimatedVisual: outlineAnimatedVisual);
+                followHitbox: false, pulse: pulseHazardOutline);
         }
 
         private void OnTriggerEnter2D(Collider2D other)

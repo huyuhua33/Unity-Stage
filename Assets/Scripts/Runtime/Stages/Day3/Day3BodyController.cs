@@ -7,15 +7,21 @@ namespace OverMyDeadBody
     [DisallowMultipleComponent, RequireComponent(typeof(CharacterAbilityController))]
     public sealed class Day3BodyController : MonoBehaviour
     {
+        private const int PlacementSteps = 10;
+        private const float PlacementStep = Day3Room.TileSize / PlacementSteps;
+
         [SerializeField] private GameObject bodyPrefab;
         [SerializeField, Tooltip("Day5: at 2 bottles J leaves this tier-2 body instead (costs both, wakes sober). Empty on Day3/Day4.")]
         private GameObject throwBodyPrefab;
         private readonly List<(Day3AnchorBottle bottle, GameObject plank)> bodies = new();
         private readonly List<Day3AnchorBottle> anchors = new();
+        private readonly Collider2D[] placementHits = new Collider2D[32];
+        private readonly ContactFilter2D placementFilter = new() { useTriggers = false };
         private CharacterAbilityController actor;
         private Day3AnchorBottle LatestAnchor => anchors.Count == 0 ? null : anchors[^1];
         public bool HasAnchor => LatestAnchor != null && !LatestAnchor.HoldsBody;
         public int BodyCount => bodies.Count;
+        private Vector2 DesiredBodyPosition => new(actor.Body.position.x, actor.Shape.bounds.min.y + 0.17f);
 
         private void Awake() => actor = GetComponent<CharacterAbilityController>();
         private void OnEnable()
@@ -48,11 +54,13 @@ namespace OverMyDeadBody
             if (!HasAnchor || bodyPrefab == null) return false;
             Day3AnchorBottle bottle = LatestAnchor;
             bool thrower = throwBodyPrefab != null && actor.Grade >= 2;
+            GameObject prefab = thrower ? throwBodyPrefab : bodyPrefab;
+            Vector2 from = actor.Body.position;
+            if (!TryFindBodyPosition(prefab, DesiredBodyPosition, out Vector2 position)) return false;
+
             if (!actor.TrySetGrade(thrower ? 0 : actor.Grade - 1)) return false;
             anchors.Remove(bottle);
-            Vector2 from = actor.Body.position;
-            float feet = actor.Shape.bounds.min.y;
-            GameObject plank = Instantiate(thrower ? throwBodyPrefab : bodyPrefab, new Vector3(from.x, feet + 0.17f, 0f), Quaternion.identity);
+            GameObject plank = Instantiate(prefab, position, Quaternion.identity);
             // A body remains level in the air, even when it was placed from a moving cart.
             Vector3 scale = plank.transform.localScale;
             scale.x = Mathf.Abs(scale.x) * actor.Facing;
@@ -63,6 +71,68 @@ namespace OverMyDeadBody
             actor.RequestFx(AbilityFxCues.BodyLeave, from, Vector2.zero);
             return true;
         }
+
+        internal bool TryGetCollapsePosition(out Vector2 position)
+        {
+            position = actor.Body.position;
+            if (bodyPrefab == null || !TryFindBodyPosition(bodyPrefab, DesiredBodyPosition, out Vector2 placement))
+                return false;
+            position.x = placement.x;
+            return true;
+        }
+
+        private bool TryFindBodyPosition(GameObject prefab, Vector2 desired, out Vector2 position)
+        {
+            position = desired;
+            if (!prefab.TryGetComponent(out BoxCollider2D shape)) return false;
+
+            Vector2 scale = prefab.transform.localScale;
+            scale = new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y));
+            Vector2 size = Vector2.Scale(shape.size, scale);
+            Vector2 offset = Vector2.Scale(shape.offset, scale);
+            float left = offset.x - size.x * 0.5f;
+            float right = offset.x + size.x * 0.5f;
+            var visual = prefab.GetComponentInChildren<SpriteRenderer>();
+            if (visual != null && visual.sprite != null)
+            {
+                // The sprite can extend past the platform collider, especially at its head and feet.
+                Bounds art = visual.sprite.bounds;
+                float center = visual.transform.TransformPoint(art.center).x - prefab.transform.position.x;
+                float halfWidth = Mathf.Abs(art.extents.x * visual.transform.lossyScale.x);
+                left = Mathf.Min(left, center - halfWidth);
+                right = Mathf.Max(right, center + halfWidth);
+            }
+            offset.x = (left + right) * 0.5f * actor.Facing;
+            size.x = right - left;
+            // Allow the small contact overlap with the platform below a grounded Runner.
+            size.y = Mathf.Max(0.01f, size.y - 0.04f);
+
+            if (IsPlacementClear(desired + offset, size)) return true;
+            for (int step = 1; step <= PlacementSteps; step++)
+            {
+                Vector2 shift = Vector2.right * (PlacementStep * step * actor.Facing);
+                position = desired - shift;
+                if (IsPlacementClear(position + offset, size)) return true;
+                position = desired + shift;
+                if (IsPlacementClear(position + offset, size)) return true;
+            }
+            return false;
+        }
+
+        private bool IsPlacementClear(Vector2 center, Vector2 size)
+        {
+            int count = Physics2D.OverlapBox(center, size, 0f, placementFilter, placementHits);
+            if (count == placementHits.Length) return false;
+            for (int index = 0; index < count; index++)
+            {
+                Collider2D hit = placementHits[index];
+                if (hit.attachedRigidbody == actor.Body) continue;
+                if (hit.usedByEffector && hit.TryGetComponent(out PlatformEffector2D platform) && platform.useOneWay) continue;
+                return false;
+            }
+            return true;
+        }
+
         public bool RecallLast()
         {
             if (bodies.Count == 0) return false;

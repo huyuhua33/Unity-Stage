@@ -7674,6 +7674,7 @@ MonoBehaviour:
   - field: {fileID: 5464346738226196320}
     group: 0
     indicator: {fileID: 412925921843242227}
+    litFrame: 2
   - field: {fileID: 8452894276278904336}
     group: 0
     indicator: {fileID: 0}
@@ -9087,8 +9088,8 @@ MonoBehaviour:
   - {fileID: 3625106821771087868, guid: 87f036e0ab5ed3242ab817c75eb2be4b, type: 3}
   - {fileID: 5402894456046437649, guid: 24afefa28ed8727418949cea9374d916, type: 3}
   - {fileID: -8158844922865199286, guid: 520e48996ba3efe40ab4db0b2a2643e0, type: 3}
-  framesPerSecond: 10
-  playOnEnable: 0
+  framesPerSecond: 4
+  playOnEnable: 1
   frameDurations: []
 --- !u!1 &5779045691609219550
 GameObject:

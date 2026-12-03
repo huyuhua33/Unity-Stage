@@ -508,8 +508,9 @@ namespace OverMyDeadBody.Editor
                         renderer.transform.localScale = Vector3.one * (field.size.y * 0.75f / frames[0].bounds.size.y);
                         changed = true;
                     }
-                    var loop = ConfigureLoop(renderer, frames, playOnEnable: false, 10f, ref changed);
+                    var loop = ConfigureLoop(renderer, frames, playOnEnable: true, 4f, ref changed);
                     sensor.FindPropertyRelative("indicator").objectReferenceValue = loop;
+                    sensor.FindPropertyRelative("litFrame").intValue = 4;
                 }
                 changed |= settings.ApplyModifiedPropertiesWithoutUndo();
             }

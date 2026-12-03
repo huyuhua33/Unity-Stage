@@ -25,11 +25,11 @@ Day3、Day4 每次往前或往回換房後有 0.5 秒可移動和跳躍的陷阱
 
 目前已接上第一關七個碎玻璃區與 Day2 十一個電流區。Day3 的碎玻璃與光束也經由同一受傷入口觸發對應狀態。電流只有通電時觸發。醉漢、轉椅與掉落燈管使用 `Generic` 類型，接觸時播放預設死亡動畫。
 
-已接線的危險物件由共用 `HazardOutline` 材質呈現紅色描邊及深紅色外緣，亮度可在暫停選單調整。描邊貼合原圖的透明輪廓，跟隨物件移動、翻面及動畫，並沿用各障礙物的出現條件。D1／D2 原接線、舊版畫面及 Play 驗證位於 `verification/hazard-outline/`。
+沒有動畫的致死機關由共用 `HazardOutline` 呈現紅色描邊及深色外緣，亮度可在暫停選單調整。描邊跟隨原圖和世界狀態。危險區若畫在背景裡，描邊沿判定範圍顯示。D1／D2 原接線、舊版畫面及 Play 驗證位於 `verification/hazard-outline/`。
 
-D1 另啟用 `Pulse Hazard Outline`：所有危險外框同步顯示 0.6 秒、完全隱藏 0.6 秒，反覆交替；原圖及碰撞持續存在。此選項預設關閉，D2 保留原本常駐描邊；驗證位於 `verification/d1-hazard-pulse/`。
+D1 的碎玻璃、D3 和 D4 的靜態危險物使用同一個時鐘。描邊同步顯示 0.6 秒，再隱藏 0.6 秒，反覆交替。歷史驗證位於 `verification/d1-hazard-pulse/` 和 `verification/d3-hazard-blink/`。
 
-D3 的碎玻璃／污染區與巡邏障礙物使用同步時鐘。D4 的 3-14、3-18、3-20 機器人外框跟隨逐格動畫。鐵捲門落下時只提示底緣，世界狀態隱藏的障礙物也會收起外框。房間組合只替 Hazard 類型接線。既有同步閃爍的驗證與畫面位於 `verification/d3-hazard-blink/`。
+逐格動畫與啟用中的 Animator 會略過描邊。燈管、落物、電線與鐵捲門靠各自的動畫提示。工廠 3-11、3-12、3-17 共用美術的廢棄物，透過 `Day3Danger` 綁定當前狀態顯示的 SpriteRenderer。
 
 新增障礙物時，在 `Stage One Zone > Hazard` 下選擇 Electricity 或 Broken Glass；Kind 維持 Hazard。使用共用 Runner 即可。其他關卡管理器也能呼叫 `response.TryReact(kind, respawnCallback)`，由自己的重生流程收尾。不要另外改寫技能或醉態鎖定。
 

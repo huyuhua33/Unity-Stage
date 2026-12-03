@@ -5266,8 +5266,8 @@ MonoBehaviour:
   - {fileID: 3625106821771087868, guid: 04035490c44e42746b64a5d4f96f1491, type: 3}
   - {fileID: 5402894456046437649, guid: 983ec85ce18906847b5feeadc3345db6, type: 3}
   - {fileID: -8158844922865199286, guid: 86eb13cea1c0825438e8e55d1e7c9e98, type: 3}
-  framesPerSecond: 10
-  playOnEnable: 0
+  framesPerSecond: 4
+  playOnEnable: 1
   frameDurations: []
 --- !u!1 &4496105158751643026
 GameObject:
@@ -10164,6 +10164,7 @@ MonoBehaviour:
   - field: {fileID: 5879078459621240566}
     group: 0
     indicator: {fileID: 1008666914219694965}
+    litFrame: 2
   gates:
   - content: {fileID: 4024187884037799539}
     bridge: 1
@@ -10336,14 +10337,6 @@ PrefabInstance:
     - target: {fileID: 5900563831422504510, guid: 3f2b779a2fb56214587b69573ce1debb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6840828389003823204, guid: 3f2b779a2fb56214587b69573ce1debb, type: 3}
-      propertyPath: outlineAnimatedVisual
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6840828389003823204, guid: 3f2b779a2fb56214587b69573ce1debb, type: 3}
-      propertyPath: showHazardOutline
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7595020834860842833, guid: 3f2b779a2fb56214587b69573ce1debb, type: 3}
       propertyPath: m_Name

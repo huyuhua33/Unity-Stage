@@ -253,6 +253,7 @@ MonoBehaviour:
   - field: {fileID: 1533779013305231447}
     group: 0
     indicator: {fileID: 274029562688790089}
+    litFrame: 4
   gates:
   - content: {fileID: 1809837187630703376}
     bridge: 1
@@ -1407,8 +1408,8 @@ MonoBehaviour:
   - {fileID: 8018795611732908718, guid: 078e5910b6edf4f43b240d93a475a4b9, type: 3}
   - {fileID: -1821142344746280547, guid: 70f6c79b0bff2cf438c46df902c3220a, type: 3}
   - {fileID: 6077956774674155069, guid: e4c4b2a9666ae0e46b854c3699287168, type: 3}
-  framesPerSecond: 10
-  playOnEnable: 0
+  framesPerSecond: 4
+  playOnEnable: 1
   frameDurations: []
 --- !u!1 &1405356589965245835
 GameObject:

@@ -6,13 +6,24 @@ namespace OverMyDeadBody
     [DisallowMultipleComponent]
     public sealed class DialogueView : MonoBehaviour
     {
+        [System.Serializable]
+        private struct IllustrationFrame
+        {
+            public Sprite sprite;
+            public float time;
+        }
+
         [SerializeField] private CanvasGroup group;
         [SerializeField] private TMP_Text body;
         [SerializeField] private TMP_Text speaker;
         [SerializeField] private GameObject continueIndicator;
         [SerializeField, Min(0f)] private float charactersPerSecond = 32f;
+        [SerializeField] private UnityEngine.UI.Image illustration;
+        [SerializeField] private IllustrationFrame[] illustrationFrames = System.Array.Empty<IllustrationFrame>();
+        [SerializeField] private float illustrationDuration;
 
         private float visibleCharacters;
+        private float illustrationTime;
         private int[] revealBeats;
         private int nextBeat;
         private float beatInterval, beatRemaining;
@@ -44,6 +55,7 @@ namespace OverMyDeadBody
         private void Update()
         {
             if (!showing || SimpleGameMenu.BlocksGameplayInput) return;
+            UpdateIllustration(Time.unscaledDeltaTime);
             if (!IsRevealed)
             {
                 if (revealBeats != null && nextBeat < revealBeats.Length)
@@ -62,6 +74,15 @@ namespace OverMyDeadBody
             Blip();
         }
 
+        private void UpdateIllustration(float deltaTime)
+        {
+            if (illustration == null || illustrationFrames.Length == 0 || illustrationDuration <= 0f) return;
+            illustrationTime = Mathf.Repeat(illustrationTime + deltaTime, illustrationDuration);
+            int frame = illustrationFrames.Length - 1;
+            while (frame > 0 && illustrationFrames[frame].time > illustrationTime) frame--;
+            illustration.sprite = illustrationFrames[frame].sprite;
+        }
+
         // A soft tick every couple of characters while the text types out; punctuation and spaces stay quiet.
         private void Blip()
         {
@@ -76,6 +97,8 @@ namespace OverMyDeadBody
         public void Show(string name, string text, int[] beats = null, float secondsBetweenBeats = 0f)
         {
             showing = true;
+            illustrationTime = 0f;
+            UpdateIllustration(0f);
             revealBeats = beats;
             nextBeat = 0;
             beatInterval = secondsBetweenBeats;

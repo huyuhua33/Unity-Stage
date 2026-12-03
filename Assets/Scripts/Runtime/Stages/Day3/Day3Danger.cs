@@ -7,11 +7,12 @@ namespace OverMyDeadBody
     {
         [SerializeField] private CharacterHazardKind hazard = CharacterHazardKind.BrokenGlass;
         [SerializeField] private bool showOutline = true;
+        [SerializeField] private SpriteRenderer outlineVisual;
 
         private void Start()
         {
-            if (!showOutline || (TryGetComponent(out Day3Faller faller) && faller.UsesSpriteFrames)) return;
-            HazardOutline.Attach(this, GetComponent<Collider2D>(), pulse: true);
+            if (!showOutline || TryGetComponent<Day3Faller>(out _)) return;
+            HazardOutline.Attach(this, GetComponent<Collider2D>(), visual: outlineVisual, pulse: true);
         }
 
         private void OnTriggerEnter2D(Collider2D other)
