@@ -332,7 +332,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 7589250856977019019}
   m_OnClick:
     m_PersistentCalls:
@@ -365,7 +365,7 @@ MonoBehaviour:
   artwork: {fileID: 2176358352373306811}
   unlit: {fileID: 2800000, guid: 30183340fa60aa64fa34c54c0c43cb46, type: 3}
   lit: {fileID: 2800000, guid: 96e1783aaca5d3b40befb6ef751db012, type: 3}
-  scenePath: 
+  scenePath: Assets/Scenes/Day5.unity
 --- !u!1 &103445195283595022
 GameObject:
   m_ObjectHideFlags: 0
@@ -1841,7 +1841,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u5C1A\u672A\u958B\u653E"
+  m_text: "\u7B2C\u4E94\u5929"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   m_sharedMaterial: {fileID: -3391295387601784603, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
@@ -1851,7 +1851,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.7137255, g: 0.78039217, b: 0.9098039, a: 1}
+  m_fontColor: {r: 1, g: 0.79607844, b: 0.44705883, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2125,7 +2125,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.7137255, g: 0.78039217, b: 0.9098039, a: 1}
+  m_Color: {r: 1, g: 0.79607844, b: 0.44705883, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2515,7 +2515,7 @@ MonoBehaviour:
     m_SelectOnUp: {fileID: 7795124740555453433}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 1237658193113309946}
-    m_SelectOnRight: {fileID: 5216078792220779807}
+    m_SelectOnRight: {fileID: 7464660688238733882}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.05490196, g: 0.08235294, b: 0.18039216, a: 0.94509804}
@@ -3517,6 +3517,19 @@ MonoBehaviour:
   - {x: 1142, y: 604}
   - {x: 1174, y: 604}
   - {x: 1201, y: 605}
+  - {x: 1228, y: 610}
+  - {x: 1256, y: 618}
+  - {x: 1284, y: 628}
+  - {x: 1312, y: 640}
+  - {x: 1340, y: 650}
+  - {x: 1368, y: 657}
+  - {x: 1396, y: 661}
+  - {x: 1425, y: 663}
+  - {x: 1455, y: 661}
+  - {x: 1482, y: 655}
+  - {x: 1488, y: 632}
+  - {x: 1492, y: 608}
+  - {x: 1495, y: 592}
   stops:
   - stage: 0
     waypoint: 0
@@ -3528,6 +3541,8 @@ MonoBehaviour:
     waypoint: 32
   - stage: 4
     waypoint: 42
+  - stage: 5
+    waypoint: 55
 --- !u!1 &6343406485247721887
 GameObject:
   m_ObjectHideFlags: 0
@@ -4464,7 +4479,7 @@ MonoBehaviour:
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 7795124740555453433}
     m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 3890158966732234645}
+    m_SelectOnLeft: {fileID: 7464660688238733882}
     m_SelectOnRight: {fileID: 3205579968746370882}
   m_Transition: 1
   m_Colors:

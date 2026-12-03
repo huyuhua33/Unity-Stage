@@ -48,7 +48,7 @@ namespace OverMyDeadBody.Editor
             new Location("02_Street", "夜歸街道", "第二天", GameStage.Day2, new Vector2(499, 492), new Rect(337, 533, 365, 218)),
             new Location("03_Warehouse", "倉庫", "第三天", GameStage.Day3, new Vector2(793, 322), new Rect(706, 364, 283, 254)),
             new Location("04_Factory_Bridge", "工廠", "第四天", GameStage.Day4, new Vector2(1140, 208), new Rect(998, 251, 338, 349)),
-            new Location("05_Metro", "捷運站", "尚未開放", null, new Vector2(1515, 407), new Rect(1368, 449, 301, 225))
+            new Location("05_Metro", "捷運站", "第五天", GameStage.Day5, new Vector2(1515, 407), new Rect(1368, 449, 301, 225))
         };
 
         // Each section ends at its destination's entrance. The next section continues from that point.
@@ -72,6 +72,13 @@ namespace OverMyDeadBody.Editor
             {
                 new(925, 628), new(960, 632), new(997, 633), new(1030, 629), new(1056, 621),
                 new(1084, 612), new(1110, 606), new(1142, 604), new(1174, 604), new(1201, 605)
+            }),
+            // Along the road past the factory, then up the metro stairs into the station.
+            (GameStage.Day5, new Vector2[]
+            {
+                new(1228, 610), new(1256, 618), new(1284, 628), new(1312, 640), new(1340, 650),
+                new(1368, 657), new(1396, 661), new(1425, 663), new(1455, 661), new(1482, 655),
+                new(1488, 632), new(1492, 608), new(1495, 592)
             })
         };
 
@@ -98,6 +105,7 @@ namespace OverMyDeadBody.Editor
 
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath) ?? CreatePrefab();
                 if (prefab.GetComponent<LevelMapTravel>() == null) InstallTravel();
+                else SyncPrefab();
 
                 LevelSelectionMap map = Find<LevelSelectionMap>(opening);
                 if (map == null)
@@ -157,6 +165,52 @@ namespace OverMyDeadBody.Editor
                 var mapData = new SerializedObject(map);
                 mapData.FindProperty("travel").objectReferenceValue = travel;
                 mapData.ApplyModifiedPropertiesWithoutUndo();
+
+                PrefabUtility.SaveAsPrefabAsset(root, PrefabPath, out bool saved);
+                if (!saved) throw new IOException("Could not save " + PrefabPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        // Brings an existing prefab in line with Locations and RoadSections (open/closed places, captions, road, stops)
+        // without rebuilding it, so later hand tuning of the prefab survives.
+        [MenuItem("Over My Dead Body/Stages/Sync Level Selection Map", false, 43)]
+        public static void SyncPrefab()
+        {
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var entries = root.GetComponentsInChildren<LevelMapLocation>(true);
+                var buttons = new List<UI.Button>();
+                foreach (var location in Locations)
+                {
+                    var entry = entries.Single(item => item.name == location.Name);
+                    bool open = !string.IsNullOrEmpty(location.Scene);
+                    var data = new SerializedObject(entry);
+                    data.FindProperty("scenePath").stringValue = location.Scene;
+                    data.ApplyModifiedPropertiesWithoutUndo();
+                    var button = entry.GetComponent<UI.Button>();
+                    button.interactable = open;
+                    Color badge = open ? Gold : Muted;
+                    entry.transform.Find("Accent").GetComponent<UI.Image>().color = badge;
+                    var status = entry.transform.Find("Status").GetComponent<TMP_Text>();
+                    status.text = location.Caption;
+                    status.color = badge;
+                    if (open) buttons.Add(button);
+                }
+
+                var back = root.GetComponentsInChildren<UI.Button>(true).Single(item => item.name == "Back");
+                for (int index = 0; index < buttons.Count; index++)
+                    SetNavigation(buttons[index], buttons[(index + buttons.Count - 1) % buttons.Count],
+                        buttons[(index + 1) % buttons.Count], back, null);
+                SetNavigation(back, null, null, null, buttons[0]);
+
+                var travelData = new SerializedObject(root.GetComponent<LevelMapTravel>());
+                WriteRoad(travelData);
+                travelData.ApplyModifiedPropertiesWithoutUndo();
 
                 PrefabUtility.SaveAsPrefabAsset(root, PrefabPath, out bool saved);
                 if (!saved) throw new IOException("Could not save " + PrefabPath);
