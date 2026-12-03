@@ -39,6 +39,7 @@ namespace OverMyDeadBody
         private string checkpointObjective;
         private bool completed;
         private float contactHazardGraceUntil;
+        private float lastDeathFixedTime = -1f;
         private CharacterDebugFlight debugFlight;
         private CharacterHazardResponse reaction;
         private Abilities.CharacterAbilityController character;
@@ -180,6 +181,10 @@ namespace OverMyDeadBody
             if (completed || IsDebugFlightActive) return;
             if (kind != CharacterHazardKind.Fall && Time.time < contactHazardGraceUntil) return;
             if (HazardShield?.Invoke(kind) == true) return;
+            // Respawn is instant, but colliders keep their old bounds until the next physics step: a train car or beam
+            // still checking in this step would kill the runner again at the checkpoint (and leave a second corpse there).
+            if (Time.fixedTime == lastDeathFixedTime) return;
+            lastDeathFixedTime = Time.fixedTime;
             Hurt?.Invoke(kind);
             if (kind == CharacterHazardKind.Fall) GameFeel.Shake(0.1f, 0.2f);
             else { GameFeel.HitStop(0.04f); GameFeel.Shake(0.18f, 0.22f); GameFeel.Pulse(0.7f, 0.22f, new Color(0.6f, 0.05f, 0.1f), 0.28f); GameFeel.ZoomPunch(0.025f, 0.2f); }
