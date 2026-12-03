@@ -207,6 +207,27 @@ MonoBehaviour:
     pitchJitter: 0
     minInterval: 0.05
     yieldTo: []
+  - name: train.warn
+    clips:
+    - {fileID: 8300000, guid: 26f4eea07bb4a7945a73c10b0c36d13a, type: 3}
+    volume: 0.55
+    pitchJitter: 0
+    minInterval: 0.8
+    yieldTo: []
+  - name: train.pass
+    clips:
+    - {fileID: 8300000, guid: 532ca7fe10e17964d81591f840832869, type: 3}
+    volume: 0.7
+    pitchJitter: 0.03
+    minInterval: 1
+    yieldTo: []
+  - name: launch
+    clips:
+    - {fileID: 8300000, guid: 42717cb34ea8ba44594fc8afd02601ae, type: 3}
+    volume: 0.7
+    pitchJitter: 0.05
+    minInterval: 0.1
+    yieldTo: []
   - name: ready
     clips:
     - {fileID: 8300000, guid: 7e23bc75081fe1d49a8454fddd5b7d22, type: 3}

@@ -134,7 +134,7 @@ namespace OverMyDeadBody
             velocity = d * Speed; dash = d.y < 0.1f; t = 0f; Launched = true;
             Day5Pilot.Note($"launch held{input.Direction} aim({d.x:F2},{d.y:F2})");
             body.position += Vector2.up * (2f / 64f); body.linearVelocity = velocity;
-            GameFeel.Shake(0.22f, 0.25f);
+            GameFeel.Shake(0.22f, 0.25f); GameSfx.Play("launch");
             actor.RequestFx(AbilityFxCues.Teleport, body.position, d);
         }
         private void Fly(float dt)
@@ -168,7 +168,7 @@ namespace OverMyDeadBody
             Physics2D.OverlapBox(Shape.bounds.center, Shape.bounds.size, 0f, everything, overlaps);
             foreach (var c in overlaps) n += Hit(c);
             if (n == 0) return;
-            velocity.x *= 0.96f; GameFeel.Shake(0.16f, 0.2f);
+            velocity.x *= 0.96f; GameFeel.Shake(0.16f, 0.2f); GameSfx.Play("break");
             if (Time.time - lastSmash > 0.2f) GameFeel.HitStop(0.03f); // one freeze per burst
             lastSmash = Time.time;
         }

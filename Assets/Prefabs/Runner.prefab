@@ -605,8 +605,8 @@ MonoBehaviour:
   visual: {fileID: 9057356504080666014}
   electrocute: {fileID: 7400000, guid: 576a9cfdad5fe944eb27751009668ddc, type: 2}
   glassDeath: {fileID: 7400000, guid: fa8b03c8530b8e446b7cae5e2bee0084, type: 2}
-  fallPauseSeconds: 0.85
-  skippableAfter: 0.3
+  fallPauseSeconds: 0.2
+  skippableAfter: 0.08
 --- !u!114 &4782952622017831499
 MonoBehaviour:
   m_ObjectHideFlags: 0

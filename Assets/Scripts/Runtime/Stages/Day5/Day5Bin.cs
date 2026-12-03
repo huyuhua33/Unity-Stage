@@ -67,7 +67,7 @@ namespace OverMyDeadBody
         public void Knock(float vx, float vy)
         {
             if (!Alive) return;
-            Alive = false; flying = true; box.enabled = false;
+            Alive = false; flying = true; box.enabled = false; GameSfx.Play("bounce"); GameFeel.Rumble(0.4f, 0.4f, 0.1f);
             fly = new Vector2(vx / U, -vy / U);
             SetMonster(true);
         }

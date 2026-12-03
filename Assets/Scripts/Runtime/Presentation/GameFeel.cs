@@ -1,6 +1,7 @@
 using System.Collections;
 using OverMyDeadBody.Abilities;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
@@ -22,6 +23,9 @@ namespace OverMyDeadBody
 
         public static bool ShakeEnabled = true;
         public static bool DrunkSwayEnabled = true;
+        public static bool RumbleEnabled = true;
+        private static float rumbleLow, rumbleHigh, rumbleLeft;
+        private static Gamepad rumbling;
         private const float SwayDegrees = 0.7f, SwayDrift = 0.035f, DrunkVignette = 0.22f, SwayBlendSeconds = 0.6f, SwayZoom = 0.035f;
         public static float DrunkAmount { get; private set; } // 0 sober … 1 at the day's highest grade.
         public static bool HitStopping { get; private set; }
@@ -36,7 +40,7 @@ namespace OverMyDeadBody
         private static Camera shaken;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() { ReducedMotion = PlayerPrefs.GetInt(ReducedMotionKey, 0) != 0; host = null; HitStopping = false; ScaleBeforeHitStop = 1f; shakeAmp = shakeLeft = shakeLength = 0f; shaken = null; DrunkAmount = 0f; }
+        private static void ResetStatics() { ReducedMotion = PlayerPrefs.GetInt(ReducedMotionKey, 0) != 0; host = null; HitStopping = false; ScaleBeforeHitStop = 1f; shakeAmp = shakeLeft = shakeLength = 0f; shaken = null; DrunkAmount = 0f; rumbleLeft = 0f; rumbling = null; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Boot()
@@ -46,7 +50,7 @@ namespace OverMyDeadBody
             Application.quitting -= Shutdown; Application.quitting += Shutdown;
         }
 
-        private static void Shutdown() { if (host != null) { Restore(); Destroy(host.gameObject); } host = null; }
+        private static void Shutdown() { StopRumble(); if (host != null) { Restore(); Destroy(host.gameObject); } host = null; }
 
         private CharacterAbilityController character;
         private Scene characterScene;
@@ -67,7 +71,52 @@ namespace OverMyDeadBody
             Host();
             if (shakeLeft > 0f && shakeAmp * shakeLeft / shakeLength > amplitude) return; // A stronger shake is still running.
             shakeAmp = amplitude; shakeLeft = shakeLength = seconds;
+            Rumble(Mathf.Clamp01(amplitude * 3.5f), Mathf.Clamp01(amplitude * 2f), Mathf.Min(seconds, 0.25f));
         }
+
+        // Gamepad vibration (low = heavy motor, high = light motor, 0..1). Does nothing on keyboard. A weaker request never cuts a stronger one short.
+        public static void Rumble(float low, float high, float seconds)
+        {
+            if (!RumbleEnabled || ReducedMotion || seconds <= 0f || Gamepad.current == null) return;
+            Host();
+            if (rumbleLeft > 0f && rumbleLow + rumbleHigh > low + high) return;
+            if (rumbling != null && rumbling != Gamepad.current) StopRumble();
+            rumbling = Gamepad.current; rumbleLow = low; rumbleHigh = high; rumbleLeft = seconds;
+            rumbling.SetMotorSpeeds(low, high);
+        }
+
+        private static void StopRumble()
+        {
+            if (rumbling != null && rumbling.added) rumbling.SetMotorSpeeds(0f, 0f);
+            rumbling = null; rumbleLeft = 0f;
+        }
+
+        // Small reactions to what the player character does. Presentation only.
+        private void OnFx(AbilityFxEvent e)
+        {
+            switch (e.Cue)
+            {
+                case AbilityFxCues.Fart: Shake(0.07f, 0.14f); Rumble(0.55f, 0.35f, 0.14f); break;
+                case AbilityFxCues.Ascend: Shake(0.12f, 0.2f); break;
+                case AbilityFxCues.Throw: case AbilityFxCues.Charge: Rumble(0.35f, 0.5f, 0.12f); break;
+                case AbilityFxCues.Impact: Rumble(0.6f, 0.6f, 0.12f); break;
+                case AbilityFxCues.BodyLeave: case AbilityFxCues.BodyRecall: Rumble(0.15f, 0.35f, 0.08f); break;
+            }
+        }
+        private int lastGrade;
+        private void OnGrade(int grade)
+        {
+            // Picking up a drink: a tiny freeze so the moment registers.
+            if (grade > lastGrade && Time.timeSinceLevelLoad > 0.5f) { HitStop(0.035f); Rumble(0.2f, 0.6f, 0.1f); }
+            lastGrade = grade;
+        }
+        private void Bind(CharacterAbilityController next)
+        {
+            if (character != null) { character.FxRequested -= OnFx; character.GradeChanged -= OnGrade; }
+            character = next;
+            if (character != null) { character.FxRequested += OnFx; character.GradeChanged += OnGrade; lastGrade = character.Grade; }
+        }
+        private void OnDestroy() { Bind(null); StopRumble(); }
 
         // Freezes game time briefly. Skipped while paused, or when another hit-stop is running.
         public static void HitStop(float seconds)
@@ -90,10 +139,11 @@ namespace OverMyDeadBody
         private void Update()
         {
             if (shakeLeft > 0f) shakeLeft = Mathf.Max(0f, shakeLeft - Time.unscaledDeltaTime);
+            if (rumbleLeft > 0f) { rumbleLeft -= Time.unscaledDeltaTime; if (rumbleLeft <= 0f || SimpleGameMenu.AnyOpen) StopRumble(); }
             Scene active = SceneManager.GetActiveScene();
             if ((character == null || characterScene != active) && Time.unscaledTime >= nextLookup)
             {
-                character = LevelWorldState.FindSceneCharacter(active); characterScene = active; nextLookup = Time.unscaledTime + 1f;
+                Bind(LevelWorldState.FindSceneCharacter(active)); characterScene = active; nextLookup = Time.unscaledTime + 1f;
             }
             float target = !ReducedMotion && DrunkSwayEnabled && character != null && character.isActiveAndEnabled && character.MaximumGrade > 0 ? (float)character.Grade / character.MaximumGrade : 0f;
             DrunkAmount = Mathf.MoveTowards(DrunkAmount, target, Time.unscaledDeltaTime / SwayBlendSeconds);

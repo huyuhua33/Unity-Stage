@@ -3,7 +3,10 @@ Shader "OverMyDeadBody/HazardOutline"
     Properties
     {
         _MainTex ("Sprite", 2D) = "white" {}
-        _NeutralColour ("Warning outline", Color) = (1, 0.055, 0.04, 1)
+        _NeutralColour ("Collider fallback fill", Color) = (1, 0.055, 0.04, 1)
+        _LineColour ("Line", Color) = (1, 0.27, 0.33, 1)
+        _GlowColour ("Glow", Color) = (1, 0.10, 0.24, 1)
+        [PerRendererData] _Urgent ("Urgent (set by script)", Range(0, 1)) = 0
         _SourceTint ("Sprite tint", Color) = (1, 1, 1, 1)
         _UvRect ("Sprite UV rectangle", Vector) = (0, 0, 1, 1)
         _Padding ("Quad padding", Vector) = (0, 0, 0, 0)
@@ -27,9 +30,9 @@ Shader "OverMyDeadBody/HazardOutline"
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
             CBUFFER_START(UnityPerMaterial)
-                half4 _NeutralColour, _SourceTint;
+                half4 _NeutralColour, _SourceTint, _LineColour, _GlowColour;
                 float4 _UvRect, _Padding, _Radius;
-                float _SolidShape, _Brightness;
+                float _SolidShape, _Brightness, _Urgent;
             CBUFFER_END
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
             struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
@@ -46,27 +49,38 @@ Shader "OverMyDeadBody/HazardOutline"
                 half4 colour = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, lerp(_UvRect.xy, _UvRect.zw, saturate(uv))) * _SourceTint;
                 return lerp(colour, half4(_NeutralColour.rgb, 1.0), _SolidShape) * inside;
             }
-            half4 Dilate(float2 uv, float radius)
+            // Nearest silhouette edge within 1.5 radii, as 0 (touching) … 1 (out of reach).
+            float EdgeDistance(float2 uv)
             {
-                half4 nearest = 0;
-                [unroll] for (int i = 0; i < 16; i++)
+                float nearest = 1.0;
+                [unroll] for (int ring = 1; ring <= 3; ring++)
                 {
-                    float angle = i * 0.39269908;
-                    half4 sample = SampleSprite(uv + float2(cos(angle), sin(angle)) * _Radius.xy * radius);
-                    nearest = sample.a > nearest.a ? sample : nearest;
+                    float r = ring * 0.5;
+                    [unroll] for (int i = 0; i < 16; i++)
+                    {
+                        float angle = (i + ring * 0.5) * 0.39269908;
+                        half a = SampleSprite(uv + float2(cos(angle), sin(angle)) * _Radius.xy * r).a;
+                        if (a > 0.3) nearest = min(nearest, r / 1.5 - 0.33 * saturate((a - 0.3) / 0.7) / 1.5);
+                    }
                 }
-                return nearest;
+                return saturate(nearest);
             }
+            // 小仔 2026-12-03: a thin bright line hugging the art with a soft glow behind it, breathing instead of blinking.
             half4 Frag(Varyings input) : SV_Target
             {
-                half4 body = SampleSprite(input.uv);
-                half4 inner = Dilate(input.uv, 1.0);
-                half4 near = Dilate(input.uv, 0.5);
-                inner = near.a > inner.a ? near : inner;
-                half4 outer = Dilate(input.uv, 1.5);
-                float ring = smoothstep(0.08, 0.35, max(outer.a, inner.a)) * (1.0 - smoothstep(0.05, 0.35, body.a));
-                half3 colour = lerp(half3(0.10, 0.008, 0.008), _NeutralColour.rgb, smoothstep(0.08, 0.35, inner.a));
-                return half4(colour * _Brightness, ring);
+                half body = SampleSprite(input.uv).a;
+                float d = EdgeDistance(input.uv);
+                float outside = 1.0 - smoothstep(0.15, 0.6, body);
+                float stroke = 1.0 - smoothstep(0.26, 0.40, d);
+                float glow = (1.0 - d) * (1.0 - d);
+                float rate = lerp(2.6, 7.5, _Urgent);
+                float breath = 0.5 + 0.5 * sin(_Time.y * rate);
+                float glowAmount = lerp(lerp(0.30, 0.55, breath), lerp(0.55, 1.0, breath), _Urgent);
+                float strokeAmount = lerp(lerp(0.82, 1.0, breath), 1.0, _Urgent);
+                half3 hot = lerp(_LineColour.rgb, half3(1.0, 0.86, 0.80), (1.0 - smoothstep(0.0, 0.22, d)) * 0.55);
+                half3 colour = lerp(_GlowColour.rgb, hot, stroke);
+                float alpha = max(stroke * strokeAmount, glow * glowAmount) * outside * step(d, 0.999);
+                return half4(colour * _Brightness, alpha);
             }
             ENDHLSL
         }

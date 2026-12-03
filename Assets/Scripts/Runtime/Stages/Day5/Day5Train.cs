@@ -90,7 +90,7 @@ namespace OverMyDeadBody
             else if (n != lastN)
             {
                 lastN = n; passDir = DepartDir; Passing = true; PassX = passDir > 0 ? -length : W;
-                GameFeel.Shake(0.06f, 0.3f);
+                GameFeel.Shake(0.06f, 0.3f); GameSfx.Play("train.pass");
             }
             else if (Passing)
             {
@@ -157,10 +157,14 @@ namespace OverMyDeadBody
             return Rect.MinMaxRect(o.x + l / U, o.y + (H - b) / U, o.x + r / U, o.y + (H - b + Tall) / U);
         }
 
+        private bool warned;
         private void Update()
         {
             if (lamp == null || band == null) return;
-            bool show = wasCurrent && !Passing && NextIn < Warn && Mathf.FloorToInt(Time.time * 8f) % 2 == 0;
+            bool warning = wasCurrent && !Passing && NextIn < Warn;
+            if (warning && !warned) GameSfx.Play("train.warn");
+            warned = warning;
+            bool show = warning && Mathf.FloorToInt(Time.time * 8f) % 2 == 0;
             lamp.enabled = band.enabled = show;
             if (!show) return;
             int dir = DepartDir; float b = rail * Tile;

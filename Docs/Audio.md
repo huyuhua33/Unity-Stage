@@ -59,6 +59,7 @@ B 的循環由 Gemini 試聽檔 `配樂候選B-電子偷溜.mp3` 以 DrunkenRoom
 | `room` | 首次進入房間 | `room-1` |
 | `checkpoint` | `LevelProgressController` 換重生點（不含第一個、開場 0.5 秒內） | `checkpoint-1` |
 | `death.zap`／`death.glass`／`death.fall` | `ReceiveHazard` 依種類，疊在角色原本的 `die-1` 上 | `zap-*`／`shatter-*`／`fall-1` |
+| `train.warn`／`train.pass`／`launch` | 第五天：列車警示開始／列車進站／被身體拋射。打破板子用 `break`，踢飛垃圾桶怪用 `bounce` | `train-warn-1`／`train-pass-1`／`launch-1`（2026-12-03 用 ffmpeg 合成的原創音，無授權問題） |
 | `respawn`／`clear` | 重生／過關 | `respawn-1`／`clear-1` |
 | `step` | `RunnerSquash`：有啟用 `PlatformerInput` 的角色在地上、水平速度 > 1.5 | `step-1～5` |
 | `world.drunk`／`world.sober` | 角色 `WorldStageChanged` | `stageUp-1`／`stageDown-1` |

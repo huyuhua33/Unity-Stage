@@ -184,7 +184,7 @@ namespace OverMyDeadBody
             if (HazardShield?.Invoke(kind) == true) return;
             Hurt?.Invoke(kind);
             if (kind == CharacterHazardKind.Fall) GameFeel.Shake(0.1f, 0.2f);
-            else { GameFeel.HitStop(0.07f); GameFeel.Shake(0.18f, 0.3f); }
+            else { GameFeel.HitStop(0.04f); GameFeel.Shake(0.18f, 0.22f); }
             // The character's own death sound still plays; these add what killed it.
             GameSfx.Play(kind switch { CharacterHazardKind.Electricity => "death.zap", CharacterHazardKind.BrokenGlass => "death.glass", CharacterHazardKind.Fall => "death.fall", _ => "death.hit" });
             LevelMusic.Duck(0.35f, 0.9f);

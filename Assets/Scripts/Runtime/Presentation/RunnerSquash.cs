@@ -45,17 +45,25 @@ namespace OverMyDeadBody
             if (visual == null) return;
             motor.Jumped.Subscribe(_ => OnJump()).AddTo(subscriptions);
             motor.Grounded.Skip(1).Where(g => g).Subscribe(_ => OnLand()).AddTo(subscriptions);
-            motor.Respawned += Clear;
+            motor.Respawned += OnRespawn;
         }
 
         private void OnDisable()
         {
             subscriptions.Clear();
-            motor.Respawned -= Clear;
+            motor.Respawned -= OnRespawn;
             Clear(); Apply(0f);
         }
 
         private void Clear() { left = 0f; fallSpeed = 0f; }
+        // Respawn pops in: a quick stretch and a puff, so the eye finds the runner at once.
+        private void OnRespawn()
+        {
+            Clear();
+            if (Time.timeSinceLevelLoad < 0.5f) return;
+            amount = -0.2f; left = recoverSeconds;
+            Puff(6, 1.1f);
+        }
 
         private Vector2 Feet => shape != null ? new Vector2(shape.bounds.center.x, shape.bounds.min.y) : motor.Position;
 
@@ -72,6 +80,7 @@ namespace OverMyDeadBody
             if (k <= 0f) return;
             amount = landSquash * Mathf.Lerp(0.35f, 1f, k); left = recoverSeconds;
             Puff(Mathf.RoundToInt(Mathf.Lerp(4f, 10f, k)), Mathf.Lerp(0.8f, 1.6f, k));
+            if (k > 0.35f && input != null && input.isActiveAndEnabled) GameFeel.Rumble(0.5f * k, 0.2f * k, 0.09f);
         }
 
         private void Puff(int count, float speed)

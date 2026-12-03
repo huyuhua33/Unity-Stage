@@ -11,8 +11,6 @@ namespace OverMyDeadBody
         [SerializeField, Min(0.01f)] private float width = 0.065f;
         [SerializeField] private bool pulse;
 
-        private const float PulsePeriod = 1.2f;
-
         private sealed class Outline
         {
             public SpriteRenderer source;
@@ -108,12 +106,12 @@ namespace OverMyDeadBody
         {
             bool dangerous = owner != null && owner.isActiveAndEnabled &&
                 (!followHitbox || (hitbox != null && hitbox.enabled));
-            // All danger outlines share the same clock, including newly enabled obstacles.
-            bool blinkOn = !pulse || Mathf.Repeat(Time.time / PulsePeriod, 1f) < 0.5f;
+            // "pulse" hazards breathe faster and brighter (shader); nothing blinks fully off any more.
+
             foreach (var outline in outlines)
             {
                 var source = outline.source;
-                bool visible = dangerous && blinkOn && (useHitboxShape ||
+                bool visible = dangerous && (useHitboxShape ||
                     (source != null && source.enabled && source.gameObject.activeInHierarchy &&
                         !source.forceRenderingOff && source.sprite != null && source.color.a > 0f));
                 outline.root.SetActive(visible);
@@ -154,7 +152,7 @@ namespace OverMyDeadBody
                 Vector3 scale = outline.root.transform.lossyScale;
                 Vector2 border = new(width / Mathf.Max(0.001f, Mathf.Abs(scale.x)),
                     width / Mathf.Max(0.001f, Mathf.Abs(scale.y)));
-                Vector2 padding = border * 1.65f;
+                Vector2 padding = border * 1.7f;
                 Vector2 min = center - size * 0.5f - padding;
                 Vector2 max = center + size * 0.5f + padding;
                 if (min != outline.lastMin || max != outline.lastMax)
@@ -173,6 +171,7 @@ namespace OverMyDeadBody
                 outline.properties.SetVector("_Radius", new Vector4(border.x / size.x, border.y / size.y));
                 outline.properties.SetFloat("_Brightness", GameBrightness.AlertBrightness);
                 outline.properties.SetFloat("_SolidShape", useHitboxShape ? 1f : 0f);
+                outline.properties.SetFloat("_Urgent", pulse ? 1f : 0f);
                 outline.renderer.SetPropertyBlock(outline.properties);
             }
         }

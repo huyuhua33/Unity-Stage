@@ -51,10 +51,22 @@ namespace OverMyDeadBody.Abilities
             image.enabled = sprite != null;
             if (sprite == null || image.sprite == sprite) return;
 
+            if (image.sprite != null) pop = PopSeconds; // not on the first show
             image.sprite = sprite;
             var rect = image.rectTransform;
             float width = rect.rect.height * (sprite.rect.width / sprite.rect.height);
             rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+        }
+
+        // The icon bounces when the bottle count changes.
+        private const float PopSeconds = 0.22f;
+        private float pop;
+        private void Update()
+        {
+            if (pop <= 0f) return;
+            pop = Mathf.Max(0f, pop - Time.unscaledDeltaTime);
+            float k = pop / PopSeconds;
+            image.rectTransform.localScale = Vector3.one * (1f + (GameFeel.ReducedMotion ? 0f : 0.28f) * k * k);
         }
 
         private Sprite SpriteFor(int capacity, int grade)
