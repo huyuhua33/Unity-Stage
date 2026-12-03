@@ -60,7 +60,8 @@ Shader "OverMyDeadBody/HazardOutline"
                     {
                         float angle = (i + ring * 0.5) * 0.39269908;
                         half a = SampleSprite(uv + float2(cos(angle), sin(angle)) * _Radius.xy * r).a;
-                        if (a > 0.3) nearest = min(nearest, r / 1.5 - 0.33 * saturate((a - 0.3) / 0.7) / 1.5);
+                        // Low threshold: see-through art (metro glass panes) must still get a full-strength line.
+                        if (a > 0.08) nearest = min(nearest, r / 1.5 - 0.33 * saturate((a - 0.08) / 0.3) / 1.5);
                     }
                 }
                 return saturate(nearest);
@@ -70,7 +71,7 @@ Shader "OverMyDeadBody/HazardOutline"
             {
                 half body = SampleSprite(input.uv).a;
                 float d = EdgeDistance(input.uv);
-                float outside = 1.0 - smoothstep(0.15, 0.6, body);
+                float outside = 1.0 - smoothstep(0.08, 0.35, body);
                 float stroke = 1.0 - smoothstep(0.26, 0.40, d);
                 float glow = (1.0 - d) * (1.0 - d);
                 float rate = lerp(2.6, 7.5, _Urgent);

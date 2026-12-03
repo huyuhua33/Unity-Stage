@@ -90,11 +90,14 @@ namespace OverMyDeadBody
             scaleBeforeStop = GameFeel.HitStopping ? GameFeel.ScaleBeforeHitStop : Time.timeScale; // never remember a hit-stop's 0
             Time.timeScale = StopScale;
             float remaining = StopTime;
-            while (remaining > 0f)
+            // At least 3 frames: one slow frame (a hitch, a frame capture) used to eat the whole freeze, and the throw then
+            // read the aim before the keys held during the freeze had arrived (P took the default aim and died in 4-7).
+            int frames = 0;
+            while (remaining > 0f || frames < 3)
             {
                 yield return null;
                 if (!SimpleGameMenu.BlocksGameplayInput && Time.timeScale > 0f)
-                    remaining -= Time.unscaledDeltaTime;
+                { remaining -= Time.unscaledDeltaTime; frames++; }
             }
             SimpleGameMenu.RestoreSlowMotion(StopScale, scaleBeforeStop);
             stopping = null;
