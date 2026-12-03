@@ -49,6 +49,8 @@ namespace OverMyDeadBody
         public static System.Func<CharacterHazardKind, bool> HazardShield;
         public bool IsCompleted => completed;
         public Transform Checkpoint => checkpoint;
+        // The short pause between dying and the checkpoint respawn.
+        public bool IsDying => reaction != null && reaction.IsDying;
         public event Action<Transform> CheckpointChanged;
         internal event Action<Transform> FlightCheckpointOutsideRoom;
 
@@ -178,7 +180,7 @@ namespace OverMyDeadBody
 
         public void ReceiveHazard(CharacterHazardKind kind)
         {
-            if (completed || IsDebugFlightActive) return;
+            if (completed || IsDebugFlightActive || IsDying) return;
             if (kind != CharacterHazardKind.Fall && Time.time < contactHazardGraceUntil) return;
             if (HazardShield?.Invoke(kind) == true) return;
             // Respawn is instant, but colliders keep their old bounds until the next physics step: a train car or beam

@@ -14,7 +14,7 @@ Day1～Day5 的主角繼承共用 `Runner.prefab` 的死亡動畫。每個角色
 
 `Runner.controller` 的 `Hazard` 整數參數依序為 0 正常、1 觸電、2 踩玻璃、3 下墜、4 撲倒、5 溺水。正常移動的轉場只在 `Hazard` 為 0 時生效。
 
-受傷當下立即重生（2026-12-04）。`RunnerAnimator.SpawnCorpse` 在受傷處生成 `DeathCorpse`：複製 Sprite、Animator Controller 與醉意配色，播完死因動畫後凍結最後一格，0.35 秒淡出並銷毀。替身沒有碰撞體，不影響關卡。死亡粒子在重生後於原處發出，避免被重生清除。`LevelProgressController` 將角色重生至最近的檢查點，恢復操作並清除醉度與待處理的世界切換。
+受傷後停 `respawnDelay`（0.2 秒）再重生（2026-12-04）：期間 Runner 隱藏、Motor 與 Rigidbody2D 暫停，`LevelProgressController.IsDying` 為真並忽略其他傷害；按 R 等任何重生會提早結束停頓。`RunnerAnimator.SpawnCorpse` 在受傷處生成 `DeathCorpse`：複製 Sprite、Animator Controller 與醉意配色，播完死因動畫後凍結最後一格，0.35 秒淡出並銷毀。替身沒有碰撞體，不影響關卡。死亡粒子在受傷當下於原處發出。`LevelProgressController` 將角色重生至最近的檢查點，恢復操作並清除醉度與待處理的世界切換。
 
 死亡流程鎖住出入口、一般的 R 重生和後續陷阱傷害。直接重設 Motor 或停用角色時會清理正在等待的流程。
 

@@ -60,7 +60,10 @@ namespace OverMyDeadBody
             ResetPresentation();
         }
 
-        // The runner itself respawns at once; a corpse copy plays the death where it happened.
+        // Hidden while the corpse copy stands in for the runner during the respawn pause.
+        internal void SetHidden(bool hidden) => spriteRenderer.enabled = !hidden;
+
+        // A corpse copy plays the death where it happened while the runner itself respawns.
         internal DeathCorpse SpawnCorpse(CharacterHazardKind kind, float fallbackSeconds)
         {
             var (stateId, hazard) = kind switch
