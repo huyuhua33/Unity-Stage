@@ -43,6 +43,8 @@ namespace OverMyDeadBody.Editor
         private const float T = Day3Room.TileSize, H = 720f;
         private static readonly string[] Placeholders = { "Surface", "Boards", "Seam", "Bin", "Visual", "Existing Glass", "Sensor Field", "Fixture", "Red LED", "Rail", "Live Edge", "Belt" };
         private static readonly string[] Sliced = { "可撞碎牆", "易碎地面" };
+        // Story rooms drawn by Jimmy (Drive 拆圖層): 4-0 before 4-1 is S1, 4-21 after 4-20 is S5; S2～S4 have no painting yet.
+        private static readonly Dictionary<string, string> StoryArt = new() { ["L4-S1"] = "4-0", ["L4-S5"] = "4-21" };
         private static readonly HashSet<JObject> handled = new();
         private static readonly Regex CellName = new(@"\((\d+),(\d+)\)");
         private static JArray placements;
@@ -85,7 +87,7 @@ namespace OverMyDeadBody.Editor
         internal static void Apply(Day3Room room)
         {
             if (!room.id.StartsWith("L4-", StringComparison.Ordinal)) return;
-            string level = room.id.Substring(1);
+            string level = StoryArt.TryGetValue(room.id, out var drawn) ? drawn : room.id.Substring(1);
             string folder = $"{Layers}/{level}";
             if (!AssetDatabase.IsValidFolder(folder)) { Debug.LogWarning($"Day5 art: {folder} is missing, {room.id} stays grey."); return; }
             material ??= AssetDatabase.LoadAssetAtPath<Material>("Assets/Settings/Day3/Day3Sprites.mat");

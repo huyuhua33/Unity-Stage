@@ -16,11 +16,14 @@ namespace OverMyDeadBody.Editor
 {
     // Day 5 story rooms L4-S1～S5 (web rooms-easy.json): an empty platform, 廖伯 and a dialogue area from the web talk's x to the exit.
     // Lines live in story-script.json (stage Day5). The boss rooms (L4-C, L4-B, L4-B2) and L4-S6 wait for the boss (Chris 2026-12-04).
-    // 廖伯 is a placeholder silhouette (the drunk NPC's picture, darkened) with a name tag until the art arrives.
+    // 廖伯 is the station master (Jimmy's 角色/捷運站長 talk frames), looping them while a dialogue plays. S1 and S5 carry
+    // the 4-0 / 4-21 paintings (Day5RoomArt); S2～S4 stay grey until theirs arrive.
     public static class Day5StoryRooms
     {
-        public const string NpcSpritePath = "Assets/Import/角色/醉漢/醉漢_1.PNG";
-        private const string NpcName = "廖伯 (Placeholder)", AreaName = "Talk Area";
+        public const string NpcFrames = "Assets/Import/角色/捷運站長/frames";
+        private const string NpcName = "廖伯", OldNpcName = "廖伯 (Placeholder)", AreaName = "Talk Area";
+        // In the 512 px frames he stands from y 41 to 474 (top-down): his feet sit 38 px above the bottom edge.
+        private const float FrameTop = 41f / 512f, FrameFeet = 474f / 512f;
         private static readonly Regex Playable = new(@"^L4-(\d+|S[1-5])$");
         private const float Px = 1f / 64f; // web px → Unity units (40 px tile = 0.625)
 
@@ -108,29 +111,38 @@ namespace OverMyDeadBody.Editor
         {
             var story = StoryNarrativeInstaller.InstallDay5InScene(scene);
             var runner = Find<RunnerAnimator>(scene).Single().GetComponent<SpriteRenderer>();
-            var sprite = AssetDatabase.LoadAllAssetsAtPath(NpcSpritePath).OfType<Sprite>().FirstOrDefault();
-            if (sprite == null) throw new InvalidDataException("No sprite at " + NpcSpritePath);
+            var frames = Directory.GetFiles(NpcFrames, "*.png").OrderBy(f => f, StringComparer.Ordinal)
+                .Select(f => AssetDatabase.LoadAllAssetsAtPath(f.Replace('\\', '/')).OfType<Sprite>().FirstOrDefault()).ToArray();
+            if (frames.Length == 0 || frames.Any(f => f == null)) throw new InvalidDataException("No sprites in " + NpcFrames);
+            var sprite = frames[0];
             var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(NarrativeInstaller.FontPath);
             foreach (var room in rooms.Where(r => IsStory(r.id)))
             {
                 var data = web[room.id];
-                foreach (string name in new[] { NpcName, AreaName })
+                Day5RoomArt.Apply(room);
+                foreach (string name in new[] { NpcName, OldNpcName, AreaName })
                     if (room.transform.Find(name) is Transform old) UnityEngine.Object.DestroyImmediate(old.gameObject);
 
                 var npc = data["npc"];
                 var body = new GameObject(NpcName, typeof(SpriteRenderer));
                 body.transform.SetParent(room.transform, false);
                 var view = body.GetComponent<SpriteRenderer>();
-                view.sprite = sprite; view.sharedMaterial = B.SpriteMaterial; view.color = new Color(0.05f, 0.06f, 0.09f); view.flipX = ((int?)npc["face"] ?? -1) < 0;
+                view.sprite = sprite; view.sharedMaterial = B.SpriteMaterial; view.flipX = ((int?)npc["face"] ?? -1) < 0;
                 view.sortingLayerID = runner.sortingLayerID; view.sortingOrder = runner.sortingOrder - 2;
-                float scale = runner.bounds.size.y * 1.05f / sprite.bounds.size.y;
+                float tall = sprite.bounds.size.y * (FrameFeet - FrameTop), scale = runner.bounds.size.y * 1.05f / tall;
                 body.transform.localScale = Vector3.one * scale;
                 float feet = (720f - (float)npc["y"]) * Px;
-                body.transform.localPosition = new Vector3((float)npc["x"] * Px, feet - sprite.bounds.min.y * scale, 0f);
+                body.transform.localPosition = new Vector3((float)npc["x"] * Px, feet - (sprite.bounds.max.y - sprite.bounds.size.y * FrameFeet) * scale, 0f);
+                var loop = body.AddComponent<StageSpriteLoop>();
+                var anim = new SerializedObject(loop); var list = anim.FindProperty("frames"); list.arraySize = frames.Length;
+                for (int i = 0; i < frames.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+                anim.FindProperty("framesPerSecond").floatValue = 1000f / 110f; // preview.gif: 110 ms a frame
+                anim.FindProperty("playOnEnable").boolValue = false; anim.ApplyModifiedPropertiesWithoutUndo();
+                body.AddComponent<Day5StationMaster>();
 
                 var tag = new GameObject("Name", typeof(TextMeshPro));
                 tag.transform.SetParent(room.transform, false);
-                tag.transform.localPosition = new Vector3((float)npc["x"] * Px, feet + sprite.bounds.size.y * scale + 0.3f, 0f);
+                tag.transform.localPosition = new Vector3((float)npc["x"] * Px, feet + tall * scale + 0.3f, 0f);
                 tag.transform.SetParent(body.transform, true);
                 var text = tag.GetComponent<TextMeshPro>();
                 text.text = "廖伯"; text.font = font; text.fontSize = 3f; text.alignment = TextAlignmentOptions.Center;
