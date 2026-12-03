@@ -101,7 +101,7 @@ namespace OverMyDeadBody.Editor
             return report;
         }
 
-        // Web trains: room.trains, then the room's stretch of the METRO line (rail row 17, 1100 px, 900 px/s, every 4.5 s,
+        // Web trains: room.trains, then the room's stretch of the METRO line (rail row 17, 1100 px, 900 px/s, every 3.5 s (Chris 2026-12-04; web 4.5),
         // rightwards). The line keeps a day clock shifted by how far down the line the room is, so one train runs through.
         private static void BuildTrains(GameObject room, JObject web, int lineIndex)
         {
@@ -109,7 +109,7 @@ namespace OverMyDeadBody.Editor
             JToken line = web["line"];
             if (line != null && !(line.Type == JTokenType.Boolean && !(bool)line))
             {
-                var metro = new JObject { ["rail"] = 17, ["len"] = 1100, ["speed"] = 900, ["period"] = 4.5, ["dir"] = 1 };
+                var metro = new JObject { ["rail"] = 17, ["len"] = 1100, ["speed"] = 900, ["period"] = 3.5, ["dir"] = 1 };
                 if (line is JObject custom) foreach (var p in custom.Properties()) metro[p.Name] = p.Value;
                 metro["global"] = true; metro["roof"] = !(line is JObject l && l["roof"]?.Type == JTokenType.Boolean && !(bool)l["roof"]);
                 metro["offset"] = lineIndex * 1280f / (float)metro["speed"];

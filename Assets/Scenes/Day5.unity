@@ -8063,7 +8063,7 @@ MonoBehaviour:
   rail: 17
   length: 1100
   speed: 900
-  period: 4.5
+  period: 3.5
   offset: 32.711113
   direction: 1
   drunkDirection: 0
@@ -141405,7 +141405,7 @@ MonoBehaviour:
   rail: 17
   length: 1100
   speed: 900
-  period: 4.5
+  period: 3.5
   offset: 28.444445
   direction: 1
   drunkDirection: 0
@@ -172108,7 +172108,7 @@ MonoBehaviour:
   rail: 17
   length: 1100
   speed: 900
-  period: 4.5
+  period: 3.5
   offset: 18.48889
   direction: 1
   drunkDirection: 0
@@ -181776,7 +181776,7 @@ MonoBehaviour:
   rail: 17
   length: 1100
   speed: 900
-  period: 4.5
+  period: 3.5
   offset: 19.911112
   direction: 1
   drunkDirection: 0
@@ -205428,7 +205428,7 @@ MonoBehaviour:
   rail: 17
   length: 1100
   speed: 900
-  period: 4.5
+  period: 3.5
   offset: 21.333334
   direction: 1
   drunkDirection: 0
@@ -235637,7 +235637,7 @@ MonoBehaviour:
   rail: 17
   length: 1100
   speed: 900
-  period: 4.5
+  period: 3.5
   offset: 27.022223
   direction: 1
   drunkDirection: -1
@@ -240930,7 +240930,7 @@ MonoBehaviour:
   rail: 17
   length: 1100
   speed: 900
-  period: 4.5
+  period: 3.5
   offset: 24.177778
   direction: 1
   drunkDirection: 0
@@ -283237,7 +283237,7 @@ MonoBehaviour:
   rail: 17
   length: 1100
   speed: 900
-  period: 4.5
+  period: 3.5
   offset: 22.755556
   direction: 1
   drunkDirection: 0
@@ -324925,7 +324925,7 @@ MonoBehaviour:
   rail: 17
   length: 1100
   speed: 900
-  period: 4.5
+  period: 3.5
   offset: 29.866667
   direction: 1
   drunkDirection: 0
@@ -360647,7 +360647,7 @@ MonoBehaviour:
   rail: 17
   length: 1100
   speed: 900
-  period: 4.5
+  period: 3.5
   offset: 31.288889
   direction: 1
   drunkDirection: -1
