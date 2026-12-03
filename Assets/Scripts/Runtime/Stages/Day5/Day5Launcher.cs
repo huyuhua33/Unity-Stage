@@ -134,7 +134,7 @@ namespace OverMyDeadBody
             velocity = d * Speed; dash = d.y < 0.1f; t = 0f; Launched = true;
             Day5Pilot.Note($"launch held{input.Direction} aim({d.x:F2},{d.y:F2})");
             body.position += Vector2.up * (2f / 64f); body.linearVelocity = velocity;
-            GameFeel.Shake(0.22f, 0.25f); GameSfx.Play("launch"); GameFeel.Pulse(0.6f, 0.06f, new Color(0.6f, 0.35f, 0.1f), 0.25f);
+            GameFeel.Shake(0.22f, 0.25f); GameSfx.Play("launch"); GameFeel.Pulse(0.6f, 0.06f, new Color(0.6f, 0.35f, 0.1f), 0.25f); GameFeel.ZoomPunch(0.045f, 0.35f);
             actor.RequestFx(AbilityFxCues.Teleport, body.position, d);
         }
         private void Fly(float dt)

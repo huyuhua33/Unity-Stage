@@ -40,7 +40,7 @@ namespace OverMyDeadBody
         private static Camera shaken;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() { ReducedMotion = PlayerPrefs.GetInt(ReducedMotionKey, 0) != 0; host = null; HitStopping = false; ScaleBeforeHitStop = 1f; shakeAmp = shakeLeft = shakeLength = 0f; shaken = null; DrunkAmount = 0f; rumbleLeft = 0f; rumbling = null; pulseLeft = 0f; }
+        private static void ResetStatics() { ReducedMotion = PlayerPrefs.GetInt(ReducedMotionKey, 0) != 0; host = null; HitStopping = false; ScaleBeforeHitStop = 1f; shakeAmp = shakeLeft = shakeLength = 0f; shaken = null; DrunkAmount = 0f; rumbleLeft = 0f; rumbling = null; pulseLeft = 0f; zoomLeft = 0f; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Boot()
@@ -67,6 +67,13 @@ namespace OverMyDeadBody
             if (ReducedMotion || seconds <= 0f) return;
             Host();
             pulseChroma = chromatic; pulseVignette = vignetteBoost; pulseTint = tint; pulseLeft = pulseLength = seconds;
+        }
+        // A quick push-in of the camera that eases back out. Only ever zooms in, so the view never shows past the room.
+        private static float zoomAmp, zoomLeft, zoomLength;
+        public static void ZoomPunch(float amount, float seconds)
+        {
+            if (ReducedMotion || seconds <= 0f) return;
+            Host(); zoomAmp = Mathf.Clamp(amount, 0f, 0.15f); zoomLeft = zoomLength = seconds;
         }
         private static readonly Color ToDrunk = new(0.55f, 0.16f, 0.75f), ToSober = new(0.10f, 0.45f, 0.55f);
         private int lastWorld;
@@ -116,7 +123,7 @@ namespace OverMyDeadBody
             switch (e.Cue)
             {
                 case AbilityFxCues.Fart: Shake(0.07f, 0.14f); Rumble(0.55f, 0.35f, 0.14f); break;
-                case AbilityFxCues.Ascend: Shake(0.12f, 0.2f); break;
+                case AbilityFxCues.Ascend: Shake(0.12f, 0.2f); ZoomPunch(0.03f, 0.3f); break;
                 case AbilityFxCues.Throw: case AbilityFxCues.Charge: Rumble(0.35f, 0.5f, 0.12f); break;
                 case AbilityFxCues.Impact: Rumble(0.6f, 0.6f, 0.12f); break;
                 case AbilityFxCues.BodyLeave: case AbilityFxCues.BodyRecall: Rumble(0.15f, 0.35f, 0.08f); break;
@@ -159,6 +166,7 @@ namespace OverMyDeadBody
         private void Update()
         {
             if (shakeLeft > 0f) shakeLeft = Mathf.Max(0f, shakeLeft - Time.unscaledDeltaTime);
+            if (zoomLeft > 0f) zoomLeft = Mathf.Max(0f, zoomLeft - Time.unscaledDeltaTime);
             if (rumbleLeft > 0f) { rumbleLeft -= Time.unscaledDeltaTime; if (rumbleLeft <= 0f || SimpleGameMenu.AnyOpen) StopRumble(); }
             Scene active = SceneManager.GetActiveScene();
             if ((character == null || characterScene != active) && Time.unscaledTime >= nextLookup)
@@ -207,13 +215,14 @@ namespace OverMyDeadBody
                 roll = DrunkAmount * SwayDegrees * (0.7f * Mathf.Sin(t * 0.83f) + 0.3f * Mathf.Sin(t * 1.91f + 1.3f));
                 offset += DrunkAmount * SwayDrift * new Vector3(Mathf.Sin(t * 0.61f + 0.4f), 0.6f * Mathf.Sin(t * 1.07f), 0f);
             }
-            if (offset == Vector3.zero && roll == 0f) return;
+            float zoom = zoomLeft > 0f ? zoomAmp * (zoomLeft / zoomLength) * (zoomLeft / zoomLength) : 0f;
+            if (offset == Vector3.zero && roll == 0f && zoom == 0f) return;
             Restore(); // A render that never reached End must not leave its offset behind.
             Transform tr = cam.transform;
             shaken = cam; basePosition = tr.position; baseRotation = tr.rotation; baseSize = cam.orthographicSize;
             tr.SetPositionAndRotation(basePosition + offset, Quaternion.Euler(0f, 0f, roll) * baseRotation);
             // Zoom in just enough that the tilted, drifting view never shows past the room edge.
-            if (cam.orthographic && DrunkAmount > 0f) cam.orthographicSize = baseSize * (1f - SwayZoom * DrunkAmount);
+            if (cam.orthographic && (DrunkAmount > 0f || zoom > 0f)) cam.orthographicSize = baseSize * (1f - SwayZoom * DrunkAmount) * (1f - zoom);
         }
 
         private static void End(ScriptableRenderContext _, Camera cam) { if (cam == shaken) Restore(); }
