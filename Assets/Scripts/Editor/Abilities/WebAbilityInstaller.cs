@@ -60,10 +60,12 @@ namespace OverMyDeadBody.Editor
                 References(so.FindProperty("skills"), shadow);
                 References(so.FindProperty("mechanics"), grade, delay);
             });
+            // Day1 caps at one bottle like Day2–4; the sandbox keeps DrunkGrade's three grades.
+            var runnerGrade = Asset<DrunkGradeMechanicDefinition>("RunnerDrunkGrade", so => { Identity(so, "drunk-grade", "grade"); so.FindProperty("maximumGrade").intValue = 1; });
             var runner = Asset<CharacterLoadout>("RunnerLoadout", so =>
             {
                 so.FindProperty("skills").arraySize = 0; // Formal Day1 uses K; shadow is reserved for Day3.
-                References(so.FindProperty("mechanics"), grade, delay);
+                References(so.FindProperty("mechanics"), runnerGrade, delay);
             });
             Material particles = FxMaterial("AbilityParticles", 1f);
             Material ribbons = FxMaterial("AbilityRibbons", 0f);

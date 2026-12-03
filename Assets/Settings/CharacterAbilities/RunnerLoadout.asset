@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Abilities.CharacterLoadout
   skills: []
   mechanics:
-  - {fileID: 11400000, guid: 960f376cc47b2dc45b72e2456ac5e418, type: 2}
+  - {fileID: 11400000, guid: 21d190c450004f57b17c3bc4e66cb933, type: 2}
   - {fileID: 11400000, guid: 8fc8766a4434a5942995d24ba8344aaf, type: 2}
   manageAirJump: 1

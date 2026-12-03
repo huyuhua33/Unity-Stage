@@ -2,7 +2,7 @@
 
 依目前工作區已儲存的 Unity 6000.5.5f1 場景、Prefab、Loadout 與執行程式核對。2026-12-01 複查 3-18 新版地形、動畫、回程存點與 Day4 自動路線。2026-11-30 複查 3-11～3-20 的定位圖、工廠物件、出生點、酒瓶顯示及雞尾酒數量，並更新 Day2 電線與補酒位置。2026-11-29 驗證 D2 的單瓶路線從開場教學通過七個檢查點並進入 D3 的 3-0。2026-11-28 複查 D2 原圖對位後的酒瓶、推車和終點，並在 `Beer 05` 移到 2-3 入口後實測到橋樑房間。2026-11-26 複查 D2 的一瓶持酒上限和放屁教學的扣酒時機，以及 D3 的隱藏存點、R 重生、酒醒後身體的保留與回收、3-0 和 3-7 的出生點對位、3-12～3-20 的出口與機關調整，同日核對共用 HUD 的一、二、三罐呈現與場景接線。座標與距離以 Unity 單位表示。開場走廊使用 Canvas 座標。正式流程為 Opening → Day1 → Day2 → Day3 → Day4，跳躍練習與測試場列於文末。
 
-2026-12-04 核對 Day3、Day4 共用的 `BottleLoop`、七瓶酒的房間座標及自動通關路線。兩關最多持有 1 瓶酒。 [酒瓶規則](../Assets/Settings/Day3/BottleLoop.asset) · [房間配置](../Assets/Settings/Day3/Day3Reference.json)
+2026-12-04 將 Day1 的 `RunnerLoadout` 改用 `RunnerDrunkGrade`，醉度上限 1。`SkillSandbox` 的 `WebPuzzleLoadout` 仍用 `DrunkGrade`，上限 3。同日核對 Day3、Day4 共用的 `BottleLoop`、七瓶酒的房間座標及自動通關路線。兩關最多持有 1 瓶酒。 [酒瓶規則](../Assets/Settings/Day3/BottleLoop.asset) · [房間配置](../Assets/Settings/Day3/Day3Reference.json)
 
 2026-12-01 在 Unity Play Mode 核對 Runner 播完死亡動畫才重生，以及 Day3、Day4 前後換房時的陷阱緩衝。
 
@@ -15,7 +15,7 @@
 | 正式場景 | 主角與 Loadout | 跑速／地面起跳速度／重力倍率 | 角色初始位置 `(x, y)` | 主要設定 |
 | --- | --- | --- | --- | --- |
 | [Opening](../Assets/Scenes/Opening.unity) | `IntroStage` 的 Canvas 角色 | — | — | 開場與標題演出，開始後直接進入 Day1 |
-| [Day1 夜間辦公室](../Assets/Scenes/Day1.unity) | Runner／`RunnerLoadout` | 5.78125／10.3125／3.185525 | (2.0618749, 1.585) | 清醒開始，醉度 0–3，單跳，E 增醉、K 放屁 |
+| [Day1 夜間辦公室](../Assets/Scenes/Day1.unity) | Runner／`RunnerLoadout` | 5.78125／10.3125／3.185525 | (2.0618749, 1.585) | 清醒開始，醉度 0–1，單跳，E 增醉、K 放屁 |
 | [Day2 夜歸街道](../Assets/Scenes/Day2.unity) | Runner／`Day2Loadout` | 5.78125／10.3125／3.185525 | (0.92, 2.45) | 清醒開始，最多 1 瓶，單跳，碰酒或 E 補酒、K 放屁 |
 | [Day3 倉庫](../Assets/Scenes/Day3.unity) | Runner／`Day3Loadout` | 5.78125／10.3125／3.185525 | (−12.1875, 1.4575) | 3-0～3-10，0–1 瓶，單跳，J 留身體／收回、K 放屁 |
 | [Day4 工廠](../Assets/Scenes/Day4.unity) | Runner／`Day3Loadout` | 5.78125／10.3125／3.185525 | (120.9375, 8.27) | 3-11～3-20，0–1 瓶，單跳，J 留身體／收回、K 放屁 |
@@ -159,7 +159,7 @@ P 自動操作從當前房間的 `Spawn` 開始。飛行中按 P 會依角色所
 | 場景 | 角色／出生點 | 行為 |
 | --- | --- | --- |
 | [Day5 捷運站](../Assets/Scenes/Day5.unity) | Runner／`Day5Loadout` | 4-1～4-20，最多持有 2 瓶，單跳，世界切換逐筆延遲 3 秒。沿用 J／K 並新增二階身體丟人，帶電軌道仍可觸發受傷。 [Loadout](../Assets/Settings/Day5/Day5Loadout.asset) · [酒瓶規則](../Assets/Settings/Day5/Day5BottleLoop.asset) |
-| [JumpPractice](../Assets/Scenes/JumpPractice.unity) | Runner／(−8.5, −2.81) | `RunnerLoadout`，預設單跳，醉度 0–3，E／K。低於 y = −6.2 或按 R 回出生點 |
+| [JumpPractice](../Assets/Scenes/JumpPractice.unity) | Runner／(−8.5, −2.81) | `RunnerLoadout`，預設單跳，醉度 0–1，E／K。低於 y = −6.2 或按 R 回出生點 |
 | [SkillSandbox](../Assets/Scenes/SkillSandbox.unity) | Runner／(−8, 1.1) | `WebPuzzleLoadout`，預設單跳。醉度 0–3，E／K，J 可試一階放屁、二階衝→丟、三階升天→衝→丟。低於 y = −5 或按「重來」回出生點 |
 | [DialogueDemo](../Assets/Scenes/DialogueDemo.unity) | Runner／(−5, −2.15) | `RunnerLoadout`，預設單跳。開場自動播對話，靠近右側路燈可按 F 調查 |
 | [IntroDemo](../Assets/Scenes/IntroDemo.unity) | Canvas 走廊角色／(−800, −200) | 走速 350、起跳 650、重力 1800，單位為 Canvas 座標。左右界 −820 至 820，地面 y = −200，跑步動畫 12 fps |
