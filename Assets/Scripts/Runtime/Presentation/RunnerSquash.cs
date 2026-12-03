@@ -82,6 +82,7 @@ namespace OverMyDeadBody
             amount = landSquash * Mathf.Lerp(0.35f, 1f, k); left = recoverSeconds;
             Puff(Mathf.RoundToInt(Mathf.Lerp(4f, 10f, k)), Mathf.Lerp(0.8f, 1.6f, k));
             if (k > 0.35f && input != null && input.isActiveAndEnabled) GameFeel.Rumble(0.5f * k, 0.2f * k, 0.09f);
+            if (k > 0.7f && input != null && input.isActiveAndEnabled) GameFeel.Shake(0.05f * k, 0.1f); // a heavy landing has weight
         }
 
         private void Puff(int count, float speed)

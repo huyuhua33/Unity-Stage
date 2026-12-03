@@ -125,8 +125,9 @@ namespace OverMyDeadBody
         private int lastGrade;
         private void OnGrade(int grade)
         {
-            // Picking up a drink: a tiny freeze so the moment registers.
-            if (grade > lastGrade && Time.timeSinceLevelLoad > 0.5f) { HitStop(0.035f); Rumble(0.2f, 0.6f, 0.1f); }
+            // Picking up a drink: a soft flash and a buzz. No freeze: Day5's throw slow-motion takes Time.timeScale in the
+            // same physics step (a bottle next to a body), remembered the frozen 0 and left the game stuck there.
+            if (grade > lastGrade && Time.timeSinceLevelLoad > 0.5f) { Pulse(0.35f, 0.05f, new Color(0.9f, 0.75f, 0.2f), 0.18f); Rumble(0.2f, 0.6f, 0.1f); }
             lastGrade = grade;
         }
         private void Bind(CharacterAbilityController next)

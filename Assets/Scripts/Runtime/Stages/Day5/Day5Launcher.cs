@@ -87,7 +87,7 @@ namespace OverMyDeadBody
         private IEnumerator Stop(Day5ThrowBody from)
         {
             body.linearVelocity = Vector2.zero;
-            scaleBeforeStop = Time.timeScale;
+            scaleBeforeStop = GameFeel.HitStopping ? GameFeel.ScaleBeforeHitStop : Time.timeScale; // never remember a hit-stop's 0
             Time.timeScale = StopScale;
             float remaining = StopTime;
             while (remaining > 0f)
@@ -134,7 +134,7 @@ namespace OverMyDeadBody
             velocity = d * Speed; dash = d.y < 0.1f; t = 0f; Launched = true;
             Day5Pilot.Note($"launch held{input.Direction} aim({d.x:F2},{d.y:F2})");
             body.position += Vector2.up * (2f / 64f); body.linearVelocity = velocity;
-            GameFeel.Shake(0.22f, 0.25f); GameSfx.Play("launch");
+            GameFeel.Shake(0.22f, 0.25f); GameSfx.Play("launch"); GameFeel.Pulse(0.6f, 0.06f, new Color(0.6f, 0.35f, 0.1f), 0.25f);
             actor.RequestFx(AbilityFxCues.Teleport, body.position, d);
         }
         private void Fly(float dt)
