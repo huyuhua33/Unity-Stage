@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace OverMyDeadBody
 {
-    public enum CharacterHazardKind { Generic, Electricity, BrokenGlass, Fall, Train, Bin }
+    public enum CharacterHazardKind { Generic, Electricity, BrokenGlass, Fall, Train, Bin, Drown }
 
     // A per-character reaction. Stage progress still owns checkpoints and respawning.
     [DisallowMultipleComponent, RequireComponent(typeof(PlatformerMotor), typeof(Rigidbody2D))]
@@ -14,6 +14,8 @@ namespace OverMyDeadBody
         [SerializeField] private RunnerAnimator visual;
         [SerializeField] private AnimationClip electrocute;
         [SerializeField] private AnimationClip glassDeath;
+        [SerializeField] private AnimationClip impactDeath;
+        [SerializeField] private AnimationClip drown;
         [SerializeField, Min(0f), Tooltip("Fall recovery delay when the Animator cannot play the death state.")]
         private float fallPauseSeconds = 0.85f;
         [SerializeField, Min(0f), Tooltip("After this, Jump or a skill key respawns without waiting for the whole animation.")]
@@ -50,7 +52,14 @@ namespace OverMyDeadBody
         public bool TryReact(CharacterHazardKind kind, Action onFinished)
         {
             if (IsReacting) return true; // Overlapping hazards cannot restart or bypass a reaction.
-            AnimationClip clip = kind == CharacterHazardKind.Electricity ? electrocute : glassDeath;
+            AnimationClip clip = kind switch
+            {
+                CharacterHazardKind.Electricity => electrocute,
+                CharacterHazardKind.BrokenGlass => glassDeath,
+                CharacterHazardKind.Fall => null,
+                CharacterHazardKind.Drown => drown,
+                _ => impactDeath != null ? impactDeath : glassDeath
+            };
             if (!isActiveAndEnabled || !motor.isActiveAndEnabled || !body.simulated ||
                 visual == null || (clip == null && kind != CharacterHazardKind.Fall)) return false;
 
@@ -117,7 +126,7 @@ namespace OverMyDeadBody
             CurrentState = CharacterHazardKind.Generic;
             body.simulated = restoreSimulation;
             motor.enabled = restoreMotor;
-            visual.SetHazardState(CharacterHazardKind.Generic);
+            visual.ClearHazardState();
             StateChanged?.Invoke();
         }
     }

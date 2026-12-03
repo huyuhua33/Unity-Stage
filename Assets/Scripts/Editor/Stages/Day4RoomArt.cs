@@ -52,6 +52,7 @@ namespace OverMyDeadBody.Editor
 
             foreach (var tile in room.GetComponentsInChildren<BoxCollider2D>(true))
                 DecorateTile(tile, room);
+            ConfigureDeathReactions(room);
 
             if (number == 17)
                 AlignRoom17Waste(room);
@@ -77,6 +78,14 @@ namespace OverMyDeadBody.Editor
             BindCircuitArt(room, art);
             if (number == 11)
                 NpcPrefabBuilder.PopulateFactoryEntrance(room.transform);
+        }
+
+        internal static void ConfigureDeathReactions(Day3Room room)
+        {
+            // Factory decoration replaces these glass tiles with waste or gears.
+            foreach (var danger in room.GetComponentsInChildren<Day3Danger>(true))
+                if (danger.name.StartsWith("Glass ^ ", StringComparison.Ordinal))
+                    Day3RoomArt.SetHazardReaction(danger, CharacterHazardKind.Generic);
         }
 
         private void DecorateTile(BoxCollider2D box, Day3Room room)

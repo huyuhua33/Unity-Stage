@@ -2971,7 +2971,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19c83102f40d32f4c8092e2a6a892071, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3Danger
-  hazard: 2
+  hazard: 0
   showOutline: 1
 --- !u!1 &2697005068618020955
 GameObject:
@@ -6230,7 +6230,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19c83102f40d32f4c8092e2a6a892071, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3Danger
-  hazard: 2
+  hazard: 0
   showOutline: 1
 --- !u!1 &4773905957830849613
 GameObject:
@@ -6416,7 +6416,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19c83102f40d32f4c8092e2a6a892071, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3Danger
-  hazard: 2
+  hazard: 0
   showOutline: 1
   outlineVisual: {fileID: 7751718321925066256}
 --- !u!1 &4846177705294276691
@@ -9588,7 +9588,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19c83102f40d32f4c8092e2a6a892071, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3Danger
-  hazard: 2
+  hazard: 0
   showOutline: 1
 --- !u!1 &7781141050100369547
 GameObject:

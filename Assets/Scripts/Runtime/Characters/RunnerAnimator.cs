@@ -19,7 +19,10 @@ namespace OverMyDeadBody
         private static readonly int VerticalSpeedId = Animator.StringToHash("VerticalSpeed");
         private static readonly int ActionId = Animator.StringToHash("Action");
         private static readonly int ElectrocutedState = Animator.StringToHash("Base Layer.Electrocuted");
-        private static readonly int DeathState = Animator.StringToHash("Base Layer.Glass Death");
+        private static readonly int GlassDeathState = Animator.StringToHash("Base Layer.Glass Death");
+        private static readonly int FallDeathState = Animator.StringToHash("Base Layer.Fall Death");
+        private static readonly int ImpactDeathState = Animator.StringToHash("Base Layer.Impact Death");
+        private static readonly int DrownState = Animator.StringToHash("Base Layer.Drowning");
         private static readonly int FallState = Animator.StringToHash("Base Layer.Fall");
         private const int CollapseAction = 3;
         private readonly CompositeDisposable subscriptions = new();
@@ -57,17 +60,24 @@ namespace OverMyDeadBody
             ResetPresentation();
         }
 
-        public void SetHazardState(CharacterHazardKind kind)
+        internal void ClearHazardState()
         {
             ResetPresentation();
-            animator.SetInteger(HazardId, (int)kind);
+            animator.SetInteger(HazardId, 0);
         }
 
         internal IEnumerator PlayHazardAnimation(CharacterHazardKind kind, float fallbackSeconds, System.Func<bool> skipRequested)
         {
-            bool electric = kind == CharacterHazardKind.Electricity;
-            int stateId = electric ? ElectrocutedState : DeathState;
-            SetHazardState(electric ? CharacterHazardKind.Electricity : CharacterHazardKind.BrokenGlass);
+            var (stateId, hazard) = kind switch
+            {
+                CharacterHazardKind.Electricity => (ElectrocutedState, 1),
+                CharacterHazardKind.BrokenGlass => (GlassDeathState, 2),
+                CharacterHazardKind.Fall => (FallDeathState, 3),
+                CharacterHazardKind.Drown => (DrownState, 5),
+                _ => (ImpactDeathState, 4)
+            };
+            ResetPresentation();
+            animator.SetInteger(HazardId, hazard);
             return PlayState(stateId, fallbackSeconds, skipRequested);
         }
 

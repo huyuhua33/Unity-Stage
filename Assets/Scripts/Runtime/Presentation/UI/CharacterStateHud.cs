@@ -57,6 +57,7 @@ namespace OverMyDeadBody.Abilities
                 CharacterHazardKind.BrokenGlass => "踩到碎玻璃",
                 CharacterHazardKind.Train => "被列車撞到",
                 CharacterHazardKind.Bin => "被垃圾桶怪咬到",
+                CharacterHazardKind.Drown => "掉進污水",
                 _ => "受傷"
             };
             label.transform.parent.gameObject.SetActive(showDetails || hurt);

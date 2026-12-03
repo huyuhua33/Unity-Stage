@@ -71,6 +71,7 @@ namespace OverMyDeadBody.Editor
 
             layout.ConfigureAnimations();
             layout.MatchArtworkCollision();
+            ConfigureDeathReactions(room);
             if (number == 4)
                 foreach (var state in room.GetComponentsInChildren<WorldStageObject>(true))
                 {
@@ -78,6 +79,36 @@ namespace OverMyDeadBody.Editor
                     settings.FindProperty("showOutline").boolValue = false;
                     settings.ApplyModifiedPropertiesWithoutUndo();
                 }
+        }
+
+        internal static void ConfigureDeathReactions(Day3Room room)
+        {
+            foreach (var danger in room.GetComponentsInChildren<Day3Danger>(true))
+            {
+                if (danger.name == "Hook Head Hazard")
+                {
+                    SetHazardReaction(danger, CharacterHazardKind.Generic);
+                    continue;
+                }
+                if (!danger.name.StartsWith("Glass ^ ", StringComparison.Ordinal)) continue;
+
+                var hazardArt = danger.transform.Cast<Transform>().Select(child => child.name).ToArray();
+                bool isWastewater = hazardArt.Any(name =>
+                    name is "廢水" or "污水左" or "污水右" or "污染槽" or "污染物" or "小污染物") ||
+                    (room.id == "L3-7" && hazardArt.Contains("Hazard Art"));
+                bool isDebris = hazardArt.Any(name => name.Contains("垃圾")) ||
+                    (room.id is "L3-6" or "L3-9" && hazardArt.Contains("Hazard Art")) ||
+                    (room.id == "L3-9" && danger.name is "Glass ^ (11,4)" or "Glass ^ (17,4)");
+                if (isWastewater) SetHazardReaction(danger, CharacterHazardKind.Drown);
+                else if (isDebris) SetHazardReaction(danger, CharacterHazardKind.Generic);
+            }
+        }
+
+        internal static void SetHazardReaction(Day3Danger danger, CharacterHazardKind kind)
+        {
+            var settings = new SerializedObject(danger);
+            settings.FindProperty("hazard").intValue = (int)kind;
+            settings.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void InstallCrumbleBox()

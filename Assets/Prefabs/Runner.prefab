@@ -389,6 +389,8 @@ MonoBehaviour:
   visual: {fileID: 9057356504080666014}
   electrocute: {fileID: 7400000, guid: 576a9cfdad5fe944eb27751009668ddc, type: 2}
   glassDeath: {fileID: 7400000, guid: fa8b03c8530b8e446b7cae5e2bee0084, type: 2}
+  impactDeath: {fileID: 7400000, guid: ea3a8673ad267ca41bfe4b13ceef5f29, type: 2}
+  drown: {fileID: 7400000, guid: 14de99f0c4b870740a445a90ecc95b70, type: 2}
   fallPauseSeconds: 0.85
   skippableAfter: 0.3
 --- !u!114 &4782952622017831499
