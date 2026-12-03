@@ -59,7 +59,9 @@ namespace OverMyDeadBody
             bool thrower = throwBodyPrefab != null && actor.Grade >= 2;
             GameObject prefab = thrower ? throwBodyPrefab : bodyPrefab;
             Vector2 from = actor.Body.position;
-            if (!TryFindBodyPosition(prefab, DesiredBodyPosition, out Vector2 position)) return false;
+            Vector2 position = DesiredBodyPosition;
+            // Metro routes rely on being able to leave bodies in tight spaces during throw combos.
+            if (throwBodyPrefab == null && !TryFindBodyPosition(prefab, position, out position)) return false;
 
             if (!actor.TrySetGrade(thrower ? 0 : actor.Grade - 1)) return false;
             anchors.Remove(bottle);
