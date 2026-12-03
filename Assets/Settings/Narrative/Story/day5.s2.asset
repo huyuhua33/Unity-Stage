@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ae9d7e07fe346d40b41e022c556870b, type: 3}
+  m_Name: day5.s2
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.NarrativeSequence
+  steps:
+  - kind: 0
+    lineId: day5.s2.1
+    speaker: "\u9598\u9580"
+    text: "\u55F6\u2014\u2014\u7121\u6548\u5361\u7247\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s2.2
+    speaker: "\u5409\u59C6"
+    text: "\u602A\u4E86\uFF0C\u6211\u5361\u88E1\u660E\u660E\u9084\u6709\u9322\u2026\u2026"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s2.3
+    speaker: "\u5ED6\u4F2F"
+    text: "\u5361\u6C92\u58DE\u5566\u3002\u9019\u500B\u6642\u9593\u7684\u5BA2\u4EBA\uFF0C\u6A5F\u5668\u90FD\u770B\u4E0D\u5230\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s2.4
+    speaker: "\u5409\u59C6"
+    text: "\u770B\u4E0D\u5230\uFF1F\u6211\u9019\u9EBC\u5927\u4E00\u500B\u4EBA\u6B38\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s2.5
+    speaker: "\u5ED6\u4F2F"
+    text: "\u6211\u770B\u5F97\u5230\u5C31\u597D\u3002\u4F86\uFF0C\u8D70\u65C1\u908A\uFF0C\u6211\u5E6B\u4F60\u958B\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s2.6
+    speaker: "\u5ED6\u4F2F"
+    text: "\u525B\u525B\u90A3\u62DB\u4E0D\u932F\u5594\uFF0C\u81EA\u5DF1\u8E29\u81EA\u5DF1\u98DB\u904E\u53BB\u3002\u5E74\u8F15\u4EBA\u73FE\u5728\u90FD\u9019\u6A23\u642D\u8ECA\uFF1F"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s2.7
+    speaker: "\u5409\u59C6"
+    text: "\u6211\u4E5F\u4E0D\u77E5\u9053\uFF0C\u559D\u4E86\u9152\u5C31\u6703\u4E86\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s2.8
+    speaker: "\u5ED6\u4F2F"
+    text: "\u90A3\u4F60\u7684\u8EAB\u9AD4\u8A18\u5F97\u6536\u597D\u3002\u2026\u2026\u653E\u5FC3\u5566\uFF0C\u4E0D\u6703\u6709\u4EBA\u64BF\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0

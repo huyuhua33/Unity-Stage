@@ -369,6 +369,258 @@
           "text": "阿彌陀佛"
         }
       ]
+    },
+    {
+      "id": "day5.s1",
+      "stage": "Day5",
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s1.1",
+          "speaker": "廖伯",
+          "text": "欸欸欸，屋頂那邊不能走喔！……啊算了，都走進來了。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s1.2",
+          "speaker": "吉姆",
+          "text": "請問……捷運還有車嗎？我要回家。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s1.3",
+          "speaker": "廖伯",
+          "text": "末班車剛走。你這個樣子喔，要等頭班車啦。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s1.4",
+          "speaker": "吉姆",
+          "text": "頭班車幾點？"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s1.5",
+          "speaker": "廖伯",
+          "text": "天亮就來。不用急，這班車很準，每個人都等得到。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s1.6",
+          "speaker": "吉姆",
+          "text": "（嗝）那我先在裡面晃一下……"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s1.7",
+          "speaker": "廖伯",
+          "text": "晃可以，東西不要亂丟。我們這站的垃圾桶，脾氣不太好。"
+        }
+      ]
+    },
+    {
+      "id": "day5.s2",
+      "stage": "Day5",
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s2.1",
+          "speaker": "閘門",
+          "text": "嗶——無效卡片。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s2.2",
+          "speaker": "吉姆",
+          "text": "怪了，我卡裡明明還有錢……"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s2.3",
+          "speaker": "廖伯",
+          "text": "卡沒壞啦。這個時間的客人，機器都看不到。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s2.4",
+          "speaker": "吉姆",
+          "text": "看不到？我這麼大一個人欸。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s2.5",
+          "speaker": "廖伯",
+          "text": "我看得到就好。來，走旁邊，我幫你開。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s2.6",
+          "speaker": "廖伯",
+          "text": "剛剛那招不錯喔，自己踩自己飛過去。年輕人現在都這樣搭車？"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s2.7",
+          "speaker": "吉姆",
+          "text": "我也不知道，喝了酒就會了。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s2.8",
+          "speaker": "廖伯",
+          "text": "那你的身體記得收好。……放心啦，不會有人撿。"
+        }
+      ]
+    },
+    {
+      "id": "day5.s3",
+      "stage": "Day5",
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s3.1",
+          "speaker": "吉姆",
+          "text": "欸！有車啊！它怎麼沒停？"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s3.2",
+          "speaker": "廖伯",
+          "text": "那是回廠的空車，不載人。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s3.3",
+          "speaker": "吉姆",
+          "text": "可是車窗裡面，好像有人在跟我揮手。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s3.4",
+          "speaker": "廖伯",
+          "text": "……你喝太多了。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s3.5",
+          "speaker": "廖伯",
+          "text": "黃線不要踩出去。接下來的車都開很快，撞到可不是喝醉那麼簡單。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s3.6",
+          "speaker": "吉姆",
+          "text": "我知道啦，我又不是第一次搭捷運。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s3.7",
+          "speaker": "廖伯",
+          "text": "嗯。每個人都這樣說。"
+        }
+      ]
+    },
+    {
+      "id": "day5.s4",
+      "stage": "Day5",
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s4.1",
+          "speaker": "吉姆",
+          "text": "廖伯，你都不用下班喔？"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s4.2",
+          "speaker": "廖伯",
+          "text": "我在這站三十年了。退休那天大家幫我辦歡送會，蛋糕還沒吃完，我就回來顧站啦。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s4.3",
+          "speaker": "吉姆",
+          "text": "之後就一直在這？"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s4.4",
+          "speaker": "廖伯",
+          "text": "對啊，之後就沒再回去了。家裡……應該也習慣了吧。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s4.5",
+          "speaker": "吉姆",
+          "text": "你家人不會念喔？"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s4.6",
+          "speaker": "廖伯",
+          "text": "以前會。後來就一年來一次，帶一盒我愛吃的鳳梨酥。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s4.7",
+          "speaker": "吉姆",
+          "text": "一年才一次？也太少了吧。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s4.8",
+          "speaker": "廖伯",
+          "text": "夠了啦。……你家裡的人，現在應該也在準備東西了吧。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s4.9",
+          "speaker": "吉姆",
+          "text": "準備什麼？"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s4.10",
+          "speaker": "廖伯",
+          "text": "準備等你回家啊。快走吧，路還很長。"
+        }
+      ]
+    },
+    {
+      "id": "day5.s5",
+      "stage": "Day5",
+      "steps": [
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s5.1",
+          "speaker": "廖伯",
+          "text": "頭班車來了。……我陪你搭一段吧。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s5.2",
+          "speaker": "吉姆",
+          "text": "你不是要顧站？"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s5.3",
+          "speaker": "廖伯",
+          "text": "顧站的人，偶爾也想坐坐車啊。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s5.4",
+          "speaker": "廖伯",
+          "text": "說也奇怪，我在這站三十年，好像從來沒坐過這班車。"
+        },
+        {
+          "kind": "Dialogue",
+          "lineId": "day5.s5.5",
+          "speaker": "吉姆",
+          "text": "那剛好，一起走。"
+        }
+      ]
     }
   ]
 }

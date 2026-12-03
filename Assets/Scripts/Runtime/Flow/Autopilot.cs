@@ -113,7 +113,8 @@ namespace OverMyDeadBody
                 key = "#done"; ops = null; input.Feed(0f, false); return;
             }
             // Day5 replays the web build's own plans instead of a route script.
-            if (progress.TryGetComponent<Day5Pilot>(out var webPlan)) { webPlan.Drive(Time.fixedDeltaTime); return; }
+            // A story-room talk pages itself and holds the plan (a frozen walk would otherwise count as stuck and end early).
+            if (progress.TryGetComponent<Day5Pilot>(out var webPlan)) { if (AdvanceDialogue()) input.Feed(0f, false); else webPlan.Drive(Time.fixedDeltaTime); return; }
             bool talking = AdvanceDialogue();
             if (firstDrink != null && firstDrink.WaitingForPress) firstDrink.ConfirmSkill();
 

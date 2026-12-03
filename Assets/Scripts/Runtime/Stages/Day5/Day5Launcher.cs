@@ -58,7 +58,6 @@ namespace OverMyDeadBody
         {
             float dt = Time.fixedDeltaTime;
             ClampLeft();
-            StoryBreak();
             if (Launched) Fly(dt);
             if (Stopped) { body.linearVelocity = Vector2.up * Lift(dt); return; }
             if (!motor.isActiveAndEnabled) return;
@@ -121,22 +120,6 @@ namespace OverMyDeadBody
             body.position = new Vector2(min, body.position.y);
             if (body.linearVelocity.x < 0f) body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
             if (velocity.x < 0f) velocity.x = 0f;
-        }
-
-        // 企劃：4-15 和 4-16 之間有一段劇情「三十年」（Unity 還沒做），所以衝出 4-15 的拋射不該帶進 4-16。
-        // 沒有這段時，4-15 破板用的地面衝刺會衝過 4-16 入口的小月台，直接掉上第三軌。劇情房做好後這段可以拿掉。
-        private string lastRoom;
-        private void StoryBreak()
-        {
-            if (route == null) return;
-            string now = route.CurrentRoom;
-            if (now == lastRoom) return;
-            bool afterStory = lastRoom == "L4-15" && now == "L4-16";
-            lastRoom = now;
-            if (!afterStory || !Launched) return;
-            End();
-            Vector2 v = body.linearVelocity;
-            body.linearVelocity = new Vector2(Mathf.Clamp(v.x, -motor.MoveSpeed, motor.MoveSpeed), Mathf.Min(v.y, 0f));
         }
 
         // Nothing held: forward and up. Side: low and long. Up: nearly straight up. Up+side: 45°. Down: ground dash.

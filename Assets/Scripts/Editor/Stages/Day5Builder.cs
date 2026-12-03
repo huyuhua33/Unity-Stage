@@ -15,6 +15,7 @@ namespace OverMyDeadBody.Editor
 {
     // Day 5: the web Day 4 metro rooms 4-1～4-20 (easy terrain), built with the Day3 room builder so the old mechanisms work,
     // plus the tier-2 body throw, board walls, the third rail, trains (Day5Train) and bin monsters (Day5Bin).
+    // The story rooms L4-S1～S5 sit between them in the web order (Day5StoryRooms); the boss rooms and L4-S6 are not built yet.
     // Where the web build and Unity disagree, Unity wins (Day3 bottle loop: 0.8 s world delay, a recalled body keeps its bottle spent).
     public static class Day5Builder
     {
@@ -22,7 +23,7 @@ namespace OverMyDeadBody.Editor
         public const string ScenePath = "Assets/Scenes/Day5.unity";
         public const string ThrowBodyPath = "Assets/Prefabs/Day5/Throw Body.prefab";
 
-        [MenuItem("Over My Dead Body/Day 5/Build Metro Layout (4-1～4-20)")]
+        [MenuItem("Over My Dead Body/Day 5/Build Metro Layout (4-1～4-20 + story)")]
         public static string Build()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Stop Play Mode before building Day5.");
@@ -31,9 +32,9 @@ namespace OverMyDeadBody.Editor
             var loadout = AssetDatabase.LoadAssetAtPath<CharacterLoadout>("Assets/Settings/Day3/Day3Loadout.asset");
             if (runnerPrefab == null || loadout == null) throw new InvalidDataException("Runner.prefab or the Day3 loadout is missing.");
             BuildThrowBody(); BuildPlank(); BuildLoadout(loadout);
-            var ids = Enumerable.Range(1, 20).Select(i => $"L4-{i}").ToArray();
             var order = JArray.Parse(File.ReadAllText(DataPath)).Children<JObject>().ToList();
             var all = order.ToDictionary(o => (string)o["id"]);
+            var ids = Day5StoryRooms.RoomIds(order);
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var mapRoot = new GameObject("Day5 · 捷運站 4-1～4-20");
@@ -42,10 +43,7 @@ namespace OverMyDeadBody.Editor
             for (int i = 0; i < ids.Length; i++)
             {
                 if (!all.TryGetValue(ids[i], out var web)) throw new InvalidDataException(DataPath + " has no " + ids[i]);
-                var room = B.BuildRoom(GameStage.Day3, Convert(web, i, i + 1 < ids.Length ? ids[i + 1] : null, i > 0 ? ids[i - 1] : null));
-                MergeCarts(room, web);
-                BuildTrains(room, web, order.TakeWhile(o => o != web).Count(o => o["boss"] == null));
-                Day5RoomArt.Apply(room.GetComponent<Day3Room>());
+                var room = BuildRoom(web, i, ids, order);
                 room.transform.SetParent(mapRoot.transform, false);
                 room.transform.position = new Vector3(i * Day3Room.Size.x, 0f, 0f);
                 entries.Add(new Day3Route.Room { data = room.GetComponent<Day3Room>(), spawn = room.transform.Find("Spawn") });
@@ -94,11 +92,22 @@ namespace OverMyDeadBody.Editor
             // bottle's pickup box reaches 8 px higher so the web's flights over a bottle still pick it up.
             foreach (var bottle in mapRoot.GetComponentsInChildren<Day3AnchorBottle>(true))
                 if (bottle.TryGetComponent(out BoxCollider2D box)) { box.size += new Vector2(0f, 0.125f); box.offset += new Vector2(0f, 0.0625f); }
+            Day5StoryRooms.Dress(scene, entries.Select(e => e.data).ToArray(), all);
             if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new IOException("Could not save " + ScenePath);
-            string report = $"Day5 built: {entries.Count} rooms (4-1～4-20) from {DataPath} → {ScenePath}, " +
+            string report = $"Day5 built: {entries.Count} rooms (4-1～4-20 + story) from {DataPath} → {ScenePath}, " +
                 $"{mapRoot.GetComponentsInChildren<Day3AnchorBottle>(true).Length} bottles, {mapRoot.GetComponentsInChildren<Day5Breakable>(true).Length} breakables";
             Debug.Log(report);
             return report;
+        }
+
+        // One web room in the Unity layout: its index in ids, the exit to the next one, carts, trains and art.
+        internal static GameObject BuildRoom(JObject web, int index, string[] ids, List<JObject> order)
+        {
+            var room = B.BuildRoom(GameStage.Day3, Convert(web, index, index + 1 < ids.Length ? ids[index + 1] : null, index > 0 ? ids[index - 1] : null));
+            MergeCarts(room, web);
+            BuildTrains(room, web, order.TakeWhile(o => o != web).Count(o => o["boss"] == null));
+            Day5RoomArt.Apply(room.GetComponent<Day3Room>());
+            return room;
         }
 
         // Web trains: room.trains, then the room's stretch of the METRO line (rail row 17, 1100 px, 900 px/s, every 3.5 s (Chris 2026-12-04; web 4.5),

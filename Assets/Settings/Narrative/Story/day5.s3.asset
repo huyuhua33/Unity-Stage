@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ae9d7e07fe346d40b41e022c556870b, type: 3}
+  m_Name: day5.s3
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.NarrativeSequence
+  steps:
+  - kind: 0
+    lineId: day5.s3.1
+    speaker: "\u5409\u59C6"
+    text: "\u6B38\uFF01\u6709\u8ECA\u554A\uFF01\u5B83\u600E\u9EBC\u6C92\u505C\uFF1F"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s3.2
+    speaker: "\u5ED6\u4F2F"
+    text: "\u90A3\u662F\u56DE\u5EE0\u7684\u7A7A\u8ECA\uFF0C\u4E0D\u8F09\u4EBA\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s3.3
+    speaker: "\u5409\u59C6"
+    text: "\u53EF\u662F\u8ECA\u7A97\u88E1\u9762\uFF0C\u597D\u50CF\u6709\u4EBA\u5728\u8DDF\u6211\u63EE\u624B\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s3.4
+    speaker: "\u5ED6\u4F2F"
+    text: "\u2026\u2026\u4F60\u559D\u592A\u591A\u4E86\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s3.5
+    speaker: "\u5ED6\u4F2F"
+    text: "\u9EC3\u7DDA\u4E0D\u8981\u8E29\u51FA\u53BB\u3002\u63A5\u4E0B\u4F86\u7684\u8ECA\u90FD\u958B\u5F88\u5FEB\uFF0C\u649E\u5230\u53EF\u4E0D\u662F\u559D\u9189\u90A3\u9EBC\u7C21\u55AE\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s3.6
+    speaker: "\u5409\u59C6"
+    text: "\u6211\u77E5\u9053\u5566\uFF0C\u6211\u53C8\u4E0D\u662F\u7B2C\u4E00\u6B21\u642D\u6377\u904B\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s3.7
+    speaker: "\u5ED6\u4F2F"
+    text: "\u55EF\u3002\u6BCF\u500B\u4EBA\u90FD\u9019\u6A23\u8AAA\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0

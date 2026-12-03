@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ae9d7e07fe346d40b41e022c556870b, type: 3}
+  m_Name: day5.s4
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.NarrativeSequence
+  steps:
+  - kind: 0
+    lineId: day5.s4.1
+    speaker: "\u5409\u59C6"
+    text: "\u5ED6\u4F2F\uFF0C\u4F60\u90FD\u4E0D\u7528\u4E0B\u73ED\u5594\uFF1F"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s4.2
+    speaker: "\u5ED6\u4F2F"
+    text: "\u6211\u5728\u9019\u7AD9\u4E09\u5341\u5E74\u4E86\u3002\u9000\u4F11\u90A3\u5929\u5927\u5BB6\u5E6B\u6211\u8FA6\u6B61\u9001\u6703\uFF0C\u86CB\u7CD5\u9084\u6C92\u5403\u5B8C\uFF0C\u6211\u5C31\u56DE\u4F86\u9867\u7AD9\u5566\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s4.3
+    speaker: "\u5409\u59C6"
+    text: "\u4E4B\u5F8C\u5C31\u4E00\u76F4\u5728\u9019\uFF1F"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s4.4
+    speaker: "\u5ED6\u4F2F"
+    text: "\u5C0D\u554A\uFF0C\u4E4B\u5F8C\u5C31\u6C92\u518D\u56DE\u53BB\u4E86\u3002\u5BB6\u88E1\u2026\u2026\u61C9\u8A72\u4E5F\u7FD2\u6163\u4E86\u5427\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s4.5
+    speaker: "\u5409\u59C6"
+    text: "\u4F60\u5BB6\u4EBA\u4E0D\u6703\u5FF5\u5594\uFF1F"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s4.6
+    speaker: "\u5ED6\u4F2F"
+    text: "\u4EE5\u524D\u6703\u3002\u5F8C\u4F86\u5C31\u4E00\u5E74\u4F86\u4E00\u6B21\uFF0C\u5E36\u4E00\u76D2\u6211\u611B\u5403\u7684\u9CF3\u68A8\u9165\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s4.7
+    speaker: "\u5409\u59C6"
+    text: "\u4E00\u5E74\u624D\u4E00\u6B21\uFF1F\u4E5F\u592A\u5C11\u4E86\u5427\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s4.8
+    speaker: "\u5ED6\u4F2F"
+    text: "\u5920\u4E86\u5566\u3002\u2026\u2026\u4F60\u5BB6\u88E1\u7684\u4EBA\uFF0C\u73FE\u5728\u61C9\u8A72\u4E5F\u5728\u6E96\u5099\u6771\u897F\u4E86\u5427\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s4.9
+    speaker: "\u5409\u59C6"
+    text: "\u6E96\u5099\u4EC0\u9EBC\uFF1F"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s4.10
+    speaker: "\u5ED6\u4F2F"
+    text: "\u6E96\u5099\u7B49\u4F60\u56DE\u5BB6\u554A\u3002\u5FEB\u8D70\u5427\uFF0C\u8DEF\u9084\u5F88\u9577\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0

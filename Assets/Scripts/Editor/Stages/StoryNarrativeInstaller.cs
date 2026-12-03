@@ -120,6 +120,16 @@ namespace OverMyDeadBody.Editor
             InstallStage(scene, "Day3", source);
         }
 
+        // Day5's story rooms: the dialogue assets and the scene's "Day5 Story" root (Day5StoryRooms places the triggers).
+        internal static LevelNarrative InstallDay5InScene(Scene scene)
+        {
+            var source = ReadSource();
+            foreach (var item in source["sequences"].OfType<JObject>().Where(item => (string)item["stage"] == "Day5"))
+                AssetDatabase.SaveAssetIfDirty(WriteSequence(item));
+            InstallStage(scene, "Day5", source);
+            return scene.GetRootGameObjects().Single(r => r.name == "Day5 Story").GetComponent<LevelNarrative>();
+        }
+
         private static JObject ReadSource()
         {
             var source = JObject.Parse(File.ReadAllText(SourcePath));
@@ -211,6 +221,7 @@ namespace OverMyDeadBody.Editor
                 "Day1" => root.AddComponent<Day1Narrative>(),
                 "Day2" => root.AddComponent<Day2Narrative>(),
                 "Day3" => root.AddComponent<Day3Narrative>(),
+                "Day5" => root.AddComponent<Day5Narrative>(),
                 _ => throw new ArgumentException("Unsupported story stage: " + stage)
             };
             Set(story, "player", player);

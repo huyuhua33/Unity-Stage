@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ae9d7e07fe346d40b41e022c556870b, type: 3}
+  m_Name: day5.s5
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.NarrativeSequence
+  steps:
+  - kind: 0
+    lineId: day5.s5.1
+    speaker: "\u5ED6\u4F2F"
+    text: "\u982D\u73ED\u8ECA\u4F86\u4E86\u3002\u2026\u2026\u6211\u966A\u4F60\u642D\u4E00\u6BB5\u5427\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s5.2
+    speaker: "\u5409\u59C6"
+    text: "\u4F60\u4E0D\u662F\u8981\u9867\u7AD9\uFF1F"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s5.3
+    speaker: "\u5ED6\u4F2F"
+    text: "\u9867\u7AD9\u7684\u4EBA\uFF0C\u5076\u723E\u4E5F\u60F3\u5750\u5750\u8ECA\u554A\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s5.4
+    speaker: "\u5ED6\u4F2F"
+    text: "\u8AAA\u4E5F\u5947\u602A\uFF0C\u6211\u5728\u9019\u7AD9\u4E09\u5341\u5E74\uFF0C\u597D\u50CF\u5F9E\u4F86\u6C92\u5750\u904E\u9019\u73ED\u8ECA\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s5.5
+    speaker: "\u5409\u59C6"
+    text: "\u90A3\u525B\u597D\uFF0C\u4E00\u8D77\u8D70\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0

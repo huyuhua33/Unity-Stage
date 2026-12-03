@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ae9d7e07fe346d40b41e022c556870b, type: 3}
+  m_Name: day5.s1
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.NarrativeSequence
+  steps:
+  - kind: 0
+    lineId: day5.s1.1
+    speaker: "\u5ED6\u4F2F"
+    text: "\u6B38\u6B38\u6B38\uFF0C\u5C4B\u9802\u90A3\u908A\u4E0D\u80FD\u8D70\u5594\uFF01\u2026\u2026\u554A\u7B97\u4E86\uFF0C\u90FD\u8D70\u9032\u4F86\u4E86\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s1.2
+    speaker: "\u5409\u59C6"
+    text: "\u8ACB\u554F\u2026\u2026\u6377\u904B\u9084\u6709\u8ECA\u55CE\uFF1F\u6211\u8981\u56DE\u5BB6\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s1.3
+    speaker: "\u5ED6\u4F2F"
+    text: "\u672B\u73ED\u8ECA\u525B\u8D70\u3002\u4F60\u9019\u500B\u6A23\u5B50\u5594\uFF0C\u8981\u7B49\u982D\u73ED\u8ECA\u5566\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s1.4
+    speaker: "\u5409\u59C6"
+    text: "\u982D\u73ED\u8ECA\u5E7E\u9EDE\uFF1F"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s1.5
+    speaker: "\u5ED6\u4F2F"
+    text: "\u5929\u4EAE\u5C31\u4F86\u3002\u4E0D\u7528\u6025\uFF0C\u9019\u73ED\u8ECA\u5F88\u6E96\uFF0C\u6BCF\u500B\u4EBA\u90FD\u7B49\u5F97\u5230\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s1.6
+    speaker: "\u5409\u59C6"
+    text: "\uFF08\u55DD\uFF09\u90A3\u6211\u5148\u5728\u88E1\u9762\u6643\u4E00\u4E0B\u2026\u2026"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
+  - kind: 0
+    lineId: day5.s1.7
+    speaker: "\u5ED6\u4F2F"
+    text: "\u6643\u53EF\u4EE5\uFF0C\u6771\u897F\u4E0D\u8981\u4E82\u4E1F\u3002\u6211\u5011\u9019\u7AD9\u7684\u5783\u573E\u6876\uFF0C\u813E\u6C23\u4E0D\u592A\u597D\u3002"
+    seconds: 1
+    revealBeats: 
+    cue: 
+    waitForCompletion: 0
