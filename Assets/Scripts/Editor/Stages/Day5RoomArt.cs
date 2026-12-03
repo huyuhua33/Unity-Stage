@@ -43,6 +43,10 @@ namespace OverMyDeadBody.Editor
         private const float T = Day3Room.TileSize, H = 720f;
         private static readonly string[] Placeholders = { "Surface", "Boards", "Seam", "Bin", "Visual", "Existing Glass", "Sensor Field", "Fixture", "Red LED", "Rail", "Live Edge", "Belt" };
         private static readonly string[] Sliced = { "可撞碎牆", "易碎地面" };
+        // Solid wall drawn where the other world has a board wall (generated with Codex from the room paintings, 40×40).
+        private const string SolidWall = Import + "/生成/實心牆_40x40.png";
+        // Board walls: three damaged tiles (Codex, same palette) so a smashable wall never reads as solid; picked per cell.
+        private static readonly string[] BrokenWall = { Import + "/生成/可破壞牆_a_40x40.png", Import + "/生成/可破壞牆_b_40x40.png", Import + "/生成/可破壞牆_c_40x40.png" };
         // Story rooms drawn by Jimmy (Drive 拆圖層): 4-0 before 4-1 is S1, 4-21 after 4-20 is S5.
         // S2～S4 have no painting yet and borrow 4-0 (Chris 2026-12-04).
         private static readonly Dictionary<string, string> StoryArt = new() { ["L4-S1"] = "4-0", ["L4-S2"] = "4-0", ["L4-S3"] = "4-0", ["L4-S4"] = "4-0", ["L4-S5"] = "4-21" };
@@ -131,6 +135,19 @@ namespace OverMyDeadBody.Editor
                 spots = new[] { ((int)p["center_x"] / 40, ((int)p["y"] + (int)p["height"] - 1) / 40) };
             if (spots.Length == 0 && kind == "伸縮台車") spots = new[] { ((int)p["x"] / 40, (int)p["y"] / 40) };
             var targets = spots.SelectMany(c => cells.TryGetValue(c, out var list) ? list : new List<Transform>()).Where(t => Fits(room, t, state)).Distinct().ToList();
+            // The board-wall picture is drawn "A/B" (both worlds), but where the other world has a solid wall instead
+            // (4-1: bricks while drunk) that wall must not look breakable: it gets the plain solid-wall tile.
+            if (kind == "可撞碎牆")
+            {
+                foreach (var t in targets.Where(t => t.GetComponent<Day5Breakable>() == null))
+                {
+                    HidePlaceholders(t);
+                    var (sx, sr) = Cell(t);
+                    Draw(t, "實心牆", Read(SolidWall), Px(sx * 40 + 20, sr * 40 + 20), order);
+                }
+                targets.RemoveAll(t => t.GetComponent<Day5Breakable>() == null);
+                if (targets.Count == 0) return true;
+            }
             if (kind == "垃圾桶" && targets.Select(t => t.GetComponent<Day5Bin>()).FirstOrDefault(b => b != null) is { } bin) { BindBin(bin, state, sprite, anim); return true; }
 
             if (targets.Count == 0)
@@ -150,7 +167,8 @@ namespace OverMyDeadBody.Editor
                     var (cx, cr) = Cell(t);
                     int i = (cr * 40 - top) / 40 * columns + (cx * 40 - left) / 40;
                     if (i < 0 || i >= tiles.Length) continue;
-                    Draw(t, kind, tiles[i], Px(cx * 40 + 20, cr * 40 + 20), order);
+                    Sprite tile = kind == "可撞碎牆" ? Read(BrokenWall[(cx * 2 + cr) % BrokenWall.Length]) : tiles[i];
+                    Draw(t, kind, tile, Px(cx * 40 + 20, cr * 40 + 20), order);
                 }
                 return true;
             }
