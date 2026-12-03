@@ -13,11 +13,13 @@ namespace OverMyDeadBody
         [SerializeField] private GameObject bodyPrefab;
         [SerializeField, Tooltip("Day5: at 2 bottles J leaves this tier-2 body instead (costs both, wakes sober). Empty on Day3/Day4.")]
         private GameObject throwBodyPrefab;
-        private readonly List<(Day3AnchorBottle bottle, GameObject plank)> bodies = new();
+        // spent: every bottle this body cost (both for a tier-2 body); all come back when it is recalled.
+        private readonly List<(Day3AnchorBottle bottle, Day3AnchorBottle[] spent, GameObject plank)> bodies = new();
         private readonly List<Day3AnchorBottle> anchors = new();
         private readonly Collider2D[] placementHits = new Collider2D[32];
         private readonly ContactFilter2D placementFilter = new() { useTriggers = false };
         private CharacterAbilityController actor;
+        private bool placing;
         // Day5 (web Day 4): bodies are platforms you land on from above only, so warping back into one leaves you standing
         // where you are; the body only carries you once you have stepped off it and come back down.
         private readonly List<Collider2D> passing = new();
@@ -47,8 +49,11 @@ namespace OverMyDeadBody
 
         private void TrimAnchors(int bottles)
         {
-            if (anchors.Count > bottles)
-                anchors.RemoveRange(bottles, anchors.Count - bottles);
+            if (anchors.Count <= bottles) return;
+            // A grade lost outside body placement is a fart: those bottles respawn later.
+            if (!placing)
+                for (int i = bottles; i < anchors.Count; i++) anchors[i].RespawnLater(actor.Shape);
+            anchors.RemoveRange(bottles, anchors.Count - bottles);
         }
 
         public bool UseBody()
@@ -64,16 +69,20 @@ namespace OverMyDeadBody
             // Metro routes rely on being able to leave bodies in tight spaces during throw combos.
             if (throwBodyPrefab == null && !TryFindBodyPosition(prefab, position, out position)) return false;
 
-            if (!actor.TrySetGrade(thrower ? 0 : actor.Grade - 1)) return false;
-            anchors.Remove(bottle);
+            int next = Mathf.Clamp(thrower ? 0 : actor.Grade - 1, 0, anchors.Count);
+            var spent = anchors.GetRange(next, anchors.Count - next).ToArray();
+            placing = true;
+            bool set = actor.TrySetGrade(thrower ? 0 : actor.Grade - 1);
+            placing = false;
+            if (!set) return false;
+            foreach (var b in spent) { anchors.Remove(b); b.HoldBody(); }
             GameObject plank = Instantiate(prefab, position, Quaternion.identity);
             // A body remains level in the air, even when it was placed from a moving cart.
             Vector3 scale = plank.transform.localScale;
             scale.x = Mathf.Abs(scale.x) * actor.Facing;
             plank.transform.localScale = scale;
             ApplyShadowArt(plank, leftAt);
-            bodies.Add((bottle, plank));
-            bottle.HoldBody();
+            bodies.Add((bottle, spent, plank));
             Warp(bottle.WakePosition, from);
             PassThroughOverlaps();
             actor.RequestFx(AbilityFxCues.BodyLeave, from, Vector2.zero);
@@ -163,16 +172,16 @@ namespace OverMyDeadBody
         {
             if (bodies.Count == 0) return false;
             int last = bodies.Count - 1;
-            var (bottle, plank) = bodies[last];
+            var (bottle, spent, plank) = bodies[last];
             if (plank != null)
             {
                 plank.SetActive(false);
                 Destroy(plank);
             }
             bodies.RemoveAt(last);
-            bottle.ReleaseBody();
             Vector2 from = actor.Body.position;
             Warp(bottle.WakePosition, from);
+            foreach (var b in spent) if (b != null) b.Restore(actor.Shape);
             PassThroughOverlaps();
             actor.RequestFx(AbilityFxCues.BodyRecall, actor.Body.position, Vector2.zero);
             return true;
@@ -182,7 +191,7 @@ namespace OverMyDeadBody
             foreach (var entry in bodies)
             {
                 if (entry.plank != null) { entry.plank.SetActive(false); Destroy(entry.plank); }
-                if (entry.bottle != null) entry.bottle.ReleaseBody();
+                foreach (var b in entry.spent) if (b != null) b.ReleaseBody();
             }
             bodies.Clear();
             anchors.Clear();
@@ -194,7 +203,7 @@ namespace OverMyDeadBody
             if (throwBodyPrefab == null) return; // Day3/Day4 keep their own body rules
             Physics2D.SyncTransforms();
             Bounds me = actor.Shape.bounds;
-            foreach (var (_, plank) in bodies)
+            foreach (var (_, _, plank) in bodies)
             {
                 if (plank == null) continue;
                 foreach (var c in plank.GetComponentsInChildren<Collider2D>())
