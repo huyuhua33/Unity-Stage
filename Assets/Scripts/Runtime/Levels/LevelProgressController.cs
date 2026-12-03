@@ -182,6 +182,7 @@ namespace OverMyDeadBody
             if (completed || IsDebugFlightActive || IsReacting) return;
             if (kind != CharacterHazardKind.Fall && Time.time < contactHazardGraceUntil) return;
             if (HazardShield?.Invoke(kind) == true) return;
+            Hurt?.Invoke(kind);
             if (kind == CharacterHazardKind.Fall) GameFeel.Shake(0.1f, 0.2f);
             else { GameFeel.HitStop(0.07f); GameFeel.Shake(0.18f, 0.3f); }
             // The character's own death sound still plays; these add what killed it.
@@ -191,6 +192,9 @@ namespace OverMyDeadBody
             character?.RequestFx(Abilities.AbilityFxCues.Death, player.Position, Vector2.zero);
             Respawn();
         }
+
+        /// Debug hook (autopilot traces): what just killed the runner.
+        public static event System.Action<CharacterHazardKind> Hurt;
 
         internal void SetContactHazardGraceUntil(float until) => contactHazardGraceUntil = until;
 

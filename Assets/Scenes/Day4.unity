@@ -460,14 +460,14 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1696348421}
         m_TargetAssemblyTypeName: OverMyDeadBody.SceneFlowManager, Assembly-CSharp
-        m_MethodName: LoadTitle
+        m_MethodName: LoadGameplay
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName:
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
   levelCamera: {fileID: 2067130731}
@@ -486,6 +486,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3BodyController
   bodyPrefab: {fileID: 5006688174990042693, guid: 659d6498dcd8ce34388a034f153c531a, type: 3}
+  throwBodyPrefab: {fileID: 0}
 --- !u!1001 &361522515
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1673,7 +1674,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 42
     m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -1841,10 +1842,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 58e3c3d39d011534ab4684cbf3dd9d02, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.SceneFlowManager
-  gameplayScene: Assets/Scenes/Opening.unity
-  transitionMap: {fileID: 0}
+  gameplayScene: Assets/Scenes/Day5.unity
+  transitionMap: {fileID: 6053019212517047221, guid: 86c91c8f0a086ca49b3bfd6e0229bacc, type: 3}
 --- !u!4 &1696348422
 Transform:
   m_ObjectHideFlags: 0

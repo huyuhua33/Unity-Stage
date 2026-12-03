@@ -32,7 +32,9 @@ namespace OverMyDeadBody.Editor
     // Day5 metro rooms L4-1～L4-20: background + foreground paintings, then every object in placements.json hung on the
     // mechanism in its cells so it follows the world state (sober/drunk), breaks with it, and opens with it.
     // Breakable walls and floors break one tile at a time in the game, so their art is cut into 40 px tiles.
-    // Not dressed yet (no game object to hang them on): trains, the short car, the telescopic cart, open gates, shutters.
+    // Trains and the short car ride their Day5Train (frames, clipped to the room), bins switch between the sober picture
+    // and the drunk walk loop, sensor gates and timed shutters play their 逐格 open/close frames, the 4-4 cart carries its
+    // folded picture (the Unity cart does not telescope).
     public static class Day5RoomArt
     {
         public const string Import = "Assets/Import/D5";
@@ -41,7 +43,7 @@ namespace OverMyDeadBody.Editor
         private const float T = Day3Room.TileSize, H = 720f;
         private static readonly string[] Placeholders = { "Surface", "Boards", "Seam", "Bin", "Visual", "Existing Glass", "Sensor Field", "Fixture", "Red LED", "Rail", "Live Edge", "Belt" };
         private static readonly string[] Sliced = { "可撞碎牆", "易碎地面" };
-        private static readonly string[] NoTarget = { "下軌四節列車", "上軌短車", "伸縮台車" };
+        private static readonly HashSet<JObject> handled = new();
         private static readonly Regex CellName = new(@"\((\d+),(\d+)\)");
         private static JArray placements;
         private static Material material;
@@ -100,6 +102,11 @@ namespace OverMyDeadBody.Editor
                 if (t.name.StartsWith("# ", StringComparison.Ordinal) || t.name.StartsWith("Third Rail ", StringComparison.Ordinal)) HidePlaceholders(t);
 
             var cells = Cells(room);
+            handled.Clear();
+            var mine = placements.Children<JObject>().Where(o => (string)o["level"] == level).ToList();
+            DressTrains(room, mine);
+            DressShutters(room);
+            DressGates(room, art, mine);
             int dressed = 0, skipped = 0;
             foreach (JObject p in placements.Children<JObject>().Where(o => (string)o["level"] == level))
                 if (Place(room, art, folder, p, cells)) dressed++; else skipped++;
@@ -109,7 +116,9 @@ namespace OverMyDeadBody.Editor
         private static bool Place(Day3Room room, Transform art, string folder, JObject p, Dictionary<(int, int), List<Transform>> cells)
         {
             string kind = (string)p["kind"], state = (string)p["state"], file = (string)p["file"], anim = (string)p["animation"];
-            if (NoTarget.Contains(kind) || state.StartsWith("timed", StringComparison.Ordinal) || (state == "sensor_on" && kind == "感應閘門")) return false;
+            if (handled.Contains(p)) return true;
+            if (kind is "下軌四節列車" or "上軌短車" || state.StartsWith("timed_", StringComparison.Ordinal) || (state == "sensor_on" && kind == "感應閘門")) return false;
+            if (kind == "伸縮台車" && !file.Contains("收合")) return true; // the stretched picture: the cart never stretches here
             int order = (int?)p["z"] == 0 ? -50 : 2;
             Vector2 center = Px((float)p["center_x"], (float)p["center_y"]);
             Sprite sprite = Read($"{folder}/{file}");
@@ -117,7 +126,9 @@ namespace OverMyDeadBody.Editor
             // Bins come without cells: find the bin tile under the picture.
             if (spots.Length == 0 && kind == "垃圾桶")
                 spots = new[] { ((int)p["center_x"] / 40, ((int)p["y"] + (int)p["height"] - 1) / 40) };
+            if (spots.Length == 0 && kind == "伸縮台車") spots = new[] { ((int)p["x"] / 40, (int)p["y"] / 40) };
             var targets = spots.SelectMany(c => cells.TryGetValue(c, out var list) ? list : new List<Transform>()).Where(t => Fits(room, t, state)).Distinct().ToList();
+            if (kind == "垃圾桶" && targets.Select(t => t.GetComponent<Day5Bin>()).FirstOrDefault(b => b != null) is { } bin) { BindBin(bin, state, sprite, anim); return true; }
 
             if (targets.Count == 0)
             {
@@ -150,6 +161,131 @@ namespace OverMyDeadBody.Editor
                 Animate(renderer, anim);
             }
             return true;
+        }
+
+        // Each train gets its line's picture (a room's own placement, else the blue-green line; the 320 px car is the short car).
+        // The picture is drawn whole and cut at the room's edges by the room mask, so it slides in and out of the room.
+        private static void DressTrains(Day3Room room, List<JObject> mine)
+        {
+            foreach (var train in room.GetComponentsInChildren<Day5Train>(true))
+            {
+                var so = new SerializedObject(train);
+                bool shortCar = so.FindProperty("length").floatValue < 600f;
+                string kind = shortCar ? "上軌短車" : "下軌四節列車";
+                var own = mine.Where(o => (string)o["kind"] == kind).ToList();
+                string anim = (string)own.FirstOrDefault()?["animation"] ?? (shortCar ? "上軌短車_320x120" : "下軌四節列車_藍綠線_1100x120");
+                var frames = LoadFrames(anim);
+                if (frames.Length == 0) { Debug.LogWarning($"Day5 art: no frames for {anim}"); continue; }
+                var renderer = NewChild(train.transform.parent, train.name + " Art").gameObject.AddComponent<SpriteRenderer>();
+                renderer.sharedMaterial = material; renderer.sortingOrder = 30; renderer.sprite = frames[0]; renderer.enabled = false;
+                renderer.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+                so.FindProperty("art").objectReferenceValue = renderer;
+                SetFrames(so, "frames", frames);
+                so.FindProperty("framesPerSecond").floatValue = Fps(anim);
+                so.ApplyModifiedPropertiesWithoutUndo();
+                foreach (var o in own) handled.Add(o);
+            }
+        }
+
+        // 定時鐵捲門: the 開到關 frames (open → shut) follow how far the steel is down. The housing is the cell above the door,
+        // so its centre is 20 px above the door's top: exactly the frame's top padding.
+        private static void DressShutters(Day3Room room)
+        {
+            foreach (var shutter in room.GetComponentsInChildren<Day3Shutter>(true))
+            {
+                var so = new SerializedObject(shutter);
+                int reach = Mathf.RoundToInt(so.FindProperty("reach").floatValue * PixelsPerUnit);
+                string anim = $"定時鐵捲門_直向_40x{reach}/開到關";
+                var frames = LoadFrames(anim);
+                if (frames.Length == 0) { Debug.LogWarning($"Day5 art: no frames for {anim}"); continue; }
+                var anchor = NewChild(shutter.transform, "Shutter Art");
+                var visual = NewChild(anchor, "Frames").gameObject.AddComponent<SpriteRenderer>();
+                visual.sharedMaterial = material; visual.sortingOrder = 6; visual.sprite = frames[0];
+                if (shutter.transform.Find("Lip") is { } lip) lip.gameObject.SetActive(false);
+                ((SpriteRenderer)so.FindProperty("steel").objectReferenceValue).enabled = false;
+                ((SpriteRenderer)so.FindProperty("warnLight").objectReferenceValue).enabled = false;
+                so.FindProperty("frameVisual").objectReferenceValue = visual;
+                so.FindProperty("restFrame").objectReferenceValue = frames[0];
+                SetFrames(so, "extensionFrames", frames);
+                SetFrames(so, "closedFrames", new[] { frames[^1] });
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        // 感應閘門: one picture per gate placement playing 關到開 when its circuit senses, and back when it stops.
+        private static void DressGates(Day3Room room, Transform art, List<JObject> mine)
+        {
+            var built = new Dictionary<JObject, Day3GateVisual>();
+            foreach (var circuit in room.GetComponentsInChildren<Day3Circuit>(true))
+            {
+                var so = new SerializedObject(circuit); var gates = so.FindProperty("gates");
+                for (int i = 0; i < gates.arraySize; i++)
+                {
+                    var gate = gates.GetArrayElementAtIndex(i);
+                    if (gate.FindPropertyRelative("bridge").boolValue || gate.FindPropertyRelative("content").objectReferenceValue is not GameObject content) continue;
+                    if (!CellName.IsMatch(content.name)) continue;
+                    var cell = Cell(content.transform);
+                    var p = mine.FirstOrDefault(o => (string)o["kind"] == "感應閘門" && (string)o["state"] == "sensor_off" && (o["cells"] as JArray ?? new JArray()).Any(c => (int)c[0] == cell.Item1 && (int)c[1] == cell.Item2));
+                    if (p == null) continue;
+                    if (!built.TryGetValue(p, out var visual))
+                    {
+                        var frames = LoadFrames((string)p["animation"]);
+                        if (frames.Length == 0) continue;
+                        var renderer = Draw(art, "感應閘門", frames[0], Px((float)p["center_x"], (float)p["center_y"]), 2);
+                        visual = built[p] = renderer.gameObject.AddComponent<Day3GateVisual>();
+                        var anim = new SerializedObject(visual); SetFrames(anim, "loweringFrames", frames); anim.ApplyModifiedPropertiesWithoutUndo();
+                        handled.Add(p);
+                        foreach (var on in mine.Where(o => (string)o["kind"] == "感應閘門" && (string)o["state"] == "sensor_on" && (int)o["x"] == (int)p["x"] && (int)o["y"] == (int)p["y"])) handled.Add(on);
+                    }
+                    HidePlaceholders(content.transform);
+                    gate.FindPropertyRelative("visual").objectReferenceValue = visual;
+                }
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        // 垃圾桶: the sober picture while it is a box, the drunk walk loop while it is a monster, on the bin's own body.
+        private static void BindBin(Day5Bin bin, string state, Sprite sprite, string anim)
+        {
+            var so = new SerializedObject(bin);
+            var renderer = (SpriteRenderer)so.FindProperty("art").objectReferenceValue;
+            if (renderer == null)
+            {
+                var visual = (Transform)so.FindProperty("visual").objectReferenceValue;
+                HidePlaceholders(visual);
+                if (so.FindProperty("legs").objectReferenceValue is GameObject legs) { legs.SetActive(false); so.FindProperty("legs").objectReferenceValue = null; }
+                renderer = NewChild(visual, "Bin Art").gameObject.AddComponent<SpriteRenderer>();
+                renderer.sharedMaterial = material; renderer.sortingOrder = 3; renderer.sprite = sprite;
+                renderer.transform.localPosition = new Vector3(0f, sprite.bounds.size.y * 0.5f, 0f);
+                so.FindProperty("art").objectReferenceValue = renderer;
+            }
+            if (state == "B")
+            {
+                var frames = LoadFrames(anim);
+                SetFrames(so, "drunk", frames.Length > 0 ? frames : new[] { sprite });
+                so.FindProperty("framesPerSecond").floatValue = Fps(anim);
+            }
+            else { so.FindProperty("sober").objectReferenceValue = sprite; renderer.sprite = sprite; }
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static Sprite[] LoadFrames(string anim)
+        {
+            if (string.IsNullOrEmpty(anim)) return Array.Empty<Sprite>();
+            string dir = $"{Frames}/{anim}/frames";
+            if (!AssetDatabase.IsValidFolder(dir)) return Array.Empty<Sprite>();
+            return Directory.GetFiles(dir, "*.png").OrderBy(f => f, StringComparer.Ordinal).Select(f => Read(f.Replace("\\", "/"))).ToArray();
+        }
+        private static float Fps(string anim)
+        {
+            string meta = $"{Frames}/{anim}/animation.json";
+            float ms = File.Exists(meta) ? (float?)JObject.Parse(File.ReadAllText(meta))["frame_duration_ms"] ?? 100f : 100f;
+            return 1000f / Mathf.Max(ms, 16f);
+        }
+        private static void SetFrames(SerializedObject so, string field, Sprite[] frames)
+        {
+            var list = so.FindProperty(field); list.arraySize = frames.Length;
+            for (int i = 0; i < frames.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
         }
 
         // Which tiles of this cell the picture belongs to: A = sober, B = drunk, everything else = both.

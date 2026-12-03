@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace OverMyDeadBody
 {
-    public enum CharacterHazardKind { Generic, Electricity, BrokenGlass, Fall }
+    public enum CharacterHazardKind { Generic, Electricity, BrokenGlass, Fall, Train, Bin }
 
     // A per-character reaction. Stage progress still owns checkpoints and respawning.
     [DisallowMultipleComponent, RequireComponent(typeof(PlatformerMotor), typeof(Rigidbody2D))]

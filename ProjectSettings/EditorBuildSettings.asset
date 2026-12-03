@@ -21,6 +21,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Day4.unity
     guid: 844793fd27af222428f8cbd6337084a6
   - enabled: 1
+    path: Assets/Scenes/Day5.unity
+    guid: f90bc588d650efb4a873d849fb2832e7
+  - enabled: 1
     path: Assets/Scenes/JumpPractice.unity
     guid: e5f3eb35a00d5a54eb32f2448f9ee26b
   m_configObjects:

@@ -43,7 +43,7 @@ namespace OverMyDeadBody
         private void OnEnable()
         {
             motor.Respawned += OnRespawned; actor.GradeChanged += OnGrade;
-            LevelProgressController.HazardShield = kind => Shielded && kind != CharacterHazardKind.Electricity && kind != CharacterHazardKind.Fall;
+            LevelProgressController.HazardShield = kind => Shielded && kind is not (CharacterHazardKind.Electricity or CharacterHazardKind.Fall or CharacterHazardKind.Train);
         }
         private void OnDisable()
         {
@@ -62,7 +62,7 @@ namespace OverMyDeadBody
             if (Stopped) { body.linearVelocity = Vector2.up * Lift(dt); return; }
             if (!motor.isActiveAndEnabled) return;
             Bounds pb = Shape.bounds;
-            pb.Expand(new Vector3(0f, 0.2f, 0f)); // standing on a body's lid (a contact gap above its box) counts as touching it
+            pb.min -= new Vector3(0f, 0.1f, 0f); // standing on a body's lid (a contact gap above its box) counts as touching it
             float dir = Mathf.Abs(input.Move) > 0.2f && !(Day5Pilot.Braking && Autopilot.Instance != null && Autopilot.Instance.Active) ? Mathf.Sign(input.Move) : 0f; // the pilot braking is not running into it
             foreach (var b in Day5ThrowBody.Active.ToArray())
             {
@@ -70,11 +70,17 @@ namespace OverMyDeadBody
                 Bounds bb = b.Bounds;
                 bool touching = pb.Intersects(bb);
                 float push = Launched ? velocity.x : dir; // a belt carrying him along is not running into it
-                bool landed = !b.touching && pb.min.y + 0.1f >= bb.max.y - 3f / 64f;
+                bool landed = !b.touching && pb.min.y + 0.1f >= bb.max.y - 3f / 64f; // feet at or above the lid (web: within 3 px)
                 bool into = landed || push * (bb.center.x - pb.center.x) > 0f || (b.fresh && push != 0f);
                 if (!touching) b.fresh = false;
                 b.touching = touching;
-                if (touching && into && b.cool <= 0f && (!Launched || t > 0.2f)) { End(); stopping = StartCoroutine(Stop(b)); return; }
+                if (touching && into && b.cool <= 0f && (!Launched || t > 0.2f))
+                {
+                    // Web: dropped onto it, he is on the lid when he is thrown (not still in the contact gap above it).
+                    float gap = Shape.bounds.min.y - bb.max.y;
+                    if (landed && gap > 0f) body.position += Vector2.down * gap;
+                    End(); stopping = StartCoroutine(Stop(b)); return;
+                }
             }
         }
 
@@ -136,7 +142,8 @@ namespace OverMyDeadBody
             t += dt;
             float g = Mathf.Abs(Physics2D.gravity.y * gravityScale) * (t < LowTime ? LowGravity : 1f); // the runner's own gravity (Awake)
             velocity.y -= g * dt;
-            if (!dash && Mathf.Abs(input.Move) > 0.2f) velocity.x += Mathf.Sign(input.Move) * Steer * dt;
+            // Web: a little air control while airborne, a ground dash included (none while it slides on the ground).
+            if (!motor.IsGrounded && Mathf.Abs(input.Move) > 0.2f) velocity.x += Mathf.Sign(input.Move) * Steer * dt;
             if (motor.IsGrounded && t > 0.12f)
             {
                 if (dash && Mathf.Abs(velocity.x) > motor.MoveSpeed) velocity.x -= Mathf.Sign(velocity.x) * DashDrag * dt;
@@ -167,6 +174,17 @@ namespace OverMyDeadBody
         }
         private int Hit(Collider2D c)
         {
+            if (c != null && c.GetComponent<Day5Bin>() is Day5Bin bin && bin.Monster) // web: a flight throws a bin monster away
+            {
+                bin.Knock(Mathf.Sign(velocity.x == 0f ? 1f : velocity.x) * 650f, -700f);
+                return 1;
+            }
+            if (c != null && c.GetComponentInParent<Day3Patrol>() is Day3Patrol patrol && patrol.isActiveAndEnabled) // web: chairs and guards in the way are thrown
+            {
+                patrol.gameObject.SetActive(false);
+                actor.RequestFx(AbilityFxCues.BreakChips, c.ClosestPoint(Shape.bounds.center), velocity.normalized);
+                return 2;
+            }
             var b = c != null ? c.GetComponentInParent<Day5Breakable>() : null;
             if (b == null || b.Broken) return 0;
             Vector2 contact = c.ClosestPoint(Shape.bounds.center);
@@ -188,7 +206,7 @@ namespace OverMyDeadBody
         {
             if (!Launched) return;
             Launched = false;
-            Day5Pilot.Note($"flight end t{t:F2} at ({body.position.x:F2},{body.position.y:F2})"); path.Clear(); step = 0;
+            Day5Pilot.Note($"flight end t{t:F2} at ({body.position.x:F2},{body.position.y:F2}){(Day5Pilot.Trace ? path.ToString() : "")}"); path.Clear(); step = 0;
         }
     }
 }

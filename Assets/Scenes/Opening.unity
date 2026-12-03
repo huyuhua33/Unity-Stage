@@ -638,7 +638,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2717234895669025911, guid: cd873990d4cd04343b0e6ad1f50b4072, type: 3}
       propertyPath: m_text
-      value: 重播開場
+      value: "\u91CD\u64AD\u958B\u5834"
       objectReference: {fileID: 0}
     - target: {fileID: 3479786268902366892, guid: cd873990d4cd04343b0e6ad1f50b4072, type: 3}
       propertyPath: m_Pivot.x

@@ -18,6 +18,9 @@ namespace OverMyDeadBody
         private readonly Collider2D[] placementHits = new Collider2D[32];
         private readonly ContactFilter2D placementFilter = new() { useTriggers = false };
         private CharacterAbilityController actor;
+        // Day5 (web Day 4): bodies are platforms you land on from above only, so warping back into one leaves you standing
+        // where you are; the body only carries you once you have stepped off it and come back down.
+        private readonly List<Collider2D> passing = new();
         private Day3AnchorBottle LatestAnchor => anchors.Count == 0 ? null : anchors[^1];
         public bool HasAnchor => LatestAnchor != null && !LatestAnchor.HoldsBody;
         public int BodyCount => bodies.Count;
@@ -68,6 +71,7 @@ namespace OverMyDeadBody
             bodies.Add((bottle, plank));
             bottle.HoldBody();
             Warp(bottle.WakePosition, from);
+            PassThroughOverlaps();
             actor.RequestFx(AbilityFxCues.BodyLeave, from, Vector2.zero);
             return true;
         }
@@ -147,6 +151,7 @@ namespace OverMyDeadBody
             bottle.ReleaseBody();
             Vector2 from = actor.Body.position;
             Warp(bottle.WakePosition, from);
+            PassThroughOverlaps();
             actor.RequestFx(AbilityFxCues.BodyRecall, actor.Body.position, Vector2.zero);
             return true;
         }
@@ -159,7 +164,32 @@ namespace OverMyDeadBody
             }
             bodies.Clear();
             anchors.Clear();
+            RestorePassing(force: true);
         }
+
+        private void PassThroughOverlaps()
+        {
+            if (throwBodyPrefab == null) return; // Day3/Day4 keep their own body rules
+            Physics2D.SyncTransforms();
+            Bounds me = actor.Shape.bounds;
+            foreach (var (_, plank) in bodies)
+            {
+                if (plank == null) continue;
+                foreach (var c in plank.GetComponentsInChildren<Collider2D>())
+                    if (!c.isTrigger && c.bounds.Intersects(me) && !passing.Contains(c)) { Physics2D.IgnoreCollision(actor.Shape, c, true); passing.Add(c); }
+            }
+        }
+        private void RestorePassing(bool force = false)
+        {
+            for (int i = passing.Count - 1; i >= 0; i--)
+            {
+                var c = passing[i];
+                if (c != null && !force && c.bounds.Intersects(actor.Shape.bounds)) continue;
+                if (c != null && actor.Shape != null) Physics2D.IgnoreCollision(actor.Shape, c, false);
+                passing.RemoveAt(i);
+            }
+        }
+        private void FixedUpdate() { if (passing.Count > 0) RestorePassing(); }
         private void Warp(Vector2 destination, Vector2 origin)
         {
             actor.RequestFx(AbilityFxCues.Teleport, origin, Vector2.up);

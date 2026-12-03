@@ -881,6 +881,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3BodyController
   bodyPrefab: {fileID: 5006688174990042693, guid: 659d6498dcd8ce34388a034f153c531a, type: 3}
+  throwBodyPrefab: {fileID: 0}
 --- !u!114 &601787998 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9057356504080666014, guid: ed0d963661ee1b748ae4d5bd3d05a501, type: 3}

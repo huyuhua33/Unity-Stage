@@ -29,6 +29,7 @@ namespace OverMyDeadBody
             else if (keyboard.f3Key.wasPressedThisFrame) SceneFlowManager.TryLoadScene(GameStages.Path(GameStage.Day2));
             else if (keyboard.f4Key.wasPressedThisFrame) SceneFlowManager.TryLoadScene(GameStages.Path(GameStage.Day3));
             else if (keyboard.f5Key.wasPressedThisFrame) SceneFlowManager.TryLoadScene(GameStages.Path(GameStage.Day4));
+            else if (keyboard.f6Key.wasPressedThisFrame) SceneFlowManager.TryLoadScene(GameStages.Path(GameStage.Day5));
         }
 #endif
     }
