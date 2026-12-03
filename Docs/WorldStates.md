@@ -26,7 +26,7 @@ Day1～Day4、JumpPractice、SkillSandbox 使用 [Gameplay HUD Prefab](../Assets
 - `DrunkScreenEffect` 隨角色當前醉度更新。醉度大於 0 時顯示彩色醉意邊框，並用 12% 不透明度的黑色遮罩略微壓暗場景。醉度歸零時立即恢復。效果位於細框、醉意圖示與選單下方。
 - `WorldStateFeedback` 讀取已提交的 `WorldGrade` 和 `IsWorldPending`。清醒為青色，切換等待為金色，醉態為紫色。切換完成時外框在 0.15 秒內回到穩定亮度。可變地形仍以場景內輪廓提示實際出現與消失。
 - `WorldStateFrame` 在 Canvas 的四個邊緣畫線，可在 Inspector 調整厚度。`WorldStateFeedback` 的 `Intensity` 控制外框與地形提示強度，`Reduced Motion` 保留靜態色彩。
-- `DrunkMeter` 依照素材示意圖放在左上角，以 `MaximumGrade` 選擇一罐、兩罐或三罐的圖組，並按 `Grade` 切換空罐和已飲用狀態。Day2 顯示一罐、Day3 顯示兩罐。各張 Sprite 直接來自 `Assets/Import/醉意值`。
+- `DrunkMeter` 依照素材示意圖放在左上角，以 `MaximumGrade` 選擇一罐、兩罐或三罐的圖組，並按 `Grade` 切換空罐和已飲用狀態。Day2～Day4 顯示一罐。各張 Sprite 直接來自 `Assets/Import/醉意值`。
 
 ## 已接入的關卡
 

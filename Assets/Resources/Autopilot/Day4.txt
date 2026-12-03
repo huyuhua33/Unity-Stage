@@ -1,13 +1,13 @@
 # Day 4 autopilot routes for rooms 3-11 through 3-20. Press P to start in the current room.
 
 [Room L3-11/Spawn]
-# Use the lower bottle route and stack both boosts from the dry ledge before the last spill.
+# Follow the lower bottle route, then collect the refill above the dry ledge.
 go 2.03; until y<-2; go 1.25; land; until grade>0; wait .85
 right; until x>3.08; jump .44; until vy>3; land
 until x>6.73; jump .52; until vy>3; land
 until x>11.64; jump .15; until vy>3; land
-until grade>1; go 14.35; land
-hold; press Jump; until vy>4; peak; fart; peak; right; fart
+until x>13.85; go 14.35; land
+hold; press Jump; until vy>4; peak; fart; until grade>0; peak; right; fart
 wait 2
 
 [Room L3-12/Spawn]
@@ -45,7 +45,7 @@ until vy<0; until vy>10.8; land
 jump .42; until vy>4; wait 2
 
 [Room L3-15/Spawn]
-# Hold the first pressure pad with a body and save two boosts for the upper exit.
+# Hold the first pressure pad with a body, then use the airborne refill to reach the upper exit.
 left; until x<-5.46; jump .42; until vy>4; land
 until x<-9.22; jump .44; until vy>4; land
 until grade>0; go -14.60
@@ -58,8 +58,8 @@ until x>-12.66; shutter -11.875 .30
 right; until x>-11.33; jump .44; until vy>4; land
 until x>-8.30; shutter -7.50 .30
 right; until x>-7.62; jump .44; until vy>4; land
-until grade>1; go -2.65; land
-hold; press Jump; until vy>4; peak; fart; peak; fart; until y>7.32; right; wait 3
+until grade>0; go -2.65; land
+hold; press Jump; until vy>4; peak; fart; until grade>0; peak; fart; until y>7.32; right; wait 3
 
 [Room L3-16/Spawn]
 # Bounce off the lower sofa to reach the switch, then cross the upper gaps from the bottle anchor.
@@ -78,8 +78,7 @@ jump .48; until vy>4; peak; fart; wait 3
 # Wait for the left platform to rise, hop the small gap, then ride the cart.
 right; until grade>0; go 7.48; until sensed>0
 right; until x>15.20; jump .35; until vy>4; land
-go 16.86; until grade>1; land; wait .85
-stop; fart; until vy>4; land
+go 16.86; until grade>0; land; until world>0
 walk 14.98; stop; fart; until world<1
 left; until x<13.08; jump .22; go 10.18; land
 leap 9.28
@@ -100,11 +99,11 @@ select Static/Falling Sign L (14,9); walk 5.46; until powered<.5
 right; until x>13.36; jump .46; until vy>4; wait 3
 
 [Room L3-19/Spawn]
-# Delay the second boost until the fixed ledge is within the world-change window.
+# Spend the first bottle before reaching the second, then boost toward the fixed ledge.
 right; until grade>0; stop; wait .85
 right; jump .42; go 2.36; land
-hold; left; press Jump; until vy>4; until grade>1; right; peak; fart
-until x>1.45; fart; until x>6.61
+hold; left; press Jump; until vy>4; until x<1.46; fart; until grade>0; right
+until x>1.45; peak; fart; until x>6.61
 jump .48; until vy>4; land
 until x>12.93; stop; shutter 13.75 .48
 # Coast off the slick shelf, then brake in the air above the shaft.

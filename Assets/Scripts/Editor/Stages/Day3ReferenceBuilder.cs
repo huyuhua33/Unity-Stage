@@ -209,6 +209,7 @@ namespace OverMyDeadBody.Editor
         {
             var loop = Asset<Day3LoopMechanicDefinition>("BottleLoop");
             Set(loop, "id", "day3-bottle-loop"); Set(loop, "exclusiveChannel", "grade");
+            Set(loop, "bottleCapacity", 1);
             var skill = Asset<Day3BodySkillDefinition>("LeaveBody");
             Set(skill, "id", "day3-body"); Set(skill, "displayName", "留身體／收回");
             Set(skill, "inputAction", "Shadow"); // J, as in the web build (K is the fart) Set(skill, "oncePerAirborne", false);
@@ -486,8 +487,14 @@ namespace OverMyDeadBody.Editor
             }
             if (c == 'D')
             {
-                var bottle = (GameObject)PrefabUtility.InstantiatePrefab(bottlePrefab, parent); bottle.name += $" ({x},{r})";
-                bottle.transform.localPosition = bottom; return;
+                var bottle = (GameObject)PrefabUtility.InstantiatePrefab(bottlePrefab, parent);
+                bottle.name += $" ({x},{r})";
+                // Optional room-local coordinates in Unity units for bottles between grid cells.
+                var position = definition["bottlePositions"]?[$"{x},{r}"];
+                bottle.transform.localPosition = position == null
+                    ? bottom
+                    : new Vector2((float)position[0], (float)position[1]);
+                return;
             }
             if (c == 'X')
             {

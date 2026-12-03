@@ -109,7 +109,7 @@ flowchart TD
 | --- | --- | --- |
 | Day1 | `RunnerLoadout` | 單跳、K 消耗醉度放屁、延遲世界 |
 | Day2 | `Day2Loadout` | 單跳、K 消耗酒量放屁、持酒上限 1 瓶 |
-| Day3、Day4 | `Day3Loadout` | 單跳、持酒上限 2 瓶、J 留身體／收回、K 放屁、排程 0.8 秒世界變化 |
+| Day3、Day4 | `Day3Loadout` | 單跳、持酒上限 1 瓶、J 留身體／收回、K 放屁、排程 0.8 秒世界變化 |
 | JumpPractice | `RunnerLoadout` | 共用角色與跳躍練習 |
 | SkillSandbox | `WebPuzzleLoadout` | 單跳與分階技能試驗配置 |
 

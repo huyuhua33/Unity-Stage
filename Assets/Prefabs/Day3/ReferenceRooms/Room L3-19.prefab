@@ -4017,6 +4017,7 @@ MonoBehaviour:
   minimumGrade: 1
   maximumGrade: 1
   showOutline: 0
+  soberTransitionDelay: 0.2
 --- !u!1 &3088479214365618813
 GameObject:
   m_ObjectHideFlags: 0
@@ -5226,6 +5227,7 @@ MonoBehaviour:
   minimumGrade: 1
   maximumGrade: 1
   showOutline: 0
+  soberTransitionDelay: 0.2
 --- !u!1 &3993460537471586402
 GameObject:
   m_ObjectHideFlags: 0
