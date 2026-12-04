@@ -4,7 +4,7 @@
 
 2026-12-04 核對 `RunnerLoadout` 改用 `RunnerDrunkGrade`，Day1 和跳躍練習的醉度上限為 1。`SkillSandbox` 的 `WebPuzzleLoadout` 使用 `DrunkGrade`，上限 3。 [醉度資產](../Assets/Settings/CharacterAbilities/RunnerDrunkGrade.asset)
 
-2026-12-04 核對 Day4 既有的 3-20 完成事件與 Day5 載入接線，接上展場通關結算。玩家可回標題或前往 Day5。 [展場結算](Leaderboard.md)
+2026-12-04 核對 Day1 至 Day5 的完成事件與選關入口。從標題開始故事時，在 Day4 的 3-20 出口結算，玩家可回標題或前往 Day5。從選關地圖開始時，在所選關卡出口結算。 [排行榜](Leaderboard.md)
 
 2026-12-04 核對 Day3、Day4 共用的 `BottleLoop` 及七瓶酒的新位置。兩關最多持有 1 瓶酒。關閉 `Unlimited Jumps`，由 P 從 3-0 連續通過 3-20 並抵達 Day5，零重試。 [酒瓶規則](../Assets/Settings/Day3/BottleLoop.asset) · [房間配置](../Assets/Settings/Day3/Day3Reference.json)
 

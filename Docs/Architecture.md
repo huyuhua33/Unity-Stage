@@ -67,7 +67,7 @@ Assets/Scripts/
 
 目前沒有獨立的全局 `GameManager` 或管理所有角色的 `CharacterManager`。現有職責由上表各自處理；新增全局系統時再依實際需求設定其生命週期。
 
-- `LeaderboardRun` 持有本趟的輪次、計時與結算。場景離開時保留已結算的時間，下一位玩家開始時清除。
+- `LeaderboardRun` 持有本趟的輪次、計時與結算。標題開始故事時計至第四天出口；從選關地圖開始時計至所選關卡出口。場景離開時保留已結算的時間，下一位玩家開始時清除。
 - `LeaderboardClient` 是跨場景的同步服務。已取得同意的登記先進本機佇列，Google Sheets 確認後出列。
 - `LeaderboardPanel` 由 `SimpleGameMenu` 建立，沿用共用 Canvas、字體及按鈕配色。第四天的既有完成事件從 `SceneFlowManager` 開啟結算。 [展場架設](Leaderboard.md)
 

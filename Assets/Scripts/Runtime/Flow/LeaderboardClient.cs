@@ -20,6 +20,7 @@ namespace OverMyDeadBody
         {
             public string action;
             public string key;
+            public string board;
             public string round;
             public string runId;
             public string name;
@@ -36,6 +37,7 @@ namespace OverMyDeadBody
         {
             public bool ok;
             public string error;
+            public string board;
             public string round;
             public string roundName;
             public Entry[] entries;
@@ -50,6 +52,7 @@ namespace OverMyDeadBody
         private static LeaderboardClient instance;
         private Settings settings;
         private Outbox outbox;
+        private readonly Dictionary<string, Response> boards = new();
         private Coroutine syncing;
         private float retryAt;
 
@@ -66,7 +69,7 @@ namespace OverMyDeadBody
         }
 
         public bool IsConfigured => settings != null;
-        public Response LatestBoard { get; private set; }
+        public Response CachedBoard(string board) => boards.TryGetValue(board, out var data) ? data : null;
         public event Action Changed;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -122,7 +125,7 @@ namespace OverMyDeadBody
             completed(result);
             Changed?.Invoke();
         }
-        public void FetchBoard(Action<Response> completed)
+        public void FetchBoard(string board, Action<Response> completed)
         {
             if (!IsConfigured)
             {
@@ -130,9 +133,11 @@ namespace OverMyDeadBody
                 return;
             }
 
-            StartCoroutine(Send(new Request { action = "list" }, response =>
+            StartCoroutine(Send(new Request { action = "list", board = board }, response =>
             {
-                if (response.ok) LatestBoard = response;
+                if (response.ok && (response.board ?? LeaderboardRun.Exhibition) != board)
+                    response = new Response { error = "version" };
+                if (response.ok) boards[board] = response;
                 completed(response);
             }));
         }
@@ -146,6 +151,7 @@ namespace OverMyDeadBody
                 outbox.entries.Add(new Request
                 {
                     action = "submit",
+                    board = score.Board,
                     round = score.Round,
                     runId = score.Id,
                     name = name,

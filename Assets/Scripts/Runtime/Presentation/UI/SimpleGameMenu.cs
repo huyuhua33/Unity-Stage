@@ -300,7 +300,7 @@ namespace OverMyDeadBody
         internal static bool IsTitleLeaderboardPosition(Vector2 point) => HasActiveMenu
             && activeMenu.leaderboard?.IsTitleButtonPosition(point) == true;
 
-        internal static bool ShowDay4Results(LeaderboardRun.Result result, System.Action continueToDay5, System.Action returnToTitle)
+        internal static bool ShowResults(LeaderboardRun.Result result, System.Action returnToTitle, System.Action continueToDay5 = null)
         {
             if (!HasActiveMenu) return false;
             var menu = activeMenu;

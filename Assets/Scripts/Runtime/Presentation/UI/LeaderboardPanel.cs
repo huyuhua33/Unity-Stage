@@ -16,13 +16,17 @@ namespace OverMyDeadBody
         private static readonly Color Muted = new Color32(167, 179, 203, 255);
         private static readonly Regex InvalidName = new(@"[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]");
         private static readonly Vector2 PanelSize = new(1080, 822);
+        private static readonly string[] StageLabels = { "第一天", "第二天", "第三天", "第四天", "第五天", "總時數" };
+        private const int TotalIndex = 5;
 
         private readonly RectTransform canvas;
         private readonly TMP_FontAsset font;
         private readonly ColorBlock colors;
         private readonly TMP_Text[] names = new TMP_Text[VisibleRows];
         private readonly TMP_Text[] times = new TMP_Text[VisibleRows];
+        private readonly Button[] stageTabs = new Button[StageLabels.Length];
         private Button titleButton, saveButton, refreshButton, backButton, metroButton;
+        private Button exhibitionTab, stagesTab;
         private RectTransform root, panel;
         private TMP_Text heading, round, boardMessage, personalTime, note, backLabel;
         private TMP_InputField nameInput;
@@ -30,6 +34,8 @@ namespace OverMyDeadBody
         private LeaderboardRun.Result score;
         private Action close, continueToMetro;
         private bool finishMode, reading, refreshAgain, pending;
+        private bool showingExhibition;
+        private int stageIndex;
         private int generation, shownRows;
         private float nextRefreshAt;
 
@@ -65,31 +71,38 @@ namespace OverMyDeadBody
         public bool IsTitleButtonPosition(Vector2 point) => titleButton != null && titleButton.gameObject.activeInHierarchy
             && RectTransformUtility.RectangleContainsScreenPoint((RectTransform)titleButton.transform, point);
 
-        public void Open(LeaderboardRun.Result result, Action onClose) => Show(result, onClose, null);
+        public void Open(LeaderboardRun.Result result, Action onClose) => Show(result, onClose, null, false);
 
-        public void OpenFinish(LeaderboardRun.Result result, Action next, Action title) => Show(result, title, next);
+        public void OpenFinish(LeaderboardRun.Result result, Action next, Action title) => Show(result, title, next, true);
 
-        private void Show(LeaderboardRun.Result result, Action onClose, Action next)
+        private string CurrentBoard => showingExhibition ? LeaderboardRun.Exhibition
+            : stageIndex == TotalIndex ? LeaderboardRun.Total : LeaderboardRun.BoardFor(GameStage.Day1 + stageIndex);
+
+        private void Show(LeaderboardRun.Result result, Action onClose, Action next, bool completingStage)
         {
             if (root == null) Build();
             if (IsOpen) Dismiss();
             score = result;
             close = onClose;
             continueToMetro = next;
-            finishMode = next != null;
+            finishMode = completingStage;
             pending = false;
             client = LeaderboardClient.Instance;
             client.Changed += OnSyncChanged;
-            heading.text = finishMode ? "第四天通關" : "排行榜";
+            stageIndex = result?.SingleStage is GameStage stage ? (int)stage - (int)GameStage.Day1 : TotalIndex;
+            showingExhibition = result == null || (result.SingleStage == null && (result.LoadingRound || result.Round != null));
+            heading.text = finishMode ? (result?.SingleStage != null ? StageLabels[stageIndex] : "第四天") + "通關" : "排行榜";
             backLabel.text = finishMode ? "回標題" : "返回";
-            metroButton.gameObject.SetActive(finishMode);
+            metroButton.gameObject.SetActive(next != null);
             nameInput.SetTextWithoutNotify("");
             root.gameObject.SetActive(true);
             RenderScore();
-            Select(finishMode ? metroButton : backButton);
-            ShowBoard(client.LatestBoard);
+            Select(PreferredButton);
+            ShowBoard(client.CachedBoard(CurrentBoard));
             ReadBoard();
         }
+
+        private Button PreferredButton => continueToMetro != null ? metroButton : backButton;
 
         public void Back()
         {
@@ -123,7 +136,7 @@ namespace OverMyDeadBody
             if (!IsOpen || SceneFlowManager.IsLoading) return;
             var events = EventSystem.current;
             if (events != null && events.currentSelectedGameObject == null)
-                Select(finishMode ? metroButton : backButton);
+                Select(PreferredButton);
             if (client.IsConfigured && !reading && Time.unscaledTime >= nextRefreshAt) ReadBoard();
         }
 
@@ -151,7 +164,7 @@ namespace OverMyDeadBody
             reading = true;
             boardMessage.text = "更新排行榜中…";
             int requestGeneration = generation;
-            client.FetchBoard(response =>
+            client.FetchBoard(CurrentBoard, response =>
             {
                 if (requestGeneration != generation) return;
                 reading = false;
@@ -159,10 +172,12 @@ namespace OverMyDeadBody
                 if (response.ok)
                 {
                     ShowBoard(response);
-                    boardMessage.text = shownRows == 0 ? "這一輪還沒有成績" : "";
+                    boardMessage.text = shownRows == 0 ? (showingExhibition ? "這一輪還沒有成績" : "這個榜還沒有成績") : "";
                 }
                 else if (response.error == "unconfigured")
                     boardMessage.text = "這台電腦尚未設定共用排行榜";
+                else if (response.error == "version")
+                    boardMessage.text = "排行榜服務尚未更新";
                 else boardMessage.text = shownRows == 0 ? "暫時無法讀取排行榜。請再更新一次。" : "暫時無法更新。畫面顯示上次讀取的成績。";
 
                 if (!refreshAgain) return;
@@ -173,8 +188,22 @@ namespace OverMyDeadBody
 
         private void ShowBoard(LeaderboardClient.Response data)
         {
-            round.text = data?.roundName ?? "";
+            round.text = showingExhibition ? data?.roundName ?? ""
+                : stageIndex == TotalIndex ? "第一天～第四天" : StageLabels[stageIndex];
             UpdateRows(data?.entries);
+        }
+
+        private void SelectBoard(bool exhibition, int index)
+        {
+            if (showingExhibition == exhibition && stageIndex == index) return;
+            GameSfx.Play("ui.confirm");
+            showingExhibition = exhibition;
+            stageIndex = index;
+            generation++;
+            reading = refreshAgain = false;
+            RenderScore();
+            ShowBoard(client.CachedBoard(CurrentBoard));
+            ReadBoard();
         }
 
         private void UpdateRows(LeaderboardClient.Entry[] entries)
@@ -197,28 +226,37 @@ namespace OverMyDeadBody
         private void RenderScore()
         {
             pending = score?.RegisteredName != null && client.IsPending(score.Id);
-            bool canRegister = score != null && score.Round != null && score.RegisteredName == null;
+            bool canRegister = CanRegister;
             bool wasEntering = nameInput.gameObject.activeSelf;
             nameInput.gameObject.SetActive(canRegister);
             saveButton.gameObject.SetActive(canRegister);
-            if (wasEntering && !canRegister) Select(finishMode ? metroButton : backButton);
+            if (wasEntering && !canRegister) Select(PreferredButton);
             personalTime.text = score == null ? (finishMode ? "練習通關" : "") : $"你的通關時間　{LeaderboardRun.Format(score.Milliseconds)}";
             if (score?.RegisteredName != null)
-                note.text = pending ? $"已在本機保存，等待同步至 {score.RoundName}。" : $"已登記至 {score.RoundName}。";
+                note.text = pending ? $"已在本機保存，等待同步至{ScoreDestination}。" : $"已登記至{ScoreDestination}。";
             else if (canRegister)
-                note.text = $"自願登記至 {score.RoundName}。暱稱與時間會在排行榜顯示。";
+                note.text = $"自願登記至{ScoreDestination}。暱稱與時間會公開顯示。";
             else if (score == null)
-                note.text = finishMode ? "從第一天完成一趟正式遊玩，即可登記成績。" : "";
+                note.text = !showingExhibition && stageIndex != TotalIndex
+                    ? "從選關地圖進入這一關，抵達出口即可登記。"
+                    : "從標題開始第一天，抵達第四天工廠出口即可登記。";
             else if (score.LoadingRound)
                 note.text = "正在確認這趟遊玩的輪次…";
             else
-                note.text = "開跑時無法取得輪次。下次開跑前請確認排行榜連線。";
+                note.text = "這台電腦尚未設定共用排行榜。";
+            RefreshTabs();
             WireNavigation(canRegister);
         }
 
+        private bool CanRegister => score != null && !score.LoadingRound && score.RegisteredName == null && client.IsConfigured;
+
+        private string ScoreDestination => score.SingleStage is GameStage stage
+            ? StageLabels[(int)stage - (int)GameStage.Day1] + "榜"
+            : score.Round != null ? $"「{score.RoundName}」與總時數榜" : "總時數榜";
+
         private void Submit()
         {
-            if (score?.Round == null || score.RegisteredName != null) return;
+            if (!CanRegister) return;
             string nickname = nameInput.text.Trim();
             if (nickname.Length == 0 || nickname.Length > 20 || InvalidName.IsMatch(nickname))
             {
@@ -233,11 +271,39 @@ namespace OverMyDeadBody
 
         private void WireNavigation(bool canRegister)
         {
-            SetNavigation(refreshButton, null, backButton, canRegister ? nameInput : null);
-            SetNavigation(backButton, refreshButton, finishMode ? metroButton : null, canRegister ? nameInput : null);
-            SetNavigation(metroButton, backButton, null, canRegister ? saveButton : null);
-            SetNavigation(nameInput, null, saveButton, null, refreshButton);
-            SetNavigation(saveButton, nameInput, null, null, finishMode ? metroButton : backButton);
+            var metro = continueToMetro != null ? metroButton : null;
+            var activeTab = showingExhibition ? exhibitionTab : stageTabs[stageIndex];
+            SetNavigation(refreshButton, null, backButton, canRegister ? nameInput : activeTab);
+            SetNavigation(backButton, refreshButton, metro, canRegister ? nameInput : activeTab);
+            SetNavigation(metroButton, backButton, null, canRegister ? saveButton : activeTab);
+            SetNavigation(nameInput, null, saveButton, activeTab, refreshButton);
+            SetNavigation(saveButton, nameInput, null, activeTab, PreferredButton);
+
+            Selectable rowBelow = canRegister ? nameInput : backButton;
+            SetNavigation(exhibitionTab, null, stagesTab, down: rowBelow);
+            SetNavigation(stagesTab, exhibitionTab, showingExhibition ? null : stageTabs[0], down: rowBelow);
+            for (int i = 0; i < stageTabs.Length; i++)
+                SetNavigation(stageTabs[i], i == 0 ? stagesTab : stageTabs[i - 1],
+                    i + 1 < stageTabs.Length ? stageTabs[i + 1] : null, down: rowBelow);
+        }
+
+        private void RefreshTabs()
+        {
+            MarkTab(exhibitionTab, showingExhibition);
+            MarkTab(stagesTab, !showingExhibition);
+            for (int i = 0; i < stageTabs.Length; i++)
+            {
+                stageTabs[i].gameObject.SetActive(!showingExhibition);
+                MarkTab(stageTabs[i], i == stageIndex);
+            }
+        }
+
+        private void MarkTab(Button tab, bool selected)
+        {
+            var palette = colors;
+            if (selected) palette.normalColor = colors.selectedColor;
+            tab.colors = palette;
+            tab.GetComponentInChildren<TMP_Text>(true).color = selected ? Gold : Paper;
         }
 
         private void Build()
@@ -255,22 +321,33 @@ namespace OverMyDeadBody
             heading = Text(Place(panel, "Heading", 55, 33, 650, 58), "", 52, Paper);
             round = Text(Place(panel, "Current Round", 708, 45, 317, 45), "", 28, Gold, TextAlignmentOptions.MidlineRight);
             Line(55, 112, 970);
-            Text(Place(panel, "Rank Header", 70, 125, 85, 38), "名次", 23, Muted);
-            Text(Place(panel, "Name Header", 165, 125, 500, 38), "暱稱", 23, Muted);
-            Text(Place(panel, "Time Header", 780, 125, 216, 38), "通關時間", 23, Muted, TextAlignmentOptions.MidlineRight);
+            exhibitionTab = MakeButton(Place(panel, "Exhibition Tab", 55, 125, 120, 42),
+                "展場", () => SelectBoard(true, stageIndex), out _);
+            stagesTab = MakeButton(Place(panel, "Stages Tab", 185, 125, 120, 42),
+                "關卡", () => SelectBoard(false, stageIndex), out _);
+            for (int i = 0; i < stageTabs.Length; i++)
+            {
+                int index = i;
+                stageTabs[i] = MakeButton(Place(panel, i == TotalIndex ? "Total Tab" : $"Day {i + 1} Tab",
+                    339 + i * 115, 125, 111, 42), StageLabels[i], () => SelectBoard(false, index), out var tabLabel);
+                tabLabel.fontSize = 24;
+            }
+            Text(Place(panel, "Rank Header", 70, 172, 85, 35), "名次", 23, Muted);
+            Text(Place(panel, "Name Header", 165, 172, 500, 35), "暱稱", 23, Muted);
+            Text(Place(panel, "Time Header", 780, 172, 216, 35), "通關時間", 23, Muted, TextAlignmentOptions.MidlineRight);
             for (int i = 0; i < VisibleRows; i++)
             {
-                var row = Place(panel, "Score " + (i + 1), 55, 166 + i * 44, 970, 40);
+                var row = Place(panel, "Score " + (i + 1), 55, 208 + i * 40, 970, 36);
                 var stripe = row.gameObject.AddComponent<Image>();
                 stripe.color = i % 2 == 0 ? new Color32(33, 40, 59, 255) : new Color32(27, 33, 50, 255);
                 stripe.raycastTarget = false;
                 Color color = i == 0 ? Gold : Paper;
-                Text(Place(row, "Rank", 17, 0, 75, 40), (i + 1).ToString("00"), 26, color);
-                names[i] = Text(Place(row, "Nickname", 110, 0, 635, 40), "", 27, color);
-                times[i] = Text(Place(row, "Time", 724, 0, 217, 40), "", 28, color, TextAlignmentOptions.MidlineRight);
+                Text(Place(row, "Rank", 17, 0, 75, 36), (i + 1).ToString("00"), 26, color);
+                names[i] = Text(Place(row, "Nickname", 110, 0, 635, 36), "", 27, color);
+                times[i] = Text(Place(row, "Time", 724, 0, 217, 36), "", 28, color, TextAlignmentOptions.MidlineRight);
             }
 
-            boardMessage = Text(Place(panel, "Board Status", 55, 526, 970, 37), "", 24, Muted);
+            boardMessage = Text(Place(panel, "Board Status", 55, 529, 970, 37), "", 24, Muted);
             Line(55, 572, 970);
             personalTime = Text(Place(panel, "Personal Time", 55, 583, 970, 41), "", 34, Gold);
             nameInput = MakeInput(Place(panel, "Nickname Input", 55, 632, 704, 56));

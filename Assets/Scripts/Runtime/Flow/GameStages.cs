@@ -26,10 +26,17 @@ namespace OverMyDeadBody
             _ => throw new System.ArgumentOutOfRangeException(nameof(stage))
         };
 
-        public static bool IsGameScene(string path)
+        public static bool IsGameScene(string path) => TryGetStage(path, out _);
+
+        internal static bool TryGetStage(string path, out GameStage result)
         {
             foreach (GameStage stage in System.Enum.GetValues(typeof(GameStage)))
-                if (path == Path(stage)) return true;
+            {
+                if (path != Path(stage)) continue;
+                result = stage;
+                return true;
+            }
+            result = default;
             return false;
         }
     }

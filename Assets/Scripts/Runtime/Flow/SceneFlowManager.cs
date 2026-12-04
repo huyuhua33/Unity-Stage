@@ -27,11 +27,16 @@ namespace OverMyDeadBody
         public void LoadGameplay()
         {
             if (IsLoading) return;
-            if (gameObject.scene.path == GameStages.Path(GameStage.Day4) && gameplayScene == GameStages.Path(GameStage.Day5))
+            var origin = gameObject.scene.path;
+            if (GameStages.TryGetStage(origin, out var stage)
+                && stage >= GameStage.Day1 && stage <= GameStage.Day4
+                && gameplayScene == GameStages.Path(stage + 1))
             {
-                var result = LeaderboardRun.Finish();
-                if (Autopilot.Instance?.Active != true
-                    && SimpleGameMenu.ShowDay4Results(result, LoadNextGameplay, LoadTitle)) return;
+                var result = LeaderboardRun.Finish(stage);
+                if (result?.SingleStage != null
+                    && SimpleGameMenu.ShowResults(result, ReturnToTitle)) return;
+                if (stage == GameStage.Day4 && Autopilot.Instance?.Active != true
+                    && SimpleGameMenu.ShowResults(result, ReturnToTitle, LoadNextGameplay)) return;
             }
             LoadNextGameplay();
         }
@@ -42,11 +47,25 @@ namespace OverMyDeadBody
             var map = transitionMap != null ? Instantiate(transitionMap) : null;
             bool started = TryLoadScene(gameplayScene, map);
             if (map != null && !map.IsTravelling) Destroy(map.gameObject);
-            if (started && gameObject.scene.path == GameStages.Path(GameStage.Intro))
-                StartFromTitle(gameplayScene);
+            if (!started) return;
+            if (gameObject.scene.path == GameStages.Path(GameStage.Intro) && gameplayScene == GameStages.Path(GameStage.Day1))
+                LeaderboardRun.Begin();
+            else if (gameplayScene == GameStages.Path(GameStage.Intro))
+                LeaderboardRun.Invalidate();
         }
 
         public void LoadTitle()
+        {
+            if (IsLoading) return;
+            if (gameObject.scene.path == GameStages.Path(GameStage.Day5))
+            {
+                var result = LeaderboardRun.Finish(GameStage.Day5);
+                if (result?.SingleStage != null && SimpleGameMenu.ShowResults(result, ReturnToTitle)) return;
+            }
+            ReturnToTitle();
+        }
+
+        private void ReturnToTitle()
         {
             if (TryLoadScene(GameStages.Path(GameStage.Intro)))
                 titleRequested = true;
@@ -70,12 +89,9 @@ namespace OverMyDeadBody
 
         internal static void LoadFromTitleMap(string scenePath, LevelSelectionMap map)
         {
-            if (TryLoadScene(scenePath, map)) StartFromTitle(scenePath);
-        }
-
-        private static void StartFromTitle(string scenePath)
-        {
-            if (scenePath == GameStages.Path(GameStage.Day1)) LeaderboardRun.Begin();
+            if (!TryLoadScene(scenePath, map)) return;
+            if (GameStages.TryGetStage(scenePath, out var stage) && stage != GameStage.Intro)
+                LeaderboardRun.Begin(stage);
             else LeaderboardRun.ClearForNewPlayer();
         }
 
