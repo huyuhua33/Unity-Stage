@@ -21,6 +21,7 @@ namespace OverMyDeadBody
         private Sprite disc, ring, box, frame;
         private Font font;
 
+#if OMDB_SHOW_GAMEPAD_INPUT
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Install()
         {
@@ -29,6 +30,7 @@ namespace OverMyDeadBody
             DontDestroyOnLoad(go);
             go.AddComponent<GamepadInputDisplay>();
         }
+#endif
 
         private void Awake()
         {
