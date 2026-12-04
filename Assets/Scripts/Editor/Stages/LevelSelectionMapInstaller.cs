@@ -103,25 +103,26 @@ namespace OverMyDeadBody.Editor
                 if (intro == null || pause == null)
                     throw new InvalidOperationException("Opening needs its intro and shared pause menu.");
 
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath) ?? CreatePrefab();
-                if (prefab.GetComponent<LevelMapTravel>() == null) InstallTravel();
-                else SyncPrefab();
+                if (AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath) == null) CreatePrefab();
+                SyncPrefab();
 
                 LevelSelectionMap map = Find<LevelSelectionMap>(opening);
+                bool addedMap = map == null;
                 if (map == null)
                 {
-                    prefab = RequireAsset<GameObject>(PrefabPath);
+                    var prefab = RequireAsset<GameObject>(PrefabPath);
                     map = ((GameObject)PrefabUtility.InstantiatePrefab(prefab, opening)).GetComponent<LevelSelectionMap>();
                 }
 
                 var mapData = new SerializedObject(map);
                 mapData.FindProperty("pauseMenu").objectReferenceValue = pause;
-                mapData.ApplyModifiedPropertiesWithoutUndo();
+                bool changedPause = mapData.ApplyModifiedPropertiesWithoutUndo();
                 var introData = new SerializedObject(intro);
                 introData.FindProperty("levelSelectionMap").objectReferenceValue = map;
-                introData.ApplyModifiedPropertiesWithoutUndo();
+                bool changedIntro = introData.ApplyModifiedPropertiesWithoutUndo();
 
-                if (!EditorSceneManager.SaveScene(opening)) throw new IOException("Could not save " + path);
+                if ((addedMap || changedPause || changedIntro) && !EditorSceneManager.SaveScene(opening))
+                    throw new IOException("Could not save " + path);
             }
             finally
             {
@@ -130,40 +131,24 @@ namespace OverMyDeadBody.Editor
             }
         }
 
-        private static void InstallTravel()
+        [MenuItem("Over My Dead Body/Stages/Sync Level Selection Map", false, 43)]
+        public static void SyncPrefab()
         {
             var root = PrefabUtility.LoadPrefabContents(PrefabPath);
             try
             {
                 var map = root.GetComponent<LevelSelectionMap>();
                 var frame = root.transform.Find("Map Panel/Map Frame");
-                var runnerRect = Child("Runner", frame);
-                runnerRect.anchorMin = runnerRect.anchorMax = Vector2.up;
-                // The 512 px protagonist frames share a baseline 25 px from the bottom.
-                runnerRect.pivot = new Vector2(0.5f, 25f / 512f);
-                runnerRect.sizeDelta = new Vector2(88f, 88f);
-                var runner = AddImage(runnerRect, Color.white);
-                runner.preserveAspect = true;
-                runnerRect.gameObject.SetActive(false);
-
-                var runKeys = SpriteKeys("Assets/Animation/RunnerRun.anim");
-                int count = runKeys.Length;
-                if (runKeys[count - 1].value == runKeys[count - 2].value) count--;
-                var travel = root.AddComponent<LevelMapTravel>();
+                var travel = root.GetComponent<LevelMapTravel>();
+                if (travel == null) travel = CreateTravel(root, frame);
                 var travelData = new SerializedObject(travel);
-                travelData.FindProperty("runner").objectReferenceValue = runner;
-                travelData.FindProperty("arrivalFrame").objectReferenceValue = SpriteKeys("Assets/Animation/RunnerIdle.anim")[0].value;
-                travelData.FindProperty("secondsPerFrame").floatValue = runKeys[1].time - runKeys[0].time;
-                var runFrames = travelData.FindProperty("runFrames");
-                runFrames.arraySize = count;
-                for (int i = 0; i < count; i++)
-                    runFrames.GetArrayElementAtIndex(i).objectReferenceValue = runKeys[i].value;
-
                 WriteRoad(travelData);
                 travelData.ApplyModifiedPropertiesWithoutUndo();
 
+                var firstLocation = ConfigureLocations(frame.Find("Selection Controls"));
                 var mapData = new SerializedObject(map);
                 mapData.FindProperty("travel").objectReferenceValue = travel;
+                mapData.FindProperty("firstLocation").objectReferenceValue = firstLocation;
                 mapData.ApplyModifiedPropertiesWithoutUndo();
 
                 PrefabUtility.SaveAsPrefabAsset(root, PrefabPath, out bool saved);
@@ -175,50 +160,63 @@ namespace OverMyDeadBody.Editor
             }
         }
 
-        // Brings an existing prefab in line with Locations and RoadSections (open/closed places, captions, road, stops)
-        // without rebuilding it, so later hand tuning of the prefab survives.
-        [MenuItem("Over My Dead Body/Stages/Sync Level Selection Map", false, 43)]
-        public static void SyncPrefab()
+        private static LevelMapTravel CreateTravel(GameObject root, Transform frame)
         {
-            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
-            try
+            var runnerRect = Child("Runner", frame);
+            runnerRect.anchorMin = runnerRect.anchorMax = Vector2.up;
+            // The 512 px protagonist frames share a baseline 25 px from the bottom.
+            runnerRect.pivot = new Vector2(0.5f, 25f / 512f);
+            runnerRect.sizeDelta = new Vector2(88f, 88f);
+            var runner = AddImage(runnerRect, Color.white);
+            runner.preserveAspect = true;
+            runnerRect.gameObject.SetActive(false);
+
+            var runKeys = SpriteKeys("Assets/Animation/RunnerRun.anim");
+            int count = runKeys.Length;
+            if (runKeys[count - 1].value == runKeys[count - 2].value) count--;
+            var travel = root.AddComponent<LevelMapTravel>();
+            var travelData = new SerializedObject(travel);
+            travelData.FindProperty("runner").objectReferenceValue = runner;
+            travelData.FindProperty("arrivalFrame").objectReferenceValue = SpriteKeys("Assets/Animation/RunnerIdle.anim")[0].value;
+            travelData.FindProperty("secondsPerFrame").floatValue = runKeys[1].time - runKeys[0].time;
+            var runFrames = travelData.FindProperty("runFrames");
+            runFrames.arraySize = count;
+            for (int i = 0; i < count; i++)
+                runFrames.GetArrayElementAtIndex(i).objectReferenceValue = runKeys[i].value;
+            travelData.ApplyModifiedPropertiesWithoutUndo();
+            return travel;
+        }
+
+        private static LevelMapLocation ConfigureLocations(Transform controls)
+        {
+            var buttons = new List<UI.Button>();
+            foreach (var location in Locations)
             {
-                var entries = root.GetComponentsInChildren<LevelMapLocation>(true);
-                var buttons = new List<UI.Button>();
-                foreach (var location in Locations)
-                {
-                    var entry = entries.Single(item => item.name == location.Name);
-                    bool open = !string.IsNullOrEmpty(location.Scene);
-                    var data = new SerializedObject(entry);
-                    data.FindProperty("scenePath").stringValue = location.Scene;
-                    data.ApplyModifiedPropertiesWithoutUndo();
-                    var button = entry.GetComponent<UI.Button>();
-                    button.interactable = open;
-                    Color badge = open ? Gold : Muted;
-                    entry.transform.Find("Accent").GetComponent<UI.Image>().color = badge;
-                    var status = entry.transform.Find("Status").GetComponent<TMP_Text>();
-                    status.text = location.Caption;
-                    status.color = badge;
-                    if (open) buttons.Add(button);
-                }
+                var card = controls.Find(location.Name);
+                var button = card.GetComponent<UI.Button>();
+                button.interactable = !string.IsNullOrEmpty(location.Scene);
+                if (button.interactable) buttons.Add(button);
 
-                var back = root.GetComponentsInChildren<UI.Button>(true).Single(item => item.name == "Back");
-                for (int index = 0; index < buttons.Count; index++)
-                    SetNavigation(buttons[index], buttons[(index + buttons.Count - 1) % buttons.Count],
-                        buttons[(index + 1) % buttons.Count], back, null);
-                SetNavigation(back, null, null, null, buttons[0]);
+                Color badge = button.interactable ? Gold : Muted;
+                card.Find("Accent").GetComponent<UI.Image>().color = badge;
+                var caption = card.Find("Status").GetComponent<TMP_Text>();
+                caption.color = badge;
+                caption.text = location.Caption;
 
-                var travelData = new SerializedObject(root.GetComponent<LevelMapTravel>());
-                WriteRoad(travelData);
-                travelData.ApplyModifiedPropertiesWithoutUndo();
-
-                PrefabUtility.SaveAsPrefabAsset(root, PrefabPath, out bool saved);
-                if (!saved) throw new IOException("Could not save " + PrefabPath);
+                var data = new SerializedObject(card.GetComponent<LevelMapLocation>());
+                data.FindProperty("scenePath").stringValue = location.Scene;
+                data.ApplyModifiedPropertiesWithoutUndo();
             }
-            finally
+
+            var back = controls.Find("Back").GetComponent<UI.Button>();
+            for (int index = 0; index < buttons.Count; index++)
             {
-                PrefabUtility.UnloadPrefabContents(root);
+                int previous = (index + buttons.Count - 1) % buttons.Count;
+                int next = (index + 1) % buttons.Count;
+                SetNavigation(buttons[index], buttons[previous], buttons[next], back, null);
             }
+            SetNavigation(back, null, null, null, buttons[0]);
+            return buttons[0].GetComponent<LevelMapLocation>();
         }
 
         internal static void WriteRoad(SerializedObject travelData)
@@ -313,26 +311,12 @@ namespace OverMyDeadBody.Editor
                 Text("Label", back.transform, font, "返回", 29, Paper, new Rect(25, 0, 126, 63));
                 UnityEventTools.AddPersistentListener(back.onClick, map.Close);
 
-                var buttons = new List<UI.Button>();
                 foreach (var location in Locations)
-                {
-                    var locationButton = CreateLocation(location, controls, map, art[location.Art], font);
-                    locationButton.interactable = !string.IsNullOrEmpty(location.Scene);
-                    if (locationButton.interactable) buttons.Add(locationButton);
-                }
-
-                for (int index = 0; index < buttons.Count; index++)
-                {
-                    int previous = (index + buttons.Count - 1) % buttons.Count;
-                    int next = (index + 1) % buttons.Count;
-                    SetNavigation(buttons[index], buttons[previous], buttons[next], back, null);
-                }
-                SetNavigation(back, null, null, null, buttons[0]);
+                    CreateLocation(location, controls, map, art[location.Art], font);
 
                 var data = new SerializedObject(map);
                 data.FindProperty("panel").objectReferenceValue = panel.gameObject;
                 data.FindProperty("launchButton").objectReferenceValue = launchRect;
-                data.FindProperty("firstLocation").objectReferenceValue = buttons[0].GetComponent<LevelMapLocation>();
                 data.FindProperty("selectionControls").objectReferenceValue = controls.gameObject;
                 data.ApplyModifiedPropertiesWithoutUndo();
                 launch.gameObject.SetActive(false);
@@ -346,7 +330,7 @@ namespace OverMyDeadBody.Editor
             }
         }
 
-        private static UI.Button CreateLocation(Location location, Transform frame, LevelSelectionMap map,
+        private static void CreateLocation(Location location, Transform frame, LevelSelectionMap map,
             UI.RawImage artwork, TMP_FontAsset font)
         {
             var button = CreateButton(location.Name, frame);
@@ -374,10 +358,8 @@ namespace OverMyDeadBody.Editor
             data.FindProperty("artwork").objectReferenceValue = artwork;
             data.FindProperty("unlit").objectReferenceValue = artwork.texture;
             data.FindProperty("lit").objectReferenceValue = lit;
-            data.FindProperty("scenePath").stringValue = location.Scene;
             data.ApplyModifiedPropertiesWithoutUndo();
             UnityEventTools.AddPersistentListener(button.onClick, entry.Enter);
-            return button;
         }
 
         private static T Find<T>(Scene scene) where T : Component => scene.GetRootGameObjects()

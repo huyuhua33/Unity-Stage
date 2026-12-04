@@ -26,6 +26,9 @@ namespace OverMyDeadBody
         private InputAction menuAction;
         private InputAction cancelAction;
         private KeyboardControlsPanel keyboardControls;
+        private LeaderboardPanel leaderboard;
+        private UnityEngine.UI.Button leaderboardButton;
+        private bool titleLeaderboardAvailable;
         private TMP_Text navigationHint;
         private bool restorePlayerInput;
         private float previousTimeScale;
@@ -34,7 +37,8 @@ namespace OverMyDeadBody
         public bool IsOpen => overlay != null && overlay.activeSelf;
         public static bool HasActiveMenu => activeMenu != null;
         public static bool AnyOpen => HasActiveMenu && activeMenu.IsOpen;
-        public static bool BlocksGameplayInput => HasActiveMenu && (activeMenu.IsOpen || activeMenu.closedAtFrame == Time.frameCount);
+        public static bool BlocksGameplayInput => HasActiveMenu && (activeMenu.IsOpen || activeMenu.leaderboard?.IsOpen == true
+            || activeMenu.closedAtFrame == Time.frameCount);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetMenu() => activeMenu = null;
@@ -44,11 +48,13 @@ namespace OverMyDeadBody
             menuAction = KeyboardBindings.Action("Game/Pause");
             cancelAction = KeyboardBindings.Action("Game/DialogueCancel");
             navigationHint = mainPanel.transform.Find("Content/Navigation Hint")?.GetComponent<TMP_Text>();
+            AddLeaderboardButton();
         }
 
         private void OnEnable()
         {
             activeMenu = this;
+            leaderboard?.SetTitleButtonVisible(titleLeaderboardAvailable);
             menuAction.performed += OnMenuPressed;
             cancelAction.performed += OnCancelPressed;
             ControlPrompts.Changed += RefreshNavigationHint;
@@ -62,6 +68,8 @@ namespace OverMyDeadBody
             menuAction.performed -= OnMenuPressed;
             cancelAction.performed -= OnCancelPressed;
             ControlPrompts.Changed -= RefreshNavigationHint;
+            leaderboard?.Dismiss();
+            leaderboard?.SetTitleButtonVisible(false);
             CloseOverlay();
             if (activeMenu == this) activeMenu = null;
         }
@@ -78,7 +86,7 @@ namespace OverMyDeadBody
 
         private void OnCancelPressed(InputAction.CallbackContext context)
         {
-            if (IsOpen && context.control.device is Gamepad) OnMenuPressed(context);
+            if ((IsOpen || leaderboard?.IsOpen == true) && context.control.device is Gamepad) OnMenuPressed(context);
         }
 
         private void RefreshNavigationHint()
@@ -102,6 +110,11 @@ namespace OverMyDeadBody
         public void Toggle()
         {
             if (SceneFlowManager.IsLoading) return;
+            if (leaderboard?.IsOpen == true)
+            {
+                leaderboard.Back();
+                return;
+            }
             if (!IsOpen) Open();
             else if (controlsPanel.activeSelf) ShowMain();
             else Close();
@@ -109,11 +122,13 @@ namespace OverMyDeadBody
 
         public void Open()
         {
-            if (IsOpen || overlay == null || SceneFlowManager.IsLoading) return;
+            if (IsOpen || overlay == null || SceneFlowManager.IsLoading || leaderboard?.IsOpen == true) return;
             restorePlayerInput = playerInput != null && playerInput.inputIsActive;
             if (restorePlayerInput) playerInput.DeactivateInput();
             previousTimeScale = GameFeel.HitStopping ? GameFeel.ScaleBeforeHitStop : Time.timeScale;
             Time.timeScale = 0f;
+            LeaderboardRun.SetPaused(true);
+            leaderboard?.SetTitleButtonVisible(false);
             GameSfx.Play("ui.open");
             overlay.SetActive(true);
             mainPanel.SetActive(true);
@@ -138,6 +153,8 @@ namespace OverMyDeadBody
             GameSfx.Play("ui.close");
             closedAtFrame = Time.frameCount;
             Time.timeScale = previousTimeScale;
+            LeaderboardRun.SetPaused(false);
+            if (isActiveAndEnabled) leaderboard?.SetTitleButtonVisible(titleLeaderboardAvailable);
             if (restorePlayerInput && playerInput != null) playerInput.ActivateInput();
             restorePlayerInput = false;
             var events = EventSystem.current;
@@ -186,6 +203,7 @@ namespace OverMyDeadBody
         public void ToggleUnlimitedJumps()
         {
             PlatformerMotor.UnlimitedJumps = !PlatformerMotor.UnlimitedJumps;
+            if (PlatformerMotor.UnlimitedJumps) LeaderboardRun.Invalidate();
             GameSfx.Play("ui.confirm");
             RefreshJumpModeLabel();
         }
@@ -201,7 +219,7 @@ namespace OverMyDeadBody
             else
             {
                 // Restore time and input when the old scene's menu is disabled.
-                SceneFlowManager.TryLoadScene(gameObject.scene.path);
+                SceneFlowManager.ReloadScene(gameObject.scene.path);
             }
         }
 
@@ -216,6 +234,8 @@ namespace OverMyDeadBody
             if (Application.isPlaying) FitPanels();
         }
 
+        private void LateUpdate() => leaderboard?.Tick();
+
         private void FitPanels()
         {
             var canvas = GetComponent<RectTransform>();
@@ -223,6 +243,71 @@ namespace OverMyDeadBody
             Vector2 available = Vector2.Max(Vector2.one, canvas.rect.size - Vector2.one * 64f);
             FitPanel(mainPanel, available);
             FitPanel(controlsPanel, available);
+            leaderboard?.Fit(available);
+        }
+
+        private LeaderboardPanel Board => leaderboard ??= new LeaderboardPanel((RectTransform)transform, guideFont, controlsButton.colors);
+
+        private void AddLeaderboardButton()
+        {
+            var parent = controlsButton.transform.parent;
+            var previousNavigation = controlsButton.navigation;
+            leaderboardButton = Board.AddMenuButton(parent, OpenLeaderboard);
+            leaderboardButton.transform.SetSiblingIndex(controlsButton.transform.GetSiblingIndex() + 1);
+            var layout = leaderboardButton.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+            var sourceLayout = controlsButton.GetComponent<UnityEngine.UI.LayoutElement>();
+            layout.minHeight = sourceLayout.minHeight;
+            layout.preferredHeight = sourceLayout.preferredHeight;
+            leaderboardButton.navigation = previousNavigation;
+            var nav = leaderboardButton.navigation;
+            nav.selectOnUp = controlsButton;
+            leaderboardButton.navigation = nav;
+            if (nav.selectOnDown != null)
+            {
+                var below = nav.selectOnDown.navigation;
+                below.selectOnUp = leaderboardButton;
+                nav.selectOnDown.navigation = below;
+            }
+            previousNavigation.selectOnDown = leaderboardButton;
+            controlsButton.navigation = previousNavigation;
+            var panel = (RectTransform)mainPanel.transform;
+            var content = parent.GetComponent<UnityEngine.UI.VerticalLayoutGroup>();
+            panel.sizeDelta += Vector2.up * (layout.preferredHeight + content.spacing);
+        }
+
+        private void OpenLeaderboard()
+        {
+            if (SceneFlowManager.IsLoading || Board.IsOpen) return;
+            GameSfx.Play("ui.open");
+            Board.SetTitleButtonVisible(false);
+            Board.Open(LeaderboardRun.Finished, () =>
+            {
+                closedAtFrame = Time.frameCount;
+                if (IsOpen) Select(leaderboardButton);
+                else Board.SetTitleButtonVisible(titleLeaderboardAvailable);
+            });
+            FitPanels();
+        }
+
+        internal static void SetTitleLeaderboardAvailable(bool available)
+        {
+            if (!HasActiveMenu) return;
+            activeMenu.titleLeaderboardAvailable = available;
+            if (available) activeMenu.Board.AddTitleButton(activeMenu.OpenLeaderboard);
+            activeMenu.Board.SetTitleButtonVisible(available && !activeMenu.IsOpen);
+        }
+
+        internal static bool IsTitleLeaderboardPosition(Vector2 point) => HasActiveMenu
+            && activeMenu.leaderboard?.IsTitleButtonPosition(point) == true;
+
+        internal static bool ShowDay4Results(LeaderboardRun.Result result, System.Action continueToDay5, System.Action returnToTitle)
+        {
+            if (!HasActiveMenu) return false;
+            var menu = activeMenu;
+            if (menu.playerInput != null) menu.playerInput.DeactivateInput();
+            menu.Board.OpenFinish(result, continueToDay5, returnToTitle);
+            menu.FitPanels();
+            return true;
         }
 
         private static void FitPanel(GameObject panel, Vector2 available)

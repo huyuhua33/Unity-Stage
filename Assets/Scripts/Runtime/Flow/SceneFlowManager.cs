@@ -27,9 +27,23 @@ namespace OverMyDeadBody
         public void LoadGameplay()
         {
             if (IsLoading) return;
+            if (gameObject.scene.path == GameStages.Path(GameStage.Day4) && gameplayScene == GameStages.Path(GameStage.Day5))
+            {
+                var result = LeaderboardRun.Finish();
+                if (Autopilot.Instance?.Active != true
+                    && SimpleGameMenu.ShowDay4Results(result, LoadNextGameplay, LoadTitle)) return;
+            }
+            LoadNextGameplay();
+        }
+
+        private void LoadNextGameplay()
+        {
+            if (IsLoading) return;
             var map = transitionMap != null ? Instantiate(transitionMap) : null;
-            TryLoadScene(gameplayScene, map);
+            bool started = TryLoadScene(gameplayScene, map);
             if (map != null && !map.IsTravelling) Destroy(map.gameObject);
+            if (started && gameObject.scene.path == GameStages.Path(GameStage.Intro))
+                StartFromTitle(gameplayScene);
         }
 
         public void LoadTitle()
@@ -45,9 +59,27 @@ namespace OverMyDeadBody
             return requested;
         }
 
-        public static bool TryLoadScene(string scenePath) => TryLoadScene(scenePath, null);
+        public static bool TryLoadScene(string scenePath)
+        {
+            if (!TryLoadScene(scenePath, null)) return false;
+            LeaderboardRun.Invalidate();
+            return true;
+        }
 
-        internal static bool TryLoadScene(string scenePath, LevelSelectionMap map)
+        internal static bool ReloadScene(string scenePath) => TryLoadScene(scenePath, null);
+
+        internal static void LoadFromTitleMap(string scenePath, LevelSelectionMap map)
+        {
+            if (TryLoadScene(scenePath, map)) StartFromTitle(scenePath);
+        }
+
+        private static void StartFromTitle(string scenePath)
+        {
+            if (scenePath == GameStages.Path(GameStage.Day1)) LeaderboardRun.Begin();
+            else LeaderboardRun.ClearForNewPlayer();
+        }
+
+        private static bool TryLoadScene(string scenePath, LevelSelectionMap map)
         {
             if (IsLoading) return false;
 

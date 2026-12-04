@@ -1447,6 +1447,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1201811867}
     m_Modifications:
+    - target: {fileID: 1035964799631640343, guid: e0ce7b4212fc49342841b3fdd3ec1b31, type: 3}
+      propertyPath: showOutline
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1035964799631640343, guid: e0ce7b4212fc49342841b3fdd3ec1b31, type: 3}
+      propertyPath: soberTransitionDelay
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 2628526265068951595, guid: e0ce7b4212fc49342841b3fdd3ec1b31, type: 3}
       propertyPath: m_Name
       value: Room L3-19
@@ -1490,6 +1498,10 @@ PrefabInstance:
     - target: {fileID: 4353495272560183903, guid: e0ce7b4212fc49342841b3fdd3ec1b31, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086542356795617858, guid: e0ce7b4212fc49342841b3fdd3ec1b31, type: 3}
+      propertyPath: soberTransitionDelay
+      value: 0.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

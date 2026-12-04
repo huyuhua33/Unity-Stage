@@ -18,6 +18,8 @@ namespace OverMyDeadBody
         private Sprite intactSprite;
         private Vector2 intactSize;
         private PlatformerMotor player;
+        private Day3Room room;
+        private Day3Route route;
         private BoxCollider2D hitbox;
         private RaycastHit2D[] terrainHits;
         private float warning, speed;
@@ -29,6 +31,9 @@ namespace OverMyDeadBody
             intactSprite = visual.sprite;
             intactSize = visual.size;
             player = FindAnyObjectByType<PlatformerMotor>();
+            room = GetComponentInParent<Day3Room>();
+            if (player != null)
+                player.TryGetComponent(out route);
             if (stopOnTerrain)
             {
                 hitbox = GetComponent<BoxCollider2D>();
@@ -43,9 +48,14 @@ namespace OverMyDeadBody
                 gameObject.SetActive(false);
                 return;
             }
-            if (!triggered && Mathf.Abs(player.Position.x - home.x) < 1.2f && player.Position.y < home.y)
+            if (!triggered)
+            {
+                if (room != null && route != null && route.CurrentRoom != room.id)
+                    return;
+                if (Mathf.Abs(player.Position.x - home.x) >= 1.2f || player.Position.y >= home.y)
+                    return;
                 triggered = true;
-            if (!triggered) return;
+            }
             warning += Time.fixedDeltaTime;
             if (warning < WarningSeconds) { visual.enabled = Mathf.Repeat(warning * 8f, 1f) < 0.5f; return; }
             visual.enabled = true;

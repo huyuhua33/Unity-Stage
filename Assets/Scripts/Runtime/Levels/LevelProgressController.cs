@@ -219,7 +219,7 @@ namespace OverMyDeadBody
 
         private void ToggleGodMode()
         {
-            if (completed)
+            if (completed || SimpleGameMenu.BlocksGameplayInput)
                 return;
 
             if (IsDebugFlightActive)
@@ -234,8 +234,11 @@ namespace OverMyDeadBody
                 return;
             }
 
-            if (debugFlight.TryStart() && objective != null)
-                objective.text = FlightHint;
+            if (debugFlight.TryStart())
+            {
+                LeaderboardRun.Invalidate();
+                if (objective != null) objective.text = FlightHint;
+            }
         }
 
         internal void EndGodMode(Vector2 position)

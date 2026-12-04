@@ -34,9 +34,9 @@ This project uses Unity **6000.5.5f1**. Start with [the play and editing guide](
 
 `Opening` uses `IntroStage` for presentation. Its **On Gameplay** event calls `SceneFlowManager.LoadGameplay`; the destination is an Inspector setting and must be enabled in Build Profiles.
 
-The story runs from `Opening` through `Day1`, `Day2`, `Day3`, and `Day4`. Starting the story loads Day1 directly. The exits of Day1, Day2, and Day3 call `LevelProgressController.Complete()` and `SceneFlowManager.LoadGameplay`, which plays the road animation before loading the next day. The warehouse ends at 3-10 and the factory starts at 3-11. The original 3-20 exit completes Day4.
+The story runs from `Opening` through `Day1`–`Day5`. Starting the story loads Day1 directly. The exits of Day1–Day4 call `LevelProgressController.Complete()` and `SceneFlowManager.LoadGameplay`, which plays the road animation before loading the next day. The 3-20 factory exit leads to the metro in `Day5`, starting at 4-1. The exit at 4-20 returns to the title screen.
 
-**Over My Dead Body > Stages > Stage Launcher** provides Play and Open buttons for all five story scenes. Its toggle controls whether normal Play starts at Opening or the current edit scene. A direct Play button temporarily selects that stage. F1–F5 jump to Opening and Day1–Day4 in the Editor and development builds. `GameStages.cs` holds stage paths. **Repair Scene Links** reconnects the four transitions and orders the build scenes after a rebuild.
+**Over My Dead Body > Stages > Stage Launcher** provides Play and Open buttons for the story scenes. Its toggle controls whether normal Play starts at Opening or the current edit scene. A direct Play button temporarily selects that stage. F1–F6 jump to Opening and Day1–Day5 in the Editor and development builds. `GameStages.cs` holds stage paths. **Repair Scene Links** reconnects the scene transitions and orders the build scenes after a rebuild. **Install Level Selection Map** updates the shared map prefab from the routes and locations in `LevelSelectionMapInstaller.cs`.
 
 All scene cameras use `RoomCameraController`, the shared version of Day3's room camera. Room frames and targets are scene configuration; transition, framing and bounds logic live in one component. See [CameraSystem.md](CameraSystem.md) for the scene layout and authoring API.
 

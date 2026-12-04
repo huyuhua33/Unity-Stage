@@ -78,6 +78,7 @@ namespace OverMyDeadBody
         {
             if (Active == value) return;
             Active = value;
+            if (value) LeaderboardRun.Invalidate();
             if (input != null) input.SetOverride(value);
             key = pendingKey = deathKey = null;
             ops = null;

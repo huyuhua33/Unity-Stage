@@ -92,6 +92,7 @@ namespace OverMyDeadBody
 
         public void Replay()
         {
+            if (!showGameplayPreview) SimpleGameMenu.SetTitleLeaderboardAvailable(false);
             if (levelSelectionMap != null) levelSelectionMap.SetTitleAvailable(false);
             audioFx?.StopAllSounds();
             StopDialogue();
@@ -146,11 +147,13 @@ namespace OverMyDeadBody
                 .AppendInterval(3 / TitleFramesPerSecond).AppendCallback(() => SetTitleLights(true))
                 .SetUpdate(true));
             if (levelSelectionMap != null) levelSelectionMap.SetTitleAvailable(true);
+            if (!showGameplayPreview) SimpleGameMenu.SetTitleLeaderboardAvailable(true);
             onTitle.Invoke();
         }
 
         public void BeginGameplay()
         {
+            if (!showGameplayPreview) SimpleGameMenu.SetTitleLeaderboardAvailable(false);
             if (levelSelectionMap != null) levelSelectionMap.SetTitleAvailable(false);
             StopDialogue();
             if (!showGameplayPreview)
@@ -286,7 +289,8 @@ namespace OverMyDeadBody
                         break;
                     }
                     // The map button handles this click on release instead of starting the story on press.
-                    if (click && levelSelectionMap != null && levelSelectionMap.IsLaunchPosition(Mouse.current.position.ReadValue())) break;
+                    if (click && (SimpleGameMenu.IsTitleLeaderboardPosition(Mouse.current.position.ReadValue())
+                        || (levelSelectionMap != null && levelSelectionMap.IsLaunchPosition(Mouse.current.position.ReadValue())))) break;
                     if (Time.time - phaseStartedAt > TitleInputDelay && (advance || (k != null && k.anyKey.wasPressedThisFrame)))
                         BeginGameplay();
                     break;
