@@ -42,7 +42,7 @@ namespace OverMyDeadBody
         public bool IsOpen => overlay != null && overlay.activeSelf;
         public static bool HasActiveMenu => activeMenu != null;
         public static bool AnyOpen => HasActiveMenu && activeMenu.IsOpen;
-        public static bool BlocksGameplayInput => ExhibitionTimer.Expired || HasActiveMenu && (activeMenu.choosingStage || activeMenu.IsOpen || activeMenu.leaderboard?.IsOpen == true
+        public static bool BlocksGameplayInput => HasActiveMenu && (activeMenu.choosingStage || activeMenu.IsOpen || activeMenu.leaderboard?.IsOpen == true
             || activeMenu.closedAtFrame == Time.frameCount);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -86,7 +86,7 @@ namespace OverMyDeadBody
 
         private void OnMapPressed(InputAction.CallbackContext context)
         {
-            if (ExhibitionTimer.Expired || SceneFlowManager.IsLoading || keyboardControls?.IsCapturing == true
+            if (SceneFlowManager.IsLoading || keyboardControls?.IsCapturing == true
                 || (context.control.device is Keyboard && leaderboard?.IsTypingName == true)) return;
             if (choosingStage) { selectionMap.Close(); return; }
             if (selectionMap == null)
@@ -122,7 +122,7 @@ namespace OverMyDeadBody
 
         private void OnMenuPressed(InputAction.CallbackContext context)
         {
-            if (ExhibitionTimer.Expired || ExhibitionTimer.TryDismissHint()) return;
+            if (ExhibitionTimer.TryDismissHint()) return;
             if (keyboardControls?.IsCapturing == true)
             {
                 if (context.control.device is Gamepad) keyboardControls.Cancel();

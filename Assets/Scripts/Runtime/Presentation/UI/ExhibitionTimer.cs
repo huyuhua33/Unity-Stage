@@ -1,7 +1,6 @@
 using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -15,10 +14,9 @@ namespace OverMyDeadBody
         private int displayedSeconds = -1;
         private TMP_Text clock;
         private ExhibitionRoomHud rooms;
-        private GameObject timeUp;
-        private PlayerInput player;
+        private CanvasGroup reminder;
+        private double reminderStartedAt;
         private bool staffRequested, returning;
-        public static bool Expired => instance != null && instance.timeUp.activeSelf;
 
         internal static void EnterScene(string path, TMP_FontAsset font, PlayerInput input)
         {
@@ -29,24 +27,20 @@ namespace OverMyDeadBody
                 instance = root.AddComponent<ExhibitionTimer>();
                 instance.CreateDisplay(font);
             }
-            instance.player = input;
             bool playable = GameStages.IsGameScene(path) && path != GameStages.Path(GameStage.Intro);
             instance.rooms.EnterScene(path, playable ? input : null);
             if (playable && instance.deadline == 0)
                 instance.deadline = Time.realtimeSinceStartupAsDouble + SessionSeconds;
-            if (!playable && (instance.returning || !instance.IsDue))
+            if (!playable)
                 instance.ResetSession();
             instance.clock.transform.parent.gameObject.SetActive(instance.deadline > 0);
             instance.Refresh();
         }
 
-        private bool IsDue => deadline > 0 && Time.realtimeSinceStartupAsDouble >= deadline;
-
         private void ResetSession()
         {
             rooms.ResetSession();
-            if (timeUp.activeSelf) Time.timeScale = 1f;
-            timeUp.SetActive(false);
+            reminder.gameObject.SetActive(false);
             returning = staffRequested = false;
             deadline = 0;
             displayedSeconds = -1;
@@ -62,10 +56,14 @@ namespace OverMyDeadBody
         {
             if (deadline <= 0) return;
             Refresh();
-            if (!timeUp.activeSelf) return;
-            Time.timeScale = 0f;
-            if (player != null && player.inputIsActive) player.DeactivateInput();
-            if (EventSystem.current != null) EventSystem.current.enabled = false;
+            if (displayedSeconds != 0) return;
+            if (reminder.gameObject.activeSelf)
+            {
+                float age = (float)(Time.realtimeSinceStartupAsDouble - reminderStartedAt);
+                reminder.alpha = Mathf.SmoothStep(0f, 1f, age / 0.25f) *
+                    (1f - Mathf.SmoothStep(0f, 1f, (age - 2.5f) / 0.75f));
+                if (age >= 3.25f) reminder.gameObject.SetActive(false);
+            }
             if (Keyboard.current?.f10Key.wasPressedThisFrame == true) staffRequested = true;
             if (staffRequested && !returning && !SceneFlowManager.IsLoading)
                 returning = SceneFlowManager.RequestTitle();
@@ -79,11 +77,12 @@ namespace OverMyDeadBody
             {
                 displayedSeconds = seconds;
                 clock.text = $"{seconds / 60:00}:{seconds % 60:00}";
-            }
-            if (seconds == 0 && !timeUp.activeSelf)
-            {
-                timeUp.SetActive(true);
-                LeaderboardRun.Invalidate();
+                if (seconds == 0)
+                {
+                    reminderStartedAt = Time.realtimeSinceStartupAsDouble;
+                    reminder.alpha = 0f;
+                    reminder.gameObject.SetActive(true);
+                }
             }
         }
 
@@ -120,11 +119,15 @@ namespace OverMyDeadBody
             button.navigation = new Navigation { mode = Navigation.Mode.None };
             rooms = new ExhibitionRoomHud(roomLabel, button, Caption(hint, font, 30));
 
-            var overlay = Panel("Time Up", new Color32(17, 18, 24, 249));
-            Stretch(overlay);
-            Caption(overlay, font, 64).text = "<size=65%>本次試玩時間已到</size>\n請換下一位玩家\n<size=45%>工作人員請按 F10 回到標題畫面</size>";
-            timeUp = overlay.gameObject;
-            timeUp.SetActive(false);
+            var notice = Panel("Queue Reminder", new Color32(22, 23, 30, 175));
+            notice.anchorMin = notice.anchorMax = notice.pivot = Vector2.one;
+            notice.anchoredPosition = new Vector2(-28, -92);
+            notice.sizeDelta = new Vector2(360, 48);
+            Caption(notice, font, 24).text = "有人候位時，請換下一位";
+            reminder = notice.gameObject.AddComponent<CanvasGroup>();
+            reminder.blocksRaycasts = false;
+            reminder.interactable = false;
+            notice.gameObject.SetActive(false);
         }
 
         private RectTransform Panel(string name, Color color)

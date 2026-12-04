@@ -63,7 +63,7 @@ namespace OverMyDeadBody
 
         private void OnDeath(CharacterHazardKind kind)
         {
-            if (progress == null || ExhibitionTimer.Expired) return;
+            if (progress == null) return;
             // Physics may reach the next room before the camera updates, or fall below its bounds.
             int frame = numberedFrames != null && motor != null ? camera.RoomAt(motor.Position) : -1;
             string id = Room(frame >= 0 ? frame : camera != null ? camera.CurrentRoomIndex : -1);
