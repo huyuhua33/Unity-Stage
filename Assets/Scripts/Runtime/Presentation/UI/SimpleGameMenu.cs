@@ -23,6 +23,11 @@ namespace OverMyDeadBody
         [SerializeField] private UnityEvent restartInPlace = new();
 
         private static SimpleGameMenu activeMenu;
+        [SerializeField] private LevelSelectionMap mapPrefab;
+        private LevelSelectionMap selectionMap;
+        private InputAction mapAction;
+        private bool choosingStage;
+        private GameObject previousSelection;
         private InputAction menuAction;
         private InputAction cancelAction;
         private KeyboardControlsPanel keyboardControls;
@@ -37,7 +42,7 @@ namespace OverMyDeadBody
         public bool IsOpen => overlay != null && overlay.activeSelf;
         public static bool HasActiveMenu => activeMenu != null;
         public static bool AnyOpen => HasActiveMenu && activeMenu.IsOpen;
-        public static bool BlocksGameplayInput => HasActiveMenu && (activeMenu.IsOpen || activeMenu.leaderboard?.IsOpen == true
+        public static bool BlocksGameplayInput => ExhibitionTimer.Expired || HasActiveMenu && (activeMenu.choosingStage || activeMenu.IsOpen || activeMenu.leaderboard?.IsOpen == true
             || activeMenu.closedAtFrame == Time.frameCount);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -45,16 +50,19 @@ namespace OverMyDeadBody
 
         private void Awake()
         {
+            mapAction = KeyboardBindings.Action("Game/LevelMap");
             menuAction = KeyboardBindings.Action("Game/Pause");
             cancelAction = KeyboardBindings.Action("Game/DialogueCancel");
             navigationHint = mainPanel.transform.Find("Content/Navigation Hint")?.GetComponent<TMP_Text>();
             AddLeaderboardButton();
+            ExhibitionTimer.EnterScene(gameObject.scene.path, guideFont, playerInput);
         }
 
         private void OnEnable()
         {
             activeMenu = this;
             leaderboard?.SetTitleButtonVisible(titleLeaderboardAvailable);
+            mapAction.performed += OnMapPressed;
             menuAction.performed += OnMenuPressed;
             cancelAction.performed += OnCancelPressed;
             ControlPrompts.Changed += RefreshNavigationHint;
@@ -65,6 +73,8 @@ namespace OverMyDeadBody
         private void OnDisable()
         {
             if (playerInput != null) playerInput.onActionTriggered -= OnGameplayAction;
+            mapAction.performed -= OnMapPressed;
+            EndMap();
             menuAction.performed -= OnMenuPressed;
             cancelAction.performed -= OnCancelPressed;
             ControlPrompts.Changed -= RefreshNavigationHint;
@@ -74,19 +84,57 @@ namespace OverMyDeadBody
             if (activeMenu == this) activeMenu = null;
         }
 
+        private void OnMapPressed(InputAction.CallbackContext context)
+        {
+            if (ExhibitionTimer.Expired || SceneFlowManager.IsLoading || keyboardControls?.IsCapturing == true
+                || (context.control.device is Keyboard && leaderboard?.IsTypingName == true)) return;
+            if (choosingStage) { selectionMap.Close(); return; }
+            if (selectionMap == null)
+            {
+                selectionMap = FindFirstObjectByType<LevelSelectionMap>();
+                if (selectionMap == null) selectionMap = Instantiate(mapPrefab);
+            }
+            selectionMap.OpenFrom(this);
+        }
+
+        internal void BeginMap(LevelSelectionMap map)
+        {
+            selectionMap = map;
+            choosingStage = true;
+            previousSelection = EventSystem.current?.currentSelectedGameObject;
+            if (!IsOpen) PauseGameplay();
+            GetComponent<Canvas>().enabled = false;
+            GetComponent<UnityEngine.UI.GraphicRaycaster>().enabled = false;
+        }
+
+        internal void EndMap()
+        {
+            if (!choosingStage) return;
+            choosingStage = false;
+            closedAtFrame = Time.frameCount;
+            GetComponent<Canvas>().enabled = true;
+            GetComponent<UnityEngine.UI.GraphicRaycaster>().enabled = true;
+            if (!IsOpen) ResumeGameplay();
+            if (previousSelection != null && previousSelection.activeInHierarchy)
+                EventSystem.current?.SetSelectedGameObject(previousSelection);
+            previousSelection = null;
+        }
+
         private void OnMenuPressed(InputAction.CallbackContext context)
         {
+            if (ExhibitionTimer.Expired || ExhibitionTimer.TryDismissHint()) return;
             if (keyboardControls?.IsCapturing == true)
             {
                 if (context.control.device is Gamepad) keyboardControls.Cancel();
                 return;
             }
-            Toggle();
+            if (choosingStage) selectionMap.Close();
+            else Toggle();
         }
 
         private void OnCancelPressed(InputAction.CallbackContext context)
         {
-            if ((IsOpen || leaderboard?.IsOpen == true) && context.control.device is Gamepad) OnMenuPressed(context);
+            if ((choosingStage || IsOpen || leaderboard?.IsOpen == true) && context.control.device is Gamepad) OnMenuPressed(context);
         }
 
         private void RefreshNavigationHint()
@@ -123,11 +171,7 @@ namespace OverMyDeadBody
         public void Open()
         {
             if (IsOpen || overlay == null || SceneFlowManager.IsLoading || leaderboard?.IsOpen == true) return;
-            restorePlayerInput = playerInput != null && playerInput.inputIsActive;
-            if (restorePlayerInput) playerInput.DeactivateInput();
-            previousTimeScale = GameFeel.HitStopping ? GameFeel.ScaleBeforeHitStop : Time.timeScale;
-            Time.timeScale = 0f;
-            LeaderboardRun.SetPaused(true);
+            PauseGameplay();
             leaderboard?.SetTitleButtonVisible(false);
             GameSfx.Play("ui.open");
             overlay.SetActive(true);
@@ -152,15 +196,29 @@ namespace OverMyDeadBody
             overlay.SetActive(false);
             GameSfx.Play("ui.close");
             closedAtFrame = Time.frameCount;
-            Time.timeScale = previousTimeScale;
-            LeaderboardRun.SetPaused(false);
+            ResumeGameplay();
             if (isActiveAndEnabled) leaderboard?.SetTitleButtonVisible(titleLeaderboardAvailable);
-            if (restorePlayerInput && playerInput != null) playerInput.ActivateInput();
-            restorePlayerInput = false;
             var events = EventSystem.current;
             if (events != null && events.currentSelectedGameObject != null
                 && events.currentSelectedGameObject.transform.IsChildOf(transform))
                 events.SetSelectedGameObject(null);
+        }
+
+        private void PauseGameplay()
+        {
+            restorePlayerInput = playerInput != null && playerInput.inputIsActive;
+            if (restorePlayerInput) playerInput.DeactivateInput();
+            previousTimeScale = GameFeel.HitStopping ? GameFeel.ScaleBeforeHitStop : Time.timeScale;
+            Time.timeScale = 0f;
+            LeaderboardRun.SetPaused(true);
+        }
+
+        private void ResumeGameplay()
+        {
+            Time.timeScale = previousTimeScale;
+            LeaderboardRun.SetPaused(false);
+            if (restorePlayerInput && playerInput != null) playerInput.ActivateInput();
+            restorePlayerInput = false;
         }
 
         public void ShowControls()
@@ -196,7 +254,7 @@ namespace OverMyDeadBody
 
         internal static void RestoreSlowMotion(float slowScale, float normalScale)
         {
-            if (AnyOpen && activeMenu.previousTimeScale == slowScale) activeMenu.previousTimeScale = normalScale;
+            if (HasActiveMenu && (AnyOpen || activeMenu.choosingStage) && activeMenu.previousTimeScale == slowScale) activeMenu.previousTimeScale = normalScale;
             else if (Time.timeScale == slowScale) Time.timeScale = normalScale;
         }
 
@@ -234,7 +292,10 @@ namespace OverMyDeadBody
             if (Application.isPlaying) FitPanels();
         }
 
-        private void LateUpdate() => leaderboard?.Tick();
+        private void LateUpdate()
+        {
+            if (!choosingStage) leaderboard?.Tick();
+        }
 
         private void FitPanels()
         {

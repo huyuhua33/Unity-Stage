@@ -3665,6 +3665,7 @@ MonoBehaviour:
   keycapSprite: {fileID: 21300000, guid: b7289da27a4dbec478c6d1e836749423, type: 3}
   guideFont: {fileID: 11400000, guid: d9226291aa54a8b4887eb3ef74e815ca, type: 2}
   playerInput: {fileID: 0}
+  mapPrefab: {fileID: 6053019212517047221, guid: 86c91c8f0a086ca49b3bfd6e0229bacc, type: 3}
   restartInPlace:
     m_PersistentCalls:
       m_Calls: []

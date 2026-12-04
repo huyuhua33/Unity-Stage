@@ -43,7 +43,7 @@ namespace OverMyDeadBody
         int shownShot = -1;
         bool externalJump, externalAdvance, running, stoppingDialogue, started;
         NarrativeInput narrativeInput;
-        InputAction moveAction, jumpAction, replayAction, resetAction, drinkAction, advanceAction, mapAction;
+        InputAction moveAction, jumpAction, replayAction, resetAction, drinkAction, advanceAction;
         private Abilities.CharacterAudioFx audioFx;
 
         Vector2 defaultHelpPosition;
@@ -63,7 +63,6 @@ namespace OverMyDeadBody
             resetAction = KeyboardBindings.Action("Player/ResetLevel");
             drinkAction = KeyboardBindings.Action("Player/Drink");
             advanceAction = KeyboardBindings.Action("Game/DialogueAdvance");
-            mapAction = KeyboardBindings.Action("Game/LevelMap");
         }
 
         void OnEnable()
@@ -283,11 +282,6 @@ namespace OverMyDeadBody
                     if (externalAdvance) narrativePlayer.Advance();
                     break;
                 case Phase.Title:
-                    if (levelSelectionMap != null && keyboardControl && mapAction.WasPressedThisFrame())
-                    {
-                        levelSelectionMap.Open();
-                        break;
-                    }
                     // The map button handles this click on release instead of starting the story on press.
                     if (click && (SimpleGameMenu.IsTitleLeaderboardPosition(Mouse.current.position.ReadValue())
                         || (levelSelectionMap != null && levelSelectionMap.IsLaunchPosition(Mouse.current.position.ReadValue())))) break;

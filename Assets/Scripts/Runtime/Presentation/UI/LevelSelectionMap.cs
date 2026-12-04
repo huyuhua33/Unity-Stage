@@ -19,7 +19,7 @@ namespace OverMyDeadBody
 
         private LevelMapLocation preview;
         private Coroutine travelRoutine;
-        private bool restorePauseMenu;
+        private SimpleGameMenu owner;
         private bool titleAvailable;
         private int closedAtFrame = -1;
 
@@ -30,7 +30,6 @@ namespace OverMyDeadBody
         public void SetTitleAvailable(bool available)
         {
             titleAvailable = available;
-            if (!available) Close();
             if (launchButton == null) return;
             if (available) RefreshShortcut();
             launchButton.gameObject.SetActive(available && isActiveAndEnabled && !IsOpen);
@@ -52,13 +51,14 @@ namespace OverMyDeadBody
         public bool IsLaunchPosition(Vector2 position) => launchButton.gameObject.activeInHierarchy
             && RectTransformUtility.RectangleContainsScreenPoint(launchButton, position);
 
-        public void Open()
-        {
-            if (!isActiveAndEnabled || !titleAvailable || IsOpen || SceneFlowManager.IsLoading
-                || SimpleGameMenu.BlocksGameplayInput) return;
+        public void Open() => OpenFrom(pauseMenu);
 
-            restorePauseMenu = pauseMenu != null && pauseMenu.enabled;
-            if (restorePauseMenu) pauseMenu.enabled = false;
+        internal void OpenFrom(SimpleGameMenu menu)
+        {
+            if (!isActiveAndEnabled || IsOpen || SceneFlowManager.IsLoading) return;
+
+            owner = menu;
+            owner?.BeginMap(this);
             launchButton.gameObject.SetActive(false);
             panel.SetActive(true);
             Preview(firstLocation);
@@ -107,7 +107,7 @@ namespace OverMyDeadBody
 
         private void Update()
         {
-            if (!IsOpen) return;
+            if (!IsOpen || owner != null) return;
             if (KeyboardBindings.Action("Game/Pause")?.WasPressedThisFrame() == true
                 || Gamepad.current?.buttonEast.wasPressedThisFrame == true)
                 Close();
@@ -143,8 +143,8 @@ namespace OverMyDeadBody
 
             Preview(null);
             closedAtFrame = Time.frameCount;
-            if (restorePauseMenu && pauseMenu != null) pauseMenu.enabled = true;
-            restorePauseMenu = false;
+            owner?.EndMap();
+            owner = null;
         }
 
         private void ClearSelection()

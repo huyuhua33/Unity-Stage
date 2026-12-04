@@ -65,10 +65,13 @@ namespace OverMyDeadBody
             ReturnToTitle();
         }
 
-        private void ReturnToTitle()
+        private void ReturnToTitle() => RequestTitle();
+
+        internal static bool RequestTitle()
         {
-            if (TryLoadScene(GameStages.Path(GameStage.Intro)))
-                titleRequested = true;
+            if (!TryLoadScene(GameStages.Path(GameStage.Intro))) return false;
+            titleRequested = true;
+            return true;
         }
 
         internal static bool ConsumeTitleRequest()

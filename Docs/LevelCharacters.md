@@ -51,7 +51,7 @@ Unity Play Mode 已逐瓶確認第二天的 18 瓶都能在放屁後補回。重
 
 2026-11-30 核對共用輸入資產與暫停選單的鍵盤自訂操作。本文件提到的鍵名皆為預設值。玩家可在暫停選單的 `Controls` 點選按鍵圖示，分別修改各動作的主鍵與備用鍵。設定保存後會套用至各關，並可用 `Restore Defaults` 恢復。
 
-2026-12-02 核對跑跳、接瓶、重試和手把操作。空中沒酒時最多可提前 0.08 秒按放屁；實際撿到才消耗一瓶並推進。第二、三天首次教學保留用酒。受傷可略過時，畫面會標示目前的跳躍鍵。左搖桿或十字鍵左右移動，下方鍵（Xbox A）跳躍。E 喝酒對應左扳機。K 放屁對應左方鍵（Xbox X），備用鍵為右扳機。十字鍵四向也用於第五天拋射瞄準。J 留下／收回身體對應右肩鍵（Xbox RB）。Select 回存檔點，Start 暫停。標題畫面按下右搖桿可選關。鍵盤預設仍以 A／D 或左右方向鍵移動，Space、W 或 ↑ 跳躍。四個正式關卡使用 R 回到目前存檔點，X 重開關卡。除錯飛行以 G 切換，速度為 20，按住 Shift 加速至 36。飛行碰到存檔點會登記，按 R 會退出飛行並在該點恢復正常移動。 [輸入資產](../Assets/Settings/InputSystem_Actions.inputactions) · [移動程式](../Assets/Scripts/Runtime/Characters/PlatformerMotor.cs) · [技能控制器](../Assets/Scripts/Runtime/Characters/Abilities/CharacterAbilityController.cs) · [受傷與動畫](CharacterHazards.md)
+2026-12-02 核對跑跳、接瓶、重試和手把操作。空中沒酒時最多可提前 0.08 秒按放屁；實際撿到才消耗一瓶並推進。第二、三天首次教學保留用酒。受傷可略過時，畫面會標示目前的跳躍鍵。左搖桿或十字鍵左右移動，下方鍵（Xbox A）跳躍。E 喝酒對應左扳機。K 放屁對應左方鍵（Xbox X），備用鍵為右扳機。十字鍵四向也用於第五天拋射瞄準。J 留下／收回身體對應右肩鍵（Xbox RB）。Select 回存檔點，Start 暫停。開場與各關按 M 或按下右搖桿可選關。鍵盤預設仍以 A／D 或左右方向鍵移動，Space、W 或 ↑ 跳躍。四個正式關卡使用 R 回到目前存檔點，X 重開關卡。除錯飛行以 G 切換，速度為 20，按住 Shift 加速至 36。飛行碰到存檔點會登記，按 R 會退出飛行並在該點恢復正常移動。 [輸入資產](../Assets/Settings/InputSystem_Actions.inputactions) · [移動程式](../Assets/Scripts/Runtime/Characters/PlatformerMotor.cs) · [技能控制器](../Assets/Scripts/Runtime/Characters/Abilities/CharacterAbilityController.cs) · [受傷與動畫](CharacterHazards.md)
 
 手把方向鍵左右也可移動，西鍵也可觸發 `Shadow`，Start 可暫停。 [輸入資產](../Assets/Settings/InputSystem_Actions.inputactions)
 

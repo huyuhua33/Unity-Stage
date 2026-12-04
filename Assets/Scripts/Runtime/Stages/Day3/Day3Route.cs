@@ -203,7 +203,7 @@ namespace OverMyDeadBody
             CurrentRoomSpawn = room.spawn;
             roomBounds = new Rect(room.data.transform.position, Day3Room.Size);
             progress.SetRoomCheckpoint(checkpoint != null ? checkpoint : room.spawn, room.data.DisplayName,
-                room.data.transform.position.y, room.data.transform);
+                room.data.transform.position.y, room.data.transform, room.data.id.TrimStart('L'));
             RefreshHud();
         }
 

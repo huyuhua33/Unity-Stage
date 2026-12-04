@@ -36,7 +36,7 @@ Assets/Scripts/
 | 概念 | 實際類別／物件 | 負責的工作 | 狀態歸屬 |
 | --- | --- | --- | --- |
 | 場景管理 | `SceneFlowManager` | 載入目標場景，避免競爭載入 | 目的地由場景設定；載入鎖為共用暫態 |
-| 關卡選擇地圖 | `Level Selection Map.prefab`、`LevelSelectionMap`、`LevelMapLocation`、`LevelMapTravel` | Opening 的一般開始直接載入 Day1，標題可按 M 選關。換關動畫先顯示前一關亮燈，主角出發時同時熄掉前一關並點亮下一關。途中隱藏地圖文字及按鈕 | Prefab 保存地圖、路線與各關的停靠點。地圖實例保存焦點、亮燈和行進狀態。跑步畫格沿用 `RunnerRun.anim` 並以 70% 速度播放，路線座標與 `Placement.csv` 共用左上角原點 |
+| 關卡選擇地圖 | `Level Selection Map.prefab`、`LevelSelectionMap`、`LevelMapLocation`、`LevelMapTravel` | Opening 的一般開始直接載入 Day1，開場與各關皆可按 M 選關。換關動畫先顯示前一關亮燈，主角出發時同時熄掉前一關並點亮下一關。途中隱藏地圖文字及按鈕 | Prefab 保存地圖、路線與各關的停靠點。地圖實例保存焦點、亮燈和行進狀態。跑步畫格沿用 `RunnerRun.anim` 並以 70% 速度播放，路線座標與 `Placement.csv` 共用左上角原點 |
 | 關卡管理 | `LevelProgressController` | 檢查點、重生、完成事件 | 每個關卡中的角色實例 |
 | 倉庫與工廠房間管理 | `Day3Route` | 房間切換、出生位置、重置物件、收集統計 | Day3、Day4 各自擁有房間清單及執行狀態 |
 | 存檔點 | `LevelTrigger`／`CheckpointMarker` | 觸碰觸發區請求登記重生點；標記根據事件更新指示燈 | `LevelProgressController` 保存本輪的重生點；`Day3Route` 指定目前房間範圍與進房預設點 |

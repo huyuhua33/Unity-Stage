@@ -46,6 +46,7 @@ namespace OverMyDeadBody
             this.colors = colors;
         }
 
+        public bool IsTypingName => IsOpen && nameInput.isFocused;
         public bool IsOpen => root != null && root.gameObject.activeSelf;
 
         public Button AddMenuButton(Transform parent, Action open) =>

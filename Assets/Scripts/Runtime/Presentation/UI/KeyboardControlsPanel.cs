@@ -95,7 +95,7 @@ namespace OverMyDeadBody
                 + $"回到存檔點<pos=44%>{Keys("Player/Restart")}\n"
                 + $"和角色對話<pos=44%>{Keys("Game/NarrativeInteract")}\n"
                 + $"繼續／跳過對話<pos=44%>{Keys("Game/DialogueAdvance")} ／ {Keys("Game/DialogueCancel")}\n"
-                + $"標題畫面選關<pos=44%>{Keys("Game/LevelMap")}\n"
+                + $"開啟選關地圖<pos=44%>{Keys("Game/LevelMap")}\n"
                 + $"暫停／繼續<pos=44%>{Keys("Game/Pause")}</line-height>";
         }
 

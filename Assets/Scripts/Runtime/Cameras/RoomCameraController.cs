@@ -160,7 +160,7 @@ namespace OverMyDeadBody
             else pan = transform.DOMove(destination, panSeconds).SetEase(panEase).SetLink(gameObject);
         }
 
-        private int RoomAt(Vector2 point)
+        internal int RoomAt(Vector2 point)
         {
             for (int i = 0; i < frames.Length; i++)
                 if (frames[i].WorldBounds.Contains(point)) return i;

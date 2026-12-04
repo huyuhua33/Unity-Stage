@@ -49,6 +49,7 @@ namespace OverMyDeadBody
         public static System.Func<CharacterHazardKind, bool> HazardShield;
         public bool IsCompleted => completed;
         public Transform Checkpoint => checkpoint;
+        public string RoomId { get; private set; }
         // The short pause between dying and the checkpoint respawn.
         public bool IsDying => reaction != null && reaction.IsDying;
         public event Action<Transform> CheckpointChanged;
@@ -133,9 +134,10 @@ namespace OverMyDeadBody
             onCompleted.Invoke();
         }
 
-        public void SetRoomCheckpoint(Transform spawn, string nextObjective, float floorY, Transform area = null)
+        public void SetRoomCheckpoint(Transform spawn, string nextObjective, float floorY, Transform area = null, string roomId = null)
         {
             if (completed || spawn == null) return;
+            RoomId = roomId;
             checkpointArea = area;
             checkpointObjective = nextObjective;
             roomFloorY = floorY;
