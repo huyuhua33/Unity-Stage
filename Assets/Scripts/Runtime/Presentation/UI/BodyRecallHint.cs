@@ -9,7 +9,6 @@ namespace OverMyDeadBody
         private Day3BodyController bodies;
         private TMP_Text binding;
         private Canvas canvas;
-        private Camera roomCamera;
         private CanvasGroup opacity;
         internal static void Install(Day3BodyController bodies, TMP_FontAsset font, Sprite keycap)
         {
@@ -17,7 +16,6 @@ namespace OverMyDeadBody
             var hint = root.AddComponent<BodyRecallHint>();
             hint.bodies = bodies;
             root.transform.SetParent(bodies.transform, false);
-            hint.roomCamera = Camera.main;
             hint.opacity = root.AddComponent<CanvasGroup>();
             hint.opacity.blocksRaycasts = hint.opacity.interactable = false;
             hint.canvas = root.GetComponent<Canvas>();
@@ -75,12 +73,9 @@ namespace OverMyDeadBody
             if (target == null) return;
 
             float distance = Vector2.Distance(bodies.transform.position, target.position);
-            opacity.alpha = Mathf.SmoothStep(0.5f, 1f, Mathf.InverseLerp(1.2f, 2.4f, distance));
+            opacity.alpha = Mathf.SmoothStep(0.25f, 1f, Mathf.InverseLerp(1.2f, 2.4f, distance));
 
-            float side = 1f;
-            if (roomCamera != null && roomCamera.WorldToViewportPoint(target.position + Vector3.right * 2f).x > 0.98f)
-                side = -1f;
-            transform.position = target.position + new Vector3(side * 1.24f, -0.1f, 0f);
+            transform.position = target.position + Vector3.up * 0.28f;
         }
     }
 }

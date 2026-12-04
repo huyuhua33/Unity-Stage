@@ -43,4 +43,4 @@ unity command script run --file verification/key-press-hints/IntegrateD1JumpHint
 unity command script run --file verification/key-press-hints/IntegrateD1JumpHints.cs --entry IntegrateD1JumpHints.Apply
 ```
 
-The exhibition room demonstration plays once with H or the left shoulder button. Ctrl+Left and Ctrl+Right jump to the adjacent room. The prompt beside the latest recallable body shows the current Shadow key or controller button alongside 回收. The entire plaque fades to 50% opacity near the body and returns to full opacity as the player walks away.
+The exhibition room demonstration plays once with H or the left shoulder button. Ctrl+Left and Ctrl+Right jump to the adjacent room. The prompt centered above the latest recallable body shows the current Shadow key or controller button alongside 回收. The entire plaque fades to 25% opacity near the body and returns to full opacity as the player walks away.
