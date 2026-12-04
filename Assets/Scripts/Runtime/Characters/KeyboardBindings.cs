@@ -85,7 +85,10 @@ namespace OverMyDeadBody
             try
             {
                 if (PlayerPrefs.HasKey(PrefsKey))
+                {
                     asset.LoadBindingOverridesFromJson(PlayerPrefs.GetString(PrefsKey));
+                    MigrateStaffKeys(asset);
+                }
             }
             catch (ArgumentException exception)
             {
@@ -101,6 +104,28 @@ namespace OverMyDeadBody
         }
 
         private static bool IsGameAction(string path) => path.StartsWith("Game/", StringComparison.Ordinal);
+
+        private static void MigrateStaffKeys(InputActionAsset asset)
+        {
+            var pilot = asset.FindAction("Game/Autopilot", true);
+            foreach (int slot in Slots(pilot))
+            {
+                string pilotDefault = pilot.bindings[slot].path;
+                bool defaultAlreadyAssigned = false;
+                foreach (var action in asset)
+                for (int i = 0; i < action.bindings.Count; i++)
+                {
+                    string path = action.bindings[i].overridePath;
+                    if (string.Equals(path, KeyboardPath + "p", StringComparison.OrdinalIgnoreCase))
+                        action.RemoveBindingOverride(i);
+                    else if (action != pilot && string.Equals(path, pilotDefault, StringComparison.OrdinalIgnoreCase))
+                        defaultAlreadyAssigned = true;
+                }
+                // Preserve an older custom F9 assignment. Autopilot can be rebound in Controls.
+                if (defaultAlreadyAssigned && pilot.bindings[slot].overridePath == null)
+                    pilot.ApplyBindingOverride(slot, "");
+            }
+        }
 
         internal static InputAction Action(string path)
         {
@@ -158,7 +183,7 @@ namespace OverMyDeadBody
         // An empty message means the new binding was accepted.
         internal static string Rebind(InputAction action, int index, KeyControl key)
         {
-            if (key.keyCode == Key.Escape || key.keyCode is >= Key.F1 and <= Key.F5)
+            if (key.keyCode is Key.Escape or Key.P || key.keyCode is >= Key.F1 and <= Key.F5)
                 return $"{key.displayName} 是保留鍵";
 
             string path = KeyboardPath + key.name;

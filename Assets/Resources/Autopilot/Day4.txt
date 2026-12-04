@@ -1,4 +1,4 @@
-# Day 4 autopilot routes for rooms 3-11 through 3-20. Press P to start in the current room.
+# Day 4 autopilot routes for rooms 3-11 through 3-20. Press F9 to start in the current room.
 
 [Room L3-11/Spawn]
 # Follow the lower bottle route, then collect the refill above the dry ledge.

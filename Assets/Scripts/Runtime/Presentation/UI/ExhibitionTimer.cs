@@ -20,7 +20,7 @@ namespace OverMyDeadBody
         private InputAction handoffAction;
         private InputAction restartClockAction;
 
-        internal static bool CanHandOff => instance != null && instance.displayedSeconds == 0
+        private bool CanHandOff => displayedSeconds == 0
             && !SimpleGameMenu.IsEnteringTextOrBinding;
 
         internal static void EnterScene(string path, TMP_FontAsset font, PlayerInput input)

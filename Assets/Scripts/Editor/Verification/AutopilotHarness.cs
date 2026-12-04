@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 namespace OverMyDeadBody.Editor
 {
-    // Plays a day with the P autopilot on and logs "[AUTO] …" lines (Logs/Editor.log): COMPLETE, DEATH or STUCK.
+    // Plays a day with the autopilot on and logs "[AUTO] …" lines (Logs/Editor.log): COMPLETE, DEATH or STUCK.
     public static class AutopilotHarness
     {
         [MenuItem("Over My Dead Body/Autopilot/Verify Day 1")] private static void Day1() => Run("Assets/Scenes/Day1.unity");

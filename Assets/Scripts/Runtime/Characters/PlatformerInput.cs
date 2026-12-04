@@ -34,7 +34,7 @@ namespace OverMyDeadBody
 
         private PlayerInput playerInput;
 
-        // Autopilot (P) drives the same signals as the keyboard; while it is on, device input is ignored.
+        // Autopilot drives the same signals as the keyboard; while it is on, device input is ignored.
         public bool IsOverridden { get; private set; }
         public void SetOverride(bool value)
         {

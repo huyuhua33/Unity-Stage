@@ -1,4 +1,4 @@
-# Day 3 autopilot routes for rooms 3-0 through 3-10. Press P to start in the current room.
+# Day 3 autopilot routes for rooms 3-0 through 3-10. Press F9 to start in the current room.
 # The input format is documented in Autopilot.cs. Timed routes originated in handoff/kit/chill-loop.mjs.
 
 [Room L3-0/Spawn]

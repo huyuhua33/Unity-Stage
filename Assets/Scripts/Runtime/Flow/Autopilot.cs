@@ -8,7 +8,7 @@ using OverMyDeadBody.Abilities;
 
 namespace OverMyDeadBody
 {
-    // P: auto-clear, as in the web build. Each checkpoint (Day3: each room spawn) has a short route script in
+    // F9: auto-clear, as in the web build. Each checkpoint (Day3: each room spawn) has a short route script in
     // Resources/Autopilot/<Scene>.txt; the autopilot presses the same inputs a player would and reacts to where
     // the body really is, so a route survives small physics differences. Positions are relative to the checkpoint.
     //
@@ -99,10 +99,8 @@ namespace OverMyDeadBody
             if (toggle != null) toggle.performed -= Toggle;
         }
 
-        private void Toggle(InputAction.CallbackContext context)
+        private void Toggle(InputAction.CallbackContext _)
         {
-            if (context.control.device is Keyboard keyboard && context.control == keyboard.pKey && ExhibitionTimer.CanHandOff)
-                return;
             if (!SimpleGameMenu.BlocksGameplayInput) SetActive(!Active);
         }
 
@@ -541,7 +539,7 @@ namespace OverMyDeadBody
         private void OnGUI()
         {
             if (!Active) return;
-            GUI.Label(new Rect(16, Screen.height - 40, 900, 30), "自動通關中　P 取消　" + Status);
+            GUI.Label(new Rect(16, Screen.height - 40, 900, 30), $"自動通關中　{toggle.GetBindingDisplayString(0)} 取消　{Status}");
         }
     }
 }

@@ -227,7 +227,7 @@ namespace OverMyDeadBody
             }
         }
 
-        // P (autopilot) replays a room from its start, as the web build does: objects back to where they began.
+        // Autopilot replays a room from its start, as the web build does: objects back to where they began.
         public void RestartRoomObjects()
         {
             actor.ResetRuntime();
