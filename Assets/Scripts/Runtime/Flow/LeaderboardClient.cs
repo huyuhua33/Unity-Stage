@@ -86,6 +86,9 @@ namespace OverMyDeadBody
             try
             {
                 string path = Path.Combine(Application.persistentDataPath, "Leaderboard.json");
+                // Test builds may ship the file next to the exe instead (the AppData copy still wins).
+                if (!File.Exists(path) && !Application.isEditor)
+                    path = Path.Combine(Path.GetDirectoryName(Application.dataPath) ?? "", "Leaderboard.json");
                 if (File.Exists(path))
                 {
                     var candidate = JsonUtility.FromJson<Settings>(File.ReadAllText(path));

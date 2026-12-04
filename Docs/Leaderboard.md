@@ -10,6 +10,7 @@
 
 - 已有部署及設定檔時，把同一份 `Leaderboard.json` 複製到各台電腦的 `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Unity Stage\`，重開遊戲。
 - 此檔案包含展場共用金鑰，請透過團隊的私下管道傳到各台展場電腦。
+- 測試用的 Build 也可以把 `Leaderboard.json` 放在 exe 旁邊。AppData 裡有檔案時，以 AppData 的為準。放在 exe 旁邊的金鑰，拿到壓縮檔的人都看得到，正式展場不要這樣發。
 
 ## 首次部署
 
