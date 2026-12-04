@@ -10,11 +10,10 @@ namespace OverMyDeadBody
         [SerializeField] private SpriteRenderer visual;
         [SerializeField] private Sprite fullSprite;
         // A bottle spent on a fart comes back this long after, once Jim is off it (web rule).
-        public const float RespawnDelay = 3f;
+        public const float RespawnDelay = BottleRespawn.Delay;
         private bool taken;
         private BoxCollider2D trigger;
-        private Collider2D waitFor;
-        private float respawnAt = float.PositiveInfinity;
+        private BottleRespawn respawn;
         private void Awake() => trigger = GetComponent<BoxCollider2D>();
         private void Start() { Refresh(); PickupBob.Attach(visual, this); }
         public bool HoldsBody { get; private set; }
@@ -23,14 +22,13 @@ namespace OverMyDeadBody
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (taken || waitFor != null || other.attachedRigidbody == null ||
+            if (taken || respawn.Pending || other.attachedRigidbody == null ||
                 !other.attachedRigidbody.TryGetComponent<Day3BodyController>(out var body)) return;
             var actor = body.GetComponent<CharacterAbilityController>();
             if (actor.Grade >= actor.MaximumGrade) return;
             if (!actor.TrySetGrade(actor.Grade + 1)) return;
             body.SetAnchor(this);
             taken = true;
-            respawnAt = float.PositiveInfinity;
             Refresh();
             // A burst of sparkles where the bottle was.
             if (other.attachedRigidbody.TryGetComponent<Abilities.CharacterAbilityFx>(out var fx)) fx.PlayDust(transform.position, 12, 2.4f, new Color(1f, 0.9f, 0.45f, 0.95f));
@@ -44,38 +42,31 @@ namespace OverMyDeadBody
             taken = true;
             Refresh();
         }
-        public void ReleaseBody() => HoldsBody = false;
+        public void ReleaseBody() => ResetBottle();
         public void ResetBottle()
         {
-            ReleaseBody();
+            HoldsBody = false;
             taken = false;
-            waitFor = null;
-            respawnAt = float.PositiveInfinity;
+            respawn = default;
             Refresh();
         }
         // Fart: the bottle was really spent, so it only returns after RespawnDelay and once Jim has stepped off it.
         public void RespawnLater(Collider2D runner)
         {
             if (!taken || HoldsBody) return;
-            waitFor = runner;
-            respawnAt = Time.time + RespawnDelay;
+            respawn.Schedule(runner, RespawnDelay);
         }
         // Body recalled: that was an undo, so the bottle is back at once. Jim, warped onto it, has to step off before it counts.
         public void Restore(Collider2D runner)
         {
             ResetBottle();
             Physics2D.SyncTransforms();
-            if (Overlaps(runner)) waitFor = runner;
+            if (runner != null && trigger.bounds.Intersects(runner.bounds)) respawn.Schedule(runner, 0f);
         }
         private void Update()
         {
-            if (taken)
-            {
-                if (Time.time >= respawnAt && !HoldsBody && !Overlaps(waitFor)) ResetBottle();
-            }
-            else if (waitFor != null && !Overlaps(waitFor)) waitFor = null;
+            if (!HoldsBody && respawn.IsReady(trigger)) ResetBottle();
         }
-        private bool Overlaps(Collider2D runner) => runner != null && trigger.bounds.Intersects(runner.bounds);
         private void Refresh()
         {
             if (visual == null) return;

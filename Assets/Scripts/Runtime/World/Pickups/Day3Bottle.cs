@@ -2,15 +2,20 @@ using UnityEngine;
 
 namespace OverMyDeadBody
 {
-    // Drunk on touch; the level's respawn event restores the pickup.
-    // The modular runner routes this through its grade mechanic; older runners retain feedback only.
+    // Day2 uses the grade increase to remember which physical bottle the runner is carrying.
     [DisallowMultipleComponent, RequireComponent(typeof(Collider2D))]
     public sealed class Day3Bottle : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer visual;
+        private Collider2D trigger;
+        private Abilities.CharacterAbilityController holder;
+        private int pickupGrade;
+        private BottleRespawn respawn;
         private bool taken;
         public bool IsTaken => taken;
         public event System.Action<Abilities.CharacterAbilityController> PickedUp;
+
+        private void Awake() => trigger = GetComponent<Collider2D>();
 
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -20,6 +25,9 @@ namespace OverMyDeadBody
                 int before = abilities.Grade;
                 abilities.HandleAction("Drink");
                 if (abilities.Grade == before) return;
+                pickupGrade = abilities.Grade;
+                holder = abilities;
+                holder.GradeChanged += OnGradeChanged;
             }
             taken = true;
             visual.enabled = false;
@@ -32,8 +40,30 @@ namespace OverMyDeadBody
 
         private void Start() => PickupBob.Attach(visual, this);
 
+        private void OnGradeChanged(int grade)
+        {
+            if (grade >= pickupGrade) return;
+            respawn.Schedule(holder.Shape, BottleRespawn.Delay);
+            ReleaseHolder();
+        }
+
+        private void Update()
+        {
+            if (respawn.IsReady(trigger)) ResetBottle();
+        }
+
+        private void ReleaseHolder()
+        {
+            if (holder != null) holder.GradeChanged -= OnGradeChanged;
+            holder = null;
+        }
+
+        private void OnDestroy() => ReleaseHolder();
+
         public void ResetBottle()
         {
+            ReleaseHolder();
+            respawn = default;
             taken = false;
             visual.enabled = true;
         }

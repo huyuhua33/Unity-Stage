@@ -8,7 +8,9 @@
 
 2026-12-04 核對 Day3、Day4 共用的 `BottleLoop` 及七瓶酒的新位置。兩關最多持有 1 瓶酒。關閉 `Unlimited Jumps`，由 P 從 3-0 連續通過 3-20 並抵達 Day5，零重試。 [酒瓶規則](../Assets/Settings/Day3/BottleLoop.asset) · [房間配置](../Assets/Settings/Day3/Day3Reference.json)
 
-2026-12-04 同步時比對 Day3～Day5 的酒瓶回補程式。J 收回身體立即補瓶，K 放屁消耗的酒瓶在 3 秒後且吉姆離開瓶位時補回。 [酒瓶錨點](../Assets/Scripts/Runtime/Stages/Day3/Day3AnchorBottle.cs) · [身體控制器](../Assets/Scripts/Runtime/Stages/Day3/Day3BodyController.cs)
+2026-12-04 更新 Day2～Day5 的酒瓶回補。K 放屁用掉哪一瓶，那一瓶在 3 秒後、吉姆離開瓶位時補回。Day3～Day5 收回身體或換房清除身體時，該身體用掉的酒瓶立即補回。 [第二天酒瓶](../Assets/Scripts/Runtime/World/Pickups/Day3Bottle.cs) · [酒瓶錨點](../Assets/Scripts/Runtime/Stages/Day3/Day3AnchorBottle.cs) · [身體控制器](../Assets/Scripts/Runtime/Stages/Day3/Day3BodyController.cs)
+
+Unity Play Mode 已逐瓶確認第二天的 18 瓶都能在放屁後補回。重新走回教學第一瓶能再喝一次，教學只觸發一次。倉庫 3-1、工廠 3-11 和捷運 4-1 已測試留身體後換房再回來，捷運二階身體用掉的兩瓶也都補回。
 
 2026-12-01 在 Unity Play Mode 核對 Runner 播完死亡動畫才重生，以及 Day3、Day4 前後換房時的陷阱緩衝。
 
