@@ -11,11 +11,16 @@ namespace OverMyDeadBody
         private Abilities.CharacterAbilityController holder;
         private int pickupGrade;
         private BottleRespawn respawn;
+        private BottleRefillVisual refillVisual;
         private bool taken;
         public bool IsTaken => taken;
         public event System.Action<Abilities.CharacterAbilityController> PickedUp;
 
-        private void Awake() => trigger = GetComponent<Collider2D>();
+        private void Awake()
+        {
+            trigger = GetComponent<Collider2D>();
+            refillVisual = new BottleRefillVisual(visual);
+        }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -50,6 +55,7 @@ namespace OverMyDeadBody
         private void Update()
         {
             if (respawn.IsReady(trigger)) ResetBottle();
+            refillVisual.Draw(taken || respawn.Pending, respawn.Fill);
         }
 
         private void ReleaseHolder()

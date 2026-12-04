@@ -14,7 +14,12 @@ namespace OverMyDeadBody
         private bool taken;
         private BoxCollider2D trigger;
         private BottleRespawn respawn;
-        private void Awake() => trigger = GetComponent<BoxCollider2D>();
+        private BottleRefillVisual refillVisual;
+        private void Awake()
+        {
+            trigger = GetComponent<BoxCollider2D>();
+            refillVisual = new BottleRefillVisual(visual);
+        }
         private void Start() { Refresh(); PickupBob.Attach(visual, this); }
         public bool HoldsBody { get; private set; }
         public Vector2 WakePosition => (Vector2)transform.position + Vector2.up * 0.82f;
@@ -61,16 +66,21 @@ namespace OverMyDeadBody
         {
             ResetBottle();
             Physics2D.SyncTransforms();
-            if (runner != null && trigger.bounds.Intersects(runner.bounds)) respawn.Schedule(runner, 0f);
+            if (runner != null && trigger.bounds.Intersects(runner.bounds))
+            {
+                respawn.Schedule(runner, 0f);
+                Refresh();
+            }
         }
         private void Update()
         {
             if (!HoldsBody && respawn.IsReady(trigger)) ResetBottle();
+            refillVisual.Draw(taken || respawn.Pending, respawn.Fill);
         }
         private void Refresh()
         {
             if (visual == null) return;
-            visual.enabled = !taken;
+            visual.enabled = !taken && !respawn.Pending;
             visual.sprite = fullSprite;
             if (fullSprite != null) visual.transform.localScale = Vector3.one * (Day3Room.TileSize / fullSprite.bounds.size.y);
         }
