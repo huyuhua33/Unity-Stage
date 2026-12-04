@@ -42,3 +42,5 @@ To recreate or verify the D1 stage integration while D1 is open outside Play mod
 unity command script run --file verification/key-press-hints/IntegrateD1JumpHints.cs --entry IntegrateD1JumpHints.Inspect
 unity command script run --file verification/key-press-hints/IntegrateD1JumpHints.cs --entry IntegrateD1JumpHints.Apply
 ```
+
+The exhibition room demonstration plays once with H or the left shoulder button. Ctrl+Left and Ctrl+Right jump to the adjacent room. The latest recallable body carries a generated plaque with the live Shadow binding, including remapped keys and controller labels.

@@ -66,6 +66,16 @@ namespace OverMyDeadBody
                 progress.ReceiveHazard(CharacterHazardKind.Fall);
         }
 
+        internal int RoomCount => rooms.Length;
+        internal int RoomIndex => Array.FindIndex(rooms, room => room.data.id == CurrentRoom);
+
+        internal void JumpToRoom(int index)
+        {
+            transitionUntil = 0f;
+            if (progress.IsDebugFlightActive) progress.EndGodMode(motor.Position);
+            EnterRoom(rooms[index].data.id);
+        }
+
         public void EnterRoom(string id)
         {
             if (progress.IsDebugFlightActive || Time.time < transitionUntil) return;

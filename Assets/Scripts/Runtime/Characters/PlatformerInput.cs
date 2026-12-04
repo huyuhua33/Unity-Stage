@@ -9,7 +9,16 @@ namespace OverMyDeadBody
     public sealed class PlatformerInput : MonoBehaviour
     {
         public Vector2 Direction { get; private set; }
-        public float Move => Direction.x;
+        public float Move
+        {
+            get
+            {
+                var keyboard = Keyboard.current;
+                bool stepping = !IsOverridden && keyboard != null && keyboard.ctrlKey.isPressed &&
+                    (keyboard.leftArrowKey.isPressed || keyboard.rightArrowKey.isPressed);
+                return stepping ? 0f : Direction.x;
+            }
+        }
         public bool SprintHeld { get; private set; }
         public bool JumpHeld { get; private set; }
         public IObservable<Unit> JumpPressed => jumpPressed;

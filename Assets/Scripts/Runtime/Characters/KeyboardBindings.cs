@@ -45,7 +45,8 @@ namespace OverMyDeadBody
                 new("留下／收回身體", "Player/Shadow"),
                 new("回檢查點", "Player/Restart"),
                 new("重試關卡", "Player/ResetLevel"),
-                new("自動通關", "Game/Autopilot")
+                new("自動通關", "Game/Autopilot"),
+                new("示範過關幻影", "Game/RoomGhost")
             },
             new Row[]
             {
@@ -53,7 +54,8 @@ namespace OverMyDeadBody
                 new("繼續對話", "Game/DialogueAdvance"),
                 new("跳過對話", "Game/DialogueCancel"),
                 new("互動", "Game/NarrativeInteract"),
-                new("開啟選關地圖", "Game/LevelMap")
+                new("開啟選關地圖", "Game/LevelMap"),
+                new("重計展場時間（長按）", "Game/ExhibitionRestartClock")
             }
         };
 

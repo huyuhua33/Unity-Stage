@@ -8,7 +8,7 @@ namespace OverMyDeadBody
 {
     public sealed class ExhibitionTimer : MonoBehaviour
     {
-        private const int SessionSeconds = 15 * 60;
+        private const int SessionSeconds = 20 * 60;
         private static ExhibitionTimer instance;
         private double deadline;
         private int displayedSeconds = -1;
@@ -18,6 +18,7 @@ namespace OverMyDeadBody
         private double reminderStartedAt;
         private bool staffRequested, returning;
         private InputAction handoffAction;
+        private InputAction restartClockAction;
 
         internal static bool CanHandOff => instance != null && instance.displayedSeconds == 0
             && !SimpleGameMenu.IsEnteringTextOrBinding;
@@ -56,9 +57,24 @@ namespace OverMyDeadBody
         {
             handoffAction = KeyboardBindings.Action("Game/ExhibitionHandoff");
             handoffAction.performed += OnHandoff;
+            restartClockAction = KeyboardBindings.Action("Game/ExhibitionRestartClock");
+            restartClockAction.performed += OnRestartClock;
         }
 
-        private void OnDisable() => handoffAction.performed -= OnHandoff;
+        private void OnDisable()
+        {
+            handoffAction.performed -= OnHandoff;
+            restartClockAction.performed -= OnRestartClock;
+        }
+
+        private void OnRestartClock(InputAction.CallbackContext context)
+        {
+            if (deadline <= 0 || returning || SceneFlowManager.IsLoading || SimpleGameMenu.IsEnteringTextOrBinding) return;
+            deadline = Time.realtimeSinceStartupAsDouble + SessionSeconds;
+            staffRequested = false;
+            reminder.gameObject.SetActive(false);
+            Refresh();
+        }
 
         private void OnHandoff(InputAction.CallbackContext context)
         {

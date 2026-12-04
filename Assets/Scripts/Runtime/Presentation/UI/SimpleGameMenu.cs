@@ -58,6 +58,11 @@ namespace OverMyDeadBody
             navigationHint = mainPanel.transform.Find("Content/Navigation Hint")?.GetComponent<TMP_Text>();
             AddLeaderboardButton();
             ExhibitionTimer.EnterScene(gameObject.scene.path, guideFont, playerInput);
+            if (playerInput != null && GameStages.TryGetStage(gameObject.scene.path, out var stage) && stage >= GameStage.Day1
+                && playerInput.TryGetComponent<LevelProgressController>(out var progress))
+                progress.gameObject.AddComponent<RoomPracticeControls>();
+            if (playerInput != null && playerInput.TryGetComponent<Day3BodyController>(out var bodies))
+                BodyRecallHint.Install(bodies, guideFont, keycapSprite);
         }
 
         private void OnEnable()
