@@ -123,8 +123,8 @@ at 2.7542; stop
 at 3.1792; right; press Shadow
 at 3.1833; stop
 release
-go -15.85
-right; until y>4.6; land
+go -15.85; land
+right; jump .48; until y>4.6; land
 jump .48; steer -10.90 .75; stop; land
 jump .48; steer -7.80 .75; stop; land
 go -6.95

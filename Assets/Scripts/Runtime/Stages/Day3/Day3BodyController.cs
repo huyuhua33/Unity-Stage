@@ -22,6 +22,7 @@ namespace OverMyDeadBody
         private bool placing;
         private bool sampledFeet;
         private float previousFeet;
+        private bool wasAscending;
         private readonly RaycastHit2D[] headroom = new RaycastHit2D[16];
         internal Transform RecallTarget => actor.Grade == 0 && bodies.Count > 0 && bodies[^1].plank != null
             ? bodies[^1].plank.transform : null;
@@ -230,18 +231,20 @@ namespace OverMyDeadBody
         {
             if (passing.Count > 0) RestorePassing();
             Bounds feet = actor.Shape.bounds;
+            bool ascending = actor.Body.linearVelocity.y > 0f;
             if (sampledFeet && bodies.Count > 0 && actor.Body.simulated && !actor.Motor.HasMotionControl
-                && !actor.Motor.IsGrounded && actor.Body.linearVelocity.y <= 0f)
-                CatchBodyLanding(feet);
+                && !actor.Motor.IsGrounded && !ascending)
+                CatchBodyLanding(feet, wasAscending);
+            wasAscending = ascending;
             previousFeet = actor.Shape.bounds.min.y;
             sampledFeet = true;
         }
 
-        private void CatchBodyLanding(Bounds feet)
+        private void CatchBodyLanding(Bounds feet, bool atJumpApex)
         {
-            // Only the upper lip catches Jimmy. A head or shoulder touching the underside can pass freely.
+            // Let a full jump play out. At the apex, catch an ordinary body the runner actually reached from below.
             const float lip = 0.08f;
-            float bestTop = float.NegativeInfinity;
+            float bestTop = float.PositiveInfinity;
             Collider2D support = null;
             foreach (var entry in bodies)
             {
@@ -249,8 +252,11 @@ namespace OverMyDeadBody
                 Bounds b = platform.bounds;
                 if (feet.max.x < b.min.x + 0.04f || feet.min.x > b.max.x - 0.04f) continue;
                 float top = b.max.y;
-                if (previousFeet < top - lip || feet.min.y > top + 0.012f || top <= bestTop) continue;
-                if (top - feet.min.y > lip + Mathf.Abs(actor.Body.linearVelocity.y) * Time.fixedDeltaTime) continue;
+                if (feet.min.y > top + 0.012f || top >= bestTop) continue;
+                bool crossedTop = previousFeet >= top - lip &&
+                    top - feet.min.y <= lip + Mathf.Abs(actor.Body.linearVelocity.y) * Time.fixedDeltaTime;
+                bool jumpedIntoBody = atJumpApex && feet.max.y >= b.min.y && previousFeet < top;
+                if (!crossedTop && !jumpedIntoBody) continue;
                 support = platform;
                 bestTop = top;
             }

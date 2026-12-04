@@ -92,7 +92,7 @@ until cx<.92; left; wait 2.4
 right; until x>5.92; jump .46; until vy>4; land
 go 9.20; shutter 10 .60
 right; until x>11.62; jump .46; until vy>4; land
-go 16.15; land; press Shadow; left; go -1.11; until y<-4.74
+go 16.15; land; press Shadow; left; go -1.11; until y<-4.25
 right; until grade>0; go 4.19; until y<-7.28
 press Shadow; wait .23
 select Static/Falling Sign L (14,9); walk 5.46; until powered<.5

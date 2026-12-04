@@ -43,4 +43,4 @@ unity command script run --file verification/key-press-hints/IntegrateD1JumpHint
 unity command script run --file verification/key-press-hints/IntegrateD1JumpHints.cs --entry IntegrateD1JumpHints.Apply
 ```
 
-The exhibition room demonstration plays once with H or the left shoulder button. Ctrl+Left and Ctrl+Right jump to the adjacent room. The latest recallable body carries a generated plaque with the live Shadow binding, including remapped keys and controller labels.
+The exhibition room demonstration plays once with H or the left shoulder button. Ctrl+Left and Ctrl+Right jump to the adjacent room. A small prompt beside the latest recallable body shows the current Shadow key or controller button. The full recall label appears briefly at a distance and collapses to a faint keycap near the body.
