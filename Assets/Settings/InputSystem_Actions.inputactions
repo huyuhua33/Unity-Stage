@@ -1370,6 +1370,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "ExhibitionHandoff",
+                    "type": "Button",
+                    "id": "0d92841f-f164-40ac-99e0-8f0b801ecf41",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -1513,6 +1522,17 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "Autopilot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3ba8e583-ea7f-469f-83cf-ab6ae9f10c75",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ExhibitionHandoff",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

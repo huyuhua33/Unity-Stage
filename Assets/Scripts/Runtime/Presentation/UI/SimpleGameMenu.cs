@@ -41,6 +41,8 @@ namespace OverMyDeadBody
 
         public bool IsOpen => overlay != null && overlay.activeSelf;
         public static bool HasActiveMenu => activeMenu != null;
+        internal static bool IsEnteringTextOrBinding => HasActiveMenu &&
+            (activeMenu.keyboardControls?.IsCapturing == true || activeMenu.leaderboard?.IsTypingName == true);
         public static bool AnyOpen => HasActiveMenu && activeMenu.IsOpen;
         public static bool BlocksGameplayInput => HasActiveMenu && (activeMenu.choosingStage || activeMenu.IsOpen || activeMenu.leaderboard?.IsOpen == true
             || activeMenu.closedAtFrame == Time.frameCount);

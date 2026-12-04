@@ -17,6 +17,10 @@ namespace OverMyDeadBody
         private CanvasGroup reminder;
         private double reminderStartedAt;
         private bool staffRequested, returning;
+        private InputAction handoffAction;
+
+        internal static bool CanHandOff => instance != null && instance.displayedSeconds == 0
+            && !SimpleGameMenu.IsEnteringTextOrBinding;
 
         internal static void EnterScene(string path, TMP_FontAsset font, PlayerInput input)
         {
@@ -48,6 +52,19 @@ namespace OverMyDeadBody
 
         internal static bool TryDismissHint() => instance != null && instance.rooms.TryDismiss();
 
+        private void OnEnable()
+        {
+            handoffAction = KeyboardBindings.Action("Game/ExhibitionHandoff");
+            handoffAction.performed += OnHandoff;
+        }
+
+        private void OnDisable() => handoffAction.performed -= OnHandoff;
+
+        private void OnHandoff(InputAction.CallbackContext context)
+        {
+            if (CanHandOff) staffRequested = true;
+        }
+
         private void OnDestroy() => rooms?.Dispose();
 
         private void LateUpdate() => rooms.Refresh();
@@ -64,9 +81,11 @@ namespace OverMyDeadBody
                     (1f - Mathf.SmoothStep(0f, 1f, (age - 2.5f) / 0.75f));
                 if (age >= 3.25f) reminder.gameObject.SetActive(false);
             }
-            if (Keyboard.current?.f10Key.wasPressedThisFrame == true) staffRequested = true;
             if (staffRequested && !returning && !SceneFlowManager.IsLoading)
+            {
                 returning = SceneFlowManager.RequestTitle();
+                if (returning) Autopilot.Instance?.SetActive(false);
+            }
         }
 
         private void Refresh()

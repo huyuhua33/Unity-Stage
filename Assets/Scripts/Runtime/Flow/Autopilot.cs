@@ -101,6 +101,8 @@ namespace OverMyDeadBody
 
         private void Toggle(InputAction.CallbackContext context)
         {
+            if (context.control.device is Keyboard keyboard && context.control == keyboard.pKey && ExhibitionTimer.CanHandOff)
+                return;
             if (!SimpleGameMenu.BlocksGameplayInput) SetActive(!Active);
         }
 
