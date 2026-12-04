@@ -11,10 +11,6 @@ namespace OverMyDeadBody
         private Canvas canvas;
         private Camera roomCamera;
         private CanvasGroup opacity;
-        private Image badge, cap;
-        private TMP_Text caption;
-        private Transform lastTarget;
-        private float showCaptionUntil;
         internal static void Install(Day3BodyController bodies, TMP_FontAsset font, Sprite keycap)
         {
             var root = new GameObject("Body Recall Hint", typeof(RectTransform), typeof(Canvas));
@@ -30,17 +26,16 @@ namespace OverMyDeadBody
             var rect = (RectTransform)root.transform;
             rect.sizeDelta = new Vector2(160, 46);
             rect.pivot = new Vector2(0.5f, 0);
-            rect.localScale = Vector3.one * 0.006f;
-            hint.badge = root.AddComponent<Image>();
-            hint.badge.sprite = Resources.Load<Sprite>("Presentation/Recall Hint");
-            hint.badge.raycastTarget = false;
-            hint.cap = Child<Image>(rect, "Button", new Vector2(-46, 3), new Vector2(49, 42));
-            hint.cap.sprite = keycap;
-            hint.cap.preserveAspect = true;
-            hint.binding = Text(rect, font, "Binding", new Vector2(-46, 5), new Vector2(39, 30), 23);
+            rect.localScale = Vector3.one * 0.009f;
+            var badge = root.AddComponent<Image>();
+            badge.sprite = Resources.Load<Sprite>("Presentation/Recall Hint");
+            badge.raycastTarget = false;
+            var cap = Child<Image>(rect, "Button", new Vector2(-46, 3), new Vector2(42, 36));
+            cap.sprite = keycap;
+            cap.preserveAspect = true;
+            hint.binding = Text(rect, font, "Binding", new Vector2(-46, 5), new Vector2(33, 26), 20);
             hint.binding.color = new Color32(42, 36, 40, 255);
-            hint.caption = Text(rect, font, "Recall", new Vector2(15, 4), new Vector2(88, 32), 24);
-            hint.caption.text = "回收";
+            Text(rect, font, "Recall", new Vector2(15, 4), new Vector2(88, 32), 24).text = "回收";
             hint.Refresh();
             hint.canvas.enabled = false;
         }
@@ -77,25 +72,15 @@ namespace OverMyDeadBody
         {
             var target = bodies.RecallTarget;
             canvas.enabled = target != null;
-            if (target != lastTarget)
-            {
-                lastTarget = target;
-                showCaptionUntil = Time.time + 1.25f;
-            }
             if (target == null) return;
 
-            Vector2 distance = bodies.transform.position - target.position;
-            bool near = Mathf.Abs(distance.x) < 1.35f && Mathf.Abs(distance.y) < 2f;
-            bool explain = !near && Time.time < showCaptionUntil;
-            badge.enabled = caption.enabled = explain;
-            cap.rectTransform.anchoredPosition = new Vector2(explain ? -46 : 0, 3);
-            binding.rectTransform.anchoredPosition = new Vector2(explain ? -46 : 0, 5);
-            opacity.alpha = near ? 0.36f : 0.8f;
+            float distance = Vector2.Distance(bodies.transform.position, target.position);
+            opacity.alpha = Mathf.SmoothStep(0.5f, 1f, Mathf.InverseLerp(1.2f, 2.4f, distance));
 
             float side = 1f;
-            if (roomCamera != null && roomCamera.WorldToViewportPoint(target.position + Vector3.right * 1.85f).x > 0.98f)
+            if (roomCamera != null && roomCamera.WorldToViewportPoint(target.position + Vector3.right * 2f).x > 0.98f)
                 side = -1f;
-            transform.position = target.position + new Vector3(side * (explain ? 1.24f : 0.94f), -0.1f, 0f);
+            transform.position = target.position + new Vector3(side * 1.24f, -0.1f, 0f);
         }
     }
 }

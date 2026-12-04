@@ -261,7 +261,11 @@ namespace OverMyDeadBody
                 bestTop = top;
             }
             if (support == null) return;
-            float lift = Mathf.Max(0f, bestTop + 0.012f - feet.min.y);
+            // Start a fresh contact from above. BoxCollider2D.bounds omits the rounded skin
+            // of the runner's feet; leaving that skin inside the plank keeps the underside contact alive.
+            float skin = actor.Shape is BoxCollider2D box ? box.edgeRadius * Mathf.Abs(box.transform.lossyScale.y) : 0f;
+            float clearance = skin + 3f * Physics2D.defaultContactOffset;
+            float lift = Mathf.Max(0f, bestTop + clearance - feet.min.y);
             int count = actor.Shape.Cast(Vector2.up, placementFilter, headroom, lift);
             if (count == headroom.Length) return;
             for (int i = 0; i < count; i++)
