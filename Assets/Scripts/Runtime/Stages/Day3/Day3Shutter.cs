@@ -45,7 +45,7 @@ namespace OverMyDeadBody
                 if (rb == null || !rb.TryGetComponent<LevelProgressController>(out var progress)) continue;
                 Bounds b = hits[i].bounds, s = slab.bounds;
                 float inset = 6f / 64f;
-                if (b.min.x + inset < s.max.x && b.max.x - inset > s.min.x && b.min.y < s.max.y && b.max.y - inset > s.min.y)
+                if (progress.TouchesHazard(slab) && b.min.x + inset < s.max.x && b.max.x - inset > s.min.x && b.min.y < s.max.y && b.max.y - inset > s.min.y)
                     progress.ReceiveHazard(CharacterHazardKind.Generic);
             }
         }

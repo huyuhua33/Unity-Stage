@@ -26,9 +26,12 @@ namespace OverMyDeadBody
             ray.transform.localPosition = Vector3.down * (Length * 0.5f);
             ray.size = new Vector2(0.06f, Length);
             Vector2 center = origin + Vector2.down * (Length * 0.5f);
-            count = Physics2D.OverlapBox(center, new Vector2(0.045f, Mathf.Max(0.01f, Length - 0.04f)), 0f, filter, actors);
+            Vector2 size = new(0.045f, Mathf.Max(0.01f, Length - 0.04f));
+            Rect beam = new(center - size * 0.5f, size);
+            count = Physics2D.OverlapBox(center, size, 0f, filter, actors);
             for (int i = 0; i < count; i++)
-                if (actors[i].attachedRigidbody != null && actors[i].attachedRigidbody.TryGetComponent<LevelProgressController>(out var progress))
+                if (actors[i].attachedRigidbody != null && actors[i].attachedRigidbody.TryGetComponent<LevelProgressController>(out var progress)
+                    && progress.HurtArea.Overlaps(beam))
                     progress.ReceiveHazard(CharacterHazardKind.Electricity);
         }
     }

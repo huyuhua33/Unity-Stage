@@ -22,12 +22,29 @@ namespace OverMyDeadBody
         [SerializeField] private string nextObjective;
 
         public Transform CheckpointSpawn => spawn;
+        internal int CheckpointOrder => checkpointOrder;
+        internal string CheckpointObjective => nextObjective;
         // NPCs you can bump into carry a contact caption; they are characters, not obstacles.
         private bool IsCharacter => character || TryGetComponent<NarrativeContactCaption>(out _);
 
         // Every hazard except characters and invisible fall zones is outlined; showHazardOutline also allows hitbox shapes.
         private void Start()
         {
+            if (kind == Kind.Checkpoint && !roomCheckpoint && spawn != null && Camera.main != null
+                && GameStages.TryGetStage(gameObject.scene.path, out var stage) && stage is GameStage.Day1 or GameStage.Day2)
+            {
+                var camera = Camera.main.GetComponent<RoomCameraController>();
+                int frame = camera != null ? camera.RoomAt(spawn.position) : -1;
+                if (frame >= 0)
+                {
+                    var bounds = camera.FrameBounds(frame);
+                    var shape = GetComponent<BoxCollider2D>();
+                    float low = transform.InverseTransformPoint(new Vector3(spawn.position.x, bounds.yMin)).y;
+                    float high = transform.InverseTransformPoint(new Vector3(spawn.position.x, bounds.yMax)).y;
+                    shape.offset = new Vector2(shape.offset.x, (low + high) * 0.5f);
+                    shape.size = new Vector2(shape.size.x, Mathf.Abs(high - low));
+                }
+            }
             if (kind != Kind.Hazard || IsCharacter) return;
             if (showHazardOutline) { EnableHazardOutline(pulseHazardOutline); return; }
             if (hazard == CharacterHazardKind.Fall) return;
@@ -55,7 +72,8 @@ namespace OverMyDeadBody
             switch (kind)
             {
                 case Kind.Hazard:
-                    progress.ReceiveHazard(hazard);
+                    if (hazard == CharacterHazardKind.Fall || progress.TouchesHazard(GetComponent<Collider2D>()))
+                        progress.ReceiveHazard(hazard);
                     break;
                 case Kind.Checkpoint:
                     ActivateCheckpoint(progress);

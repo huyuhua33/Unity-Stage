@@ -163,7 +163,7 @@ namespace OverMyDeadBody
         {
             if (!Monster || !FindRunner()) return;
             Bounds p = runner.bounds; const float i = 4f / U;
-            if (Rect.MinMaxRect(p.min.x + i, p.min.y, p.max.x - i, p.max.y - i).Overlaps(Bounds)) progress.ReceiveHazard(CharacterHazardKind.Bin);
+            if (progress.HurtArea.Overlaps(Bounds) && Rect.MinMaxRect(p.min.x + i, p.min.y, p.max.x - i, p.max.y - i).Overlaps(Bounds)) progress.ReceiveHazard(CharacterHazardKind.Bin);
         }
 
         private bool Solid(Vector2 point)

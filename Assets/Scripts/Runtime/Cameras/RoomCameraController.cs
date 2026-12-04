@@ -59,6 +59,7 @@ namespace OverMyDeadBody
 
         public Transform Target => target;
         public int RoomCount => frames.Length;
+        internal Rect FrameBounds(int index) => frames[index].WorldBounds;
         public int CurrentRoomIndex => currentRoomIndex;
         public Rect LevelBounds => levelBounds;
         public Rect CurrentRoomBounds => currentRoomIndex >= 0 ? frames[currentRoomIndex].WorldBounds : levelBounds;

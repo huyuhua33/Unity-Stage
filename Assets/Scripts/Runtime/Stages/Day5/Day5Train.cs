@@ -140,7 +140,7 @@ namespace OverMyDeadBody
                 Bounds p = runner.bounds; const float i = 4f / U, f = 2f / U;
                 Rect pr = Rect.MinMaxRect(p.min.x + i, p.min.y + f, p.max.x - i, p.max.y - i);
                 bool riding = roof && p.min.y >= box.yMax - 0.06f;
-                if (!riding && pr.Overlaps(box)) progress.ReceiveHazard(CharacterHazardKind.Train);
+                if (!riding && pr.Overlaps(box) && progress.HurtArea.Overlaps(box)) progress.ReceiveHazard(CharacterHazardKind.Train);
             }
             foreach (var bin in Day5Bin.All)
                 if (bin.RoomId == RoomId && bin.Alive && bin.Bounds.Overlaps(box)) bin.Knock(passDir * 800f, -600f);

@@ -30,6 +30,21 @@ namespace OverMyDeadBody
         private const string FlightHint = "無敵飛行　Shift 加速　G 關閉　R 回存點";
         private readonly CompositeDisposable subscriptions = new();
         private PlatformerMotor player;
+        private BoxCollider2D hurtbox;
+        internal Rect HurtArea
+        {
+            get
+            {
+                var bounds = hurtbox.bounds;
+                return Rect.MinMaxRect(bounds.min.x, bounds.min.y, bounds.max.x, bounds.max.y);
+            }
+        }
+
+        internal bool TouchesHazard(Collider2D hazard)
+        {
+            var distance = hurtbox.Distance(hazard);
+            return distance.isValid && distance.distance <= 0f;
+        }
         private Rigidbody2D body;
         private PlatformerInput input;
         private Transform checkpoint;
@@ -59,6 +74,18 @@ namespace OverMyDeadBody
         {
             player = GetComponent<PlatformerMotor>();
             body = GetComponent<Rigidbody2D>();
+            var solid = GetComponent<BoxCollider2D>();
+            var sensor = new GameObject("Hurtbox") { layer = LayerMask.NameToLayer("Ignore Raycast") };
+            sensor.transform.SetParent(transform, false);
+            hurtbox = sensor.AddComponent<BoxCollider2D>();
+            hurtbox.isTrigger = true;
+            hurtbox.excludeLayers = ~0;
+            hurtbox.callbackLayers = 0;
+            hurtbox.offset = solid.offset;
+            hurtbox.edgeRadius = solid.edgeRadius * 0.8f;
+            // Include the original rounded edge when scaling the outer dimensions.
+            hurtbox.size = Vector2.Scale(solid.size + Vector2.one * (2f * solid.edgeRadius),
+                new Vector2(0.9f, 0.8f)) - Vector2.one * (2f * hurtbox.edgeRadius);
             input = GetComponent<PlatformerInput>();
             reaction = GetComponent<CharacterHazardResponse>();
             character = GetComponent<Abilities.CharacterAbilityController>();
@@ -119,6 +146,15 @@ namespace OverMyDeadBody
             checkpointObjective = nextObjective;
             if (!IsDebugFlightActive && objective != null) objective.text = checkpointObjective;
             AssignCheckpoint(spawn);
+        }
+
+        internal void JumpToNumberedCheckpoint(LevelTrigger marker)
+        {
+            checkpointOrder = marker != null ? marker.CheckpointOrder : 0;
+            checkpointObjective = marker != null ? marker.CheckpointObjective : openingObjective;
+            AssignCheckpoint(marker != null ? marker.CheckpointSpawn : start);
+            if (objective != null) objective.text = checkpointObjective;
+            Respawn();
         }
 
         public void Complete()

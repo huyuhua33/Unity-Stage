@@ -19,7 +19,7 @@ namespace OverMyDeadBody
         }
         private void OnTriggerStay2D(Collider2D other)
         {
-            if (other.attachedRigidbody != null && other.attachedRigidbody.TryGetComponent<LevelProgressController>(out var progress))
+            if (other.attachedRigidbody != null && other.attachedRigidbody.TryGetComponent<LevelProgressController>(out var progress) && progress.TouchesHazard(trigger))
                 progress.ReceiveHazard(CharacterHazardKind.Generic);
         }
     }

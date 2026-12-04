@@ -25,7 +25,7 @@ namespace OverMyDeadBody
         private void OnTriggerStay2D(Collider2D other)
         {
             if (isActiveAndEnabled && other.attachedRigidbody != null &&
-                other.attachedRigidbody.TryGetComponent<LevelProgressController>(out var progress))
+                other.attachedRigidbody.TryGetComponent<LevelProgressController>(out var progress) && progress.TouchesHazard(GetComponent<Collider2D>()))
                 progress.ReceiveHazard(hazard);
         }
     }

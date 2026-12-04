@@ -20,6 +20,11 @@ namespace OverMyDeadBody
         private readonly ContactFilter2D placementFilter = new() { useTriggers = false };
         private CharacterAbilityController actor;
         private bool placing;
+        private bool sampledFeet;
+        private float previousFeet;
+        private readonly RaycastHit2D[] headroom = new RaycastHit2D[16];
+        internal Transform RecallTarget => actor.Grade == 0 && bodies.Count > 0 && bodies[^1].plank != null
+            ? bodies[^1].plank.transform : null;
         // Day5 (web Day 4): bodies are platforms you land on from above only, so warping back into one leaves you standing
         // where you are; the body only carries you once you have stepped off it and come back down.
         private readonly List<Collider2D> passing = new();
@@ -194,6 +199,7 @@ namespace OverMyDeadBody
                 foreach (var b in entry.spent) if (b != null) b.ReleaseBody();
             }
             bodies.Clear();
+            sampledFeet = false;
             anchors.Clear();
             RestorePassing(force: true);
         }
@@ -220,9 +226,47 @@ namespace OverMyDeadBody
                 passing.RemoveAt(i);
             }
         }
-        private void FixedUpdate() { if (passing.Count > 0) RestorePassing(); }
+        private void FixedUpdate()
+        {
+            if (passing.Count > 0) RestorePassing();
+            Bounds feet = actor.Shape.bounds;
+            if (sampledFeet && bodies.Count > 0 && actor.Body.simulated && !actor.Motor.HasMotionControl
+                && !actor.Motor.IsGrounded && actor.Body.linearVelocity.y <= 0f)
+                CatchBodyLanding(feet);
+            previousFeet = actor.Shape.bounds.min.y;
+            sampledFeet = true;
+        }
+
+        private void CatchBodyLanding(Bounds feet)
+        {
+            // Only the upper lip catches Jimmy. A head or shoulder touching the underside can pass freely.
+            const float lip = 0.08f;
+            float bestTop = float.NegativeInfinity;
+            Collider2D support = null;
+            foreach (var entry in bodies)
+            {
+                if (entry.plank == null || !entry.plank.TryGetComponent(out BoxCollider2D platform) || platform.isTrigger) continue;
+                Bounds b = platform.bounds;
+                if (feet.max.x < b.min.x + 0.04f || feet.min.x > b.max.x - 0.04f) continue;
+                float top = b.max.y;
+                if (previousFeet < top - lip || feet.min.y > top + 0.012f || top <= bestTop) continue;
+                if (top - feet.min.y > lip + Mathf.Abs(actor.Body.linearVelocity.y) * Time.fixedDeltaTime) continue;
+                support = platform;
+                bestTop = top;
+            }
+            if (support == null) return;
+            float lift = Mathf.Max(0f, bestTop + 0.012f - feet.min.y);
+            int count = actor.Shape.Cast(Vector2.up, placementFilter, headroom, lift);
+            if (count == headroom.Length) return;
+            for (int i = 0; i < count; i++)
+                if (headroom[i].collider != support && headroom[i].normal.y < -0.5f && (headroom[i].distance > 0f || headroom[i].collider.bounds.center.y > feet.center.y)) return;
+            if (passing.Remove(support)) Physics2D.IgnoreCollision(actor.Shape, support, false);
+            actor.Body.position += Vector2.up * lift;
+            actor.Body.linearVelocity = new Vector2(actor.Body.linearVelocity.x, 0f);
+        }
         private void Warp(Vector2 destination, Vector2 origin)
         {
+            sampledFeet = false;
             actor.RequestFx(AbilityFxCues.Teleport, origin, Vector2.up);
             actor.Motor.Relocate(destination);
             actor.RequestFx(AbilityFxCues.Teleport, destination, Vector2.up);
