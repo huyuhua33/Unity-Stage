@@ -13,7 +13,7 @@ Day3 從倉庫外的 3-0 開始，到 3-10 右側出口完成。吉姆會沿地�
 | J，清醒時 | 收回最後一具身體並返回它的酒瓶 |
 | K | 消耗一瓶，放屁向上推進。空中補酒後可立即再用 |
 | R | 回到最新登記的存檔點並退出飛行 |
-| F9 | 從目前房間的出生點開始自動操作，連續跑到過關。再按一次交回控制 |
+| O | 從目前房間的出生點開始自動操作，連續跑到過關。再按一次交回控制 |
 | X | 重開目前關卡，Day3 回 3-0，Day4 回 3-11 |
 | G、Shift | 無敵飛行與加速，供編輯檢查地圖 |
 
@@ -54,7 +54,7 @@ Day3 從倉庫外的 3-0 開始，到 3-10 右側出口完成。吉姆會沿地�
 | 內容 | 位置 |
 | --- | --- |
 | 21 間房的 32 × 18 格配置、醉態覆蓋、出口 | `Assets/Settings/Day3/Day3Reference.json` |
-| F9 自動操作路線 | `Assets/Resources/Autopilot/Day3.txt`、`Assets/Resources/Autopilot/Day4.txt` |
+| O 自動操作路線 | `Assets/Resources/Autopilot/Day3.txt`、`Assets/Resources/Autopilot/Day4.txt` |
 | 房間 Prefab | `Assets/Prefabs/Day3/ReferenceRooms/` |
 | 存檔點 Prefab | `Assets/Prefabs/Day3/Checkpoint.prefab` |
 | 倉庫與工廠美術對位工具 | `Assets/Scripts/Editor/Stages/Day3RoomArt.cs`、`Assets/Scripts/Editor/Stages/Day4RoomArt.cs` |

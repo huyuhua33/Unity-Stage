@@ -121,7 +121,7 @@ namespace OverMyDeadBody
                     else if (action != pilot && string.Equals(path, pilotDefault, StringComparison.OrdinalIgnoreCase))
                         defaultAlreadyAssigned = true;
                 }
-                // Preserve an older custom F9 assignment. Autopilot can be rebound in Controls.
+                // Preserve an older custom assignment to the new default. Autopilot can be rebound in Controls.
                 if (defaultAlreadyAssigned && pilot.bindings[slot].overridePath == null)
                     pilot.ApplyBindingOverride(slot, "");
             }

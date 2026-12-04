@@ -63,7 +63,7 @@ Unity Play Mode 已逐瓶確認第二天的 18 瓶都能在放屁後補回。重
 
 遊玩時按 **X**（`ResetLevel`）立即重開目前關卡。Day1～Day4 與跳躍練習會重新載入同一場景，恢復該關起點與本輪進度。技能試驗場沿用暫停選單的原地重開流程。 [遊戲選單](../Assets/Scripts/Runtime/Presentation/UI/SimpleGameMenu.cs)
 
-2026-11-30 核對 Day1 與 Day2 的自動通關路線。預設按 **F9** 啟動。啟用後從目前的存檔點走路線，途經下一個存檔點時接續移動。自動操作使用正常跑跳與 K，會逐頁確認對話及圖卡，並在 Day2 首瓶教學顯示按鍵提示後確認 K。再按 F9 可接手。 [Day1 路線](../Assets/Resources/Autopilot/Day1.txt) · [Day2 路線](../Assets/Resources/Autopilot/Day2.txt)
+2026-11-30 核對 Day1 與 Day2 的自動通關路線。預設按 **O** 啟動。啟用後從目前的存檔點走路線，途經下一個存檔點時接續移動。自動操作使用正常跑跳與 K，會逐頁確認對話及圖卡，並在 Day2 首瓶教學顯示按鍵提示後確認 K。再按 O 可接手。 [Day1 路線](../Assets/Resources/Autopilot/Day1.txt) · [Day2 路線](../Assets/Resources/Autopilot/Day2.txt)
 
 ### 二段跳與空中放屁
 
@@ -139,7 +139,7 @@ Unity Play Mode 已逐瓶確認第二天的 18 瓶都能在放屁後補回。重
 
 Day3、Day4 往前或往回換房後有 0.5 秒可操作的陷阱緩衝。期間可以移動與跳躍，緩衝結束時若仍接觸陷阱就會受傷。跌落與出界照常判定。 [換房程式](../Assets/Scripts/Runtime/Stages/Day3/Day3Route.cs) · [關卡進度程式](../Assets/Scripts/Runtime/Levels/LevelProgressController.cs)
 
-F9 自動操作從當前房間的 `Spawn` 開始。飛行中按 F9 會依角色所在的房間選擇路線，退出飛行後使用普通跑跳、J 和 K。 [Day3 操作](Day3.md)
+O 自動操作從當前房間的 `Spawn` 開始。飛行中按 O 會依角色所在的房間選擇路線，退出飛行後使用普通跑跳、J 和 K。 [Day3 操作](Day3.md)
 
 2026-11-26 複查 3-14 → 3-15 的換房點。3-14 的角色從上層沙發彈到出口踏板，落地後再以一次地面跳進入 3-15，進房時登記 3-15 的預設重生點。 [3-14 出口](Day3.md)
 

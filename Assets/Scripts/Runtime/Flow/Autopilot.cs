@@ -8,7 +8,7 @@ using OverMyDeadBody.Abilities;
 
 namespace OverMyDeadBody
 {
-    // F9: auto-clear, as in the web build. Each checkpoint (Day3: each room spawn) has a short route script in
+    // O: auto-clear, as in the web build. Each checkpoint (Day3: each room spawn) has a short route script in
     // Resources/Autopilot/<Scene>.txt; the autopilot presses the same inputs a player would and reacts to where
     // the body really is, so a route survives small physics differences. Positions are relative to the checkpoint.
     //
