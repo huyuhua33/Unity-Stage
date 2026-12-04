@@ -8,7 +8,7 @@ namespace OverMyDeadBody
 {
     internal sealed class ExhibitionRoomHud
     {
-        private const int HintThreshold = 10;
+        private const int HintThreshold = 30;
         private readonly Dictionary<string, int> deaths = new();
         private readonly TMP_Text roomLabel, hintLabel;
         private readonly Button hint;

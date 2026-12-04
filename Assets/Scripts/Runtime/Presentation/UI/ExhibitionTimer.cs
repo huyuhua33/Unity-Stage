@@ -9,7 +9,7 @@ namespace OverMyDeadBody
 {
     public sealed class ExhibitionTimer : MonoBehaviour
     {
-        private const int SessionSeconds = 5 * 60;
+        private const int SessionSeconds = 15 * 60;
         private static ExhibitionTimer instance;
         private double deadline;
         private int displayedSeconds = -1;
