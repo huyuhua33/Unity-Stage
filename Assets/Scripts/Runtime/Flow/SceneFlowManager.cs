@@ -33,8 +33,6 @@ namespace OverMyDeadBody
                 && gameplayScene == GameStages.Path(stage + 1))
             {
                 var result = LeaderboardRun.Finish(stage);
-                if (result?.SingleStage != null
-                    && SimpleGameMenu.ShowResults(result, ReturnToTitle)) return;
                 if (stage == GameStage.Day4 && Autopilot.Instance?.Active != true
                     && SimpleGameMenu.ShowResults(result, ReturnToTitle, LoadNextGameplay)) return;
             }
@@ -57,11 +55,9 @@ namespace OverMyDeadBody
         public void LoadTitle()
         {
             if (IsLoading) return;
-            if (gameObject.scene.path == GameStages.Path(GameStage.Day5))
-            {
-                var result = LeaderboardRun.Finish(GameStage.Day5);
-                if (result?.SingleStage != null && SimpleGameMenu.ShowResults(result, ReturnToTitle)) return;
-            }
+            if (gameObject.scene.path == GameStages.Path(GameStage.Day5)
+                && FindAnyObjectByType<LevelProgressController>()?.IsCompleted == true)
+                LeaderboardRun.Finish(GameStage.Day5);
             ReturnToTitle();
         }
 

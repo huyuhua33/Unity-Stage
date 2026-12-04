@@ -28,6 +28,7 @@ namespace OverMyDeadBody
         private static double? pausedAt;
         private static double pausedSeconds;
         private static bool started;
+        private static bool captureFirstStage;
 
         public static Result Finished { get; private set; }
 
@@ -49,6 +50,9 @@ namespace OverMyDeadBody
             ClearForNewPlayer();
             if (PlatformerMotor.UnlimitedJumps || Autopilot.Instance?.Active == true) return;
 
+            // A map start on Day 1 can earn both the first-stage split and the complete run.
+            captureFirstStage = singleStage == GameStage.Day1;
+            if (captureFirstStage) singleStage = null;
             var run = new Result
             {
                 Id = Guid.NewGuid().ToString("N"),
@@ -100,13 +104,22 @@ namespace OverMyDeadBody
             SceneManager.sceneLoaded -= OnSceneLoaded;
             running = null;
             started = false;
+            captureFirstStage = false;
         }
 
         public static Result Finish(GameStage stage)
         {
-            if (!started || stage != (running.SingleStage ?? GameStage.Day4)) return null;
+            if (!started) return null;
             double stop = pausedAt ?? Time.realtimeSinceStartupAsDouble;
-            running.Milliseconds = (int)Math.Clamp(Math.Round((stop - startedAt - pausedSeconds) * 1000), 1, int.MaxValue);
+            int elapsed = (int)Math.Clamp(Math.Round((stop - startedAt - pausedSeconds) * 1000), 1, int.MaxValue);
+            if (captureFirstStage && stage == GameStage.Day1)
+            {
+                captureFirstStage = false;
+                Finished = new Result { Id = Guid.NewGuid().ToString("N"), SingleStage = stage, Milliseconds = elapsed };
+                return Finished;
+            }
+            if (stage != (running.SingleStage ?? GameStage.Day4)) return null;
+            running.Milliseconds = elapsed;
             Finished = running;
             Invalidate();
             return Finished;
