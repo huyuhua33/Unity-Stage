@@ -122,7 +122,7 @@ namespace OverMyDeadBody
 
             var overlay = Panel("Time Up", new Color32(17, 18, 24, 249));
             Stretch(overlay);
-            Caption(overlay, font, 64).text = "時間到\n<size=40%>請工作人員按 F10 回標題</size>";
+            Caption(overlay, font, 64).text = "<size=65%>本次試玩時間已到</size>\n請換下一位玩家\n<size=45%>工作人員請按 F10 回到標題畫面</size>";
             timeUp = overlay.gameObject;
             timeUp.SetActive(false);
         }
