@@ -285,7 +285,7 @@ namespace OverMyDeadBody
                     // The map button handles this click on release instead of starting the story on press.
                     if (click && (SimpleGameMenu.IsTitleLeaderboardPosition(Mouse.current.position.ReadValue())
                         || (levelSelectionMap != null && levelSelectionMap.IsLaunchPosition(Mouse.current.position.ReadValue())))) break;
-                    if (Time.time - phaseStartedAt > TitleInputDelay && (advance || (k != null && k.anyKey.wasPressedThisFrame)))
+                    if (Time.time - phaseStartedAt > TitleInputDelay && (advance || (k != null && k.anyKey.wasPressedThisFrame && !FirstBodyLesson.TogglePressed(k))))
                         BeginGameplay();
                     break;
                 case Phase.Play:

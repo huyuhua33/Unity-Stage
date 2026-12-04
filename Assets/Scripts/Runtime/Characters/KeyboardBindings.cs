@@ -116,7 +116,9 @@ namespace OverMyDeadBody
                 for (int i = 0; i < action.bindings.Count; i++)
                 {
                     string path = action.bindings[i].overridePath;
-                    if (string.Equals(path, KeyboardPath + "p", StringComparison.OrdinalIgnoreCase))
+                    if (string.Equals(path, KeyboardPath + "p", StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(path, KeyboardPath + "9", StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(path, KeyboardPath + "numpad9", StringComparison.OrdinalIgnoreCase))
                         action.RemoveBindingOverride(i);
                     else if (action != pilot && string.Equals(path, pilotDefault, StringComparison.OrdinalIgnoreCase))
                         defaultAlreadyAssigned = true;
@@ -183,7 +185,7 @@ namespace OverMyDeadBody
         // An empty message means the new binding was accepted.
         internal static string Rebind(InputAction action, int index, KeyControl key)
         {
-            if (key.keyCode is Key.Escape or Key.P || key.keyCode is >= Key.F1 and <= Key.F5)
+            if (key.keyCode is Key.Escape or Key.P or Key.Digit9 or Key.Numpad9 || key.keyCode is >= Key.F1 and <= Key.F5)
                 return $"{key.displayName} 是保留鍵";
 
             string path = KeyboardPath + key.name;

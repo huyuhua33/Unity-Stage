@@ -14,6 +14,7 @@ namespace OverMyDeadBody
         private int displayedSeconds = -1;
         private TMP_Text clock;
         private ExhibitionRoomHud rooms;
+        private FirstBodyLesson bodyLesson;
         private CanvasGroup reminder;
         private double reminderStartedAt;
         private bool staffRequested, returning;
@@ -33,6 +34,7 @@ namespace OverMyDeadBody
                 instance.CreateDisplay(font);
             }
             bool playable = GameStages.IsGameScene(path) && path != GameStages.Path(GameStage.Intro);
+            instance.bodyLesson.Bind(path, input);
             instance.rooms.EnterScene(path, playable ? input : null);
             if (playable && instance.deadline == 0)
                 instance.deadline = Time.realtimeSinceStartupAsDouble + SessionSeconds;
@@ -144,6 +146,12 @@ namespace OverMyDeadBody
             var roomLabel = Caption(roomBadge, font, 34);
 
             gameObject.AddComponent<GraphicRaycaster>();
+            var lessonPanel = Panel("First Body Lesson", new Color32(22, 23, 30, 185));
+            lessonPanel.anchorMin = lessonPanel.anchorMax = lessonPanel.pivot = new Vector2(0.5f, 0f);
+            lessonPanel.sizeDelta = new Vector2(578, 48);
+            lessonPanel.anchoredPosition = new Vector2(0f, 32f);
+            bodyLesson = gameObject.AddComponent<FirstBodyLesson>();
+            bodyLesson.SetCaption(Caption(lessonPanel, font, 27));
             var hint = Panel("Staff Hint", new Color32(24, 26, 35, 195));
             hint.anchorMin = hint.anchorMax = new Vector2(0.5f, 0.5f);
             hint.anchoredPosition = new Vector2(0, -76);

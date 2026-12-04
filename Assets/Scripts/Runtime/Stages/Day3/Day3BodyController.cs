@@ -23,6 +23,7 @@ namespace OverMyDeadBody
         private bool sampledFeet;
         private float previousFeet;
         private bool wasAscending;
+        internal FirstBodyLesson Lesson { get; set; }
         private readonly RaycastHit2D[] headroom = new RaycastHit2D[16];
         internal Transform RecallTarget => actor.Grade == 0 && bodies.Count > 0 && bodies[^1].plank != null
             ? bodies[^1].plank.transform : null;
@@ -66,6 +67,7 @@ namespace OverMyDeadBody
         {
             if (actor.Grade == 0) return RecallLast();
             if (!HasAnchor || bodyPrefab == null) return false;
+            if (Lesson != null && Lesson.WantsJumpFirst) return false;
             Day3AnchorBottle bottle = LatestAnchor;
             int leftAt = actor.Grade; // the body keeps the colour Jimmy had when he left it
             bool thrower = throwBodyPrefab != null && actor.Grade >= 2;
@@ -89,6 +91,7 @@ namespace OverMyDeadBody
             plank.transform.localScale = scale;
             ApplyShadowArt(plank, leftAt);
             bodies.Add((bottle, spent, plank));
+            if (Lesson != null) Lesson.Placed(plank.GetComponent<BoxCollider2D>());
             Warp(bottle.WakePosition, from);
             PassThroughOverlaps();
             actor.RequestFx(AbilityFxCues.BodyLeave, from, Vector2.zero);

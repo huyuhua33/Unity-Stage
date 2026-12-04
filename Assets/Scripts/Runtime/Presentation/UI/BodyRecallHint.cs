@@ -69,8 +69,8 @@ namespace OverMyDeadBody
         private void LateUpdate()
         {
             var target = bodies.RecallTarget;
-            canvas.enabled = target != null;
-            if (target == null) return;
+            canvas.enabled = target != null && !(bodies.Lesson != null && bodies.Lesson.GuidingLanding);
+            if (!canvas.enabled) return;
 
             float distance = Vector2.Distance(bodies.transform.position, target.position);
             opacity.alpha = Mathf.SmoothStep(0.25f, 1f, Mathf.InverseLerp(1.2f, 2.4f, distance));
