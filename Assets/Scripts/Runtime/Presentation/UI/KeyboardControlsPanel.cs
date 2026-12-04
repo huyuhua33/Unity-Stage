@@ -89,13 +89,11 @@ namespace OverMyDeadBody
             string Keys(string path) => ControlPrompts.GamepadLabel(path, includeAlternates: true);
             gamepadGuide.text = $"<line-height=124%>移動／拋射瞄準<pos=44%>左搖桿／十字鍵\n"
                 + $"跳躍<pos=44%>{Keys("Player/Jump")}\n"
-                + $"喝酒<pos=44%>{Keys("Player/Drink")}\n"
                 + $"放屁<pos=44%>{Keys("Player/Sober")}\n"
                 + $"留下／收回身體<pos=44%>{Keys("Player/Shadow")}\n"
                 + $"回到存檔點<pos=44%>{Keys("Player/Restart")}\n"
                 + $"和角色對話<pos=44%>{Keys("Game/NarrativeInteract")}\n"
                 + $"繼續／跳過對話<pos=44%>{Keys("Game/DialogueAdvance")} ／ {Keys("Game/DialogueCancel")}\n"
-                + $"開啟選關地圖<pos=44%>{Keys("Game/LevelMap")}\n"
                 + $"暫停／繼續<pos=44%>{Keys("Game/Pause")}</line-height>";
         }
 

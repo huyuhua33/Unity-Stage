@@ -445,17 +445,6 @@
                 },
                 {
                     "name": "",
-                    "id": "8cbb2f4b-a784-49cc-8d5e-c010b8c7f4e6",
-                    "path": "<Gamepad>/leftStickPress",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "Sprint",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "d8bf24bf-3f2f-4160-a97c-38ec1eb520ba",
                     "path": "<XRController>/trigger",
                     "interactions": "",
@@ -665,17 +654,6 @@
                 },
                 {
                     "name": "",
-                    "id": "c408e169-0ff2-4ebc-8fec-37577b1800e5",
-                    "path": "<Gamepad>/leftTrigger",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "Drink",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "dde168df-4ad9-4c7a-a27d-d0b0a7c90476",
                     "path": "<Keyboard>/k",
                     "interactions": "",
@@ -714,17 +692,6 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Bodyguard",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "93d13ee0-2153-4fc0-af5d-0df4cc597f40",
-                    "path": "<Gamepad>/leftShoulder",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
                     "action": "Bodyguard",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -1530,17 +1497,6 @@
                 },
                 {
                     "name": "",
-                    "id": "3db05191-58af-4227-99a4-f0a5eac7349b",
-                    "path": "<Gamepad>/rightStickPress",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "LevelMap",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "0ab88c8a-e3b0-4fa5-b6ac-e8ab1802c5c3",
                     "path": "<Keyboard>/m",
                     "interactions": "",
@@ -1667,17 +1623,6 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "RoomGhost",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "901893a3-7a7b-4550-a58f-cfc9b7e51df0",
-                    "path": "<Gamepad>/leftShoulder",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
                     "action": "RoomGhost",
                     "isComposite": false,
                     "isPartOfComposite": false

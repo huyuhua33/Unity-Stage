@@ -2,8 +2,13 @@
 # The input format is documented in Autopilot.cs. Timed routes originated in handoff/kit/chill-loop.mjs.
 
 [Room L3-0/Spawn]
-# Jump past the tutorial shadow after waking back at the bottle.
-right; until x>2.02; jump .38; wait 4
+# Pass the demonstrated body, then leave a new one at the silhouette below the entrance wall.
+walk 1.875; wait .3; leap 5
+walk 7.8125; hold; press Jump; until y>1.48
+press Shadow; release; wait .24; land
+# Collect the refill, land on the body, then boost over the wall.
+walk 6.875; leap 7.8125; wait .16; leap 10.5 1
+right; wait 2
 
 [Room L3-1/Spawn]
 # Leave a body over the gap, then use the remaining bottle after jumping off it.

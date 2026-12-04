@@ -38,8 +38,8 @@ namespace OverMyDeadBody
             actor = GetComponent<CharacterAbilityController>();
         }
         private int totalCaps;
-        private void OnEnable() => progress.FlightCheckpointOutsideRoom += SetFlightCheckpoint;
-        private void OnDisable() => progress.FlightCheckpointOutsideRoom -= SetFlightCheckpoint;
+        private void OnEnable() => progress.FlightPositionUpdated += UpdateFlightRoom;
+        private void OnDisable() => progress.FlightPositionUpdated -= UpdateFlightRoom;
 
         private void Start()
         {
@@ -83,18 +83,29 @@ namespace OverMyDeadBody
             foreach (Room room in rooms)
             {
                 if (room.data.id != id) continue;
-                BeginRoomTransition();
-                motor.Respawn(room.spawn.position);
-                SetCurrent(room);
-                ResetObjects(room);
-                roomCamera.RequestCut();
+                EnterRoom(room);
                 return;
             }
         }
+
+        private void EnterRoom(Room room)
+        {
+            BeginRoomTransition();
+            motor.Respawn(room.spawn.position);
+            SetCurrent(room);
+            ResetObjects(room);
+            roomCamera.RequestCut();
+        }
+
         public void TraverseRoom(string id, string side, bool cutCamera = false)
         {
-            if (progress.IsDebugFlightActive || Time.time < transitionUntil) return;
-            if (string.IsNullOrEmpty(id)) { progress.Complete(); return; }
+            if (progress.IsDebugFlightActive) return;
+            bool transitioning = Time.time < transitionUntil;
+            if (string.IsNullOrEmpty(id))
+            {
+                if (!transitioning) progress.Complete();
+                return;
+            }
             Room source = Array.Find(rooms, r => r.data.id == CurrentRoom);
             Room target = Array.Find(rooms, r => r.data.id == id);
             if (target.data == null) return;
@@ -110,8 +121,18 @@ namespace OverMyDeadBody
             var shape = GetComponent<BoxCollider2D>();
             bool returning = side == "left" && difference == Vector2Int.left &&
                 target.data.exits.Exists(exit => exit.side == "right" && exit.target == source.data.id);
+            bool returningThroughGate = returning && target.data.keepExitGatesOpenOnReturn;
+            if (transitioning)
+            {
+                // A reciprocal horizontal exit can be reached again before contact grace ends.
+                // Require outward motion so arriving inside the far trigger does not send the runner back.
+                float horizontalSpeed = motor.Velocity.x;
+                bool crossingRight = side == "right" && difference == Vector2Int.right && horizontalSpeed > 0f &&
+                    target.data.exits.Exists(exit => exit.side == "left" && exit.target == source.data.id);
+                if (!crossingRight && !(returning && horizontalSpeed < 0f)) return;
+            }
             // Forward video cuts keep their authored entry if the two rooms do not line up.
-            if (!returning && !IsEntryClear(shape, destination)) { EnterRoom(id); return; }
+            if (!returning && !IsEntryClear(shape, destination)) { EnterRoom(target); return; }
 
             Vector2 velocity = motor.Velocity;
             if (side == "top") velocity.y = Mathf.Max(velocity.y, 10.3125f);
@@ -119,7 +140,7 @@ namespace OverMyDeadBody
             if (returning)
             {
                 // Check the exit against the terrain and mechanisms that will be active on arrival.
-                ResetObjects(target);
+                ResetObjects(target, keepExitGatesOpen: returningThroughGate);
                 Physics2D.SyncTransforms();
                 if (!IsEntryClear(shape, destination))
                 {
@@ -196,35 +217,27 @@ namespace OverMyDeadBody
                 if (entryOverlaps[i].TryGetComponent<IPlatformSurface>(out _)) return true;
             return false;
         }
-        private void SetFlightCheckpoint(Transform checkpoint)
+        private void UpdateFlightRoom(Vector2 position)
         {
+            if (roomBounds.Contains(position)) return;
+
             foreach (Room room in rooms)
             {
-                if (!checkpoint.IsChildOf(room.data.transform)) continue;
-                SetCurrent(room, checkpoint);
+                if (!new Rect(room.data.transform.position, Day3Room.Size).Contains(position)) continue;
+                SetCurrent(room);
                 ResetObjects(room);
                 return;
             }
         }
 
-        private void SetCurrent(Room room, Transform checkpoint = null)
+        private void SetCurrent(Room room)
         {
             CurrentRoom = room.data.id;
             CurrentRoomSpawn = room.spawn;
             roomBounds = new Rect(room.data.transform.position, Day3Room.Size);
-            progress.SetRoomCheckpoint(checkpoint != null ? checkpoint : room.spawn, room.data.DisplayName,
+            progress.SetRoomCheckpoint(room.spawn, room.data.DisplayName,
                 room.data.transform.position.y, room.data.transform, room.data.id.TrimStart('L'));
             RefreshHud();
-        }
-
-        internal void SelectFlightRoomForAutopilot()
-        {
-            foreach (Room room in rooms)
-            {
-                if (!new Rect(room.data.transform.position, Day3Room.Size).Contains(motor.Position)) continue;
-                if (room.data.id != CurrentRoom) SetCurrent(room);
-                return;
-            }
         }
 
         // Autopilot replays a room from its start, as the web build does: objects back to where they began.
@@ -269,7 +282,7 @@ namespace OverMyDeadBody
         {
             foreach (var bottle in room.data.GetComponentsInChildren<Day3AnchorBottle>(true)) bottle.ResetBottle();
         }
-        private static void ResetObjects(Room room)
+        private static void ResetObjects(Room room, bool keepExitGatesOpen = false)
         {
             foreach (var box in room.data.GetComponentsInChildren<StageBreakaway>(true)) box.ResetObstacle();
             foreach (var sofa in room.data.GetComponentsInChildren<Day3Bounce>(true)) sofa.ResetVisual();
@@ -280,7 +293,7 @@ namespace OverMyDeadBody
             foreach (var shutter in room.data.GetComponentsInChildren<Day3Shutter>(true)) shutter.ResetShutter();
             foreach (var bin in room.data.GetComponentsInChildren<Day5Bin>(true)) bin.ResetBin();
             foreach (var train in room.data.GetComponentsInChildren<Day5Train>(true)) train.ResetTrain();
-            foreach (var circuit in room.data.GetComponentsInChildren<Day3Circuit>(true)) circuit.ResetCircuit();
+            foreach (var circuit in room.data.GetComponentsInChildren<Day3Circuit>(true)) circuit.ResetCircuit(keepExitGatesOpen);
         }
         private void RefreshHud()
         {

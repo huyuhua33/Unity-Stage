@@ -159,10 +159,10 @@ namespace OverMyDeadBody.Editor
             {
                 InputActionMap player = asset.FindActionMap("Player", true);
                 Binding(player, "Shadow", "<Keyboard>/j", "<Gamepad>/rightShoulder");
-                Binding(player, "Drink", "<Keyboard>/e", "<Gamepad>/dpad/up");
+                Binding(player, "Drink", "<Keyboard>/e");
                 Binding(player, "Sober", "<Keyboard>/k", "<Gamepad>/dpad/down");
-                Binding(player, "LeaveBody", "<Keyboard>/b", "<Gamepad>/buttonWest");
-                Binding(player, "Bodyguard", "<Keyboard>/l", "<Gamepad>/leftShoulder");
+                Binding(player, "LeaveBody", "<Keyboard>/b");
+                Binding(player, "Bodyguard", "<Keyboard>/l");
                 if (player.FindAction("ThrowSkill") == null) player.AddAction("ThrowSkill", InputActionType.Button);
                 if (player.FindAction("AscendSkill") == null) player.AddAction("AscendSkill", InputActionType.Button);
                 File.WriteAllText(path, asset.ToJson());
@@ -170,13 +170,13 @@ namespace OverMyDeadBody.Editor
             }
             finally { UnityEngine.Object.DestroyImmediate(asset); }
         }
-        private static void Binding(InputActionMap map, string name, string keyboard, string gamepad)
+        private static void Binding(InputActionMap map, string name, string keyboard, string gamepad = null)
         {
             InputAction action = map.FindAction(name);
             if (action != null) return;
             action = map.AddAction(name, InputActionType.Button);
             action.AddBinding(keyboard, groups: "Keyboard&Mouse");
-            action.AddBinding(gamepad, groups: "Gamepad");
+            if (gamepad != null) action.AddBinding(gamepad, groups: "Gamepad");
         }
 
         private static void BuildSandbox(CharacterLoadout loadout, SkillDefinition shadow)

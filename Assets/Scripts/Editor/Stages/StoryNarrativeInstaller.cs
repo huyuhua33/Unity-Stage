@@ -299,6 +299,7 @@ namespace OverMyDeadBody.Editor
             var bottle = room.transform.Find("Static/" + StoryBottleName).GetComponent<Day3AnchorBottle>();
             Set(story, "storyBottle", bottle);
             Set(story, "bodies", story.Actor.GetComponent<Day3BodyController>());
+            Set(story, "bodyPlacementGuide", room.transform.Find("Imported Room Art/Body Placement Guide")?.GetComponent<SpriteRenderer>());
             Set(cues, "roomCamera", Find<RoomCameraController>(scene).Single());
             Set(cues, "focusSequence", AssetDatabase.LoadAssetAtPath<NarrativeSequence>(SequencePath(Day3Narrative.BottleStory)));
 

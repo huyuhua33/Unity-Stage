@@ -280,6 +280,21 @@ namespace OverMyDeadBody.Editor
                         }
                         changed |= SetBox("# (0,17)", new Rect(0f, 676f, 1280f, 44f));
                         changed |= SetPosition(room.transform.Find("Spawn"), 500f, 676f - 0.77f * PixelsPerUnit);
+                        // The painted wall at the warehouse entrance forms the climb out of the tutorial.
+                        const float wallTop = 403f;
+                        changed |= EnsureSolid("Warehouse entrance wall", new Rect(1085f, wallTop, 195f, 720f - wallTop));
+                        changed |= SetBox(room.transform.Find("right Exit").GetComponent<BoxCollider2D>(),
+                            new Rect(1273.6f, 0f, 8.96f, wallTop));
+                        if (art.Find("Body Placement Guide") == null)
+                        {
+                            var guide = Child(art, "Body Placement Guide").gameObject.AddComponent<SpriteRenderer>();
+                            SetPosition(guide.transform, 1000f, 580f);
+                            guide.transform.localScale = Vector3.one * 0.46666667f;
+                            guide.sprite = ReadSprite("Assets/Art/Characters/Protagonist/Variants/Teal/Fall/fall_8.png");
+                            guide.color = new Color32(155, 255, 236, 175);
+                            guide.sortingOrder = 12;
+                            changed = true;
+                        }
                         break;
                     case 2:
                         var water = Find("廢水").GetComponent<SpriteRenderer>();

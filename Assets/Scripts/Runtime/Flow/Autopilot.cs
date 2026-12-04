@@ -126,8 +126,6 @@ namespace OverMyDeadBody
                 input.Feed(0f, false);
                 return;
             }
-            if (key == null && day3 != null && progress.IsDebugFlightActive)
-                day3.SelectFlightRoomForAutopilot();
             Transform cp = RouteSpawn;
             if (cp == null) return;
             string cpKey = KeyOf(cp);

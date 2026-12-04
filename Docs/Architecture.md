@@ -134,7 +134,7 @@ D1／D2 使用 K 消耗醉度放屁，不掛載 J 醉影；正式關卡的醉影
 
 三個更名類別保留原腳本 GUID，並加入 `MovedFrom`。序列化欄位、事件方法名稱、命名空間與組件名稱保留；目前建構器及驗證輔助腳本使用新名稱。Day2 的四個重生事件目標型別名稱已遷移，方法仍為 `ResetShuttle`。
 
-`CharacterDebugFlight` 負責移動、安全退出與沿飛行路徑查詢碰到的觸發區。`LevelProgressController` 透過 `LevelTrigger` 登記飛過的檢查點，並在 R 重生時恢復物理。`Day3Route` 同步跨房存點的房間。全關重開由遊戲選單重新載入場景。
+`CharacterDebugFlight` 負責移動、安全退出與沿飛行路徑查詢碰到的觸發區。`LevelProgressController` 先通知 `Day3Route` 依飛行位置更新房間和預設存檔點，再透過 `LevelTrigger` 登記目前房間內飛過的檢查點。按 R 重生時恢復物理。全關重開由遊戲選單重新載入場景。
 
 本次保留既有第三方套件的編譯方式。加入 `.asmdef` 前，需先處理 DOTween C# 整合模組與預設 plugin assembly 的依賴，再檢查 UnityEvent 的組件名稱。
 

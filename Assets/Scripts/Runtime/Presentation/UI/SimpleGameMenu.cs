@@ -33,6 +33,7 @@ namespace OverMyDeadBody
         private KeyboardControlsPanel keyboardControls;
         private LeaderboardPanel leaderboard;
         private UnityEngine.UI.Button leaderboardButton;
+        private UnityEngine.UI.Button unlimitedJumpsButton;
         private bool titleLeaderboardAvailable;
         private TMP_Text navigationHint;
         private bool restorePlayerInput;
@@ -56,6 +57,7 @@ namespace OverMyDeadBody
             menuAction = KeyboardBindings.Action("Game/Pause");
             cancelAction = KeyboardBindings.Action("Game/DialogueCancel");
             navigationHint = mainPanel.transform.Find("Content/Navigation Hint")?.GetComponent<TMP_Text>();
+            unlimitedJumpsButton = unlimitedJumpsLabel?.GetComponentInParent<UnityEngine.UI.Button>(true);
             AddLeaderboardButton();
             ExhibitionTimer.EnterScene(gameObject.scene.path, guideFont, playerInput);
             if (playerInput != null && GameStages.TryGetStage(gameObject.scene.path, out var stage) && stage >= GameStage.Day1
@@ -153,7 +155,34 @@ namespace OverMyDeadBody
                     ? $"十字鍵選擇　{ControlPrompts.Label("Game/DialogueAdvance")} 確認　{ControlPrompts.Label("Game/DialogueCancel")} 返回"
                     : $"方向鍵選擇　Enter 確認　{KeyboardBindings.Label("Game/Pause")} 返回";
             }
+            RefreshJumpModeAccess();
             keyboardControls?.RefreshGamepadGuide();
+        }
+
+        private void RefreshJumpModeAccess()
+        {
+            bool visible = !ControlPrompts.UsingGamepad;
+            if (unlimitedJumpsButton == null || unlimitedJumpsButton.gameObject.activeSelf == visible) return;
+
+            var jumpNavigation = unlimitedJumpsButton.navigation;
+            var above = jumpNavigation.selectOnUp;
+            var below = jumpNavigation.selectOnDown;
+            if (above != null)
+            {
+                var navigation = above.navigation;
+                navigation.selectOnDown = visible ? unlimitedJumpsButton : below;
+                above.navigation = navigation;
+            }
+            if (below != null)
+            {
+                var navigation = below.navigation;
+                navigation.selectOnUp = visible ? unlimitedJumpsButton : above;
+                below.navigation = navigation;
+            }
+            var events = EventSystem.current;
+            if (!visible && events != null && events.currentSelectedGameObject == unlimitedJumpsButton.gameObject)
+                events.SetSelectedGameObject((below ?? above ?? continueButton).gameObject);
+            unlimitedJumpsButton.gameObject.SetActive(visible);
         }
 
         private void OnGameplayAction(InputAction.CallbackContext context)
@@ -267,6 +296,7 @@ namespace OverMyDeadBody
 
         public void ToggleUnlimitedJumps()
         {
+            if (ControlPrompts.UsingGamepad) return;
             PlatformerMotor.UnlimitedJumps = !PlatformerMotor.UnlimitedJumps;
             if (PlatformerMotor.UnlimitedJumps) LeaderboardRun.Invalidate();
             GameSfx.Play("ui.confirm");

@@ -308,7 +308,7 @@
           "kind": "Card",
           "lineId": "day3.outside.shadow-skill",
           "speaker": "殘像",
-          "text": "有酒按 {key:Shadow} 留身體\n回酒瓶，踩身體前進\n清醒時再按一次收回"
+          "text": "{key:Shadow} 留身體，回酒瓶\n踩上再跳，{key:Sober} 越牆\n清醒時 {key:Shadow} 收回"
         },
         {
           "kind": "Cue",

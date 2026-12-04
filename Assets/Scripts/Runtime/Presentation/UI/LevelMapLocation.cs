@@ -26,7 +26,8 @@ namespace OverMyDeadBody
 
         public void Enter()
         {
-            if (!string.IsNullOrEmpty(scenePath)) SceneFlowManager.LoadFromTitleMap(scenePath, map);
+            if (!ControlPrompts.UsingGamepad && !string.IsNullOrEmpty(scenePath))
+                SceneFlowManager.LoadFromTitleMap(scenePath, map);
         }
 
         internal void SetLit(bool active) => artwork.texture = active ? lit : unlit;

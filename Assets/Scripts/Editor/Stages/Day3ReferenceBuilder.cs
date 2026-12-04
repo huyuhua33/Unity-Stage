@@ -265,6 +265,7 @@ namespace OverMyDeadBody.Editor
             var data = root.AddComponent<Day3Room>();
             data.id = id; data.roomName = (string)definition["name"]; data.theme = (string)definition["theme"];
             data.at = new Vector2Int((int)definition["at"][0], (int)definition["at"][1]);
+            data.keepExitGatesOpenOnReturn = (bool?)definition["keepExitGatesOpenOnReturn"] ?? false;
             data.staticLayers = Child(root.transform, "Static");
             data.soberLayers = Child(root.transform, "Sober");
             data.drunkLayers = Child(root.transform, "Drunk");

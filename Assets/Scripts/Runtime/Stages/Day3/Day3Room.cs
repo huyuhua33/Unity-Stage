@@ -27,6 +27,8 @@ namespace OverMyDeadBody
         [Tooltip("Room position in room units. Negative y is up, as in the source data.")]
         public Vector2Int at;
         public List<Exit> exits = new();
+        [Tooltip("Keep the right exit's sensor gates open when walking back from the next room.")]
+        public bool keepExitGatesOpenOnReturn;
         [Tooltip("Zero when the source uses the default cart speed.")]
         public float cartSpeed;
         public string patrol;

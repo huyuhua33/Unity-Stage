@@ -68,7 +68,7 @@ namespace OverMyDeadBody
         // The short pause between dying and the checkpoint respawn.
         public bool IsDying => reaction != null && reaction.IsDying;
         public event Action<Transform> CheckpointChanged;
-        internal event Action<Transform> FlightCheckpointOutsideRoom;
+        internal event Action<Vector2> FlightPositionUpdated;
 
         private void Awake()
         {
@@ -116,6 +116,7 @@ namespace OverMyDeadBody
             if (!IsDebugFlightActive) return;
 
             var hits = debugFlight.Advance(Time.deltaTime, flightSpeed, boostedFlightSpeed);
+            FlightPositionUpdated?.Invoke(player.Position);
             for (int i = 0; i < hits.Count; i++)
             {
                 var collider = hits[i].collider;
@@ -188,8 +189,6 @@ namespace OverMyDeadBody
 
             if (spawn.IsChildOf(checkpointArea))
                 AssignCheckpoint(spawn);
-            else if (IsDebugFlightActive)
-                FlightCheckpointOutsideRoom?.Invoke(spawn);
         }
 
         private void AssignCheckpoint(Transform spawn)

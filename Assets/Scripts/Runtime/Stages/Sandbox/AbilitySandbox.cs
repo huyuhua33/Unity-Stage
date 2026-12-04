@@ -32,7 +32,7 @@ namespace OverMyDeadBody.Abilities
             label ??= new GUIStyle(GUI.skin.label) { wordWrap = true, normal = { textColor = Color.white } };
             label.fontSize = Mathf.Clamp(Screen.height / 45, 12, 18);
             GUILayout.BeginArea(new Rect(16, 16, Mathf.Min(720, Screen.width - 32), 140), GUI.skin.box);
-            string drink = ControlPrompts.Label("Player/Drink");
+            string drink = KeyboardBindings.Label("Player/Drink");
             string sober = ControlPrompts.Label("Player/Sober");
             string shadowKey = ControlPrompts.Label("Player/Shadow");
             GUILayout.Label($"技能試驗場   {ControlPrompts.Label("Player/Move", "left")}/{ControlPrompts.Label("Player/Move", "right")} 移動 · "

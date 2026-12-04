@@ -45,19 +45,26 @@ namespace OverMyDeadBody
         private readonly Collider2D[] hits = new Collider2D[32];
         private ContactFilter2D filter, senseFilter;
         private bool[] sensedBy = new bool[0];
+        private bool keepExitGatesOpen;
         public bool Sensed { get; private set; }
         private void Awake() { filter.useTriggers = false; senseFilter.useTriggers = true; } // chairs and guards are triggers
         private void OnEnable() => ResetCircuit();
-        public void ResetCircuit()
+        public void ResetCircuit() => ResetCircuit(false);
+
+        internal void ResetCircuit(bool keepExitGatesOpen)
         {
+            this.keepExitGatesOpen = keepExitGatesOpen;
             int groups = 1;
             foreach (Sensor s in sensors) groups = Mathf.Max(groups, s.group + 1);
             foreach (Gate g in gates) groups = Mathf.Max(groups, g.group + 1);
             sensedBy = new bool[groups];
             foreach (Sensor sensor in sensors) sensor.SetIndicator(false);
-            foreach (Gate g in gates) g.SetActive(!g.bridge, immediate: true);
+            foreach (Gate g in gates) g.SetActive(GateActive(g, false), immediate: true);
             Sensed = false;
         }
+
+        private bool GateActive(Gate gate, bool sensed) => gate.bridge ? sensed : !sensed && !keepExitGatesOpen;
+
         private void FixedUpdate()
         {
             for (int group = 0; group < sensedBy.Length; group++)
@@ -76,12 +83,12 @@ namespace OverMyDeadBody
                 if (!any || sensed == sensedBy[group]) continue;
                 bool blocked = false;
                 foreach (Gate gate in gates)
-                    if (gate.group == group && gate.content != null && (sensed == gate.bridge) && !gate.content.activeSelf && Occupied(gate.content)) blocked = true;
+                    if (gate.group == group && gate.content != null && GateActive(gate, sensed) && !gate.content.activeSelf && Occupied(gate.content)) blocked = true;
                 if (blocked) continue;
                 foreach (Sensor sensor in sensors)
                     if (sensor.group == group) sensor.SetIndicator(sensed);
                 foreach (Gate gate in gates)
-                    if (gate.group == group) gate.SetActive(sensed == gate.bridge);
+                    if (gate.group == group) gate.SetActive(GateActive(gate, sensed));
                 sensedBy[group] = sensed;
             }
             bool all = false; foreach (bool s in sensedBy) all |= s; Sensed = all;

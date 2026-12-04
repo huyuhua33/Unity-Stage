@@ -4634,6 +4634,7 @@ MonoBehaviour:
   exits:
   - side: right
     target: L3-9
+  keepExitGatesOpenOnReturn: 1
   cartSpeed: 0
   patrol: 
   staticLayers: {fileID: 6798049519607881325}

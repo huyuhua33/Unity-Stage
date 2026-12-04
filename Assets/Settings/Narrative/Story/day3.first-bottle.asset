@@ -96,7 +96,8 @@ MonoBehaviour:
   - kind: 3
     lineId: day3.outside.shadow-skill
     speaker: "\u6B98\u50CF"
-    text: "\u6709\u9152\u6309 {key:Shadow} \u7559\u8EAB\u9AD4\n\u56DE\u9152\u74F6\uFF0C\u8E29\u8EAB\u9AD4\u524D\u9032\n\u6E05\u9192\u6642\u518D\u6309\u4E00\u6B21\u6536\u56DE"
+    text: "{key:Shadow} \u7559\u8EAB\u9AD4\uFF0C\u56DE\u9152\u74F6\n\u8E29\u4E0A\u518D\u8DF3\uFF0C{key:Sober}
+      \u8D8A\u7246\n\u6E05\u9192\u6642 {key:Shadow} \u6536\u56DE"
     seconds: 1
     revealBeats: 
     cue: 

@@ -12,7 +12,7 @@ Each prefab contains a world-space Canvas, initially 0.8 world units across with
 
 `UI Key Hint.prefab` is the same animation without its own Canvas; place it under an existing HUD Canvas at 128 x 128 reference pixels and edit `Glyph`. All graphics have raycast targeting disabled.
 
-The 操作設定 screen opens its 手把 guide when opened with a controller. The guide shows the connected controller’s button names. Opening, map shortcuts, story cards and tutorial prompts follow the last keyboard, mouse click or deliberate gamepad input.
+The 操作設定 screen opens its 手把 guide when opened with a controller. The guide shows the connected controller’s button names. Opening, story cards and tutorial prompts follow the last keyboard, mouse click or deliberate gamepad input. The title’s level map shortcut shows the current keyboard binding and appears with keyboard or mouse input.
 
 The pause menu's keyboard pages use the existing raised keycap sprite with labels drawn from the current keyboard bindings. Select a keycap to change that binding. Escape cancels capture, and `還原預設按鍵` clears the saved overrides. A new assignment that conflicts with another action is rejected. The default shared keys, such as W for Jump and Fly up, can still be restored.
 
@@ -43,4 +43,4 @@ unity command script run --file verification/key-press-hints/IntegrateD1JumpHint
 unity command script run --file verification/key-press-hints/IntegrateD1JumpHints.cs --entry IntegrateD1JumpHints.Apply
 ```
 
-The exhibition room demonstration plays once with H or the left shoulder button. Ctrl+Left and Ctrl+Right jump to the adjacent room. The prompt centered above the latest recallable body shows the current Shadow key or controller button alongside 回收. The entire plaque fades to 25% opacity near the body and returns to full opacity as the player walks away.
+The exhibition room demonstration plays once with H. Ctrl+Left and Ctrl+Right jump to the adjacent room. The prompt centered above the latest recallable body shows the current Shadow key or controller button alongside 回收. The entire plaque fades to 25% opacity near the body and returns to full opacity as the player walks away.

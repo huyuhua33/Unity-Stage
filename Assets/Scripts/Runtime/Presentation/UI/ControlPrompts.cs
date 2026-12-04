@@ -68,7 +68,6 @@ namespace OverMyDeadBody
                 var control = pad == null ? null : InputControlPath.TryFindControl(pad, controlPath);
                 string label = InputControlPath.ToHumanReadableString(controlPath,
                     InputControlPath.HumanReadableStringOptions.UseShortNames | InputControlPath.HumanReadableStringOptions.OmitDevice, control);
-                if (controlPath == "<Gamepad>/rightStickPress") label = "按下右搖桿";
                 if (!includeAlternates) return label;
                 labels.Add(label);
             }

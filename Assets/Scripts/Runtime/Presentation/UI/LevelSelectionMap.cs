@@ -30,28 +30,31 @@ namespace OverMyDeadBody
         public void SetTitleAvailable(bool available)
         {
             titleAvailable = available;
-            if (launchButton == null) return;
-            if (available) RefreshShortcut();
-            launchButton.gameObject.SetActive(available && isActiveAndEnabled && !IsOpen);
+            RefreshShortcut();
         }
 
         private void OnEnable() => ControlPrompts.Changed += RefreshShortcut;
 
         private void RefreshShortcut()
         {
-            var label = launchButton?.Find("Shortcut")?.GetComponent<TMP_Text>();
+            if (launchButton == null) return;
+            launchButton.gameObject.SetActive(titleAvailable && isActiveAndEnabled && !IsOpen && !ControlPrompts.UsingGamepad);
+            var label = launchButton.Find("Shortcut")?.GetComponent<TMP_Text>();
             if (label == null) return;
             label.enableAutoSizing = true;
             label.fontSizeMin = 22f;
             label.fontSizeMax = 27f;
             label.textWrappingMode = TextWrappingModes.NoWrap;
-            label.text = $"[{ControlPrompts.Label("Game/LevelMap")}]";
+            label.text = $"[{KeyboardBindings.Label("Game/LevelMap")}]";
         }
 
         public bool IsLaunchPosition(Vector2 position) => launchButton.gameObject.activeInHierarchy
             && RectTransformUtility.RectangleContainsScreenPoint(launchButton, position);
 
-        public void Open() => OpenFrom(pauseMenu);
+        public void Open()
+        {
+            if (!ControlPrompts.UsingGamepad) OpenFrom(pauseMenu);
+        }
 
         internal void OpenFrom(SimpleGameMenu menu)
         {
@@ -69,7 +72,7 @@ namespace OverMyDeadBody
         {
             if (!IsOpen || SceneFlowManager.IsLoading) return;
             Dismiss();
-            if (titleAvailable && launchButton != null) launchButton.gameObject.SetActive(true);
+            RefreshShortcut();
         }
 
         internal void Preview(LevelMapLocation location)
