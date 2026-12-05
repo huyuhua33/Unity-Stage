@@ -10,8 +10,12 @@ namespace OverMyDeadBody
     internal sealed class EasyModeSupplies
     {
         private static readonly float[] Offsets =
-            { 1.25f, -1.25f, 1.875f, -1.875f, 0.75f, -0.75f, 2.5f, -2.5f, 0f, 3.125f, -3.125f, 3.75f, -3.75f };
+            { 1.25f, -1.25f, 1.875f, -1.875f, 0.75f, -0.75f, 2.5f, -2.5f, 3.125f, -3.125f, 3.75f, -3.75f };
         private static readonly float[] AirHeights = { -0.52f, -0.15f, 0.25f, 0.65f };
+        // The probe box above a candidate, wider than either bottle trigger.
+        private static readonly Vector2 ReachSize = new(0.85f, 1.2f);
+        private const float ReachLift = 0.05f, FloorProbe = 1.6f;
+        private readonly Rect[] keepOut = new Rect[2];
         private readonly Dictionary<Transform, GameObject> supplies = new();
         private readonly Dictionary<int, Transform> streetSpawns = new();
         private readonly List<RaycastHit2D> floors = new();
@@ -134,6 +138,12 @@ namespace OverMyDeadBody
         {
             if (template == null) return;
             Physics2D.SyncTransforms();
+            // Jim has to walk to the supply: keep it off where he stands now and where the room respawns him.
+            var shape = motor.GetComponent<Collider2D>();
+            Bounds body = shape != null ? shape.bounds : new Bounds(motor.Position, Vector3.zero);
+            Vector2 below = new(0f, FloorProbe), toSpawn = (Vector2)spawn.position - motor.Position;
+            keepOut[0] = new Rect((Vector2)body.min - below, (Vector2)body.size + below);
+            keepOut[1] = new Rect(keepOut[0].position + toSpawn, keepOut[0].size);
             GameObject supply = null;
             if (FindPosition(spawn.position, room, out var position))
             {
@@ -148,7 +158,7 @@ namespace OverMyDeadBody
             foreach (float offset in Offsets)
             {
                 Vector2 probe = origin + new Vector2(offset, 0.25f);
-                Physics2D.Raycast(probe, Vector2.down, solids, floors, 1.6f);
+                Physics2D.Raycast(probe, Vector2.down, solids, floors, FloorProbe);
                 foreach (RaycastHit2D hit in floors)
                 {
                     if (hit.distance <= 0f || hit.normal.y < 0.6f || hit.collider.GetComponentInParent<IPlatformSurface>() != null) continue;
@@ -175,7 +185,9 @@ namespace OverMyDeadBody
         {
             if (position.x < room.xMin + 0.45f || position.x > room.xMax - 0.45f ||
                 position.y < room.yMin || position.y > room.yMax - 1.2f) return false;
-            Physics2D.OverlapBox(position + Vector2.up * 0.65f, new Vector2(0.85f, 1.2f), 0f, nearby, overlaps);
+            var reach = new Rect(position + new Vector2(-ReachSize.x * 0.5f, ReachLift), ReachSize);
+            if (reach.Overlaps(keepOut[0]) || reach.Overlaps(keepOut[1])) return false;
+            Physics2D.OverlapBox(reach.center, ReachSize, 0f, nearby, overlaps);
             return !overlaps.Exists(IsBlocked);
         }
 

@@ -180,7 +180,7 @@ namespace OverMyDeadBody.Abilities
                 float flash = reducedMotion ? 0f : changeRemaining / 0.85f;
                 bool floorPreview = showInactiveTerrain && active && !visible && !waiting;
                 float alpha = 0f;
-                if (floorPreview) alpha = 0.4f;
+                if (floorPreview) alpha = 0.55f;
                 else if (active && source.ShowOutline)
                     alpha = source.IsDeferred ? 0.9f : waiting ? 0.5f : visible ? 0.48f : flash * 0.7f;
                 if (alpha <= 0f || intensity <= 0f || !IsInView(viewCamera))
@@ -203,7 +203,7 @@ namespace OverMyDeadBody.Abilities
                     {
                         line.loop = false;
                         line.positionCount = 2;
-                        line.widthMultiplier = 0.025f;
+                        line.widthMultiplier = 0.045f;
                         line.SetPosition(0, box.transform.TransformPoint(center + new Vector2(-half.x, half.y)));
                         line.SetPosition(1, box.transform.TransformPoint(center + half));
                         continue;
