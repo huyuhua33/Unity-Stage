@@ -159,7 +159,7 @@ namespace OverMyDeadBody
         private void RefreshGlyphs()
         {
             foreach (var (action, index, glyph) in glyphs)
-                glyph.text = action.GetBindingDisplayString(index);
+                glyph.text = KeyboardBindings.KeyLabel(action, index);
         }
 
         private void BeginCapture(InputAction action, int index, string label)

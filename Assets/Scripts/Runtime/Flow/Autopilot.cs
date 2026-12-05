@@ -537,7 +537,7 @@ namespace OverMyDeadBody
         private void OnGUI()
         {
             if (!Active) return;
-            GUI.Label(new Rect(16, Screen.height - 40, 900, 30), $"自動通關中　{toggle.GetBindingDisplayString(0)} 取消　{Status}");
+            GUI.Label(new Rect(16, Screen.height - 40, 900, 30), $"自動通關中　{KeyboardBindings.KeyLabel(toggle, 0)} 取消　{Status}");
         }
     }
 }

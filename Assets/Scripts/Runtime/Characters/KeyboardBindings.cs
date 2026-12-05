@@ -156,11 +156,24 @@ namespace OverMyDeadBody
             var labels = includeAlternates ? new List<string>() : null;
             foreach (int index in Slots(action, part))
             {
-                string label = action.GetBindingDisplayString(index);
+                string label = KeyLabel(action, index);
                 if (!includeAlternates) return label;
                 labels.Add(label);
             }
             return labels == null ? "" : string.Join(" / ", labels);
+        }
+
+        internal static string KeyLabel(InputAction action, int index) =>
+            KeyLabel(action.bindings[index], action.GetBindingDisplayString(index));
+
+        private static string KeyLabel(InputBinding binding, string deviceLabel)
+        {
+            // The Windows phonetic keyboard can name a physical key after its input symbol.
+            // Use the effective binding's layout label in that case, including after rebinding.
+            foreach (char c in deviceLabel)
+                if (c is >= '\u3105' and <= '\u312F' or >= '\u31A0' and <= '\u31BF' or 'ˉ' or 'ˊ' or 'ˇ' or 'ˋ' or '˙')
+                    return binding.ToDisplayString();
+            return deviceLabel;
         }
 
         // PlayerInput can clone the project asset when multiple Runner objects are enabled.
@@ -185,10 +198,11 @@ namespace OverMyDeadBody
         // An empty message means the new binding was accepted.
         internal static string Rebind(InputAction action, int index, KeyControl key)
         {
-            if (key.keyCode is Key.Escape or Key.P or Key.Digit9 or Key.Numpad9 || key.keyCode is >= Key.F1 and <= Key.F5)
-                return $"{key.displayName} 是保留鍵";
-
             string path = KeyboardPath + key.name;
+            string label = KeyLabel(new InputBinding(path), key.displayName);
+            if (key.keyCode is Key.Escape or Key.P or Key.Digit9 or Key.Numpad9 || key.keyCode is >= Key.F1 and <= Key.F5)
+                return $"{label} 是保留鍵";
+
             string defaultPath = action.bindings[index].path;
             foreach (var page in Pages)
             foreach (var row in page)
@@ -202,7 +216,7 @@ namespace OverMyDeadBody
                     // Preserve shared defaults such as W for jumping and flying up.
                     if (string.Equals(defaultPath, binding.path, StringComparison.OrdinalIgnoreCase)
                         && string.Equals(path, defaultPath, StringComparison.OrdinalIgnoreCase)) continue;
-                    return $"{key.displayName} 已用於「{row.Label}」";
+                    return $"{label} 已用於「{row.Label}」";
                 }
             }
 
