@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f3af2ec584f46be89fe8917f8428438, type: 3}
+  m_Name: Easy Mode Pickups
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.EasyModePickupPrefabs
+  street: {fileID: 5766064604314178348, guid: 1b8f342e600455c4bb16c6b310ea5adc, type: 3}
+  anchor: {fileID: 7808552123323560933, guid: cfcbe6d7d2bd3ff45878d582356c604f, type: 3}

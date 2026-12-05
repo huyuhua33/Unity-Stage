@@ -39,11 +39,21 @@ namespace OverMyDeadBody.Abilities
 
         private void Observe(CharacterAbilityController target)
         {
-            if (bound != null) bound.GradeChanged -= ShowGrade;
+            if (bound != null)
+            {
+                bound.GradeChanged -= ShowGrade;
+                bound.GradeCapacityChanged -= RefreshCapacity;
+            }
             bound = target;
-            if (bound != null) bound.GradeChanged += ShowGrade;
+            if (bound != null)
+            {
+                bound.GradeChanged += ShowGrade;
+                bound.GradeCapacityChanged += RefreshCapacity;
+            }
             ShowGrade(bound != null ? bound.Grade : 0);
         }
+
+        private void RefreshCapacity() => ShowGrade(bound.Grade);
 
         private void ShowGrade(int grade)
         {

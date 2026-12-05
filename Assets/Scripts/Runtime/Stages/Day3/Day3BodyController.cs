@@ -11,7 +11,7 @@ namespace OverMyDeadBody
         private const float PlacementStep = Day3Room.TileSize / PlacementSteps;
 
         [SerializeField] private GameObject bodyPrefab;
-        [SerializeField, Tooltip("Day5: at 2 bottles J leaves this tier-2 body instead (costs both, wakes sober). Empty on Day3/Day4.")]
+        [SerializeField, Tooltip("Day5: at 2 or more bottles J leaves this tier-2 body instead (costs 2). Empty on Day3/Day4.")]
         private GameObject throwBodyPrefab;
         // spent: every bottle this body cost (both for a tier-2 body); all come back when it is recalled.
         private readonly List<(Day3AnchorBottle bottle, Day3AnchorBottle[] spent, GameObject plank)> bodies = new();
@@ -88,10 +88,11 @@ namespace OverMyDeadBody
             // Metro routes rely on being able to leave bodies in tight spaces during throw combos.
             if (throwBodyPrefab == null && !TryFindBodyPosition(prefab, position, out position)) return false;
 
-            int next = Mathf.Clamp(thrower ? 0 : actor.Grade - 1, 0, anchors.Count);
-            var spent = anchors.GetRange(next, anchors.Count - next).ToArray();
+            int nextGrade = actor.Grade - (thrower ? 2 : 1);
+            int remainingAnchors = Mathf.Min(nextGrade, anchors.Count);
+            var spent = anchors.GetRange(remainingAnchors, anchors.Count - remainingAnchors).ToArray();
             placing = true;
-            bool set = actor.TrySetGrade(thrower ? 0 : actor.Grade - 1);
+            bool set = actor.TrySetGrade(nextGrade);
             placing = false;
             if (!set) return false;
             foreach (var b in spent) { anchors.Remove(b); b.HoldBody(); }

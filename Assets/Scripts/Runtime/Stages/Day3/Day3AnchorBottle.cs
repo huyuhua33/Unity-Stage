@@ -12,6 +12,7 @@ namespace OverMyDeadBody
         // A bottle spent on a fart comes back this long after, once Jim is off it (web rule).
         public const float RespawnDelay = BottleRespawn.Delay;
         private bool taken;
+        private bool pickupAvailable = true;
         private BoxCollider2D trigger;
         private BottleRespawn respawn;
         private BottleRefillVisual refillVisual;
@@ -27,10 +28,10 @@ namespace OverMyDeadBody
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (taken || respawn.Pending || other.attachedRigidbody == null ||
+            if (!pickupAvailable || taken || respawn.Pending || other.attachedRigidbody == null ||
                 !other.attachedRigidbody.TryGetComponent<Day3BodyController>(out var body)) return;
             var actor = body.GetComponent<CharacterAbilityController>();
-            if (actor.Grade >= actor.MaximumGrade) return;
+            if (actor.Grade >= actor.GradeLimit) return;
             if (!actor.TrySetGrade(actor.Grade + 1)) return;
             body.SetAnchor(this);
             taken = true;
@@ -41,6 +42,13 @@ namespace OverMyDeadBody
             PickedUp?.Invoke(body);
             actor.CompleteBottlePickup();
         }
+
+        internal void SetPickupAvailable(bool value)
+        {
+            pickupAvailable = value;
+            visual.gameObject.SetActive(value);
+        }
+
         public void HoldBody()
         {
             HoldsBody = true;

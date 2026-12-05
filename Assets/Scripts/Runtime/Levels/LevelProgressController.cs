@@ -64,6 +64,7 @@ namespace OverMyDeadBody
         public static System.Func<CharacterHazardKind, bool> HazardShield;
         public bool IsCompleted => completed;
         public Transform Checkpoint => checkpoint;
+        internal Transform StartCheckpoint => start;
         public string RoomId { get; private set; }
         // The short pause between dying and the checkpoint respawn.
         public bool IsDying => reaction != null && reaction.IsDying;

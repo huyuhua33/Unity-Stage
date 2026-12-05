@@ -29,7 +29,7 @@ namespace OverMyDeadBody.Abilities
                 if (delta == 0)
                     return false;
 
-                int next = Mathf.Clamp(Character.Grade + delta, 0, data.maximumGrade);
+                int next = Mathf.Clamp(Character.Grade + delta, 0, Character.MaximumGrade);
                 TrySetGrade(next, out _);
                 return true;
             }
@@ -37,7 +37,7 @@ namespace OverMyDeadBody.Abilities
             public bool TrySetGrade(int grade, out string reason)
             {
                 reason = null;
-                if (grade < 0 || grade > data.maximumGrade)
+                if (grade < 0 || grade > Character.GradeLimit)
                 {
                     reason = "醉階超過目前開放的範圍。";
                     return false;

@@ -27,6 +27,7 @@ Day1～Day4、JumpPractice、SkillSandbox 使用 [Gameplay HUD Prefab](../Assets
 - `WorldStateFeedback` 讀取已提交的 `WorldGrade` 和 `IsWorldPending`。清醒為青色，切換等待為金色，醉態為紫色。切換完成時外框在 0.15 秒內回到穩定亮度。可變地形仍以場景內輪廓提示實際出現與消失。
 - `WorldStateFrame` 在 Canvas 的四個邊緣畫線，可在 Inspector 調整厚度。`WorldStateFeedback` 的 `Intensity` 控制外框與地形提示強度，`Reduced Motion` 保留靜態色彩。
 - `DrunkMeter` 依照素材示意圖放在左上角，以 `MaximumGrade` 選擇一罐、兩罐或三罐的圖組，並按 `Grade` 切換空罐和已飲用狀態。Day2～Day4 顯示一罐。各張 Sprite 直接來自 `Assets/Import/醉意值`。
+- 第二至第五天的簡單模式會在未啟用的可變地板上畫出淡色上緣，沿用青色清醒、紫色醉態。原有金色切換提示照常顯示，地形仍只在實際啟用後才有碰撞。簡單模式增加一瓶持酒上限，清醒與喝醉仍只有兩種世界。
 
 ## 已接入的關卡
 

@@ -5,6 +5,7 @@ namespace OverMyDeadBody
 {
     public sealed class Day2Narrative : LevelNarrative
     {
+        internal const string BottleStory = "day2.first-bottle";
         [SerializeField] private Day3Bottle firstBottle;
         [SerializeField] private WorldStageObject firstChangedGround;
         [SerializeField] private float groundApproachDistance = 6f;
@@ -21,9 +22,9 @@ namespace OverMyDeadBody
 
         private void OnFirstBottle(CharacterAbilityController character)
         {
-            if (HasCompleted("day2.first-bottle")) return;
+            if (HasCompleted(BottleStory)) return;
             character?.CancelBufferedFart();
-            Request("day2.first-bottle");
+            Request(BottleStory);
         }
 
         protected override void OnDisable()

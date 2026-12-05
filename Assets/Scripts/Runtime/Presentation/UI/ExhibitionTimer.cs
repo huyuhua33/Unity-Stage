@@ -20,6 +20,9 @@ namespace OverMyDeadBody
         private bool staffRequested, returning;
         private InputAction handoffAction;
         private InputAction restartClockAction;
+        private InputAction easyModeAction;
+        private GameObject easyModeBadge;
+        private readonly EasyModeSupplies easySupplies = new();
 
         private bool CanHandOff => displayedSeconds == 0
             && !SimpleGameMenu.IsEnteringTextOrBinding;
@@ -36,16 +39,19 @@ namespace OverMyDeadBody
             bool playable = GameStages.IsGameScene(path) && path != GameStages.Path(GameStage.Intro);
             instance.bodyLesson.Bind(path, input);
             instance.rooms.EnterScene(path, playable ? input : null);
+            instance.easySupplies.Bind(path, playable ? input : null);
             if (playable && instance.deadline == 0)
                 instance.deadline = Time.realtimeSinceStartupAsDouble + SessionSeconds;
             if (!playable)
                 instance.ResetSession();
+            instance.easyModeBadge.SetActive(playable && EasyModeSupplies.Enabled);
             instance.clock.transform.parent.gameObject.SetActive(instance.deadline > 0);
             instance.Refresh();
         }
 
         private void ResetSession()
         {
+            EasyModeSupplies.ResetMode();
             rooms.ResetSession();
             reminder.gameObject.SetActive(false);
             returning = staffRequested = false;
@@ -61,12 +67,15 @@ namespace OverMyDeadBody
             handoffAction.performed += OnHandoff;
             restartClockAction = KeyboardBindings.Action("Game/ExhibitionRestartClock");
             restartClockAction.performed += OnRestartClock;
+            easyModeAction = KeyboardBindings.Action("Game/ToggleEasyMode");
+            easyModeAction.performed += OnEasyMode;
         }
 
         private void OnDisable()
         {
             handoffAction.performed -= OnHandoff;
             restartClockAction.performed -= OnRestartClock;
+            easyModeAction.performed -= OnEasyMode;
         }
 
         private void OnRestartClock(InputAction.CallbackContext context)
@@ -83,9 +92,24 @@ namespace OverMyDeadBody
             if (CanHandOff) staffRequested = true;
         }
 
-        private void OnDestroy() => rooms?.Dispose();
+        private void OnEasyMode(InputAction.CallbackContext context)
+        {
+            if (deadline <= 0 || returning || SceneFlowManager.IsLoading || SimpleGameMenu.IsEnteringTextOrBinding) return;
+            easySupplies.Toggle();
+            easyModeBadge.SetActive(EasyModeSupplies.Enabled);
+        }
 
-        private void LateUpdate() => rooms.Refresh();
+        private void OnDestroy()
+        {
+            easySupplies.Dispose();
+            rooms?.Dispose();
+        }
+
+        private void LateUpdate()
+        {
+            rooms.Refresh();
+            easySupplies.Refresh();
+        }
 
         private void Update()
         {
@@ -144,6 +168,14 @@ namespace OverMyDeadBody
             roomBadge.sizeDelta = new Vector2(134, 62);
             roomBadge.anchoredPosition = new Vector2(-190, -24);
             var roomLabel = Caption(roomBadge, font, 34);
+
+            var mode = Panel("Easy Mode", new Color32(22, 23, 30, 205));
+            mode.anchorMin = mode.anchorMax = mode.pivot = Vector2.one;
+            mode.sizeDelta = new Vector2(148, 62);
+            mode.anchoredPosition = new Vector2(-328, -24);
+            Caption(mode, font, 30).text = "簡單模式";
+            easyModeBadge = mode.gameObject;
+            easyModeBadge.SetActive(false);
 
             gameObject.AddComponent<GraphicRaycaster>();
             var lessonPanel = Panel("First Body Lesson", new Color32(22, 23, 30, 185));

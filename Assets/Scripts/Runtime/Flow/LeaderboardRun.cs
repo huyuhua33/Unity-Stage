@@ -48,7 +48,7 @@ namespace OverMyDeadBody
         public static void Begin(GameStage? singleStage = null)
         {
             ClearForNewPlayer();
-            if (PlatformerMotor.UnlimitedJumps || Autopilot.Instance?.Active == true) return;
+            if (EasyModeSupplies.Enabled || PlatformerMotor.UnlimitedJumps || Autopilot.Instance?.Active == true) return;
 
             // A map start on Day 1 can earn both the first-stage split and the complete run.
             captureFirstStage = singleStage == GameStage.Day1;

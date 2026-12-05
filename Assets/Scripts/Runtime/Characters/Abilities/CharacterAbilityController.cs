@@ -40,6 +40,7 @@ namespace OverMyDeadBody.Abilities
         private float skillGravity;
         private string activeSkillId;
         private bool worldTimerPending;
+        private int extraBottleCapacity;
         // A skill press that is refused (not drunk yet, combo still running) is retried this long, like the jump buffer.
         private const float SkillBuffer = 0.15f;
         private string bufferedAction;
@@ -52,7 +53,10 @@ namespace OverMyDeadBody.Abilities
         public float MoveInput => input.Move;
         public int Facing { get; private set; } = 1;
         public int Grade { get; private set; }
-        public int MaximumGrade { get; private set; }
+        internal int BaseMaximumGrade { get; private set; }
+        internal int GradeLimit => BaseMaximumGrade > 0 ? BaseMaximumGrade + extraBottleCapacity : 0;
+        // A drink already collected remains usable after the capacity bonus is removed.
+        public int MaximumGrade => Mathf.Max(Grade, GradeLimit);
         public int WorldGrade { get; private set; }
         public bool IsWorldDelayPending => worldTimerPending;
         public int NextWorldGrade { get; private set; }
@@ -65,6 +69,7 @@ namespace OverMyDeadBody.Abilities
 
         public event Action Changed;
         public event Action<int> GradeChanged;
+        internal event Action GradeCapacityChanged;
         public event Action<int> WorldStageChanged;
         public event Action<string> SkillStarted;
         public event Action<string, bool> SkillEnded;
@@ -534,9 +539,17 @@ namespace OverMyDeadBody.Abilities
 
         internal void SetGrade(int grade, int maximum)
         {
-            MaximumGrade = maximum;
-            Grade = Mathf.Clamp(grade, 0, maximum);
+            BaseMaximumGrade = maximum;
+            Grade = Mathf.Clamp(grade, 0, GradeLimit);
             GradeChanged?.Invoke(Grade);
+            Changed?.Invoke();
+        }
+
+        internal void SetExtraBottleCapacity(int extra)
+        {
+            if (extraBottleCapacity == extra) return;
+            extraBottleCapacity = extra;
+            GradeCapacityChanged?.Invoke();
             Changed?.Invoke();
         }
 

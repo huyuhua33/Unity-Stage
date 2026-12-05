@@ -13,6 +13,7 @@ namespace OverMyDeadBody
         private BottleRespawn respawn;
         private BottleRefillVisual refillVisual;
         private bool taken;
+        private bool pickupAvailable = true;
         public bool IsTaken => taken;
         public event System.Action<Abilities.CharacterAbilityController> PickedUp;
 
@@ -24,7 +25,7 @@ namespace OverMyDeadBody
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (taken || !IsRunner(other)) return;
+            if (!pickupAvailable || taken || !IsRunner(other)) return;
             if (other.attachedRigidbody.TryGetComponent<Abilities.CharacterAbilityController>(out var abilities))
             {
                 int before = abilities.Grade;
@@ -44,6 +45,12 @@ namespace OverMyDeadBody
         }
 
         private void Start() => PickupBob.Attach(visual, this);
+
+        internal void SetPickupAvailable(bool value)
+        {
+            pickupAvailable = value;
+            visual.gameObject.SetActive(value);
+        }
 
         private void OnGradeChanged(int grade)
         {

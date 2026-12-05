@@ -1382,6 +1382,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "ToggleEasyMode",
+                    "type": "Button",
+                    "id": "a21164d5-ee7b-422c-b2e2-a530b9d92635",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -1624,6 +1633,17 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "RoomGhost",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d6530e54-0485-4bfd-a257-b6f8798e78a4",
+                    "path": "<Keyboard>/f7",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToggleEasyMode",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

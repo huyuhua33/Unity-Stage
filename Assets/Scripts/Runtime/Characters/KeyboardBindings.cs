@@ -55,7 +55,8 @@ namespace OverMyDeadBody
                 new("跳過對話", "Game/DialogueCancel"),
                 new("互動", "Game/NarrativeInteract"),
                 new("開啟選關地圖", "Game/LevelMap"),
-                new("重計展場時間（長按）", "Game/ExhibitionRestartClock")
+                new("重計展場時間（長按）", "Game/ExhibitionRestartClock"),
+                new("切換簡單模式", "Game/ToggleEasyMode")
             }
         };
 
@@ -107,25 +108,32 @@ namespace OverMyDeadBody
 
         private static void MigrateStaffKeys(InputActionAsset asset)
         {
-            var pilot = asset.FindAction("Game/Autopilot", true);
-            foreach (int slot in Slots(pilot))
+            foreach (var action in asset)
+            for (int i = 0; i < action.bindings.Count; i++)
             {
-                string pilotDefault = pilot.bindings[slot].path;
-                bool defaultAlreadyAssigned = false;
-                foreach (var action in asset)
-                for (int i = 0; i < action.bindings.Count; i++)
+                string path = action.bindings[i].overridePath;
+                if (string.Equals(path, KeyboardPath + "p", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(path, KeyboardPath + "9", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(path, KeyboardPath + "numpad9", StringComparison.OrdinalIgnoreCase))
+                    action.RemoveBindingOverride(i);
+            }
+
+            // An existing custom assignment takes precedence over a newly added staff shortcut.
+            foreach (string name in new[] { "Game/Autopilot", "Game/ToggleEasyMode" })
+            {
+                var staffAction = asset.FindAction(name, true);
+                foreach (int slot in Slots(staffAction))
                 {
-                    string path = action.bindings[i].overridePath;
-                    if (string.Equals(path, KeyboardPath + "p", StringComparison.OrdinalIgnoreCase) ||
-                        string.Equals(path, KeyboardPath + "9", StringComparison.OrdinalIgnoreCase) ||
-                        string.Equals(path, KeyboardPath + "numpad9", StringComparison.OrdinalIgnoreCase))
-                        action.RemoveBindingOverride(i);
-                    else if (action != pilot && string.Equals(path, pilotDefault, StringComparison.OrdinalIgnoreCase))
-                        defaultAlreadyAssigned = true;
+                    var binding = staffAction.bindings[slot];
+                    if (binding.overridePath != null) continue;
+                    foreach (var action in asset)
+                    {
+                        if (action == staffAction) continue;
+                        foreach (var other in action.bindings)
+                            if (string.Equals(other.overridePath, binding.path, StringComparison.OrdinalIgnoreCase))
+                                staffAction.ApplyBindingOverride(slot, "");
+                    }
                 }
-                // Preserve an older custom assignment to the new default. Autopilot can be rebound in Controls.
-                if (defaultAlreadyAssigned && pilot.bindings[slot].overridePath == null)
-                    pilot.ApplyBindingOverride(slot, "");
             }
         }
 

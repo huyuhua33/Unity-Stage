@@ -22,6 +22,7 @@ namespace OverMyDeadBody
         [SerializeField] private string nextObjective;
 
         public Transform CheckpointSpawn => spawn;
+        internal bool IsHazard => kind == Kind.Hazard;
         internal int CheckpointOrder => checkpointOrder;
         internal string CheckpointObjective => nextObjective;
         // NPCs you can bump into carry a contact caption; they are characters, not obstacles.

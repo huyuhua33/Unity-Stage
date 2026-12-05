@@ -34,7 +34,11 @@ namespace OverMyDeadBody.Abilities
             public bool TrySetGrade(int grade, out string reason)
             {
                 reason = null;
-                if (grade < 0 || grade > capacity) { reason = $"第三天最多可帶 {capacity} 瓶酒。"; return false; }
+                if (grade < 0 || grade > Character.GradeLimit)
+                {
+                    reason = $"目前最多可帶 {Character.GradeLimit} 瓶酒。";
+                    return false;
+                }
                 if (grade == Character.Grade) return true;
                 Character.SetGrade(grade, capacity);
                 changes.Enqueue((clock + delay, grade > 0 ? 1 : 0));

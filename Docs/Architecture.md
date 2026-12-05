@@ -155,3 +155,7 @@ python Tools/Skills/omdb-architecture/scripts/check_architecture.py --project . 
 檢查程式只讀取檔案，涵蓋核心系統定義、程式分類、舊型別、Editor 依賴、關卡耦合、GUID 與腳本參照。`Autopilot` 的 D3 驗證路線直接讀取房間、感應區、鐵捲門和巡邏者狀態，並使用玩家的輸入元件操作角色。`Day3Bottle` 對 `Day3Sfx` 的既有相依例外會列在結果中。靜態通過仍需搭配 Unity 編譯與實際行為驗證。
 
 展場房間工具以 Day1／Day2 的相機區段和 Day3～Day5 的 Day3Route 取得相鄰房間。示範重播讀取 Resources/RoomGhosts 的成功通關取樣，在獨立的 SpriteRenderer 上播放，不註冊遊戲碰撞或驅動主角輸入。
+
+簡單模式由 `ExhibitionTimer` 轉送鍵盤輸入給 `EasyModeSupplies`。補給工具讀取第二天的相機房間與存點，第三至第五天則讀取 `Day3Route` 與房間存點，並使用各關原有的酒瓶預製件。第二、三天的首瓶教學完成條件仍由各自的敘事元件負責。
+
+簡單模式向 `CharacterAbilityController` 設定額外持酒容量，由各天原有的醉度機制限制拾取與消耗。`WorldStateFeedback` 繪製未啟用地板的淡線，地形碰撞仍由 `WorldStageObject` 切換。

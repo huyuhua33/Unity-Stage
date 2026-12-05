@@ -28,7 +28,8 @@ namespace OverMyDeadBody.Abilities
 
             private void OnGradeChanged(int grade)
             {
-                target = grade;
+                // Extra carrying capacity does not add another world stage.
+                target = Mathf.Min(grade, Character.BaseMaximumGrade);
                 remaining = delay;
                 pending = true;
                 Character.SetWorldPending(true, target);
@@ -55,7 +56,7 @@ namespace OverMyDeadBody.Abilities
 
             public override void Reset()
             {
-                target = Character.Grade;
+                target = Mathf.Min(Character.Grade, Character.BaseMaximumGrade);
                 Commit();
             }
 
