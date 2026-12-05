@@ -69,7 +69,7 @@ namespace OverMyDeadBody
         private void LateUpdate()
         {
             var target = bodies.RecallTarget;
-            canvas.enabled = target != null && !(bodies.Lesson != null && bodies.Lesson.GuidingLanding);
+            canvas.enabled = target != null;
             if (!canvas.enabled) return;
 
             float distance = Vector2.Distance(bodies.transform.position, target.position);

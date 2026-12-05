@@ -292,6 +292,8 @@
         {
           "kind": "Cue",
           "cue": "day3.blackout",
+          "lineId": "day3.outside.press-shadow",
+          "text": "按 {key:Shadow} 留下身體",
           "waitForCompletion": true
         },
         {
@@ -308,7 +310,7 @@
           "kind": "Card",
           "lineId": "day3.outside.shadow-skill",
           "speaker": "殘像",
-          "text": "{key:Shadow} 留身體，回酒瓶\n踩上再跳，{key:Sober} 越牆\n清醒時 {key:Shadow} 收回"
+          "text": "喝酒後按 {key:Shadow} 留下身體，你會在酒瓶旁醒來。\n留在半空的身體可以墊腳，也可以收回。"
         },
         {
           "kind": "Cue",

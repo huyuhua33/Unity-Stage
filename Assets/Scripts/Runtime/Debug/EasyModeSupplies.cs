@@ -107,7 +107,7 @@ namespace OverMyDeadBody
 
             Transform spawn = route.CurrentRoomSpawn;
             if (spawn == null || supplies.ContainsKey(spawn) || route.CurrentRoom.StartsWith("L4-S") ||
-                (route.CurrentRoom == "L3-0" && warehouseStory != null && !warehouseStory.HasCompleted(Day3Narrative.BottleStory))) return;
+                (route.CurrentRoom == "L3-0" && warehouseStory != null && !warehouseStory.IntroFinished)) return;
 
             var room = spawn.GetComponentInParent<Day3Room>(true);
             if (room == null || !room.gameObject.activeInHierarchy) return;

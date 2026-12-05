@@ -23,7 +23,6 @@ namespace OverMyDeadBody
         private bool sampledFeet;
         private float previousFeet;
         private bool wasAscending;
-        internal FirstBodyLesson Lesson { get; set; }
         private readonly RaycastHit2D[] headroom = new RaycastHit2D[16];
         internal Transform RecallTarget => actor.Grade == 0 && bodies.Count > 0 && bodies[^1].plank != null
             ? bodies[^1].plank.transform : null;
@@ -34,17 +33,6 @@ namespace OverMyDeadBody
         public bool HasAnchor => LatestAnchor != null && !LatestAnchor.HoldsBody;
         public int BodyCount => bodies.Count;
         private Vector2 DesiredBodyPosition => new(actor.Body.position.x, actor.Shape.bounds.min.y + 0.17f);
-
-        internal bool HasBodyNear(Vector2 markerFeet)
-        {
-            Vector2 center = markerFeet + Vector2.up * 0.17f;
-            foreach (var entry in bodies)
-            {
-                Vector2 delta = (Vector2)entry.plank.transform.position - center;
-                if (Mathf.Abs(delta.x) <= 0.75f && Mathf.Abs(delta.y) <= 0.3f) return true;
-            }
-            return false;
-        }
 
         private void Awake() => actor = GetComponent<CharacterAbilityController>();
         private void OnEnable()
@@ -78,7 +66,6 @@ namespace OverMyDeadBody
         {
             if (actor.Grade == 0) return RecallLast();
             if (!HasAnchor || bodyPrefab == null) return false;
-            if (Lesson != null && Lesson.WantsJumpFirst) return false;
             Day3AnchorBottle bottle = LatestAnchor;
             int leftAt = actor.Grade; // the body keeps the colour Jimmy had when he left it
             bool thrower = throwBodyPrefab != null && actor.Grade >= 2;
@@ -103,7 +90,6 @@ namespace OverMyDeadBody
             plank.transform.localScale = scale;
             ApplyShadowArt(plank, leftAt);
             bodies.Add((bottle, spent, plank));
-            if (Lesson != null) Lesson.Placed(plank.GetComponent<BoxCollider2D>());
             Warp(bottle.WakePosition, from);
             PassThroughOverlaps();
             actor.RequestFx(AbilityFxCues.BodyLeave, from, Vector2.zero);

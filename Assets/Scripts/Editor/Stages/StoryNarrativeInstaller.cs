@@ -299,12 +299,11 @@ namespace OverMyDeadBody.Editor
             var bottle = room.transform.Find("Static/" + StoryBottleName).GetComponent<Day3AnchorBottle>();
             Set(story, "storyBottle", bottle);
             Set(story, "bodies", story.Actor.GetComponent<Day3BodyController>());
-            Set(story, "bodyPlacementGuide", room.transform.Find("Imported Room Art/Body Placement Guide")?.GetComponent<SpriteRenderer>());
             Set(cues, "roomCamera", Find<RoomCameraController>(scene).Single());
             Set(cues, "focusSequence", AssetDatabase.LoadAssetAtPath<NarrativeSequence>(SequencePath(Day3Narrative.BottleStory)));
 
             var walk = new SerializedObject(cues);
-            walk.FindProperty("walkStopX").floatValue = bottle.transform.position.x + 1.55f;
+            walk.FindProperty("walkStopX").floatValue = bottle.transform.position.x - 1.55f;
             walk.FindProperty("walkSpeed").floatValue = 3.6f;
             walk.ApplyModifiedPropertiesWithoutUndo();
 
@@ -322,10 +321,14 @@ namespace OverMyDeadBody.Editor
             Set(story, "blackout", blackout.gameObject);
 
             var collapse = AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/Animation/RunnerFall.anim");
-            ConfigureSkillCard(story.Player, "Shadow Skill Card", collapse);
+            var card = ConfigureSkillCard(story.Player, "Shadow Skill Card", collapse);
+            FitRect((RectTransform)card.transform, new Vector2(0.12f, 0.29f), new Vector2(0.88f, 0.71f));
+            card.Body.enableAutoSizing = true;
+            card.Body.fontSizeMin = 36;
+            card.Body.fontSizeMax = 48;
         }
 
-        private static void ConfigureSkillCard(NarrativePlayer player, string name, AnimationClip animation)
+        private static DialogueView ConfigureSkillCard(NarrativePlayer player, string name, AnimationClip animation)
         {
             Transform safeArea = player.transform.Find("Dialogue Canvas/Safe Area");
             var card = safeArea.Find(name);
@@ -368,6 +371,7 @@ namespace OverMyDeadBody.Editor
             }
             settings.ApplyModifiedPropertiesWithoutUndo();
             Set(player, "cardView", view);
+            return view;
         }
 
         private static void FitRect(RectTransform rect, Vector2 min, Vector2 max)

@@ -264,7 +264,9 @@ namespace OverMyDeadBody
             {
                 if (player == null || !player.IsPlaying) continue;
                 talking = true;
-                if (talkTimer <= 0f) player.Advance();
+                if (talkTimer > 0f) continue;
+                if (player.Owner is Day3Narrative story && story.WaitingForBodyPress) story.ConfirmBodyPress();
+                else player.Advance();
             }
             if (talking && talkTimer <= 0f) talkTimer = 0.2f;
             return talking;

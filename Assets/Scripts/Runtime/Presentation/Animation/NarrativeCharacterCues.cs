@@ -53,9 +53,10 @@ namespace OverMyDeadBody
             {
                 walking = true;
                 float until = Time.time + 3f;
-                while (actor.Position.x < walkStopX - 0.01f && Time.time < until)
+                float direction = cue == "actor.walk-to-mark" ? Mathf.Sign(walkStopX - actor.Position.x) : 1f;
+                while (direction * (walkStopX - actor.Position.x) > 0.01f && Time.time < until)
                 {
-                    body.linearVelocity = new Vector2(Mathf.Min(walkSpeed, (walkStopX - actor.Position.x) / Time.fixedDeltaTime), body.linearVelocity.y);
+                    body.linearVelocity = new Vector2(Mathf.Clamp((walkStopX - actor.Position.x) / Time.fixedDeltaTime, -walkSpeed, walkSpeed), body.linearVelocity.y);
                     yield return new WaitForFixedUpdate();
                 }
                 body.linearVelocity = new Vector2(0, body.linearVelocity.y);

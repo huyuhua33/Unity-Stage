@@ -29,6 +29,7 @@ namespace OverMyDeadBody
         private float beatInterval, beatRemaining;
         private int pageEnd, blipAt;
         private bool showing;
+        private bool showContinueIndicator;
         private string promptTemplate;
         private const int CharactersPerBlip = 2;
         public TMP_Text Body => body;
@@ -70,7 +71,7 @@ namespace OverMyDeadBody
                         Mathf.Min(pageEnd, Mathf.FloorToInt(visibleCharacters));
                 }
             }
-            if (continueIndicator != null) continueIndicator.SetActive(IsRevealed);
+            if (continueIndicator != null) continueIndicator.SetActive(showContinueIndicator && IsRevealed);
             Blip();
         }
 
@@ -94,9 +95,10 @@ namespace OverMyDeadBody
             if (!char.IsWhiteSpace(c) && !char.IsPunctuation(c)) GameSfx.Play("talk");
         }
 
-        public void Show(string name, string text, int[] beats = null, float secondsBetweenBeats = 0f)
+        public void Show(string name, string text, int[] beats = null, float secondsBetweenBeats = 0f, bool showContinue = true)
         {
             showing = true;
+            showContinueIndicator = showContinue;
             illustrationTime = 0f;
             UpdateIllustration(0f);
             revealBeats = beats;

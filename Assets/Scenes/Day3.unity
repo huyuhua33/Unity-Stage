@@ -289,8 +289,8 @@ RectTransform:
   - {fileID: 1803770523}
   m_Father: {fileID: 2112092362}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.25, y: 0.32}
-  m_AnchorMax: {x: 0.75, y: 0.68}
+  m_AnchorMin: {x: 0.12, y: 0.29}
+  m_AnchorMax: {x: 0.88, y: 0.71}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1338,11 +1338,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35f49dc7d1b092447a847ebdfc3ef10d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3AnchorBottle
---- !u!212 &893191657 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 7846962248829792313, guid: c12227c5d2ec0d84da58e1be575a4549, type: 3}
-  m_PrefabInstance: {fileID: 893191652}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &904989402
 GameObject:
   m_ObjectHideFlags: 0
@@ -2257,9 +2252,9 @@ MonoBehaviour:
   m_fontSize: 50
   m_fontSizeBase: 50
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 36
+  m_fontSizeMax: 48
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
@@ -3135,7 +3130,7 @@ MonoBehaviour:
   roomCamera: {fileID: 402246689}
   focusSequence: {fileID: 11400000, guid: 2bfdc9c7fad854649a40c5432996d61b, type: 2}
   exclamation: {fileID: 0}
-  walkStopX: -8.7625
+  walkStopX: -11.8625
   walkSpeed: 3.6
 --- !u!114 &2112092365
 MonoBehaviour:
@@ -3159,7 +3154,6 @@ MonoBehaviour:
   captions: []
   storyBottle: {fileID: 893191656}
   bodies: {fileID: 546497480}
-  bodyPlacementGuide: {fileID: 893191657}
   blackout: {fileID: 712059439}
   blackoutSeconds: 0.32
 --- !u!1660057539 &9223372036854775807
