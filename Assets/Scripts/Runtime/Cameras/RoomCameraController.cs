@@ -54,6 +54,7 @@ namespace OverMyDeadBody
         private Rect levelBounds;
         private Tween pan;
         private bool cutRequested = true;
+        private bool focusActive;
         private int currentRoomIndex = -1;
         private readonly HashSet<int> heardRooms = new();
 
@@ -64,6 +65,7 @@ namespace OverMyDeadBody
         public Rect LevelBounds => levelBounds;
         public Rect CurrentRoomBounds => currentRoomIndex >= 0 ? frames[currentRoomIndex].WorldBounds : levelBounds;
         public bool IsTransitioning => pan != null && pan.IsActive() && pan.IsPlaying();
+        internal bool FitsRoomViewport { get; private set; }
 
         protected virtual void Awake()
         {
@@ -81,6 +83,7 @@ namespace OverMyDeadBody
         {
             UnbindTarget();
             StopPan();
+            ResetViewport();
         }
 
         private void OnDestroy() => StopPan();
@@ -103,6 +106,7 @@ namespace OverMyDeadBody
         public void RefreshRooms()
         {
             StopPan();
+            if (frames.Length == 0) ResetViewport();
             currentRoomIndex = -1;
             cutRequested = true;
             bool first = true;
@@ -133,19 +137,30 @@ namespace OverMyDeadBody
         // Respawned is raised before the motor moves; LateUpdate cuts after it moves.
         public void RequestCut() => cutRequested = true;
 
+        internal void SetFocusActive(bool active)
+        {
+            focusActive = active;
+            if (active) StopPan();
+            else RequestCut();
+        }
+
         protected virtual void LateUpdate()
         {
             if (frames.Length == 0) return;
             if (roomCamera == null) roomCamera = GetComponent<Camera>();
             // Room selection uses the physics position so interpolation cannot
             // delay a respawn cut or consume it while still in the previous room.
-            int next = target == null ? 0 : RoomAt(targetMotor != null ? targetMotor.Position : (Vector2)target.position);
+            int next = currentRoomIndex;
+            if (!focusActive || next < 0)
+                next = target == null ? 0 : RoomAt(targetMotor != null ? targetMotor.Position : (Vector2)target.position);
             if (next < 0) next = currentRoomIndex;
             if (next < 0) return;
 
             Rect room = frames[next].WorldBounds;
+            FitViewport(room.size);
+            if (focusActive) return;
             if (roomCamera.orthographic)
-                roomCamera.orthographicSize = OrthographicSize(room.size, roomCamera.aspect);
+                roomCamera.orthographicSize = FitsRoomViewport ? room.height * 0.5f : OrthographicSize(room.size, roomCamera.aspect);
             if (next == currentRoomIndex && !cutRequested) return;
 
             bool neighbours = currentRoomIndex >= 0 &&
@@ -159,6 +174,37 @@ namespace OverMyDeadBody
             Vector3 destination = new Vector3(room.center.x, room.center.y, transform.position.z);
             if (cut) transform.position = destination;
             else pan = transform.DOMove(destination, panSeconds).SetEase(panEase).SetLink(gameObject);
+        }
+
+        private void FitViewport(Vector2 roomSize)
+        {
+            if (target == null || !roomCamera.orthographic || roomCamera.targetTexture != null ||
+                roomSize.x <= 0f || roomSize.y <= 0f || Screen.width <= 0 || Screen.height <= 0)
+            {
+                ResetViewport();
+                return;
+            }
+
+            float roomAspect = roomSize.x / roomSize.y;
+            Rect viewport = RoomViewport(roomAspect, (float)Screen.width / Screen.height);
+            if (roomCamera.rect != viewport) roomCamera.rect = viewport;
+            if (roomCamera.aspect != roomAspect) roomCamera.aspect = roomAspect;
+            FitsRoomViewport = true;
+        }
+
+        private void ResetViewport()
+        {
+            if (!FitsRoomViewport) return;
+            roomCamera.rect = new Rect(0f, 0f, 1f, 1f);
+            roomCamera.ResetAspect();
+            FitsRoomViewport = false;
+        }
+
+        private static Rect RoomViewport(float roomAspect, float screenAspect)
+        {
+            float width = Mathf.Min(1f, roomAspect / screenAspect);
+            float height = Mathf.Min(1f, screenAspect / roomAspect);
+            return new Rect((1f - width) * 0.5f, (1f - height) * 0.5f, width, height);
         }
 
         internal int RoomAt(Vector2 point)

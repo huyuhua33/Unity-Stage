@@ -20,7 +20,7 @@ The controller keeps Day 3's room-based behavior: the camera stays at the curren
 
 Each entry in `Frames` has a name, an optional anchor transform, local bounds and a grid cell. Bounds are world coordinates when there is no anchor. StageOne's frames are anchored to the Night Office root; Day3's are anchored to the existing room transforms. Grid cells determine which transitions pan: their Manhattan distance must be one. Positions outside every configured frame keep the previous room visible.
 
-The camera adjusts orthographic size to keep the entire room visible at the current aspect ratio. The 16:9 view matches the original Day 3 framing; narrower views show more vertical space rather than cropping the room's sides. The room union also implements `ILevelBounds` for debug flight. Keep the stage progress component's `Level Camera` reference pointed at this controller.
+Gameplay cameras fit their screen viewport and orthographic projection to the authored room. At other window aspect ratios the view stays centered, and the 2D renderer clears the unused margins to black. Adjacent pans and narrative focus use the same viewport. Fixed presentation frames keep their full-screen behavior. The room union also implements `ILevelBounds` for debug flight. Keep the stage progress component's `Level Camera` reference pointed at this controller.
 
 ## Adding a level
 

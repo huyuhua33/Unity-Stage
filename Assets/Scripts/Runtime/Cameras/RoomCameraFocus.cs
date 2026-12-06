@@ -13,7 +13,7 @@ namespace OverMyDeadBody
         private readonly float focusSeconds, focusScale, returnSeconds;
         private Vector3 originalPosition, returnPosition;
         private float originalSize, returnSize, startedAt;
-        private bool roomCameraWasEnabled, returning;
+        private bool returning;
 
         internal RoomCameraFocus(RoomCameraController roomCamera, Transform target,
             float focusSeconds = DefaultDuration, float focusScale = DefaultScale, float returnSeconds = DefaultDuration)
@@ -33,8 +33,7 @@ namespace OverMyDeadBody
             if (IsActive) return;
             originalPosition = camera.transform.position;
             originalSize = camera.orthographicSize;
-            roomCameraWasEnabled = roomCamera.enabled;
-            roomCamera.enabled = false;
+            roomCamera.SetFocusActive(true);
             startedAt = Time.unscaledTime;
             IsActive = true;
         }
@@ -80,11 +79,7 @@ namespace OverMyDeadBody
                 camera.transform.position = originalPosition;
                 camera.orthographicSize = originalSize;
             }
-            if (roomCamera != null)
-            {
-                roomCamera.enabled = roomCameraWasEnabled;
-                roomCamera.RequestCut();
-            }
+            if (roomCamera != null) roomCamera.SetFocusActive(false);
         }
     }
 }

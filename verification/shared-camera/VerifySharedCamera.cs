@@ -174,15 +174,28 @@ public static class VerifySharedCamera
                 checks.Add("Disable cancels the pan; re-enable rebinds the target and cuts correctly.");
             }
 
-            foreach (float aspect in new[] { 16f / 9f, 4f / 3f, 21f / 9f, 9f / 16f })
+            if (controller.Target != null)
             {
-                camera.aspect = aspect;
-                await Wait(0.05f);
                 Rect room = controller.CurrentRoomBounds;
-                Vector2 viewSize = new Vector2(camera.orthographicSize * 2f * aspect, camera.orthographicSize * 2f);
-                Require(viewSize.x + 0.01f >= room.width && viewSize.y + 0.01f >= room.height, "Room is cropped at aspect " + aspect);
+                var viewSize = new Vector2(camera.orthographicSize * 2f * camera.aspect, camera.orthographicSize * 2f);
+                Near(viewSize, room.size, "Gameplay view must meet all four room edges");
+                Rect pixels = camera.pixelRect;
+                Require(Mathf.Abs(pixels.width - pixels.height * camera.aspect) < 2f, "Viewport distorts the room");
+                Near(camera.rect.center, new Vector2(0.5f, 0.5f), "Gameplay viewport is off center");
+                checks.Add("The gameplay viewport matches all four room edges and stays centered on the display.");
             }
-            checks.Add("16:9, 4:3, 21:9 and portrait views retain the whole authored room.");
+            else
+            {
+                foreach (float aspect in new[] { 16f / 9f, 4f / 3f, 21f / 9f, 9f / 16f })
+                {
+                    camera.aspect = aspect;
+                    await Wait(0.05f);
+                    Rect room = controller.CurrentRoomBounds;
+                    var viewSize = new Vector2(camera.orthographicSize * 2f * aspect, camera.orthographicSize * 2f);
+                    Require(viewSize.x + 0.01f >= room.width && viewSize.y + 0.01f >= room.height, "Fixed frame is cropped at aspect " + aspect);
+                }
+                checks.Add("16:9, 4:3, 21:9 and portrait views retain the whole fixed frame.");
+            }
             Rect level = controller.LevelBounds;
             Vector2 padding = new Vector2(0.4f, 0.74f);
             Near(controller.ClampToLevel(new Vector2(-1000f, -1000f), padding), level.min + padding, "Lower god-mode bounds are wrong");

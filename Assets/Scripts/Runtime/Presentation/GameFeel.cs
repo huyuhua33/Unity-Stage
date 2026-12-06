@@ -220,9 +220,23 @@ namespace OverMyDeadBody
             Restore(); // A render that never reached End must not leave its offset behind.
             Transform tr = cam.transform;
             shaken = cam; basePosition = tr.position; baseRotation = tr.rotation; baseSize = cam.orthographicSize;
+            if (cam.orthographic)
+            {
+                float scale = (1f - SwayZoom * DrunkAmount) * (1f - zoom);
+                if (cam.TryGetComponent(out RoomCameraController roomCamera) && roomCamera.FitsRoomViewport)
+                {
+                    // Keep the shifted and tilted frame within the original view.
+                    Vector3 localOffset = tr.InverseTransformDirection(offset);
+                    float sin = Mathf.Abs(Mathf.Sin(roll * Mathf.Deg2Rad));
+                    float cos = Mathf.Cos(roll * Mathf.Deg2Rad);
+                    float halfWidth = baseSize * cam.aspect;
+                    float fitX = (halfWidth - Mathf.Abs(localOffset.x)) / (halfWidth * cos + baseSize * sin);
+                    float fitY = (baseSize - Mathf.Abs(localOffset.y)) / (baseSize * cos + halfWidth * sin);
+                    scale = Mathf.Clamp(Mathf.Min(scale, fitX, fitY), 0.01f, 1f);
+                }
+                cam.orthographicSize = baseSize * scale;
+            }
             tr.SetPositionAndRotation(basePosition + offset, Quaternion.Euler(0f, 0f, roll) * baseRotation);
-            // Zoom in just enough that the tilted, drifting view never shows past the room edge.
-            if (cam.orthographic && (DrunkAmount > 0f || zoom > 0f)) cam.orthographicSize = baseSize * (1f - SwayZoom * DrunkAmount) * (1f - zoom);
         }
 
         private static void End(ScriptableRenderContext _, Camera cam) { if (cam == shaken) Restore(); }
