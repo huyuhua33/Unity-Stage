@@ -2,15 +2,13 @@
 
 Open `Assets/Scenes/Day1.unity` and press Play in Unity 6000.5.5f1, or use **Over My Dead Body > Stages > Stage Launcher > Play D1**. Click the Game view to give it keyboard focus. Move with A/D or the arrow keys, jump with Space/W/Up, and release and press jump again for the air jump. E drinks, K lowers drunkenness, and J uses the unlocked drunk-shadow skill. R restarts the whole stage; G toggles debug flight. The elevator exit loads Day2.
 
-The secret tunnel uses the existing `前景通道未開／前景通道開` artwork. It stays concealed until the character touches its entrance or enters its passage, reveals immediately while the character overlaps its trigger, and hides again after the character leaves. Drinking and sobering do not control the tunnel. The permanent floor and ceiling remain in place, and the vent still collapses when stepped on. The Service Checkpoint objective explains the contact reveal. See [WorldStates.md](WorldStates.md) for the separate shared character state system.
+The secret tunnel uses the existing `前景通道未開／前景通道開` artwork. The wall covers the passage and Jim as he walks in. When Jim reaches the first lamp, the wall opens and his first tunnel conversation starts. The wall returns after he leaves or respawns. See [WorldStates.md](WorldStates.md).
 
-`Duct Housing > Secret Tunnel Reveal` holds a `StageSecretTunnel` component and a BoxCollider2D trigger covering the passage, extended 0.1 units beyond each entrance so contact reveals it before the concealed blocker stops the character. The closed cover is a separate child; the trigger stays active when that cover is hidden. Respawn and restart conceal the tunnel again. Reapply the saved prefab setup with `ApplyD1Tunnel.Apply` and run `VerifyD1Tunnel.Run` from `verification/d1-secret-tunnel` through Pipeline `script run`.
+`Duct Housing > Secret Tunnel Reveal` holds the passage trigger and its `Lamp Reveal Range`. The solid part of the cover starts beyond the lamp, so Jim can walk into the hidden passage and reach the reveal point.
 
-Keep `Duct Cover (Closed) > SpriteRenderer` enabled in the saved scene: `StageSecretTunnel` controls the entire cover object's active state. The 2026-11-20 repair removed a scene override that disabled this renderer and exposed the passage before contact. Normal walking into the entrance, card-player visibility, exit concealment and checkpoint reset were checked in Play Mode; screenshots and the report are in `verification/tunnel-wall-reveal/`.
+Keep the `Duct Cover (Closed)` renderer enabled and sorted in front of the Runner. `StageSecretTunnel` controls the cover object's active state.
 
 ## Asset layout
-
-Tunnel visibility and conversation now use independent areas. `Secret Tunnel Reveal` retains its entrance-overlap reveal and passability behavior. `Day1 Story > Tunnel Dialogue Trigger` is a separate, inset BoxCollider2D that waits for the player's complete collider to enter before requesting the conversation. Move or resize that object to adjust dialogue timing; changing it does not move the mechanism trigger. The installer preserves an existing dialogue area's authored geometry.
 
 The document-authored arrival, glass warning, tunnel reveal and card-player escape conversations are wired in `Day1.unity`. The arrival walks 0.55 units from a slightly earlier start on the same platform, then stops before the glass and shows an exclamation. Completed lines stay read across checkpoint respawns; R restarts their progress. See [Narrative.md](Narrative.md) for source text, trigger mapping and the installation command.
 

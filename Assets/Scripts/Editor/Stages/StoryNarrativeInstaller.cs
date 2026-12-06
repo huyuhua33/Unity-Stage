@@ -255,7 +255,9 @@ namespace OverMyDeadBody.Editor
             {
                 Set(cues, "roomCamera", Find<RoomCameraController>(scene).Single());
                 Set(cues, "focusSequence", AssetDatabase.LoadAssetAtPath<NarrativeSequence>(SequencePath("day1.arrival")));
-                EnsureTunnelDialogueArea(root, story, Find<StageSecretTunnel>(scene).Single());
+                Set(story, "tunnel", Find<StageSecretTunnel>(scene).Single());
+                var legacyTunnelTrigger = root.transform.Find("Tunnel Dialogue Trigger");
+                if (legacyTunnelTrigger != null) Object.DestroyImmediate(legacyTunnelTrigger.gameObject);
                 Set(story, "cardPlayers", Find<TunnelCardPlayers>(scene).Single());
                 var glass = Find<Collider2D>(scene).Where(c => c.name.StartsWith("Glass ")).OrderBy(c => c.bounds.min.x).First();
                 float stop = glass.bounds.min.x - actor.GetComponent<Collider2D>().bounds.extents.x - 0.16f;
@@ -517,49 +519,6 @@ namespace OverMyDeadBody.Editor
             label.alignment = TextAlignmentOptions.Center;
             label.raycastTarget = false;
             label.text = value;
-        }
-
-        [MenuItem("Over My Dead Body/Narrative/Separate Tunnel Triggers")]
-        public static string SeparateTunnelTriggers()
-        {
-            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Stop Play Mode first.");
-            const string path = "Assets/Scenes/Day1.unity";
-            var scene = SceneManager.GetSceneByPath(path);
-            bool opened = !scene.IsValid() || !scene.isLoaded;
-            if (!opened && scene.isDirty) throw new InvalidOperationException("Save Day1 before changing its trigger wiring.");
-            if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
-            try
-            {
-                var story = Find<Day1Narrative>(scene).Single();
-                var trigger = EnsureTunnelDialogueArea(story.gameObject, story, Find<StageSecretTunnel>(scene).Single());
-                EditorSceneManager.SaveScene(scene);
-                return trigger.name;
-            }
-            finally { if (opened) EditorSceneManager.CloseScene(scene, true); }
-        }
-
-        private static LevelNarrativeTrigger EnsureTunnelDialogueArea(GameObject root, LevelNarrative story, StageSecretTunnel reveal)
-        {
-            var existing = root.transform.Find("Tunnel Dialogue Trigger");
-            GameObject areaObject;
-            if (existing == null)
-            {
-                areaObject = Child("Tunnel Dialogue Trigger", root.transform, typeof(BoxCollider2D), typeof(LevelNarrativeTrigger));
-                Bounds outer = reveal.GetComponent<BoxCollider2D>().bounds;
-                areaObject.transform.position = outer.center;
-                var collider = areaObject.GetComponent<BoxCollider2D>();
-                collider.isTrigger = true;
-                collider.size = new Vector2(Mathf.Max(0.5f, outer.size.x - 1.5f), outer.size.y);
-            }
-            else areaObject = existing.gameObject;
-            var trigger = areaObject.GetComponent<LevelNarrativeTrigger>();
-            if (trigger == null) trigger = areaObject.AddComponent<LevelNarrativeTrigger>();
-            Set(trigger, "story", story);
-            var settings = new SerializedObject(trigger);
-            settings.FindProperty("entryId").stringValue = "day1.tunnel";
-            settings.ApplyModifiedPropertiesWithoutUndo();
-            // Existing position, size and full-entry policy belong to the scene author.
-            return trigger;
         }
 
         private static NarrativeCaption EnsureCaption(GameObject parent)

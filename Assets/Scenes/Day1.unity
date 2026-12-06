@@ -198,6 +198,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &146087177 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1002169782543145052, guid: 3281fac4d1b81b14389fd3bf53fb3c82, type: 3}
+  m_PrefabInstance: {fileID: 3010073025696062411}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ef7acb87c4621b4595b4123693fa67f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageSecretTunnel
 --- !u!114 &187906340 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9057356504080666014, guid: ed0d963661ee1b748ae4d5bd3d05a501, type: 3}
@@ -1679,9 +1690,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 426487073855077956, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1733842139}
-    - targetCorrespondingSourceObject: {fileID: 426487073855077956, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2117461113}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4403760770121364779, guid: 130bedf7579f7a94cbb0b677fa1e3ca8, type: 3}
       insertIndex: -1
@@ -1757,6 +1765,7 @@ MonoBehaviour:
     onEnter: 0
   caption: {fileID: 1654559844}
   captions: []
+  tunnel: {fileID: 146087177}
   cardPlayers: {fileID: 3010073025696062413}
 --- !u!114 &1275456654
 MonoBehaviour:
@@ -2372,100 +2381,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 765ee761bf70adf4d83e9195444942cf, type: 3}
---- !u!1 &2117461112
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2117461113}
-  - component: {fileID: 2117461115}
-  - component: {fileID: 2117461114}
-  m_Layer: 0
-  m_Name: Tunnel Dialogue Trigger
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2117461113
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2117461112}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 52.1875, y: 5.3125, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1257891680}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2117461114
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2117461112}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a5e56cd204c69b4cbd77e49d6269d2b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.LevelNarrativeTrigger
-  story: {fileID: 1257891682}
-  entryId: day1.tunnel
-  fullActorInside: 1
---- !u!61 &2117461115
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2117461112}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 15.574997, y: 1.875}
-  m_EdgeRadius: 0
 --- !u!114 &2130227258 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6618108129063998862, guid: 3281fac4d1b81b14389fd3bf53fb3c82, type: 3}
@@ -2720,10 +2635,6 @@ PrefabInstance:
     - target: {fileID: 3501390510220749750, guid: 3281fac4d1b81b14389fd3bf53fb3c82, type: 3}
       propertyPath: m_Offset.y
       value: -0.09375
-      objectReference: {fileID: 0}
-    - target: {fileID: 3517010878945297060, guid: 3281fac4d1b81b14389fd3bf53fb3c82, type: 3}
-      propertyPath: m_Enabled
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3748462337609806971, guid: 3281fac4d1b81b14389fd3bf53fb3c82, type: 3}
       propertyPath: m_IsActive
