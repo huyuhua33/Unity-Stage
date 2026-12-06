@@ -2,9 +2,9 @@
 
 Open `Assets/Scenes/Day1.unity` and press Play in Unity 6000.5.5f1, or use **Over My Dead Body > Stages > Stage Launcher > Play D1**. Click the Game view to give it keyboard focus. Move with A/D or the arrow keys, jump with Space/W/Up, and release and press jump again for the air jump. E drinks, K lowers drunkenness, and J uses the unlocked drunk-shadow skill. R restarts the whole stage; G toggles debug flight. The elevator exit loads Day2.
 
-The secret tunnel uses the existing `前景通道未開／前景通道開` artwork. The wall covers the passage and Jim as he walks in. When Jim reaches the first lamp, the wall opens and his first tunnel conversation starts. The wall returns after he leaves or respawns. See [WorldStates.md](WorldStates.md).
+The secret tunnel uses the existing `前景通道未開／前景通道開` artwork. The wall covers the passage and Jim as he walks in. Once Jim’s collider clears the right edge of the doorway, the wall opens and his first tunnel conversation starts. The wall returns after he leaves or respawns. See [WorldStates.md](WorldStates.md).
 
-`Duct Housing > Secret Tunnel Reveal` holds the passage trigger and its `Lamp Reveal Range`. The solid part of the cover starts beyond the lamp, so Jim can walk into the hidden passage and reach the reveal point.
+`Duct Housing > Secret Tunnel Reveal` holds the passage trigger and its local `Doorway Exit X`. The entrance stays passable while the cover is visible.
 
 Keep the `Duct Cover (Closed)` renderer enabled and sorted in front of the Runner. `StageSecretTunnel` controls the cover object's active state.
 

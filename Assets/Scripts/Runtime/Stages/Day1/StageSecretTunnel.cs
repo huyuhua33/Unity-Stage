@@ -7,8 +7,8 @@ namespace OverMyDeadBody
     public sealed class StageSecretTunnel : MonoBehaviour
     {
         [SerializeField] private GameObject closedTunnelCover;
-        [SerializeField, Tooltip("Local X range beneath the lamp. An empty range reveals on any contact.")]
-        private Vector2 lampRevealRange;
+        [SerializeField, Tooltip("Local X of the inner edge of the entrance doorframe.")]
+        private float doorwayExitX = -4.65625f;
 
         private readonly HashSet<Collider2D> occupants = new();
         private PlatformerMotor player;
@@ -37,10 +37,8 @@ namespace OverMyDeadBody
             occupants.Add(other);
             if (closedTunnelCover == null || IsRevealed) return;
 
-            float localX = transform.InverseTransformPoint(motor.Position).x;
-            if (lampRevealRange.x < lampRevealRange.y &&
-                (localX < lampRevealRange.x || localX > lampRevealRange.y))
-                return;
+            float doorEdge = transform.TransformPoint(doorwayExitX, 0f, 0f).x;
+            if (other.bounds.min.x < doorEdge) return;
 
             closedTunnelCover.SetActive(false);
         }

@@ -93,7 +93,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.StageSecretTunnel
   closedTunnelCover: {fileID: 2490457025580194923}
-  lampRevealRange: {x: -2.34375, y: -1.71875}
+  doorwayExitX: -4.65625
 --- !u!1 &2490457025580194923
 GameObject:
   m_ObjectHideFlags: 0

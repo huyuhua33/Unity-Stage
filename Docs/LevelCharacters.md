@@ -85,7 +85,7 @@ Unity Play Mode 已逐瓶確認第二天的 18 瓶都能在放屁後補回。重
 - 2026-12-04 核對 HUD。場景停用 `Drunk Meter`，隱藏左上角的醉意圖示與底框。 [Day1 場景](../Assets/Scenes/Day1.unity)
 - 2026-11-28 核對進場演出。鏡頭與 Day2 首瓶教學共用平滑聚焦，0.65 秒內將正交尺寸縮至原本的 56%，跟隨角色走到碎玻璃前。最後一句確認後以 0.65 秒拉回鏡頭，再恢復操作。 [Day1 場景](../Assets/Scenes/Day1.unity) · [敘事接線](Narrative.md)
 - `RunnerLoadout` 裝有 `RunnerDrunkGrade` 與 `DelayedWorld`。本關 0 瓶實體酒，E 可手動增加醉度，上限 1。每次醉度變更立即生效，世界在最後一次變更後 0.8 秒跟進。 [RunnerLoadout](../Assets/Settings/CharacterAbilities/RunnerLoadout.asset) · [醉度資產](../Assets/Settings/CharacterAbilities/RunnerDrunkGrade.asset)
-- 2026-12-06 核對密道入口。牆面遮住入口、第一盞壁燈和走進去的吉姆。到燈下時揭開密道並觸發第一段密道對話。離開上路或重生後，密道重新隱藏。 [Day1 地圖](Day1.md)
+- 2026-12-06 核對密道入口。牆面遮住入口、第一盞壁燈和走進去的吉姆。吉姆的碰撞框完全越過門框右緣時，揭開密道並觸發第一段對話。離開上路或重生後，密道重新隱藏。 [Day1 地圖](Day1.md)
 - 初始檢查點是 `Start` (0.28062487, 1.390625)。往後三個檢查點依序為 Office (21.328125, 1.390625)、Service (41.28125, 5.765625)、Stairwell (63, 1.390625)。低於世界座標 y = −1 觸發跌落。危險包括碎玻璃、墜落燈管及轉椅，電梯出口進入 Day2。 [Day1 場景](../Assets/Scenes/Day1.unity) · [Night Office Prefab](../Assets/Prefabs/Day1/Assemblies/Night%20Office.prefab)
 - 密道的打牌 NPC 於密道揭開後顯示。接近範圍為 4 × 1.8，中心在本地 (0, 0.75)。打牌循環每格 0.18 秒，逃跑每格 0.08 秒，播完隱藏。靠近同事會觸發逃跑和後續對話。 [打牌 NPC Prefab](../Assets/Prefabs/NPCs/Tunnel%20Card%20Players.prefab) · [敘事接線](Narrative.md)
 

@@ -39,7 +39,7 @@ Enter、Space、滑鼠左鍵、手把南鍵：先顯示目前頁面的完整文�
 | --- | --- |
 | Intro 首次開場 | 四句透過共用播放器逐頁繼續；`intro.shot.1/2/3` cue 切換既有鏡頭，第三鏡頭顯示最後兩句；讀完並確認最後一句後，等待 `intro.blink` 完成再進入標題 |
 | Day1 進入 | 鏡頭平滑聚焦、三句醒來台詞 → 自動向玻璃前走 0.55 單位 → 驚嘆號 → 三句玻璃警告 → 鏡頭拉回，恢復操作。跳躍沿用場景按鍵提示 |
-| Day1 密道揭開 | 角色走到第一盞壁燈下時，`Secret Tunnel Reveal` 揭開密道，`Day1Narrative` 同時請求 `day1.tunnel` 的兩句對話 |
+| Day1 密道揭開 | 角色的碰撞框完全越過門框右緣時，`Secret Tunnel Reveal` 揭開密道，`Day1Narrative` 同時請求 `day1.tunnel` 的兩句對話 |
 | Day1 打牌者逃跑 | 觀察 `TunnelCardPlayers.HasTriggered`，逃跑動畫照常運作，同時接續三句對話 |
 | Day2 進入 | 兩句出公司台詞與喝酒動畫；此演出不額外改變醉度 |
 | Day2 首次撿酒 | 綁定地上的 `Beer 01.IsTaken`。鏡頭平滑聚焦 → 疑問台詞 → 喝酒、身體變化、持續用力 → 等待玩家新按一次放屁鍵 → 飛上第一個 `Training Left` 平台 → 實際落地、鏡頭拉回 → 後續兩句 → 確認放屁技能圖卡 |
@@ -71,7 +71,7 @@ NPC 碰撞台詞使用會自動消失的 `NarrativeCaption`。新的阻擋式對
 
 ## 加入動畫與其他演出
 
-密道的揭露位置由 `Secret Tunnel Reveal > Lamp Reveal Range` 設定。`Day1Narrative` 觀察同一個揭露狀態，在牆面移開時請求第一段對話。對話完成後，本次關卡內再次揭露時不重播。
+門框右緣的本地 X 座標由 `Secret Tunnel Reveal > Doorway Exit X` 設定。`Day1Narrative` 觀察同一個揭露狀態，在牆面移開時請求第一段對話。對話完成後，本次關卡內再次揭露時不重播。
 
 在 Sequence 插入 Cue，例如 `street.light`；在場景的 `NarrativeAnimationBridge.Bindings` 新增同名綁定，指定 Animator／Animator Trigger 或 Timeline。資料資產不參照場景物件，能在多個關卡重用。
 
