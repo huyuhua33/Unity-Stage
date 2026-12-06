@@ -1338,6 +1338,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35f49dc7d1b092447a847ebdfc3ef10d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverMyDeadBody.Day3AnchorBottle
+--- !u!212 &893191657 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 7846962248829792313, guid: c12227c5d2ec0d84da58e1be575a4549, type: 3}
+  m_PrefabInstance: {fileID: 893191652}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &904989402
 GameObject:
   m_ObjectHideFlags: 0
@@ -3130,7 +3135,7 @@ MonoBehaviour:
   roomCamera: {fileID: 402246689}
   focusSequence: {fileID: 11400000, guid: 2bfdc9c7fad854649a40c5432996d61b, type: 2}
   exclamation: {fileID: 0}
-  walkStopX: -11.8625
+  walkStopX: -8.7625
   walkSpeed: 3.6
 --- !u!114 &2112092365
 MonoBehaviour:
@@ -3154,6 +3159,7 @@ MonoBehaviour:
   captions: []
   storyBottle: {fileID: 893191656}
   bodies: {fileID: 546497480}
+  bodyPlacementGuide: {fileID: 893191657}
   blackout: {fileID: 712059439}
   blackoutSeconds: 0.32
 --- !u!1660057539 &9223372036854775807

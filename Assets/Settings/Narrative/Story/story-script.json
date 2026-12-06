@@ -310,7 +310,7 @@
           "kind": "Card",
           "lineId": "day3.outside.shadow-skill",
           "speaker": "殘像",
-          "text": "喝酒後按 {key:Shadow} 留下身體，你會在酒瓶旁醒來。\n留在半空的身體可以墊腳，也可以收回。"
+          "text": "喝酒後按 {key:Shadow} 留下身體，回到酒瓶旁。\n把身體留在淡色輪廓，再跳上去，按 {key:Sober} 越過高牆。\n清醒時再按 {key:Shadow} 收回身體。"
         },
         {
           "kind": "Cue",

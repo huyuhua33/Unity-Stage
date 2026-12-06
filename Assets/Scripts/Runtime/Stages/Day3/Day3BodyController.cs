@@ -34,6 +34,17 @@ namespace OverMyDeadBody
         public int BodyCount => bodies.Count;
         private Vector2 DesiredBodyPosition => new(actor.Body.position.x, actor.Shape.bounds.min.y + 0.17f);
 
+        internal bool HasBodyNear(Vector2 markerFeet)
+        {
+            Vector2 center = markerFeet + Vector2.up * 0.17f;
+            foreach (var entry in bodies)
+            {
+                Vector2 delta = (Vector2)entry.plank.transform.position - center;
+                if (Mathf.Abs(delta.x) <= 0.75f && Mathf.Abs(delta.y) <= 0.3f) return true;
+            }
+            return false;
+        }
+
         private void Awake() => actor = GetComponent<CharacterAbilityController>();
         private void OnEnable()
         {

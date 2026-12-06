@@ -12,10 +12,12 @@ namespace OverMyDeadBody
 
         [SerializeField] private Day3AnchorBottle storyBottle;
         [SerializeField] private Day3BodyController bodies;
+        [SerializeField] private SpriteRenderer bodyPlacementGuide;
         [SerializeField] private GameObject blackout;
         [SerializeField, Min(0.1f)] private float blackoutSeconds = 0.32f;
         private RunnerAnimator visual;
         private PlayerInput deviceInput;
+        private Day3Route route;
         private Coroutine blackoutRoutine;
         private IntroStep step;
         internal bool IntroFinished => step == IntroStep.Finished;
@@ -25,6 +27,14 @@ namespace OverMyDeadBody
         {
             visual = Actor.GetComponentInChildren<RunnerAnimator>(true);
             deviceInput = Actor.GetComponent<PlayerInput>();
+            route = Actor.GetComponent<Day3Route>();
+        }
+
+        private void LateUpdate()
+        {
+            if (bodyPlacementGuide == null) return;
+            bodyPlacementGuide.enabled = route.CurrentRoom == "L3-0" &&
+                !bodies.HasBodyNear(bodyPlacementGuide.transform.position);
         }
 
         protected override void OnEnable()
