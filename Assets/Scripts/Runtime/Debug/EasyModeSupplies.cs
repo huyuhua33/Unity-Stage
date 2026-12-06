@@ -6,7 +6,7 @@ using Object = UnityEngine.Object;
 
 namespace OverMyDeadBody
 {
-    // Staff assistance adds ordinary pickups next to the authored room checkpoints.
+    // Easy Mode adds ordinary pickups next to the authored room checkpoints.
     internal sealed class EasyModeSupplies
     {
         private static readonly float[] Offsets =
@@ -36,7 +36,7 @@ namespace OverMyDeadBody
         internal static bool Enabled { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        internal static void ResetMode() => Enabled = false;
+        private static void ResetMode() => Enabled = false;
 
         internal void Bind(string path, PlayerInput input)
         {
@@ -73,9 +73,10 @@ namespace OverMyDeadBody
             worldFeedback = null;
         }
 
-        internal void Toggle()
+        internal void SetEnabled(bool enabled)
         {
-            Enabled = !Enabled;
+            if (Enabled == enabled) return;
+            Enabled = enabled;
             if (Enabled) LeaderboardRun.Invalidate();
             ApplyAssists(Enabled);
             // Leave the objects in place for bottles already held or used as body anchors.

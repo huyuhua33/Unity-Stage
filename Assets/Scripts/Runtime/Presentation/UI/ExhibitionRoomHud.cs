@@ -1,32 +1,38 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 namespace OverMyDeadBody
 {
     internal sealed class ExhibitionRoomHud
     {
-        private const int HintThreshold = 30;
+        private const int HintDeaths = 5;
+        private const int EasyModeOfferDeaths = 10;
+        private const int EasyModeEnableDeaths = 20;
+
+        private enum DeathPrompt { None, Hint, EasyModeOffer, EasyModeEnabled }
+
         private readonly Dictionary<string, int> deaths = new();
-        private readonly TMP_Text roomLabel, hintLabel;
-        private readonly Button hint;
+        private readonly TMP_Text roomLabel, deathPrompt;
+        private readonly GameObject promptPanel;
+        private readonly Action enableEasyMode;
         private LevelProgressController progress;
         private RoomCameraController camera;
         private PlatformerMotor motor;
         private string[] numberedFrames;
-        private bool pending;
+        private DeathPrompt activePrompt;
 
-        internal ExhibitionRoomHud(TMP_Text roomLabel, Button hint, TMP_Text hintLabel)
+        internal ExhibitionRoomHud(TMP_Text roomLabel, TMP_Text deathPrompt, Action enableEasyMode)
         {
             this.roomLabel = roomLabel;
-            this.hint = hint;
-            this.hintLabel = hintLabel;
-            hint.onClick.AddListener(Dismiss);
-            ControlPrompts.Changed += RefreshHintLabel;
+            this.deathPrompt = deathPrompt;
+            this.enableEasyMode = enableEasyMode;
+            promptPanel = deathPrompt.transform.parent.gameObject;
+            KeyboardBindings.Changed += RefreshPromptLabel;
             LevelProgressController.Hurt += OnDeath;
-            hint.gameObject.SetActive(false);
+            promptPanel.SetActive(false);
         }
 
         internal void EnterScene(string path, PlayerInput input)
@@ -42,7 +48,7 @@ namespace OverMyDeadBody
                 numberedFrames = new string[camera.RoomCount];
                 for (int i = 0; i < numberedFrames.Length; i++) numberedFrames[i] = prefix + (i + 1);
             }
-            Dismiss();
+            ClearPrompt();
             SetRoom(null);
         }
 
@@ -50,7 +56,7 @@ namespace OverMyDeadBody
 
         internal void Dispose()
         {
-            ControlPrompts.Changed -= RefreshHintLabel;
+            KeyboardBindings.Changed -= RefreshPromptLabel;
             LevelProgressController.Hurt -= OnDeath;
         }
 
@@ -69,19 +75,29 @@ namespace OverMyDeadBody
             string id = Room(frame >= 0 ? frame : camera != null ? camera.CurrentRoomIndex : -1);
             if (id == null) return;
             deaths.TryGetValue(id, out int count);
-            deaths[id] = count + 1;
-            if (deaths[id] == HintThreshold)
-            {
-                pending = true;
-                RefreshHintLabel();
-            }
+            deaths[id] = ++count;
+
+            if (count == EasyModeEnableDeaths && !EasyModeSupplies.Enabled)
+                enableEasyMode();
         }
 
         internal void Refresh()
         {
-            SetRoom(Room(camera != null ? camera.CurrentRoomIndex : -1));
-            bool show = pending && !SimpleGameMenu.BlocksGameplayInput && !SceneFlowManager.IsLoading;
-            if (hint.gameObject.activeSelf != show) hint.gameObject.SetActive(show);
+            string room = Room(camera != null ? camera.CurrentRoomIndex : -1);
+            SetRoom(room);
+
+            bool inRoom = room != null && !progress.IsCompleted &&
+                !SimpleGameMenu.BlocksGameplayInput && !SceneFlowManager.IsLoading;
+            SetPrompt(inRoom && deaths.TryGetValue(room, out int count) ? PromptFor(count) : DeathPrompt.None);
+        }
+
+        private static DeathPrompt PromptFor(int count)
+        {
+            if (count >= EasyModeEnableDeaths && EasyModeSupplies.Enabled)
+                return DeathPrompt.EasyModeEnabled;
+            if (count >= EasyModeOfferDeaths && count < EasyModeEnableDeaths && !EasyModeSupplies.Enabled)
+                return DeathPrompt.EasyModeOffer;
+            return count >= HintDeaths ? DeathPrompt.Hint : DeathPrompt.None;
         }
 
         private void SetRoom(string id)
@@ -91,23 +107,42 @@ namespace OverMyDeadBody
             if (id != null && roomLabel.text != id) roomLabel.text = id;
         }
 
-        private void RefreshHintLabel()
+        private void SetPrompt(DeathPrompt prompt)
         {
-            if (pending)
-                hintLabel.text = $"需要向工作人員要提示嗎？\n<size=75%>按 {ControlPrompts.Label("Game/Pause")} 收起</size>";
+            if (activePrompt == prompt) return;
+            activePrompt = prompt;
+            RefreshPromptLabel();
+            bool show = prompt != DeathPrompt.None;
+            if (promptPanel.activeSelf != show) promptPanel.SetActive(show);
         }
 
-        internal bool TryDismiss()
+        private void RefreshPromptLabel()
         {
-            if (!hint.gameObject.activeSelf || SimpleGameMenu.BlocksGameplayInput) return false;
-            Dismiss();
-            return true;
+            if (activePrompt == DeathPrompt.None) return;
+            string key = BoundKey(activePrompt == DeathPrompt.Hint ? "Game/RoomGhost" : "Game/ToggleEasyMode");
+            deathPrompt.text = activePrompt switch
+            {
+                DeathPrompt.Hint => key == null ? "可在操作設定綁定提示鍵" : $"按 {key} 看提示",
+                DeathPrompt.EasyModeOffer => $"要開啟簡單模式嗎？\n<size=85%>{EasyModeInstruction(key, "開啟")}</size>",
+                DeathPrompt.EasyModeEnabled => $"已開啟簡單模式\n<size=85%>{EasyModeInstruction(key, "關閉")}</size>",
+                _ => ""
+            };
         }
 
-        private void Dismiss()
+        private static string EasyModeInstruction(string key, string verb) =>
+            key == null ? $"在操作設定綁定按鍵後即可{verb}" : $"按 {key} {verb}";
+
+        private static string BoundKey(string path)
         {
-            pending = false;
-            hint.gameObject.SetActive(false);
+            var action = KeyboardBindings.Action(path);
+            foreach (int slot in KeyboardBindings.Slots(action))
+            {
+                if (!string.IsNullOrEmpty(action.bindings[slot].effectivePath))
+                    return KeyboardBindings.KeyLabel(action, slot);
+            }
+            return null;
         }
+
+        internal void ClearPrompt() => SetPrompt(DeathPrompt.None);
     }
 }

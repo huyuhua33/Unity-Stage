@@ -156,6 +156,10 @@ python Tools/Skills/omdb-architecture/scripts/check_architecture.py --project . 
 
 展場房間工具以 Day1／Day2 的相機區段和 Day3～Day5 的 Day3Route 取得相鄰房間。示範重播讀取 Resources/RoomGhosts 的成功通關取樣，在獨立的 SpriteRenderer 上播放，不註冊遊戲碰撞或驅動主角輸入。
 
-簡單模式由 `ExhibitionTimer` 轉送鍵盤輸入給 `EasyModeSupplies`。補給工具讀取第二天的相機房間與存點，第三至第五天則讀取 `Day3Route` 與房間存點，並使用各關原有的酒瓶預製件。第二、三天的首瓶教學完成條件仍由各自的敘事元件負責。
+`ExhibitionRoomHud` 依房間累計實際死亡，並持續顯示目前房間的提示。第 5 次顯示過關幻影按鍵，第 10 次提示玩家可開啟簡單模式。第 20 次透過 `ExhibitionTimer` 開啟簡單模式，與手動切換共用 `EasyModeSupplies` 的入口。
+
+`ExhibitionTimer` 監聽當天主角的 `LevelProgressController.Completed`，在場景切換或結算前關閉簡單模式。直接跳到別天或回標題也會關閉；同一天重載場景時保留設定。
+
+補給工具讀取第二天的相機房間與存點，第三至第五天則讀取 `Day3Route` 與房間存點，並使用各關原有的酒瓶預製件。第二、三天的首瓶教學完成條件仍由各自的敘事元件負責。
 
 簡單模式向 `CharacterAbilityController` 設定額外持酒容量，由各天原有的醉度機制限制拾取與消耗。`WorldStateFeedback` 繪製未啟用地板的淡線，地形碰撞仍由 `WorldStageObject` 切換。

@@ -69,6 +69,7 @@ namespace OverMyDeadBody
         // The short pause between dying and the checkpoint respawn.
         public bool IsDying => reaction != null && reaction.IsDying;
         public event Action<Transform> CheckpointChanged;
+        internal event Action Completed;
         internal event Action<Vector2> FlightPositionUpdated;
 
         private void Awake()
@@ -169,6 +170,7 @@ namespace OverMyDeadBody
             player.Respawn(player.Position);
             completionBanner.SetActive(true);
             GameSfx.Play("clear"); LevelMusic.Duck(0.2f, 1.6f);
+            Completed?.Invoke();
             onCompleted.Invoke();
         }
 

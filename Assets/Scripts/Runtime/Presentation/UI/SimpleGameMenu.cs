@@ -131,7 +131,6 @@ namespace OverMyDeadBody
 
         private void OnMenuPressed(InputAction.CallbackContext context)
         {
-            if (ExhibitionTimer.TryDismissHint()) return;
             if (keyboardControls?.IsCapturing == true)
             {
                 if (context.control.device is Gamepad) keyboardControls.Cancel();

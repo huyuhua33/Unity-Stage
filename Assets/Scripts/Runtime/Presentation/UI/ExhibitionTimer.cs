@@ -14,6 +14,8 @@ namespace OverMyDeadBody
         private int displayedSeconds = -1;
         private TMP_Text clock;
         private ExhibitionRoomHud rooms;
+        private LevelProgressController progress;
+        private string stagePath;
         private FirstBodyLesson bodyLesson;
         private CanvasGroup reminder;
         private double reminderStartedAt;
@@ -38,8 +40,7 @@ namespace OverMyDeadBody
             }
             bool playable = GameStages.IsGameScene(path) && path != GameStages.Path(GameStage.Intro);
             instance.bodyLesson.Bind(path, input);
-            instance.rooms.EnterScene(path, playable ? input : null);
-            instance.easySupplies.Bind(path, playable ? input : null);
+            instance.BindDay(path, playable ? input : null);
             if (playable && instance.deadline == 0)
                 instance.deadline = Time.realtimeSinceStartupAsDouble + SessionSeconds;
             if (!playable)
@@ -49,17 +50,31 @@ namespace OverMyDeadBody
             instance.Refresh();
         }
 
+        private void BindDay(string path, PlayerInput input)
+        {
+            if (stagePath != path) SetEasyMode(false);
+            stagePath = path;
+            if (progress != null) progress.Completed -= OnDayCompleted;
+            progress = input != null ? input.GetComponent<LevelProgressController>() : null;
+            if (progress != null) progress.Completed += OnDayCompleted;
+            rooms.EnterScene(path, input);
+            easySupplies.Bind(path, input);
+        }
+
+        private void OnDayCompleted()
+        {
+            SetEasyMode(false);
+            rooms.ClearPrompt();
+        }
+
         private void ResetSession()
         {
-            EasyModeSupplies.ResetMode();
             rooms.ResetSession();
             reminder.gameObject.SetActive(false);
             returning = staffRequested = false;
             deadline = 0;
             displayedSeconds = -1;
         }
-
-        internal static bool TryDismissHint() => instance != null && instance.rooms.TryDismiss();
 
         private void OnEnable()
         {
@@ -94,13 +109,20 @@ namespace OverMyDeadBody
 
         private void OnEasyMode(InputAction.CallbackContext context)
         {
-            if (deadline <= 0 || returning || SceneFlowManager.IsLoading || SimpleGameMenu.IsEnteringTextOrBinding) return;
-            easySupplies.Toggle();
+            if (progress == null || progress.IsCompleted || deadline <= 0 || returning ||
+                SceneFlowManager.IsLoading || SimpleGameMenu.IsEnteringTextOrBinding) return;
+            SetEasyMode(!EasyModeSupplies.Enabled);
+        }
+
+        private void SetEasyMode(bool enabled)
+        {
+            easySupplies.SetEnabled(enabled);
             easyModeBadge.SetActive(EasyModeSupplies.Enabled);
         }
 
         private void OnDestroy()
         {
+            if (progress != null) progress.Completed -= OnDayCompleted;
             easySupplies.Dispose();
             rooms?.Dispose();
         }
@@ -177,22 +199,17 @@ namespace OverMyDeadBody
             easyModeBadge = mode.gameObject;
             easyModeBadge.SetActive(false);
 
-            gameObject.AddComponent<GraphicRaycaster>();
             var lessonPanel = Panel("First Body Lesson", new Color32(22, 23, 30, 185));
             lessonPanel.anchorMin = lessonPanel.anchorMax = lessonPanel.pivot = new Vector2(0.5f, 0f);
             lessonPanel.sizeDelta = new Vector2(578, 48);
             lessonPanel.anchoredPosition = new Vector2(0f, 32f);
             bodyLesson = gameObject.AddComponent<FirstBodyLesson>();
             bodyLesson.SetCaption(Caption(lessonPanel, font, 27));
-            var hint = Panel("Staff Hint", new Color32(24, 26, 35, 195));
-            hint.anchorMin = hint.anchorMax = new Vector2(0.5f, 0.5f);
-            hint.anchoredPosition = new Vector2(0, -76);
-            hint.sizeDelta = new Vector2(450, 98);
-            var button = hint.gameObject.AddComponent<Button>();
-            button.targetGraphic = hint.GetComponent<Image>();
-            button.targetGraphic.raycastTarget = true;
-            button.navigation = new Navigation { mode = Navigation.Mode.None };
-            rooms = new ExhibitionRoomHud(roomLabel, button, Caption(hint, font, 30));
+            var deathPrompt = Panel("Death Prompt", new Color32(24, 26, 35, 195));
+            deathPrompt.anchorMin = deathPrompt.anchorMax = deathPrompt.pivot = new Vector2(0.5f, 1f);
+            deathPrompt.anchoredPosition = new Vector2(0, -24);
+            deathPrompt.sizeDelta = new Vector2(450, 98);
+            rooms = new ExhibitionRoomHud(roomLabel, Caption(deathPrompt, font, 30), () => SetEasyMode(true));
 
             var notice = Panel("Queue Reminder", new Color32(22, 23, 30, 175));
             notice.anchorMin = notice.anchorMax = notice.pivot = Vector2.one;
